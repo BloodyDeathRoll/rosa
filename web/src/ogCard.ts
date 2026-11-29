@@ -1,6 +1,7 @@
 /** The per-spot share card (OPEN-ITEMS 35c): an SVG overlay - the Rosa mark, the spot
     name and "town, region" - that `scripts/og-cards.mjs` rasterises (resvg) over the
-    darkened og.jpg photo and writes to `dist/og/spot/{id}.jpg` at build time. Static on
+    spot's own satellite frame (`satBbox`; the darkened og.jpg photo when the imagery
+    cannot be fetched) and writes to `dist/og/spot/{id}.jpg` at build time. Static on
     purpose: crawlers cache an og:image for days, so a rating baked in would go stale.
     Pure string code, no DOM, so the prerender bundle can run it in node. */
 
@@ -10,7 +11,7 @@ const PAD = 64;
 const TEXT_W = OG_W - 2 * PAD;
 
 /** Bump to regenerate every cached card (scripts/og-cards.mjs keys its cache on it). */
-export const OG_CARD_VERSION = "1";
+export const OG_CARD_VERSION = "2";
 
 export function escXml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
@@ -80,9 +81,23 @@ export function cardWhere(sp: CardSpot): string {
   return [sp.town, sp.region].filter((s): s is string => !!s && s !== sp.name).join(", ");
 }
 
+/** The card's satellite frame as a Web Mercator bbox [xmin, ymin, xmax, ymax] in metres,
+    centred on the spot. As wide as the app's spot card (components/MiniMap.tsx: 398 px
+    of z13 tiles, ~7.6 km at the equator), so the share card frames the same bay;
+    `scale` < 1 tightens it. */
+export function satBbox(lat: number, lon: number, scale = 1): [number, number, number, number] {
+  const R = 6378137;
+  const halfW = scale * (398 / 2) * ((2 * Math.PI * R) / (256 * 2 ** 13));
+  const halfH = (halfW * OG_H) / OG_W;
+  const x = (R * lon * Math.PI) / 180;
+  const y = R * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+  return [x - halfW, y - halfH, x + halfW, y + halfH];
+}
+
 /** The overlay SVG for one spot. `mark` is the brand mark's path data and viewBox
-    (public/favicon.svg), passed in so this stays free of file IO. */
-export function ogCardSvg(sp: CardSpot, mark: { d: string; viewBox: string }): string {
+    (public/favicon.svg), passed in so this stays free of file IO. `credit` is the
+    background imagery's attribution, top right. */
+export function ogCardSvg(sp: CardSpot, mark: { d: string; viewBox: string }, credit = ""): string {
   const { size, lines } = fitName(sp.name);
   const whereSize = 38;
   const where = fitLine(cardWhere(sp), whereSize, false);
@@ -108,6 +123,7 @@ export function ogCardSvg(sp: CardSpot, mark: { d: string; viewBox: string }): s
   <svg x="${PAD}" y="${PAD - 6}" width="${markW}" height="${markH}" viewBox="${mark.viewBox}"><path fill="#11b7f2" d="${mark.d}"/></svg>
   <text x="${PAD + markW + 18}" y="${PAD + 40}" font-family="Inter" font-size="44" font-weight="700" fill="#ffffff">Rosa</text>
   <text x="${PAD + markW + 18 + 122}" y="${PAD + 40}" font-family="Inter" font-size="30" font-weight="400" fill="#d6dde6">Free surf forecast</text>
+  ${credit ? `<text x="${OG_W - PAD}" y="${PAD + 40}" text-anchor="end" font-family="Inter" font-size="22" font-weight="400" fill="#d6dde6">${escXml(credit)}</text>` : ""}
   <text font-family="Inter" font-size="${size}" font-weight="700" fill="#ffffff">${nameTspans}</text>
   ${where ? `<text x="${PAD}" y="${whereY}" font-family="Inter" font-size="${whereSize}" font-weight="400" fill="#d6dde6">${escXml(where)}</text>` : ""}
 </svg>`;

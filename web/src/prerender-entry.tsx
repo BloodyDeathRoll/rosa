@@ -9,4 +9,4 @@ export function renderAbout(doc: AboutDoc): string {
 }
 
 // the per-spot share card template, run by scripts/og-cards.mjs at build time
-export { OG_CARD_VERSION, OG_H, OG_W, cardWhere, ogCardSvg } from "./ogCard";
+export { OG_CARD_VERSION, OG_H, OG_W, cardWhere, ogCardSvg, satBbox } from "./ogCard";

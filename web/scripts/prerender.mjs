@@ -198,6 +198,6 @@ write(
 const { writeCards } = await import("./og-cards.mjs");
 const og = await writeCards(entries, DIST);
 console.log(
-  `prerender: ${og.cards} share cards (${og.rendered} rendered, ${og.cards - og.rendered} cached) in ${(og.ms / 1000).toFixed(1)} s, ${(og.bytes / 1e6).toFixed(1)} MB`,
+  `prerender: ${og.cards} share cards (${og.rendered} rendered, ${og.cards - og.rendered} cached, ${og.plain} without imagery) in ${(og.ms / 1000).toFixed(1)} s, ${(og.bytes / 1e6).toFixed(1)} MB`,
 );
 console.log(`prerender: ${ids.length} spot pages, ${Object.keys(ABOUT).length} about pages, ${Object.keys(SCREENS).length} screens, sitemap ${urls.length} urls`);
