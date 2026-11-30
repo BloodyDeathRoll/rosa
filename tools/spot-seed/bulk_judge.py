@@ -8,7 +8,8 @@ read. Stages, all resumable under work/bulk/:
 
   candidates  named beacons (work/<region>/beacons.json) > 1.5 km from every DB spot,
               <= 500 m from a bathy-kept coastline point (open, shelved coast), deduped
-              at 1.5 km (an OSM surf tag wins) -> candidates.json
+              at 1.5 km (an OSM surf tag wins), > 300 m from anything already judged in
+              a candidates*.json -> candidates.json (copy the last one aside first)
   render      ESRI crosshair tiles for every candidate without one -> tiles/<id>.png
   submit      one Batch API request per rendered, unjudged tile -> batches.json
   collect     finished batches -> judge.json {id: {verdict, confidence, reason}}
@@ -94,8 +95,11 @@ def regions() -> list[str]:
 
 def cmd_candidates() -> None:
     db = Grid([(s["lat"], s["lon"]) for f in SPOTS.glob("*.yaml") for s in load_existing(f.stem)])
+    judged = _load("judge.json", {})
+    seen = {c["id"]: c for f in sorted(BULK.glob("candidates*.json")) for c in json.loads(f.read_text())}
+    done = Grid([(c["lat"], c["lon"]) for cid, c in seen.items() if cid in judged])
     taken = Grid([])
-    ids: set[str] = set()
+    ids: set[str] = set(judged)  # a judged id is never reused: judge.json and tiles/ are keyed by it
     out = []
     for region in regions():
         kept = json.loads((WORK / region / "bathy.json").read_text()).get("kept", [])
@@ -104,6 +108,8 @@ def cmd_candidates() -> None:
         beacons.sort(key=lambda b: not b.get("surf"))  # surf-tagged first: they win the dedup
         for b in beacons:
             p = (b["lat"], b["lon"])
+            if done.near(p, 0.3):  # judged in an earlier run (same beach, maybe another OSM node)
+                continue
             if db.near(p, FAR_FROM_DB_KM) or taken.near(p, DEDUP_KM) or not coast.near(p, NEAR_COAST_KM):
                 continue
             base = f"{region}--{slug(b['name'])}"
@@ -115,7 +121,7 @@ def cmd_candidates() -> None:
             out.append({"id": cid, "name": b["name"], "lat": b["lat"], "lon": b["lon"], "region": region,
                         "surf": bool(b.get("surf"))})
     BULK.mkdir(parents=True, exist_ok=True)
-    (BULK / "candidates.json").write_text(json.dumps(out, ensure_ascii=False, indent=0))
+    (BULK / "candidates.json").write_text(json.dumps(out, ensure_ascii=False, indent=0))  # keep candidates-<run>.json copies
     print(f"{len(out)} candidates in {len({c['region'] for c in out})} regions")
 
 

@@ -63,3 +63,13 @@ spots:
   - { id: playa-los-cuadritos, name: "Playa Los Cuadritos", town: "Boca de Nigua", lat: 18.3577, lon: -70.0608, offshore_direction: 309, swell_window: [64, 194], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: playa-los-almendros, name: "Playa Los Almendros", town: "Boca Canasta", lat: 18.2271, lon: -70.3246, offshore_direction: 1, swell_window: [116, 246], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: playa-quemaito, name: "Playa Quemaito", town: "Juan Esteban", lat: 18.1225, lon: -71.0683, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - dominican-republic, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-longbichito, name: "Playa Longbichito", town: "Puerto Plata", lat: 19.7935, lon: -70.6781, offshore_direction: 203, swell_window: [318, 88], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-12-01 (osm-seeded, opus 0.86)
+  - { id: playa-los-cocos, name: "Playa Los Cocos", town: "La Entrada", lat: 19.5502, lon: -69.9042, offshore_direction: 279, swell_window: [34, 164], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-de-los-gringos, name: "Playa De Los Gringos", town: "San José de Matanzas (Matancitas)", lat: 19.3534, lon: -69.8211, offshore_direction: 196, swell_window: [311, 81], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

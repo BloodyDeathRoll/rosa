@@ -83,3 +83,14 @@ spots:
   - { id: thoomaiyarpuram-beach, name: "Thoomaiyarpuram Beach", town: "Thoomaiyarpuram Kabi", lat: 8.1901, lon: 77.7611, offshore_direction: 328, swell_window: [83, 213], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: kudankulam-kappaladi-beach, name: "Kudankulam Kappaladi Beach", town: "Perumanal", lat: 8.1611, lon: 77.6800, offshore_direction: 356, swell_window: [111, 241], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: chettikulam-anuvijay-beach, name: "Chettikulam Anuvijay Beach", town: "Perumanal", lat: 8.1559, lon: 77.6346, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - tamil-nadu, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: nanjai-beach, name: "Nanjai Beach", town: "Nayakkar Pettai", lat: 11.6137, lon: 79.7595, offshore_direction: 277, swell_window: [32, 162], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: silver-beach, name: "Silver Beach", town: "Pudukuppam", lat: 11.5273, lon: 79.7659, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: mandavamedu-beach, name: "Mandavamedu Beach", town: "Mandavamedu", lat: 11.3318, lon: 79.8362, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: emerald-beach-tamil-nadu, name: "Emerald Beach", town: "Sinnurpet", lat: 10.9807, lon: 79.8540, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

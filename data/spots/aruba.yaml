@@ -25,3 +25,11 @@ spots:
   - { id: andicuri, name: "Andicuri", town: "Santa Cruz", lat: 12.5380, lon: -69.9559, offshore_direction: 192, swell_window: [307, 77], offshore_km: 5.0, break_type: beach, <<: *aw }  # sat-verified 2026-11-26 (osm-seeded, conf 0.65)
   - { id: dos-playa, name: "Dos Playa", town: "Santa Cruz", lat: 12.5060, lon: -69.9178, offshore_direction: 220, swell_window: [335, 105], offshore_km: 5.0, break_type: beach, <<: *aw }  # sat-verified 2026-11-26 (osm-seeded, conf 0.7)
   - { id: boca-grandi, name: "Boca Grandi", town: "San Nicolas", lat: 12.4419, lon: -69.8715, offshore_direction: 265, swell_window: [20, 150], offshore_km: 5.0, break_type: reef, <<: *aw }  # sat-verified 2026-11-26 (osm-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-12-01 - aruba, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: grapefield-beach, name: "Grapefield Beach", town: "San Nicolas", lat: 12.4551, lon: -69.8783, offshore_direction: 257, swell_window: [12, 142], offshore_km: 5.0, break_type: beach, <<: *aw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

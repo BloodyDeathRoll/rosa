@@ -82,3 +82,16 @@ spots:
   - { id: guadalmansa-beach, name: "Guadalmansa beach", town: "Resinera-Voladilla", lat: 36.4524, lon: -5.0548, offshore_direction: 20, swell_window: [135, 265], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: playa-del-padron, name: "Playa del Padron", town: "Estepona", lat: 36.4372, lon: -5.1041, offshore_direction: 319, swell_window: [74, 204], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: playa-de-la-chullera, name: "Playa de la Chullera", town: "Castillo de la Duquesa", lat: 36.3354, lon: -5.2378, offshore_direction: 289, swell_window: [44, 174], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - andalusia, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-de-costacabana, name: "Playa de Costacabana", town: "Costacabana", lat: 36.8361, lon: -2.3818, offshore_direction: 315, swell_window: [70, 200], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-las-salinas-andalusia, name: "Playa Las Salinas", town: "Roquetas de Mar", lat: 36.7774, lon: -2.5980, offshore_direction: 303, swell_window: [58, 188], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-de-la-caleta, name: "Playa de La Caleta", town: "Algarrobo-Costa", lat: 36.7476, lon: -4.0606, offshore_direction: 349, swell_window: [104, 234], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-de-la-guardia, name: "Playa de La Guardia", town: "Salobreña", lat: 36.7408, lon: -3.5965, offshore_direction: 47, swell_window: [162, 292], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-de-almayate, name: "Playa de Almayate", town: "Monte Azul", lat: 36.7225, lon: -4.1393, offshore_direction: 343, swell_window: [98, 228], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-los-rubios, name: "Playa Los Rubios", town: "Rincón de la Victoria", lat: 36.7115, lon: -4.2416, offshore_direction: 0, swell_window: [115, 245], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

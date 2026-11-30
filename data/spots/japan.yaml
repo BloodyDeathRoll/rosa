@@ -298,3 +298,12 @@ spots:
   - { id: kotohiki-beach, name: "Kotohiki Beach", town: "Kyotango", lat: 35.7031, lon: 135.0500, offshore_direction: 166, swell_window: [281, 51], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: taito-beach, name: "Taitō Beach", town: "Isumi", lat: 35.3302, lon: 140.3986, offshore_direction: 211, swell_window: [326, 96], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: katurahama-beach, name: "Katurahama Beach", town: "Kochi", lat: 33.4974, lon: 133.5749, offshore_direction: 332, swell_window: [87, 217], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - japan, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: sanohama-beach, name: "Sanohama beach", town: "Oshima", lat: 34.6950, lon: 139.3823, offshore_direction: 328, swell_window: [83, 213], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-12-01 (osm-seeded, opus 0.92)
+  - { id: okubo-beach, name: "Okubo Beach", town: "Miyake", lat: 34.1217, lon: 139.5151, offshore_direction: 142, swell_window: [257, 27], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

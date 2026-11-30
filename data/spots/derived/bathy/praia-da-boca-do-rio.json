@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-boca-do-rio",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -12.9815,
+    -38.4274
+  ],
+  "bearing_seaward_deg": 140.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 1035.0,
+  "mean_slope_m_per_km": 58.76,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -12.98322,
+      "lon": -38.42592,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -12.98494,
+      "lon": -38.42443,
+      "depth_m": 112.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -12.98839,
+      "lon": -38.42147,
+      "depth_m": 132.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -12.99528,
+      "lon": -38.41553,
+      "depth_m": 175.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -13.00217,
+      "lon": -38.4096,
+      "depth_m": 174.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -13.01594,
+      "lon": -38.39773,
+      "depth_m": 180.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -13.03661,
+      "lon": -38.37993,
+      "depth_m": 169.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -13.06416,
+      "lon": -38.35619,
+      "depth_m": 411.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -13.10548,
+      "lon": -38.32056,
+      "depth_m": 1035.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "port-hueneme-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.1426,
+    -119.1953
+  ],
+  "bearing_seaward_deg": 215.0,
+  "nearshore_depth_m": 54.0,
+  "offshore_depth_m": 411.0,
+  "mean_slope_m_per_km": 20.11,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.14076,
+      "lon": -119.19686,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.13892,
+      "lon": -119.19842,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.13523,
+      "lon": -119.20153,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.12787,
+      "lon": -119.20776,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.1205,
+      "lon": -119.21399,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.10576,
+      "lon": -119.22645,
+      "depth_m": 269.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.08366,
+      "lon": -119.24513,
+      "depth_m": 116.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.05418,
+      "lon": -119.27001,
+      "depth_m": 275.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.00995,
+      "lon": -119.30731,
+      "depth_m": 411.0
+    }
+  ]
+}

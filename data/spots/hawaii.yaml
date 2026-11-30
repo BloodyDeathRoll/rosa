@@ -194,3 +194,12 @@ spots:
   - { id: kamaole-iii-beach, name: "Kamaole III Beach", town: "Wailea", lat: 20.7128, lon: -156.4463, offshore_direction: 97, swell_window: [212, 342], offshore_km: 5.0, break_type: beach, <<: *hi }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: ulua-beach, name: "Ulua Beach", town: "Wailea", lat: 20.6907, lon: -156.4439, offshore_direction: 114, swell_window: [229, 359], offshore_km: 5.0, break_type: beach, <<: *hi }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: polo-beach, name: "Polo Beach", town: "Wailea", lat: 20.6758, lon: -156.4435, offshore_direction: 105, swell_window: [220, 350], offshore_km: 5.0, break_type: beach, <<: *hi }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - hawaii, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: kalalau-beach, name: "Kalalau Beach", town: "Haena", lat: 22.1730, lon: -159.6588, offshore_direction: 149, swell_window: [264, 34], offshore_km: 5.0, break_type: beach, <<: *hi }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: napili-beach, name: "Napili Beach", town: "Kapalua", lat: 20.9958, lon: -156.6665, offshore_direction: 38, swell_window: [153, 283], offshore_km: 5.0, break_type: beach, <<: *hi }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

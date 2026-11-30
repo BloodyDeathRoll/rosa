@@ -1,0 +1,72 @@
+{
+  "spot": "playa-malpaso",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    20.8902,
+    -105.4241
+  ],
+  "bearing_seaward_deg": 293.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 145.0,
+  "mean_slope_m_per_km": 8.85,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 20.89108,
+      "lon": -105.42632,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 20.89196,
+      "lon": -105.42853,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 20.89371,
+      "lon": -105.43296,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 20.89723,
+      "lon": -105.44182,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 20.90074,
+      "lon": -105.45068,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 20.90776,
+      "lon": -105.46841,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 20.9183,
+      "lon": -105.495,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 20.93233,
+      "lon": -105.53046,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 20.95338,
+      "lon": -105.58366,
+      "depth_m": 145.0
+    }
+  ]
+}

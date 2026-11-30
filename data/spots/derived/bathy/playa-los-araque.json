@@ -1,0 +1,72 @@
+{
+  "spot": "playa-los-araque",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.1688,
+    -63.8781
+  ],
+  "bearing_seaward_deg": 54.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 31.0,
+  "mean_slope_m_per_km": 2.14,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.17012,
+      "lon": -63.87625,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.17144,
+      "lon": -63.87439,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.17409,
+      "lon": -63.87068,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.17937,
+      "lon": -63.86327,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.18466,
+      "lon": -63.85585,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.19523,
+      "lon": -63.84102,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.21108,
+      "lon": -63.81876,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.23222,
+      "lon": -63.78909,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.26392,
+      "lon": -63.74457,
+      "depth_m": 31.0
+    }
+  ]
+}

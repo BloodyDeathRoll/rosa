@@ -1,0 +1,72 @@
+{
+  "spot": "diveagar",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    18.1696,
+    72.9857
+  ],
+  "bearing_seaward_deg": 256.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 23.0,
+  "mean_slope_m_per_km": 1.24,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 18.16906,
+      "lon": 72.9834,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 18.16851,
+      "lon": 72.98111,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 18.16742,
+      "lon": 72.97652,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 18.16525,
+      "lon": 72.96733,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 18.16307,
+      "lon": 72.95815,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 18.15872,
+      "lon": 72.93978,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 18.15218,
+      "lon": 72.91224,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 18.14346,
+      "lon": 72.87551,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 18.13037,
+      "lon": 72.82043,
+      "depth_m": 23.0
+    }
+  ]
+}

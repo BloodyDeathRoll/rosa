@@ -48,3 +48,18 @@ spots:
   # judged at z16, re-read by the coordinator on contact sheets; tools/spot-seed/work/c4-namerica/).
   # North to south.
   - { id: crescent-beach-lockeport, name: "Crescent Beach (Lockeport)", town: "Lockeport", lat: 43.6945, lon: -65.1208, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: beach, <<: *ns }  # sat-verified 2026-11-26 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-12-01 - nova-scotia, 8 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: macraes-beach, name: "MacRaes Beach", town: "Dunvegan", lat: 46.3295, lon: -61.2239, offshore_direction: 138, swell_window: [253, 23], offshore_km: 5.0, break_type: beach, <<: *ns }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: morrisons-beach, name: "Morrisons Beach", town: "Framboise", lat: 45.7083, lon: -60.3206, offshore_direction: 331, swell_window: [86, 216], offshore_km: 5.0, break_type: beach, <<: *ns }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: st-esprit-beach, name: "St. Esprit Beach", town: "St. Esprit", lat: 45.6389, lon: -60.4871, offshore_direction: 338, swell_window: [93, 223], offshore_km: 5.0, break_type: beach, <<: *ns }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: carters-beach, name: "Carters Beach", town: "Hadleyville", lat: 45.4809, lon: -61.2398, offshore_direction: 321, swell_window: [76, 206], offshore_km: 5.0, break_type: beach, <<: *ns }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: crescent-beach-nova-scotia, name: "Crescent Beach", town: "Crescent Beach", lat: 44.2338, lon: -64.4030, offshore_direction: 11, swell_window: [126, 256], offshore_km: 5.0, break_type: beach, <<: *ns }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: beach-meadows-beach, name: "Beach Meadows Beach", town: "Beach Meadows", lat: 44.0563, lon: -64.6381, offshore_direction: 306, swell_window: [61, 191], offshore_km: 5.0, break_type: beach, <<: *ns }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: st-catherines-river-beach, name: "St. Catherines River Beach", town: "South West Port Mouton", lat: 43.8404, lon: -64.8310, offshore_direction: 334, swell_window: [89, 219], offshore_km: 5.0, break_type: beach, <<: *ns }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: black-point-beach-nova-scotia, name: "Black Point Beach", town: "East Side of Ragged Island", lat: 43.7008, lon: -65.0536, offshore_direction: 359, swell_window: [114, 244], offshore_km: 5.0, break_type: beach, <<: *ns }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

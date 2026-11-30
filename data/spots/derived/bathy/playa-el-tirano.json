@@ -1,0 +1,72 @@
+{
+  "spot": "playa-el-tirano",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.1134,
+    -63.8439
+  ],
+  "bearing_seaward_deg": 65.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 33.0,
+  "mean_slope_m_per_km": 2.08,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.11435,
+      "lon": -63.84182,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.1153,
+      "lon": -63.83975,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.1172,
+      "lon": -63.83559,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.121,
+      "lon": -63.82729,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.1248,
+      "lon": -63.81898,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.1324,
+      "lon": -63.80237,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.1438,
+      "lon": -63.77744,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.15899,
+      "lon": -63.74421,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.18178,
+      "lon": -63.69435,
+      "depth_m": 33.0
+    }
+  ]
+}

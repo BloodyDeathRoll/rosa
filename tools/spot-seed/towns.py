@@ -269,6 +269,7 @@ REGION_PBF = {
     "Ecuador": "ecuador",
     "Alagoas": "alagoas",
     "Mar Del Plata": "mar-del-plata",
+    "Patagonia Argentina": "patagonia-argentina",
     "Vanuatu": "vanuatu",
     "Hainan": "hainan",
     "Guangdong": "guangdong",

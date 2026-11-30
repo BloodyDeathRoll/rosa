@@ -46,3 +46,11 @@ spots:
   - { id: deba, name: "Deba", town: "Deba", lat: 43.2982, lon: -2.3519, offshore_direction: 193, swell_window: [308, 78], offshore_km: 5.0, <<: *eus }  # sat-verified 2026-09-10 (websearch-seeded)
   - { id: antilla, name: "Antilla", town: "Orio", lat: 43.2891, lon: -2.1282, offshore_direction: 172, swell_window: [287, 57], offshore_km: 5.0, <<: *eus }  # sat-verified 2026-09-10 (websearch-seeded)
   - { id: zarautz, name: "Zarautz", town: "Zarautz", lat: 43.2876, lon: -2.1761, offshore_direction: 204, swell_window: [319, 89], offshore_km: 5.0, <<: *eus }  # sat-verified 2026-09-10 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - basque-country, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: itxaspe, name: "Itxaspe", town: "Deba", lat: 43.2971, lon: -2.3253, offshore_direction: 195, swell_window: [310, 80], offshore_km: 5.0, break_type: beach, <<: *eus }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

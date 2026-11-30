@@ -86,3 +86,13 @@ spots:
   - { id: praia-das-pedrinhas, name: "praia das pedrinhas", town: "Alto Boa Vista", lat: -21.1571, lon: -40.8934, offshore_direction: 319, swell_window: [74, 204], offshore_km: 5.0, break_type: beach, <<: *es }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: praia-da-boa-vista-espirito-santo, name: "praia da boa vista", town: "balneário de são João", lat: -21.1670, lon: -40.9090, offshore_direction: 316, swell_window: [71, 201], offshore_km: 5.0, break_type: beach, <<: *es }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: praia-do-balneario-de-sao-joao, name: "praia do balneário de são João", town: "balneário de são João", lat: -21.1854, lon: -40.9235, offshore_direction: 297, swell_window: [52, 182], offshore_km: 5.0, break_type: beach, <<: *es }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - espirito-santo, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-do-portinho, name: "Praia do Portinho", town: "Piúma", lat: -20.8377, lon: -40.7081, offshore_direction: 327, swell_window: [82, 212], offshore_km: 5.0, break_type: beach, <<: *es }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: praia-da-barra-espirito-santo, name: "Praia da Barra", town: "Marataízes", lat: -21.0246, lon: -40.8112, offshore_direction: 281, swell_window: [36, 166], offshore_km: 5.0, break_type: beach, <<: *es }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: praia-das-pitas, name: "Praia das Pitas", town: "lagoa do siri", lat: -21.1282, lon: -40.8593, offshore_direction: 327, swell_window: [82, 212], offshore_km: 5.0, break_type: beach, <<: *es }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

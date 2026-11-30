@@ -1,0 +1,72 @@
+{
+  "spot": "seaton-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.7028,
+    -3.0665
+  ],
+  "bearing_seaward_deg": 182.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 34.0,
+  "mean_slope_m_per_km": 2.08,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.70055,
+      "lon": -3.06662,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.69831,
+      "lon": -3.06675,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.69381,
+      "lon": -3.067,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.68482,
+      "lon": -3.06749,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.67584,
+      "lon": -3.06799,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.65786,
+      "lon": -3.06898,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.6309,
+      "lon": -3.07046,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.59495,
+      "lon": -3.07243,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 50.54102,
+      "lon": -3.07539,
+      "depth_m": 34.0
+    }
+  ]
+}

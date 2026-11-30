@@ -116,3 +116,13 @@ spots:
   - { id: playa-mar-manzo, name: "Playa Mar Manzo", town: "Cáhuil", lat: -34.5355, lon: -72.0461, offshore_direction: 115, swell_window: [230, 0], offshore_km: 5.0, break_type: beach, <<: *clc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: playa-las-cruces, name: "Playa Las Cruces", town: "Bucalemu", lat: -34.5740, lon: -72.0480, offshore_direction: 72, swell_window: [187, 317], offshore_km: 5.0, break_type: beach, <<: *clc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: playa-quebradilla, name: "Playa Quebradilla", town: "Bucalemu", lat: -34.6101, lon: -72.0446, offshore_direction: 83, swell_window: [198, 328], offshore_km: 5.0, break_type: beach, <<: *clc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-12-01 - chile-central, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-el-litre, name: "Playa El Litre", town: "Las Cruces", lat: -33.4888, lon: -71.6406, offshore_direction: 118, swell_window: [233, 3], offshore_km: 5.0, break_type: beach, <<: *clc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-la-polcura, name: "Playa La Polcura", town: "Punta Centinela", lat: -34.2375, lon: -71.9816, offshore_direction: 48, swell_window: [163, 293], offshore_km: 5.0, break_type: beach, <<: *clc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: playa-cueva-negra, name: "Playa Cueva Negra", town: "Pichilemu", lat: -34.3209, lon: -71.9773, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, break_type: beach, <<: *clc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

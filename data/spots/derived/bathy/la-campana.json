@@ -1,0 +1,72 @@
+{
+  "spot": "la-campana",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -9.8789,
+    -78.2373
+  ],
+  "bearing_seaward_deg": 212.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 103.0,
+  "mean_slope_m_per_km": 6.03,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -9.88081,
+      "lon": -78.23851,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -9.88271,
+      "lon": -78.23972,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -9.88653,
+      "lon": -78.24214,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -9.89415,
+      "lon": -78.24698,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -9.90178,
+      "lon": -78.25181,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -9.91703,
+      "lon": -78.26149,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -9.93991,
+      "lon": -78.27601,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -9.97042,
+      "lon": -78.29536,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -10.01617,
+      "lon": -78.32441,
+      "depth_m": 103.0
+    }
+  ]
+}

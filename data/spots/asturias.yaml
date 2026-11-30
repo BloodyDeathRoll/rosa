@@ -68,3 +68,14 @@ spots:
   - { id: playa-de-la-nora, name: "Playa de La Ñora", town: "La Ñora", lat: 43.5472, lon: -5.5898, offshore_direction: 199, swell_window: [314, 84], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: playa-de-la-isla, name: "Playa de la Isla", town: "La Isla", lat: 43.4796, lon: -5.2241, offshore_direction: 222, swell_window: [337, 107], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: playa-de-moracey, name: "Playa de Moracey", town: "La Espasa", lat: 43.4745, lon: -5.2065, offshore_direction: 187, swell_window: [302, 72], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+
+  # ==== SEEDED 2026-12-01 - asturias, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: xibares, name: "Xibares", town: "Xibares", lat: 43.5700, lon: -5.7206, offshore_direction: 217, swell_window: [332, 102], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: playa-de-la-estaca-o-perceberos, name: "Playa de la Estaca o Perceberos", town: "San Cristuébanu", lat: 43.5538, lon: -6.4209, offshore_direction: 123, swell_window: [238, 8], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: playa-de-la-griega, name: "Playa de La Griega", town: "Santelmo", lat: 43.5012, lon: -5.2615, offshore_direction: 203, swell_window: [318, 88], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: playa-el-vivero, name: "Playa El Vivero", town: "La Franca", lat: 43.3924, lon: -4.5649, offshore_direction: 148, swell_window: [263, 33], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

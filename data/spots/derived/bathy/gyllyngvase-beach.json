@@ -1,0 +1,72 @@
+{
+  "spot": "gyllyngvase-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.1444,
+    -5.0676
+  ],
+  "bearing_seaward_deg": 177.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 72.0,
+  "mean_slope_m_per_km": 4.68,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.14215,
+      "lon": -5.06742,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.13991,
+      "lon": -5.06723,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.13542,
+      "lon": -5.06687,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.12644,
+      "lon": -5.06613,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.11746,
+      "lon": -5.0654,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.0995,
+      "lon": -5.06393,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.07255,
+      "lon": -5.06173,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.03663,
+      "lon": -5.05881,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 49.98274,
+      "lon": -5.05442,
+      "depth_m": 72.0
+    }
+  ]
+}

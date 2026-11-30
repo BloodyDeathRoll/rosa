@@ -88,3 +88,11 @@ spots:
   - { id: crique-des-amoureux, name: "Crique des Amoureux", town: "Le Loch", lat: 47.7501, lon: -3.5105, offshore_direction: 54, swell_window: [169, 299], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: plage-de-l-isthme, name: "Plage de l'isthme", town: "Penthièvre", lat: 47.5502, lon: -3.1360, offshore_direction: 78, swell_window: [193, 323], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: plage-du-pouladen, name: "plage du Pouladen", town: "Portivy", lat: 47.5350, lon: -3.1420, offshore_direction: 94, swell_window: [209, 339], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - brittany, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-de-kerambigorn, name: "Plage de Kerambigorn", town: "Le Vorlen", lat: 47.8529, lon: -3.9940, offshore_direction: 348, swell_window: [103, 233], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

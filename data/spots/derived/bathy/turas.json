@@ -1,0 +1,72 @@
+{
+  "spot": "turas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.2729,
+    8.4841
+  ],
+  "bearing_seaward_deg": 259.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 133.0,
+  "mean_slope_m_per_km": 8.11,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.27247,
+      "lon": 8.48121,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.27204,
+      "lon": 8.47831,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.27118,
+      "lon": 8.47253,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.26947,
+      "lon": 8.46096,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.26775,
+      "lon": 8.44939,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.26431,
+      "lon": 8.42625,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.25914,
+      "lon": 8.39156,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.25223,
+      "lon": 8.3453,
+      "depth_m": 96.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.24183,
+      "lon": 8.27593,
+      "depth_m": 133.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "hyland-park-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -30.6107,
+    153.0111
+  ],
+  "bearing_seaward_deg": 89.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 72.0,
+  "mean_slope_m_per_km": 4.0,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -30.61066,
+      "lon": 153.01371,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -30.61062,
+      "lon": 153.01632,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -30.61054,
+      "lon": 153.02155,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -30.61038,
+      "lon": 153.032,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -30.61023,
+      "lon": 153.04244,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -30.6099,
+      "lon": 153.06334,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -30.60942,
+      "lon": 153.09468,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -30.60876,
+      "lon": 153.13647,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -30.60774,
+      "lon": 153.19915,
+      "depth_m": 72.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "pinnacles-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -36.9997,
+    149.9282
+  ],
+  "bearing_seaward_deg": 77.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 88.0,
+  "mean_slope_m_per_km": 5.13,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -36.99919,
+      "lon": 149.93094,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -36.99869,
+      "lon": 149.93369,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -36.99768,
+      "lon": 149.93917,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -36.99565,
+      "lon": 149.95014,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -36.99363,
+      "lon": 149.96111,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -36.98957,
+      "lon": 149.98305,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -36.98348,
+      "lon": 150.01596,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -36.97535,
+      "lon": 150.05982,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -36.96312,
+      "lon": 150.1256,
+      "depth_m": 88.0
+    }
+  ]
+}

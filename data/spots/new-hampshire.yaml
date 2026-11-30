@@ -36,3 +36,11 @@ spots:
   # gate on the cut profile. North to south.
   - { id: linkys, name: "Linkys", town: "North Hampton", lat: 42.9599, lon: -70.7725, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: reef, <<: *nh }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
   - { id: costellos, name: "Costellos", town: "North Hampton", lat: 42.9514, lon: -70.7833, offshore_direction: 287, swell_window: [42, 172], offshore_km: 5.0, break_type: reef, <<: *nh }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
+
+  # ==== SEEDED 2026-12-01 - new-hampshire, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: wallis-sands-beach, name: "Wallis Sands Beach", town: "Portsmouth", lat: 43.0276, lon: -70.7282, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *nh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

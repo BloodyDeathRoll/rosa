@@ -1,0 +1,72 @@
+{
+  "spot": "bellambi-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.3626,
+    150.9209
+  ],
+  "bearing_seaward_deg": 48.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 51.0,
+  "mean_slope_m_per_km": 2.82,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.3611,
+      "lon": 150.92292,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.35959,
+      "lon": 150.92495,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.35658,
+      "lon": 150.929,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.35056,
+      "lon": 150.93709,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.34454,
+      "lon": 150.94518,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.33251,
+      "lon": 150.96137,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.31444,
+      "lon": 150.98563,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.29035,
+      "lon": 151.01797,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.2542,
+      "lon": 151.06644,
+      "depth_m": 51.0
+    }
+  ]
+}

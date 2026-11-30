@@ -1,0 +1,72 @@
+{
+  "spot": "crescent-beach-south-carolina",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.8047,
+    -78.7046
+  ],
+  "bearing_seaward_deg": 153.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 14.0,
+  "mean_slope_m_per_km": 0.45,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.8027,
+      "lon": -78.70337,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.80069,
+      "lon": -78.70214,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.79669,
+      "lon": -78.69969,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.78867,
+      "lon": -78.69477,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.78066,
+      "lon": -78.68986,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.76463,
+      "lon": -78.68004,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.74059,
+      "lon": -78.66532,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.70853,
+      "lon": -78.6457,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.66043,
+      "lon": -78.61631,
+      "depth_m": 14.0
+    }
+  ]
+}

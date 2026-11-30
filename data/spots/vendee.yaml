@@ -46,3 +46,13 @@ spots:
   - { id: plage-des-pierres-noires, name: "Plage des Pierres Noires", town: "Sauveterre", lat: 46.5452, lon: -1.8290, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *ven }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: plage-du-veillon, name: "Plage du Veillon", town: "Port Bourgenay", lat: 46.4350, lon: -1.6632, offshore_direction: 46, swell_window: [161, 291], offshore_km: 5.0, break_type: beach, <<: *ven }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: plage-des-goffineaux, name: "Plage des Goffineaux", town: "Jard-sur-Mer", lat: 46.4088, lon: -1.5900, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: reef, <<: *ven }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-12-01 - vendee, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: la-pege, name: "La Pège", town: "Saint-Hilaire-de-Riez", lat: 46.7395, lon: -2.0078, offshore_direction: 48, swell_window: [163, 293], offshore_km: 5.0, break_type: beach, <<: *ven }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: la-paree-preneau, name: "La Parée Préneau", town: "Saint-Hilaire-de-Riez", lat: 46.7280, lon: -1.9928, offshore_direction: 50, swell_window: [165, 295], offshore_km: 5.0, break_type: beach, <<: *ven }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: la-normandeliere, name: "La Normandelière", town: "Bretignolles-sur-Mer", lat: 46.6133, lon: -1.8620, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *ven }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

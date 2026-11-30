@@ -1,0 +1,72 @@
+{
+  "spot": "tha-sai-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    8.3489,
+    98.2593
+  ],
+  "bearing_seaward_deg": 258.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 51.0,
+  "mean_slope_m_per_km": 2.76,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 8.34843,
+      "lon": 98.25708,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 8.34797,
+      "lon": 98.25485,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 8.34703,
+      "lon": 98.25041,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 8.34516,
+      "lon": 98.24152,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 8.34329,
+      "lon": 98.23263,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 8.33955,
+      "lon": 98.21485,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 8.33394,
+      "lon": 98.18818,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 8.32645,
+      "lon": 98.15262,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 8.31521,
+      "lon": 98.09928,
+      "depth_m": 51.0
+    }
+  ]
+}

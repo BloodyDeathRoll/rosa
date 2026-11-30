@@ -58,3 +58,11 @@ spots:
   - { id: pantai-pondok-urang, name: "Pantai Pondok Urang", town: "Ngliyep", lat: -8.3989, lon: 112.4856, offshore_direction: 19, swell_window: [134, 264], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: pantai-rajegwesi, name: "Pantai Rajegwesi", town: "Rajegwesi", lat: -8.5589, lon: 113.9387, offshore_direction: 14, swell_window: [129, 259], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: pantai-sukamade, name: "Pantai Sukamade", town: "Rajegwesi", lat: -8.5639, lon: 113.8902, offshore_direction: 22, swell_window: [137, 267], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - east-java, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pantai-wonogoro, name: "Pantai Wonogoro", town: "Wonorogo", lat: -8.4048, lon: 112.5655, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

@@ -1,0 +1,72 @@
+{
+  "spot": "plage-l-moune",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.2593,
+    -8.502
+  ],
+  "bearing_seaward_deg": 23.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 39.0,
+  "mean_slope_m_per_km": 2.37,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.26137,
+      "lon": -8.50095,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.26344,
+      "lon": -8.4999,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.26758,
+      "lon": -8.4978,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.27586,
+      "lon": -8.49359,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.28413,
+      "lon": -8.48939,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.30069,
+      "lon": -8.48098,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.32552,
+      "lon": -8.46836,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.35863,
+      "lon": -8.45152,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.40829,
+      "lon": -8.42623,
+      "depth_m": 39.0
+    }
+  ]
+}

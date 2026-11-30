@@ -251,3 +251,22 @@ spots:
   - { id: praia-do-telheiro, name: "Praia do Telheiro", town: "Sagres", lat: 37.0459, lon: -8.9791, offshore_direction: 87, swell_window: [202, 332], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
   - { id: praia-do-garrao, name: "Praia do Garrão", town: "Almancil", lat: 37.0414, lon: -8.0530, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: praia-da-ilha-deserta, name: "Praia da Ilha Deserta", town: "Farol", lat: 36.9633, lon: -7.8774, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - portugal, 12 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-de-labruge, name: "Praia de Labruge", town: "Lavra", lat: 41.2725, lon: -8.7280, offshore_direction: 78, swell_window: [193, 323], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: praia-do-funtao, name: "Praia do Funtão", town: "Lavra", lat: 41.2562, lon: -8.7239, offshore_direction: 86, swell_window: [201, 331], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: praia-carreiro-da-fazenda, name: "Praia Carreiro da Fazenda", town: "Vila Nova de Milfontes", lat: 37.7235, lon: -8.7921, offshore_direction: 86, swell_window: [201, 331], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: praia-dos-machados, name: "Praia dos Machados", town: "Zambujeira do Mar", lat: 37.4922, lon: -8.7947, offshore_direction: 135, swell_window: [250, 20], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: praia-da-samouqueira, name: "Praia da Samouqueira", town: "Odeceixe", lat: 37.3984, lon: -8.8164, offshore_direction: 146, swell_window: [261, 31], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: praia-de-vale-dos-homens, name: "Praia de Vale dos Homens", town: "Rogil", lat: 37.3849, lon: -8.8242, offshore_direction: 111, swell_window: [226, 356], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: praia-do-cabeco, name: "Praia do Cabeço", town: "Casas Novas da Audiência", lat: 37.1757, lon: -7.4694, offshore_direction: 347, swell_window: [102, 232], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: praia-nova, name: "Praia Nova", town: "Armação de Pêra", lat: 37.0960, lon: -8.3886, offshore_direction: 358, swell_window: [113, 243], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: praia-maria-luisa, name: "Praia Maria Luísa", town: "Olhos de Água", lat: 37.0886, lon: -8.1992, offshore_direction: 336, swell_window: [91, 221], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: praia-dos-alemaes, name: "Praia dos Alemães", town: "Albufeira", lat: 37.0843, lon: -8.2376, offshore_direction: 16, swell_window: [131, 261], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: praia-da-figueira, name: "Praia da Figueira", town: "Figueira", lat: 37.0608, lon: -8.8401, offshore_direction: 348, swell_window: [103, 233], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: praia-do-martinhal, name: "Praia do Martinhal", town: "Sagres", lat: 37.0189, lon: -8.9262, offshore_direction: 314, swell_window: [69, 199], offshore_km: 5.0, break_type: beach, <<: *pt }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

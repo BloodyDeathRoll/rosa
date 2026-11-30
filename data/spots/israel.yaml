@@ -79,3 +79,11 @@ spots:
   - { id: the-cliff-beach, name: "The cliff beach", town: "Tel Aviv", lat: 32.1402, lon: 34.7897, offshore_direction: 106, swell_window: [221, 351], offshore_km: 5.0, break_type: beach, <<: *il }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: rishon-lezion-beach, name: "Rishon LeZion Beach", town: "Bat Yam", lat: 32.0013, lon: 34.7330, offshore_direction: 99, swell_window: [214, 344], offshore_km: 5.0, break_type: beach, <<: *il }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: nitsanim-beach, name: "Nitsanim Beach", town: "Nitzan", lat: 31.7448, lon: 34.5998, offshore_direction: 119, swell_window: [234, 4], offshore_km: 5.0, break_type: beach, <<: *il }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-12-01 - israel, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: yud-alef-beach, name: "Yud Alef Beach", town: "Ashdod", lat: 31.7879, lon: 34.6253, offshore_direction: 111, swell_window: [226, 356], offshore_km: 5.0, break_type: beach, <<: *il }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

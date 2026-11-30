@@ -70,3 +70,18 @@ spots:
   # coordinator on contact sheets; tools/spot-seed/work/gap3-nordic/). North to south.
   - { id: sollas, name: "Sollas", town: "North Uist", lat: 57.6628, lon: -7.3626, offshore_direction: 172, swell_window: [287, 57], offshore_km: 5.0, break_type: beach, <<: *scw }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
   - { id: hosta, name: "Hosta", town: "North Uist", lat: 57.6267, lon: -7.5040, offshore_direction: 140, swell_window: [255, 25], offshore_km: 5.0, break_type: beach, <<: *scw }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.75)
+
+  # ==== SEEDED 2026-12-01 - scotland-west, 8 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: traigh-mhor-scotland-west, name: "Tràigh Mhòr", town: "New Tolsta", lat: 58.3558, lon: -6.1993, offshore_direction: 224, swell_window: [339, 109], offshore_km: 5.0, break_type: beach, <<: *scw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.95)
+  - { id: clashnessie-bay, name: "Clashnessie Bay", town: "Clashnessie", lat: 58.2255, lon: -5.3080, offshore_direction: 177, swell_window: [292, 62], offshore_km: 5.0, break_type: beach, <<: *scw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: traigh-na-cleabhaig, name: "Tràigh na Cleabhaig", town: "Northton", lat: 57.8071, lon: -7.0850, offshore_direction: 42, swell_window: [157, 287], offshore_km: 5.0, break_type: beach, <<: *scw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: traigh-himiligh, name: "Traigh Himiligh", town: "Sollas", lat: 57.6666, lon: -7.3996, offshore_direction: 184, swell_window: [299, 69], offshore_km: 5.0, break_type: beach, <<: *scw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: culla-bay, name: "Culla Bay", town: "Nunton", lat: 57.4590, lon: -7.4027, offshore_direction: 108, swell_window: [223, 353], offshore_km: 5.0, break_type: beach, <<: *scw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: traigh-na-doirlinn, name: "Tràigh na Doirlinn", town: "North Boisdale", lat: 57.1362, lon: -7.4068, offshore_direction: 103, swell_window: [218, 348], offshore_km: 5.0, break_type: beach, <<: *scw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: ardalanish-beach, name: "Ardalanish Beach", town: "Ardchiavaig", lat: 56.2877, lon: -6.2415, offshore_direction: 331, swell_window: [86, 216], offshore_km: 5.0, break_type: beach, <<: *scw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: traigh-mhor, name: "Tràigh Mhòr", town: "Bowmore", lat: 55.6984, lon: -6.2865, offshore_direction: 50, swell_window: [165, 295], offshore_km: 5.0, break_type: beach, <<: *scw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

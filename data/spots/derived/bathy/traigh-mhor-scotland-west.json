@@ -1,0 +1,72 @@
+{
+  "spot": "traigh-mhor-scotland-west",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    58.3558,
+    -6.1993
+  ],
+  "bearing_seaward_deg": 44.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 96.0,
+  "mean_slope_m_per_km": 5.52,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 58.35742,
+      "lon": -6.19632,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 58.35903,
+      "lon": -6.19335,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 58.36227,
+      "lon": -6.18739,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 58.36874,
+      "lon": -6.17548,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 58.3752,
+      "lon": -6.16356,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 58.38813,
+      "lon": -6.13971,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 58.40752,
+      "lon": -6.1039,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 58.43335,
+      "lon": -6.05609,
+      "depth_m": 82.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 58.47207,
+      "lon": -5.98426,
+      "depth_m": 96.0
+    }
+  ]
+}

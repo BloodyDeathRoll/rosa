@@ -1,0 +1,72 @@
+{
+  "spot": "yabbara-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -36.1753,
+    150.1328
+  ],
+  "bearing_seaward_deg": 95.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 118.0,
+  "mean_slope_m_per_km": 6.59,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -36.1755,
+      "lon": 150.13557,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -36.17569,
+      "lon": 150.13835,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -36.17608,
+      "lon": 150.1439,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -36.17687,
+      "lon": 150.155,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -36.17765,
+      "lon": 150.1661,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -36.17921,
+      "lon": 150.1883,
+      "depth_m": 73.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -36.18154,
+      "lon": 150.2216,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -36.18463,
+      "lon": 150.266,
+      "depth_m": 108.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -36.18924,
+      "lon": 150.33261,
+      "depth_m": 118.0
+    }
+  ]
+}

@@ -35,3 +35,12 @@ spots:
   - { id: pico-de-loro, name: "Pico de Loro", town: "Nuqui", lat: 5.4948, lon: -77.5346, offshore_direction: 115, swell_window: [230, 0], offshore_km: 5.0, <<: *cp }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: ladrilleros, name: "Ladrilleros", town: "Ladrilleros", lat: 3.9376, lon: -77.3668, offshore_direction: 69, swell_window: [184, 314], offshore_km: 5.0, <<: *cp }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: juan-tornillo, name: "Juan Tornillo", town: "Juanchaco", lat: 3.9265, lon: -77.3583, offshore_direction: 15, swell_window: [130, 260], offshore_km: 5.0, <<: *cp }  # sat-verified 2026-10-09 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - colombia-pacific, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-cuevita, name: "Playa Cuevita", town: "Caserio", lat: 6.0699, lon: -77.3969, offshore_direction: 42, swell_window: [157, 287], offshore_km: 5.0, break_type: beach, <<: *cp }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: playa-de-san-juan-colombia-pacific, name: "Playa de San Juan", town: "Villa San Juan", lat: 2.3563, lon: -78.6256, offshore_direction: 96, swell_window: [211, 341], offshore_km: 5.0, break_type: beach, <<: *cp }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

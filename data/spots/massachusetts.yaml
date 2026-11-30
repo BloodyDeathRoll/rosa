@@ -59,3 +59,23 @@ spots:
   # offshore_direction = nearest coastline candidate's shore normal unless noted, checked by the 3c
   # gate on the cut profile. North to south.
   - { id: prestons, name: "Prestons", town: "Beverly", lat: 42.5448, lon: -70.8604, offshore_direction: 310, swell_window: [65, 195], offshore_km: 5.0, break_type: point, <<: *ma }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked); normal set by hand to seaward 130 - middle of the open arc off the point on the tile; Salem Sound islands close the arc either side
+
+  # ==== SEEDED 2026-12-01 - massachusetts, 13 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: singing-beach, name: "Singing Beach", town: "Manchester-by-the-Sea", lat: 42.5681, lon: -70.7610, offshore_direction: 303, swell_window: [58, 188], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: preston-beach-massachusetts, name: "Preston Beach", town: "Beach Bluff", lat: 42.4785, lon: -70.8796, offshore_direction: 313, swell_window: [68, 198], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: north-scituate-beach, name: "North Scituate Beach", town: "Minot", lat: 42.2334, lon: -70.7578, offshore_direction: 247, swell_window: [2, 132], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: sand-hills-beach, name: "Sand Hills Beach", town: "Sand Hills", lat: 42.2082, lon: -70.7227, offshore_direction: 212, swell_window: [327, 97], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: highland-beach, name: "Highland Beach", town: "North Truro", lat: 42.0479, lon: -70.0711, offshore_direction: 221, swell_window: [336, 106], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: lucy-vincent-beach, name: "Lucy Vincent Beach", town: "Chilmark", lat: 41.3402, lon: -70.7226, offshore_direction: 342, swell_window: [97, 227], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: gay-head-town-beach, name: "Gay Head Town Beach", town: "Aquinnah", lat: 41.3365, lon: -70.8284, offshore_direction: 59, swell_window: [174, 304], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: long-beach-massachusetts, name: "Long Beach", town: "Aquinnah", lat: 41.3161, lon: -70.8023, offshore_direction: 44, swell_window: [159, 289], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: squibnocket-beach, name: "Squibnocket Beach", town: "Squibnocket", lat: 41.3065, lon: -70.7856, offshore_direction: 37, swell_window: [152, 282], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: quidnet-beach, name: "Quidnet Beach", town: "Quidnet", lat: 41.3004, lon: -69.9745, offshore_direction: 241, swell_window: [356, 126], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: siasconset-beach, name: "Siasconset Beach", town: "Siasconset", lat: 41.2604, lon: -69.9620, offshore_direction: 288, swell_window: [43, 173], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: madequecham-beach, name: "Madequecham Beach", town: "Surfside", lat: 41.2421, lon: -70.0445, offshore_direction: 6, swell_window: [121, 251], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: pebble-beach-massachusetts, name: "Pebble Beach", town: "Siasconset", lat: 41.2418, lon: -69.9931, offshore_direction: 344, swell_window: [99, 229], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

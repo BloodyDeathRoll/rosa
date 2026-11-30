@@ -1,0 +1,72 @@
+{
+  "spot": "playa-olas-altas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    23.197,
+    -106.4271
+  ],
+  "bearing_seaward_deg": 255.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 92.0,
+  "mean_slope_m_per_km": 5.01,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 23.19642,
+      "lon": -106.42946,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 23.19584,
+      "lon": -106.43183,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 23.19467,
+      "lon": -106.43655,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 23.19234,
+      "lon": -106.446,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 23.19001,
+      "lon": -106.45545,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 23.18535,
+      "lon": -106.47435,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 23.17836,
+      "lon": -106.5027,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 23.16903,
+      "lon": -106.54049,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 23.15501,
+      "lon": -106.59716,
+      "depth_m": 92.0
+    }
+  ]
+}

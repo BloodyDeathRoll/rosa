@@ -1,0 +1,72 @@
+{
+  "spot": "bassona",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    44.3728,
+    12.322
+  ],
+  "bearing_seaward_deg": 84.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 24.0,
+  "mean_slope_m_per_km": 1.24,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 44.37303,
+      "lon": 12.32513,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 44.37327,
+      "lon": 12.32826,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 44.37374,
+      "lon": 12.33451,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 44.37468,
+      "lon": 12.34703,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 44.37561,
+      "lon": 12.35954,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 44.37748,
+      "lon": 12.38457,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 44.38028,
+      "lon": 12.42211,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 44.38398,
+      "lon": 12.47218,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 44.3895,
+      "lon": 12.54729,
+      "depth_m": 24.0
+    }
+  ]
+}

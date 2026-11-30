@@ -1,0 +1,72 @@
+{
+  "spot": "anthropoohagus",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.2473,
+    13.4555
+  ],
+  "bearing_seaward_deg": 212.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 111.0,
+  "mean_slope_m_per_km": 5.97,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.24539,
+      "lon": 13.45392,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.24349,
+      "lon": 13.45233,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.23967,
+      "lon": 13.44916,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.23205,
+      "lon": 13.44283,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.22442,
+      "lon": 13.43649,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.20916,
+      "lon": 13.42383,
+      "depth_m": 79.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.18628,
+      "lon": 13.40484,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.15575,
+      "lon": 13.37955,
+      "depth_m": 90.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.10996,
+      "lon": 13.34165,
+      "depth_m": 111.0
+    }
+  ]
+}

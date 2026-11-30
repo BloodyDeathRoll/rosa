@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-della-biodola",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    42.8014,
+    10.2678
+  ],
+  "bearing_seaward_deg": 301.0,
+  "nearshore_depth_m": -19.0,
+  "offshore_depth_m": 100.0,
+  "mean_slope_m_per_km": 6.7,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 42.80256,
+      "lon": 10.26517,
+      "depth_m": -19.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 42.80372,
+      "lon": 10.26255,
+      "depth_m": -19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 42.80603,
+      "lon": 10.25729,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 42.81066,
+      "lon": 10.24678,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 42.81529,
+      "lon": 10.23627,
+      "depth_m": 83.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 42.82455,
+      "lon": 10.21525,
+      "depth_m": 97.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 42.83842,
+      "lon": 10.1837,
+      "depth_m": 106.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 42.85691,
+      "lon": 10.14161,
+      "depth_m": 113.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 42.88462,
+      "lon": 10.07843,
+      "depth_m": 100.0
+    }
+  ]
+}

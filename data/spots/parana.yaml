@@ -39,3 +39,11 @@ spots:
   # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
   # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
   - { id: praia-da-fortaleza, name: "Praia da Fortaleza", town: "Fortaleza", lat: -25.5195, lon: -48.3106, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-12-01 - parana, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-das-encantadas, name: "Praia das Encantadas", town: "Encantadas", lat: -25.5736, lon: -48.3114, offshore_direction: 32, swell_window: [147, 277], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-uvero",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    19.9184,
+    -74.9949
+  ],
+  "bearing_seaward_deg": 227.0,
+  "nearshore_depth_m": -18.0,
+  "offshore_depth_m": 2500.0,
+  "mean_slope_m_per_km": 141.86,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 19.91687,
+      "lon": -74.99665,
+      "depth_m": -18.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 19.91533,
+      "lon": -74.9984,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 19.91227,
+      "lon": -75.0019,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 19.90613,
+      "lon": -75.00889,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 19.9,
+      "lon": -75.01588,
+      "depth_m": 311.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 19.88773,
+      "lon": -75.02987,
+      "depth_m": 456.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 19.86932,
+      "lon": -75.05085,
+      "depth_m": 1191.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 19.84478,
+      "lon": -75.07881,
+      "depth_m": 2003.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 19.80796,
+      "lon": -75.12073,
+      "depth_m": 2500.0
+    }
+  ]
+}

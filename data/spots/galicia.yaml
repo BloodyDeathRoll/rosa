@@ -120,3 +120,12 @@ spots:
   - { id: praia-da-lagoa, name: "Praia da Lagoa", town: "Casalnovo", lat: 42.5624, lon: -9.0379, offshore_direction: 51, swell_window: [166, 296], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: praia-de-tomanauga, name: "Praia de Tomanauga", town: "Liboi", lat: 42.5502, lon: -9.0295, offshore_direction: 88, swell_window: [203, 333], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: praia-de-pragueira, name: "Praia de Pragueira", town: "Pragueira", lat: 42.4112, lon: -8.8652, offshore_direction: 34, swell_window: [149, 279], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-12-01 - galicia, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-de-san-mamede, name: "Praia de San Mamede", town: "Caldebarcos", lat: 42.8455, lon: -9.1137, offshore_direction: 32, swell_window: [147, 277], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: praia-de-cons, name: "Praia de Cons", town: "Paus", lat: 42.8076, lon: -9.1207, offshore_direction: 105, swell_window: [220, 350], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

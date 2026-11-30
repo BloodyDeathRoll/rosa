@@ -1,0 +1,72 @@
+{
+  "spot": "los-uveros-i",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.6709,
+    -63.3453
+  ],
+  "bearing_seaward_deg": 23.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 52.0,
+  "mean_slope_m_per_km": 3.21,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.67297,
+      "lon": -63.34441,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.67504,
+      "lon": -63.34351,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.67918,
+      "lon": -63.34172,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.68746,
+      "lon": -63.33815,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.69573,
+      "lon": -63.33457,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.71229,
+      "lon": -63.32742,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.73712,
+      "lon": -63.31669,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.77024,
+      "lon": -63.30238,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.8199,
+      "lon": -63.2809,
+      "depth_m": 52.0
+    }
+  ]
+}

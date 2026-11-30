@@ -1,0 +1,72 @@
+{
+  "spot": "bournemouth-west-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.7148,
+    -1.8805
+  ],
+  "bearing_seaward_deg": 163.0,
+  "nearshore_depth_m": -25.0,
+  "offshore_depth_m": 31.0,
+  "mean_slope_m_per_km": 3.15,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.71265,
+      "lon": -1.87946,
+      "depth_m": -25.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.7105,
+      "lon": -1.87842,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.7062,
+      "lon": -1.87635,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.6976,
+      "lon": -1.8722,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.689,
+      "lon": -1.86805,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.6718,
+      "lon": -1.85976,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.64599,
+      "lon": -1.84733,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.61159,
+      "lon": -1.83078,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 50.55997,
+      "lon": -1.806,
+      "depth_m": 31.0
+    }
+  ]
+}

@@ -55,3 +55,11 @@ spots:
   - { id: weisse-duene, name: "Weiße Düne", town: "Norderney", lat: 53.7215, lon: 7.2010, offshore_direction: 184, swell_window: [299, 69], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: norderney-nordstrand, name: "Norderney Nordstrand", town: "Norderney", lat: 53.7149, lon: 7.1566, offshore_direction: 158, swell_window: [273, 43], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: borkum-nordstrand, name: "Borkum Nordstrand", town: "Borkum", lat: 53.5896, lon: 6.6566, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: the Wadden flats read as land at 8-18 km on the seeded bearing]
+
+  # ==== SEEDED 2026-12-01 - germany, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: rescue-tower-3, name: "Rescue Tower 3", town: "Juist", lat: 53.6831, lon: 6.9941, offshore_direction: 171, swell_window: [286, 56], offshore_km: 5.0, break_type: beach, <<: *de }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

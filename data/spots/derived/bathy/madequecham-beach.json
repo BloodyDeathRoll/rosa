@@ -1,0 +1,72 @@
+{
+  "spot": "madequecham-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.2421,
+    -70.0445
+  ],
+  "bearing_seaward_deg": 186.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 19.0,
+  "mean_slope_m_per_km": 0.56,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.23986,
+      "lon": -70.04481,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.23763,
+      "lon": -70.04513,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.23316,
+      "lon": -70.04575,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.22421,
+      "lon": -70.047,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.21527,
+      "lon": -70.04825,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.19738,
+      "lon": -70.05075,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.17055,
+      "lon": -70.05449,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.13477,
+      "lon": -70.05948,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.08111,
+      "lon": -70.06695,
+      "depth_m": 19.0
+    }
+  ]
+}

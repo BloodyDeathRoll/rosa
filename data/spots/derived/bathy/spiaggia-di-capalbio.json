@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-capalbio",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    42.3969,
+    11.3748
+  ],
+  "bearing_seaward_deg": 191.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 115.0,
+  "mean_slope_m_per_km": 6.25,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 42.39469,
+      "lon": 11.37422,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 42.39249,
+      "lon": 11.37364,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 42.38807,
+      "lon": 11.37248,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 42.37924,
+      "lon": 11.37015,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 42.37042,
+      "lon": 11.36783,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 42.35276,
+      "lon": 11.36319,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 42.32627,
+      "lon": 11.35623,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 42.29096,
+      "lon": 11.34696,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 42.23799,
+      "lon": 11.33308,
+      "depth_m": 115.0
+    }
+  ]
+}

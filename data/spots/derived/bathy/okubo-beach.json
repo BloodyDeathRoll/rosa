@@ -1,0 +1,72 @@
+{
+  "spot": "okubo-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.1217,
+    139.5151
+  ],
+  "bearing_seaward_deg": 322.0,
+  "nearshore_depth_m": -26.0,
+  "offshore_depth_m": 393.0,
+  "mean_slope_m_per_km": 23.61,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.12347,
+      "lon": 139.51343,
+      "depth_m": -26.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.12524,
+      "lon": 139.51176,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.12879,
+      "lon": 139.50841,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.13587,
+      "lon": 139.50172,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.14296,
+      "lon": 139.49503,
+      "depth_m": 89.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.15713,
+      "lon": 139.48165,
+      "depth_m": 152.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.17838,
+      "lon": 139.46156,
+      "depth_m": 242.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.20671,
+      "lon": 139.43476,
+      "depth_m": 464.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.2492,
+      "lon": 139.39453,
+      "depth_m": 393.0
+    }
+  ]
+}

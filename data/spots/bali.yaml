@@ -79,3 +79,11 @@ spots:
   - { id: nikko, name: "Nikko", town: "Nusa Dua", lat: -8.8292, lon: 115.2214, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, break_type: reef, <<: *bali }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
   - { id: nunggalan, name: "Nunggalan", town: "Pecatu", lat: -8.8454, lon: 115.1098, offshore_direction: 15, swell_window: [130, 260], offshore_km: 5.0, break_type: reef, <<: *bali }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.75)
   - { id: pandawa, name: "Pandawa", town: "Kutuh", lat: -8.8460, lon: 115.1850, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: reef, <<: *bali }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-12-01 - bali, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pantai-saba, name: "Pantai Saba", town: "Sukawati", lat: -8.6139, lon: 115.3197, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, break_type: beach, <<: *bali }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

@@ -1,0 +1,72 @@
+{
+  "spot": "glyfada-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.993,
+    25.3907
+  ],
+  "bearing_seaward_deg": 257.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 70.0,
+  "mean_slope_m_per_km": 3.77,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.99249,
+      "lon": 25.38796,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.99199,
+      "lon": 25.38521,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.99098,
+      "lon": 25.37973,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.98895,
+      "lon": 25.36876,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.98693,
+      "lon": 25.35779,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.98287,
+      "lon": 25.33585,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.97678,
+      "lon": 25.30295,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.96865,
+      "lon": 25.25909,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.95642,
+      "lon": 25.19332,
+      "depth_m": 70.0
+    }
+  ]
+}

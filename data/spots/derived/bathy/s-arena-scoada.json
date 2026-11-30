@@ -1,0 +1,72 @@
+{
+  "spot": "s-arena-scoada",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.015,
+    8.4133
+  ],
+  "bearing_seaward_deg": 287.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 153.0,
+  "mean_slope_m_per_km": 8.56,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.01566,
+      "lon": 8.41049,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.01631,
+      "lon": 8.40769,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.01763,
+      "lon": 8.40207,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.02026,
+      "lon": 8.39084,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.02288,
+      "lon": 8.37961,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.02813,
+      "lon": 8.35714,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.036,
+      "lon": 8.32344,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.04647,
+      "lon": 8.27849,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.06215,
+      "lon": 8.21103,
+      "depth_m": 153.0
+    }
+  ]
+}

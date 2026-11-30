@@ -55,3 +55,11 @@ spots:
   # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
   # coordinator on contact sheets; tools/spot-seed/work/gap3-nordic/). North to south.
   - { id: bausje, name: "Bausje", town: "Vestbygd", lat: 58.0899, lon: 6.6117, offshore_direction: 15, swell_window: [130, 260], offshore_km: 5.0, break_type: beach, <<: *nos }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-12-01 - norway-south, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: blimsanden, name: "Blimsanden", town: "Blindheim", lat: 62.5643, lon: 6.0490, offshore_direction: 126, swell_window: [241, 11], offshore_km: 5.0, break_type: beach, <<: *nos }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

@@ -1,0 +1,72 @@
+{
+  "spot": "sydney-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -44.4397,
+    167.8719
+  ],
+  "bearing_seaward_deg": 306.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 2363.0,
+  "mean_slope_m_per_km": 132.96,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -44.43838,
+      "lon": 167.86935,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -44.43706,
+      "lon": 167.86681,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -44.43441,
+      "lon": 167.86171,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -44.42913,
+      "lon": 167.85152,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -44.42384,
+      "lon": 167.84134,
+      "depth_m": 245.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -44.41326,
+      "lon": 167.82097,
+      "depth_m": 519.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -44.39738,
+      "lon": 167.79044,
+      "depth_m": 742.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -44.3762,
+      "lon": 167.74975,
+      "depth_m": 1777.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -44.3444,
+      "lon": 167.68878,
+      "depth_m": 2363.0
+    }
+  ]
+}

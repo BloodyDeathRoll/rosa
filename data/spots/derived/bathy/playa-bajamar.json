@@ -1,0 +1,72 @@
+{
+  "spot": "playa-bajamar",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.8465,
+    -84.684
+  ],
+  "bearing_seaward_deg": 221.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 63.0,
+  "mean_slope_m_per_km": 3.27,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.8448,
+      "lon": -84.6855,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.84311,
+      "lon": -84.68699,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.83971,
+      "lon": -84.68999,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.83293,
+      "lon": -84.69598,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.82614,
+      "lon": -84.70196,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.81256,
+      "lon": -84.71394,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.7922,
+      "lon": -84.7319,
+      "depth_m": 85.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.76505,
+      "lon": -84.75584,
+      "depth_m": 91.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.72431,
+      "lon": -84.79175,
+      "depth_m": 63.0
+    }
+  ]
+}

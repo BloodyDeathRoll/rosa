@@ -1,0 +1,72 @@
+{
+  "spot": "steamer-s-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.1726,
+    150.7273
+  ],
+  "bearing_seaward_deg": 172.0,
+  "nearshore_depth_m": -32.0,
+  "offshore_depth_m": 130.0,
+  "mean_slope_m_per_km": 9.13,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.17483,
+      "lon": 150.72768,
+      "depth_m": -32.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.17705,
+      "lon": 150.72807,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.18151,
+      "lon": 150.72883,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.19041,
+      "lon": 150.73036,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.19932,
+      "lon": 150.7319,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.21713,
+      "lon": 150.73496,
+      "depth_m": 94.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.24384,
+      "lon": 150.73956,
+      "depth_m": 119.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.27947,
+      "lon": 150.7457,
+      "depth_m": 121.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.3329,
+      "lon": 150.75492,
+      "depth_m": 130.0
+    }
+  ]
+}

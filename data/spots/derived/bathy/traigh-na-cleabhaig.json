@@ -1,0 +1,72 @@
+{
+  "spot": "traigh-na-cleabhaig",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    57.8071,
+    -7.085
+  ],
+  "bearing_seaward_deg": 222.0,
+  "nearshore_depth_m": -13.0,
+  "offshore_depth_m": 6.0,
+  "mean_slope_m_per_km": 1.07,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 57.80543,
+      "lon": -7.08782,
+      "depth_m": -13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 57.80376,
+      "lon": -7.09065,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 57.80042,
+      "lon": -7.09629,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 57.79373,
+      "lon": -7.10758,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 57.78705,
+      "lon": -7.11887,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 57.77367,
+      "lon": -7.14142,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 57.7536,
+      "lon": -7.17523,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 57.72683,
+      "lon": -7.22024,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 57.68664,
+      "lon": -7.28763,
+      "depth_m": 6.0
+    }
+  ]
+}

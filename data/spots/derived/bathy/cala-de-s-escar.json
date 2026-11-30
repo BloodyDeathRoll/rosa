@@ -1,0 +1,72 @@
+{
+  "spot": "cala-de-s-escar",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.7627,
+    3.1647
+  ],
+  "bearing_seaward_deg": 73.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 28.0,
+  "mean_slope_m_per_km": 1.13,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.76336,
+      "lon": 3.1675,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.76401,
+      "lon": 3.17029,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.76533,
+      "lon": 3.17589,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.76796,
+      "lon": 3.18708,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.77058,
+      "lon": 3.19827,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.77583,
+      "lon": 3.22065,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.7837,
+      "lon": 3.25423,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.79417,
+      "lon": 3.29902,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.80985,
+      "lon": 3.36622,
+      "depth_m": 28.0
+    }
+  ]
+}

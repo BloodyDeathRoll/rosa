@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-granelli",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.7029,
+    15.005
+  ],
+  "bearing_seaward_deg": 182.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 55.0,
+  "mean_slope_m_per_km": 3.04,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.70065,
+      "lon": 15.0049,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.69841,
+      "lon": 15.0048,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.69391,
+      "lon": 15.00461,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.68492,
+      "lon": 15.00422,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.67594,
+      "lon": 15.00383,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.65796,
+      "lon": 15.00304,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.631,
+      "lon": 15.00187,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.59505,
+      "lon": 15.00031,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.54112,
+      "lon": 14.99797,
+      "depth_m": 55.0
+    }
+  ]
+}

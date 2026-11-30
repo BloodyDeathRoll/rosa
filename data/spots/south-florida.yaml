@@ -64,3 +64,14 @@ spots:
   - { id: harbor-house, name: "Harbor House", town: "Bal Harbour", lat: 25.8984, lon: -80.1206, offshore_direction: 265, swell_window: [20, 150], offshore_km: 5.0, <<: *sfl }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
   - { id: dunes-fl, name: "Dunes", town: "Miami Beach", lat: 25.8131, lon: -80.1201, offshore_direction: 274, swell_window: [29, 159], offshore_km: 5.0, <<: *sfl }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
   - { id: key-biscayne, name: "Key Biscayne", town: "Key Biscayne", lat: 25.6941, lon: -80.1557, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, <<: *sfl }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
+
+  # ==== SEEDED 2026-12-01 - south-florida, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: bonair-beach, name: "Bonair Beach", town: "Gomez", lat: 27.0820, lon: -80.1220, offshore_direction: 243, swell_window: [358, 128], offshore_km: 5.0, break_type: beach, <<: *sfl }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: delray-public-beach, name: "Delray Public Beach", town: "Briny Breezes", lat: 26.5118, lon: -80.0495, offshore_direction: 280, swell_window: [35, 165], offshore_km: 5.0, break_type: beach, <<: *sfl }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: hollywood-beach, name: "Hollywood Beach", town: "Hollywood", lat: 26.0281, lon: -80.1142, offshore_direction: 272, swell_window: [27, 157], offshore_km: 5.0, break_type: beach, <<: *sfl }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: ocean-terrace-public-beach, name: "Ocean Terrace Public Beach", town: "Atlantic Heights", lat: 25.8608, lon: -80.1192, offshore_direction: 269, swell_window: [24, 154], offshore_km: 5.0, break_type: beach, <<: *sfl }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

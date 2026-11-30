@@ -1,0 +1,72 @@
+{
+  "spot": "eersterivierstrand",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.0711,
+    24.2155
+  ],
+  "bearing_seaward_deg": 188.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 100.0,
+  "mean_slope_m_per_km": 6.2,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.07333,
+      "lon": 24.21512,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.07555,
+      "lon": 24.21474,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.08001,
+      "lon": 24.21399,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.08891,
+      "lon": 24.21248,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.09782,
+      "lon": 24.21097,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.11563,
+      "lon": 24.20794,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.14234,
+      "lon": 24.2034,
+      "depth_m": 91.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.17797,
+      "lon": 24.19735,
+      "depth_m": 96.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.2314,
+      "lon": 24.18825,
+      "depth_m": 100.0
+    }
+  ]
+}

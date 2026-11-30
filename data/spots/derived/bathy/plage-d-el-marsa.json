@@ -1,0 +1,72 @@
+{
+  "spot": "plage-d-el-marsa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.022,
+    7.2563
+  ],
+  "bearing_seaward_deg": 265.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 140.0,
+  "mean_slope_m_per_km": 7.61,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.0218,
+      "lon": 7.25349,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.02161,
+      "lon": 7.25069,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.02122,
+      "lon": 7.24508,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.02043,
+      "lon": 7.23386,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.01964,
+      "lon": 7.22264,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.01807,
+      "lon": 7.2002,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.0157,
+      "lon": 7.16654,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.01252,
+      "lon": 7.12166,
+      "depth_m": 107.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.00772,
+      "lon": 7.05436,
+      "depth_m": 140.0
+    }
+  ]
+}

@@ -48,3 +48,11 @@ spots:
   - { id: plage-de-matha, name: "Plage de Matha", town: "Les Petits Sables", lat: 45.9080, lon: -1.3148, offshore_direction: 57, swell_window: [172, 302], offshore_km: 5.0, break_type: reef, <<: *chm }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: plage-de-l-ecuissiere, name: "Plage de l'Écuissière", town: "Renclos des Sables", lat: 45.8856, lon: -1.2763, offshore_direction: 39, swell_window: [154, 284], offshore_km: 5.0, break_type: reef, <<: *chm }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: la-palmyre, name: "La Palmyre", town: "La Palmyre", lat: 45.6667, lon: -1.1451, offshore_direction: 50, swell_window: [165, 295], offshore_km: 5.0, break_type: beach, <<: *chm }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-12-01 - charente-maritime, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-naturiste-officielle-fkk-zone, name: "Plage naturiste officielle - FKK zone", town: "Ronce-les-Bains", lat: 45.7554, lon: -1.2420, offshore_direction: 88, swell_window: [203, 333], offshore_km: 5.0, break_type: beach, <<: *chm }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

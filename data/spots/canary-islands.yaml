@@ -120,3 +120,16 @@ spots:
   - { id: ojos-de-garza, name: "Ojos de Garza", town: "Gando", lat: 27.9505, lon: -15.3808, offshore_direction: 231, swell_window: [346, 116], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: playa-de-gui-gui, name: "Playa de Güi-Güí", town: "Las Rosas", lat: 27.9446, lon: -15.8279, offshore_direction: 91, swell_window: [206, 336], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: playa-del-tasarte, name: "Playa del Tasarte", town: "Casas del Inglés", lat: 27.8702, lon: -15.8052, offshore_direction: 23, swell_window: [138, 268], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - canary-islands, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-del-caseron, name: "Playa del Caserón", town: "El Puertito", lat: 28.7098, lon: -13.8381, offshore_direction: 273, swell_window: [28, 158], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: caletillas, name: "Caletillas", town: "Los Lagos", lat: 28.7016, lon: -14.0172, offshore_direction: 135, swell_window: [250, 20], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-de-tarajales, name: "Playa de Tarajales", town: "Puerto de Tazacorte", lat: 28.6485, lon: -17.9450, offshore_direction: 60, swell_window: [175, 305], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-del-arguamul, name: "Playa del Arguamul", town: "Guillama", lat: 28.2070, lon: -17.2949, offshore_direction: 212, swell_window: [327, 97], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-del-risco, name: "Playa del Risco", town: "Agaete", lat: 28.0535, lon: -15.7393, offshore_direction: 145, swell_window: [260, 30], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-de-vargas, name: "Playa de Vargas", town: "Los Espinales", lat: 27.8905, lon: -15.3940, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

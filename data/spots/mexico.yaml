@@ -208,3 +208,14 @@ spots:
   - { id: playa-cangrejo, name: "Playa Cangrejo", town: "Santa Gertrudis Miramar", lat: 16.0647, lon: -95.3665, offshore_direction: 301, swell_window: [56, 186], offshore_km: 5.0, break_type: beach, <<: *mx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: playa-palmarito, name: "Playa Palmarito", town: "El Jícaro", lat: 15.8870, lon: -97.1273, offshore_direction: 33, swell_window: [148, 278], offshore_km: 5.0, break_type: beach, <<: *mx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: playa-cabanas-abandonadas, name: "playa Cabanas abandonadas", town: "Tahueca", lat: 15.6890, lon: -96.3902, offshore_direction: 18, swell_window: [133, 263], offshore_km: 5.0, break_type: beach, <<: *mx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - mexico, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-olas-altas, name: "Playa Olas Altas", town: "Mazatlán", lat: 23.1970, lon: -106.4271, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *mx }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: playa-malpaso, name: "Playa Malpaso", town: "San Francisco (San Pancho)", lat: 20.8902, lon: -105.4241, offshore_direction: 113, swell_window: [228, 358], offshore_km: 5.0, break_type: beach, <<: *mx }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: xametla, name: "Xametla", town: "Chamela", lat: 19.5368, lon: -105.0823, offshore_direction: 93, swell_window: [208, 338], offshore_km: 5.0, break_type: beach, <<: *mx }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: las-escolleras, name: "Las Escolleras", town: "Salinas del Marqués", lat: 16.1563, lon: -95.2323, offshore_direction: 321, swell_window: [76, 206], offshore_km: 5.0, break_type: beach, <<: *mx }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

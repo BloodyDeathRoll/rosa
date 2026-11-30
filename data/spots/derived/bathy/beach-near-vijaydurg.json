@@ -1,0 +1,72 @@
+{
+  "spot": "beach-near-vijaydurg",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    16.5307,
+    73.316
+  ],
+  "bearing_seaward_deg": 263.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 41.0,
+  "mean_slope_m_per_km": 2.03,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 16.53043,
+      "lon": 73.31367,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 16.53015,
+      "lon": 73.31134,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 16.5296,
+      "lon": 73.30669,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 16.52851,
+      "lon": 73.29738,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 16.52741,
+      "lon": 73.28807,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 16.52521,
+      "lon": 73.26945,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 16.52192,
+      "lon": 73.24152,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 16.51752,
+      "lon": 73.20428,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 16.51091,
+      "lon": 73.14842,
+      "depth_m": 41.0
+    }
+  ]
+}

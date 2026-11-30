@@ -34,3 +34,11 @@ spots:
   - { id: kudaka-island, name: "Kudaka Island", town: "Nanjo", lat: 26.1585, lon: 127.8981, offshore_direction: 306, swell_window: [61, 191], offshore_km: 5.0, <<: *oki }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: suicide-cliffs, name: "Suicide Cliffs", town: "Itoman", lat: 26.0778, lon: 127.6706, offshore_direction: 26, swell_window: [141, 271], offshore_km: 5.0, <<: *oki }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: irabu, name: "Irabu", town: "Miyakojima", lat: 24.8091, lon: 125.1871, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, <<: *oki }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - okinawa, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: tokei-beach, name: "Tokei Beach", town: "Nakijin", lat: 26.7135, lon: 128.0191, offshore_direction: 205, swell_window: [320, 90], offshore_km: 5.0, break_type: beach, <<: *oki }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

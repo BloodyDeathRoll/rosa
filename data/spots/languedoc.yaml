@@ -29,3 +29,13 @@ spots:
   - { id: grand-travers, name: "Grand Travers", town: "La Grande-Motte", lat: 43.5572, lon: 4.0457, offshore_direction: 355, swell_window: [110, 240], offshore_km: 5.0, break_type: beach, <<: *lng }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: plage-de-maguelone, name: "Plage de Maguelone", town: "Villeneuve-lès-Maguelone", lat: 43.5059, lon: 3.8850, offshore_direction: 322, swell_window: [77, 207], offshore_km: 5.0, break_type: beach, <<: *lng }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: plage-jalabert, name: "Plage Jalabert", town: "Mèze", lat: 43.3571, lon: 3.6044, offshore_direction: 309, swell_window: [64, 194], offshore_km: 5.0, break_type: beach, <<: *lng }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-12-01 - languedoc, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-des-aresquiers, name: "Plage des Aresquiers", town: "Les Aresquiers", lat: 43.4592, lon: 3.8187, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *lng }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: plage-de-la-bergerie, name: "Plage de la bergerie", town: "Frontignan", lat: 43.4439, lon: 3.8008, offshore_direction: 288, swell_window: [43, 173], offshore_km: 5.0, break_type: beach, <<: *lng }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: plage-du-port-de-plaisance-est, name: "Plage du port de plaisance est", town: "Frontignan", lat: 43.4338, lon: 3.7807, offshore_direction: 327, swell_window: [82, 212], offshore_km: 5.0, break_type: beach, <<: *lng }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

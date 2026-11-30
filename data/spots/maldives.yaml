@@ -61,3 +61,11 @@ spots:
   # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
   # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
   - { id: rujjehere-beach, name: "Rujjehere Beach", town: "Hithadhoo", lat: -0.6437, lon: 73.1042, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, break_type: beach, <<: *mv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - maldives, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: huras-magu, name: "Huras Magu", town: "Olhuvelifushi", lat: 4.9548, lon: 73.4687, offshore_direction: 313, swell_window: [68, 198], offshore_km: 5.0, break_type: beach, <<: *mv }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

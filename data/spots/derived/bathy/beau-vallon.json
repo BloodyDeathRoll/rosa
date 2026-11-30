@@ -1,0 +1,72 @@
+{
+  "spot": "beau-vallon",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -4.6117,
+    55.4282
+  ],
+  "bearing_seaward_deg": 310.0,
+  "nearshore_depth_m": 22.0,
+  "offshore_depth_m": 44.0,
+  "mean_slope_m_per_km": 1.24,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -4.61025,
+      "lon": 55.42647,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -4.60881,
+      "lon": 55.42474,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -4.60592,
+      "lon": 55.42129,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -4.60014,
+      "lon": 55.41438,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -4.59436,
+      "lon": 55.40747,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -4.5828,
+      "lon": 55.39364,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -4.56545,
+      "lon": 55.37291,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -4.54233,
+      "lon": 55.34527,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -4.50764,
+      "lon": 55.30381,
+      "depth_m": 44.0
+    }
+  ]
+}

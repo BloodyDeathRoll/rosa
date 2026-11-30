@@ -1,0 +1,72 @@
+{
+  "spot": "playa-la-polcura",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.2375,
+    -71.9816
+  ],
+  "bearing_seaward_deg": 228.0,
+  "nearshore_depth_m": -25.0,
+  "offshore_depth_m": 178.0,
+  "mean_slope_m_per_km": 11.44,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.239,
+      "lon": -71.98362,
+      "depth_m": -25.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.24051,
+      "lon": -71.98564,
+      "depth_m": -25.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.24352,
+      "lon": -71.98968,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.24953,
+      "lon": -71.99777,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.25555,
+      "lon": -72.00586,
+      "depth_m": 85.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.26758,
+      "lon": -72.02204,
+      "depth_m": 124.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.28562,
+      "lon": -72.04631,
+      "depth_m": 139.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.30967,
+      "lon": -72.07869,
+      "depth_m": 141.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.34573,
+      "lon": -72.1273,
+      "depth_m": 178.0
+    }
+  ]
+}

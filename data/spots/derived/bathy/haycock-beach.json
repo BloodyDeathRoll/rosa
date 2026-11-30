@@ -1,0 +1,72 @@
+{
+  "spot": "haycock-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -36.9589,
+    149.9343
+  ],
+  "bearing_seaward_deg": 110.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 86.0,
+  "mean_slope_m_per_km": 5.13,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -36.95967,
+      "lon": 149.93694,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -36.96044,
+      "lon": 149.93959,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -36.96198,
+      "lon": 149.94488,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -36.96505,
+      "lon": 149.95545,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -36.96812,
+      "lon": 149.96603,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -36.97427,
+      "lon": 149.98719,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -36.98348,
+      "lon": 150.01893,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -36.99574,
+      "lon": 150.06127,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -37.01411,
+      "lon": 150.1248,
+      "depth_m": 86.0
+    }
+  ]
+}

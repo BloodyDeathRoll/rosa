@@ -198,3 +198,15 @@ spots:
   - { id: playa-las-totoritas-de-chincha, name: "Playa Las Totoritas de Chincha", town: "Carrizal", lat: -13.3994, lon: -76.2014, offshore_direction: 68, swell_window: [183, 313], offshore_km: 5.0, break_type: beach, <<: *pe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: playa-del-gallinazo, name: "Playa del Gallinazo", town: "Playa Chamito", lat: -14.5325, lon: -75.9616, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: beach, <<: *pe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
   - { id: playa-pocoma, name: "Playa Pocoma", town: "Pocoma", lat: -17.4247, lon: -71.3844, offshore_direction: 99, swell_window: [214, 344], offshore_km: 5.0, break_type: beach, <<: *pe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - peru, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: los-chimus, name: "Los Chimus", town: "Los Chimus", lat: -9.3214, lon: -78.4663, offshore_direction: 9, swell_window: [124, 254], offshore_km: 5.0, break_type: beach, <<: *pe }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: la-campana, name: "La Campana", town: "Quita Sombrero", lat: -9.8789, lon: -78.2373, offshore_direction: 32, swell_window: [147, 277], offshore_km: 5.0, break_type: beach, <<: *pe }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: las-conchitas, name: "Las Conchitas", town: "Comunidad Aucallama", lat: -11.7551, lon: -77.1712, offshore_direction: 97, swell_window: [212, 342], offshore_km: 5.0, break_type: beach, <<: *pe }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: playa-la-tiza, name: "Playa La Tiza", town: "La Honda", lat: -12.4367, lon: -76.7748, offshore_direction: 83, swell_window: [198, 328], offshore_km: 5.0, break_type: beach, <<: *pe }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-el-hambre, name: "Playa El Hambre", town: "San Juan de Marcona", lat: -15.4002, lon: -75.1424, offshore_direction: 106, swell_window: [221, 351], offshore_km: 5.0, break_type: beach, <<: *pe }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

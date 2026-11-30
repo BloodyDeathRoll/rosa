@@ -1,0 +1,72 @@
+{
+  "spot": "suruchi-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    16.4754,
+    73.3416
+  ],
+  "bearing_seaward_deg": 255.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 39.0,
+  "mean_slope_m_per_km": 1.75,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 16.47482,
+      "lon": 73.33934,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 16.47424,
+      "lon": 73.33707,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 16.47307,
+      "lon": 73.33254,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 16.47074,
+      "lon": 73.32348,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 16.46842,
+      "lon": 73.31442,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 16.46376,
+      "lon": 73.29631,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 16.45677,
+      "lon": 73.26914,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 16.44744,
+      "lon": 73.23291,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 16.43344,
+      "lon": 73.17858,
+      "depth_m": 39.0
+    }
+  ]
+}

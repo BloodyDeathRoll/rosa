@@ -69,3 +69,12 @@ spots:
   - { id: praia-do-peixe, name: "Praia do Peixe", town: "Quintão", lat: -30.3567, lon: -50.2729, offshore_direction: 287, swell_window: [42, 172], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
   - { id: praia-santa-rita, name: "Praia Santa Rita", town: "Dunas Altas", lat: -30.3834, lon: -50.2829, offshore_direction: 284, swell_window: [39, 169], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: praia-dunas-altas, name: "Praia Dunas Altas", town: "Dunas Altas", lat: -30.3972, lon: -50.2876, offshore_direction: 306, swell_window: [61, 191], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - rio-grande-do-sul, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-menina, name: "Praia Menina", town: "Praia Paraíso", lat: -29.4460, lon: -49.8066, offshore_direction: 304, swell_window: [59, 189], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: jardim-beira-mar, name: "Jardim Beira Mar", town: "Praia do Barco", lat: -29.7224, lon: -49.9914, offshore_direction: 297, swell_window: [52, 182], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

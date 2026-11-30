@@ -1,0 +1,72 @@
+{
+  "spot": "branscombe-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.687,
+    -3.1237
+  ],
+  "bearing_seaward_deg": 179.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 35.0,
+  "mean_slope_m_per_km": 2.54,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.68475,
+      "lon": -3.12364,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.6825,
+      "lon": -3.12358,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.67801,
+      "lon": -3.12345,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.66902,
+      "lon": -3.1232,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.66002,
+      "lon": -3.12296,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.64204,
+      "lon": -3.12246,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.61507,
+      "lon": -3.12172,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.5791,
+      "lon": -3.12073,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 50.52515,
+      "lon": -3.11926,
+      "depth_m": 35.0
+    }
+  ]
+}

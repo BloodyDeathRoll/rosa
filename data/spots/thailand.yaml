@@ -29,3 +29,20 @@ spots:
   - { id: pakarang, name: "Pakarang", town: "Ban Khuk Khak", lat: 8.7290, lon: 98.2222, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, break_type: reef, <<: *th }  # sat-verified 2026-11-04 (websearch-seeded)
   - { id: memories-beach, name: "Memories Beach", town: "Ban Khuk Khak", lat: 8.7197, lon: 98.2343, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-11-04 (websearch-seeded)
   - { id: bang-niang, name: "Bang Niang", town: "Ban Bang Niang", lat: 8.6626, lon: 98.2447, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-11-04 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - thailand, 10 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: khuk-khak-beach, name: "Khuk Khak Beach", town: "Ban Khuk Khak", lat: 8.6845, lon: 98.2407, offshore_direction: 86, swell_window: [201, 331], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: khao-na-yak-beach, name: "Khao Na Yak Beach", town: "Ban Ta Din Daeng", lat: 8.5176, lon: 98.2168, offshore_direction: 74, swell_window: [189, 319], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: khao-nayak-beach, name: "Khao Nayak Beach", town: "Ban Pa Tee", lat: 8.4574, lon: 98.2309, offshore_direction: 76, swell_window: [191, 321], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-12-01 (osm-seeded, opus 0.92)
+  - { id: thai-mueang-beach, name: "Thai Mueang Beach", town: "Thai Mueang", lat: 8.3925, lon: 98.2487, offshore_direction: 74, swell_window: [189, 319], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: tha-sai-beach, name: "Tha Sai Beach", town: "Ban Ta Taeng", lat: 8.3489, lon: 98.2593, offshore_direction: 78, swell_window: [193, 323], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: nai-rai-beach, name: "Nai Rai Beach", town: "Ban Nai Rai", lat: 8.3094, lon: 98.2686, offshore_direction: 73, swell_window: [188, 318], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: na-tai-beach, name: "Na Tai Beach", town: "Khok Kloi", lat: 8.2815, lon: 98.2748, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: la-toh-bay, name: "La Toh Bay", town: "Ban Khao Pi Lai", lat: 8.2339, lon: 98.2809, offshore_direction: 73, swell_window: [188, 318], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-12-01 (osm-seeded, opus 0.87)
+  - { id: nai-thon-beach, name: "Nai Thon Beach", town: "Thalang", lat: 8.0578, lon: 98.2775, offshore_direction: 79, swell_window: [194, 324], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: karon-beach, name: "Karon Beach", town: "Karon", lat: 7.8429, lon: 98.2931, offshore_direction: 81, swell_window: [196, 326], offshore_km: 5.0, break_type: beach, <<: *th }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)

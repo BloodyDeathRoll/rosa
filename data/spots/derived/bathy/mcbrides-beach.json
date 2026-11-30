@@ -1,0 +1,72 @@
+{
+  "spot": "mcbrides-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -32.2093,
+    152.561
+  ],
+  "bearing_seaward_deg": 66.0,
+  "nearshore_depth_m": -49.0,
+  "offshore_depth_m": 93.0,
+  "mean_slope_m_per_km": 8.0,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -32.20839,
+      "lon": 152.56343,
+      "depth_m": -49.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -32.20747,
+      "lon": 152.56585,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -32.20564,
+      "lon": 152.57071,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -32.20198,
+      "lon": 152.58042,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -32.19832,
+      "lon": 152.59013,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -32.191,
+      "lon": 152.60954,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -32.18001,
+      "lon": 152.63866,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -32.16535,
+      "lon": 152.67746,
+      "depth_m": 73.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -32.14334,
+      "lon": 152.73565,
+      "depth_m": 93.0
+    }
+  ]
+}

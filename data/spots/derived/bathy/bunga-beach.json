@@ -1,0 +1,72 @@
+{
+  "spot": "bunga-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -36.5607,
+    150.0601
+  ],
+  "bearing_seaward_deg": 110.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 140.0,
+  "mean_slope_m_per_km": 8.0,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -36.56147,
+      "lon": 150.06273,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -36.56224,
+      "lon": 150.06536,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -36.56378,
+      "lon": 150.07062,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -36.56685,
+      "lon": 150.08114,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -36.56992,
+      "lon": 150.09167,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -36.57607,
+      "lon": 150.11272,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -36.58528,
+      "lon": 150.1443,
+      "depth_m": 94.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -36.59754,
+      "lon": 150.18641,
+      "depth_m": 121.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -36.61592,
+      "lon": 150.24962,
+      "depth_m": 140.0
+    }
+  ]
+}

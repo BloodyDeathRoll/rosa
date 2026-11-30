@@ -60,3 +60,12 @@ spots:
   - { id: les-cous-cous, name: "Les Cous Cous", town: "Flamanville", lat: 49.5554, lon: -1.8589, offshore_direction: 127, swell_window: [242, 12], offshore_km: 5.0, break_type: reef, <<: *nor }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
   - { id: le-grand-large, name: "Le Grand Large", town: "Le Rozel", lat: 49.4889, lon: -1.8501, offshore_direction: 87, swell_window: [202, 332], offshore_km: 5.0, <<: *nor }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
   - { id: le-poux, name: "Le Poux", town: "Surtainville", lat: 49.4688, lon: -1.8424, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, break_type: reef, <<: *nor }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
+
+  # ==== SEEDED 2026-12-01 - normandy, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: puys-beach, name: "Puys Beach", town: "Dieppe", lat: 49.9372, lon: 1.1078, offshore_direction: 150, swell_window: [265, 35], offshore_km: 5.0, break_type: beach, <<: *nor }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: plage-d-antifer, name: "Plage d'Antifer", town: "Saint-Jouin-Bruneval", lat: 49.6479, lon: 0.1533, offshore_direction: 84, swell_window: [199, 329], offshore_km: 5.0, break_type: beach, <<: *nor }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-samouqueira",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.3984,
+    -8.8164
+  ],
+  "bearing_seaward_deg": 326.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 129.0,
+  "mean_slope_m_per_km": 6.82,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.40026,
+      "lon": -8.81798,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.40213,
+      "lon": -8.81957,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.40586,
+      "lon": -8.82273,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.41331,
+      "lon": -8.82906,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.42077,
+      "lon": -8.8354,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.43567,
+      "lon": -8.84807,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.45803,
+      "lon": -8.86708,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.48784,
+      "lon": -8.89245,
+      "depth_m": 108.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.53255,
+      "lon": -8.93055,
+      "depth_m": 129.0
+    }
+  ]
+}

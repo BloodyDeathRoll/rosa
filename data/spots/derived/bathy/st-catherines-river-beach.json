@@ -1,0 +1,72 @@
+{
+  "spot": "st-catherines-river-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.8404,
+    -64.831
+  ],
+  "bearing_seaward_deg": 154.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 94.0,
+  "mean_slope_m_per_km": 5.41,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.83838,
+      "lon": -64.82963,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.83636,
+      "lon": -64.82827,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.83232,
+      "lon": -64.82553,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.82423,
+      "lon": -64.82007,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.81615,
+      "lon": -64.81461,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.79998,
+      "lon": -64.80369,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.77573,
+      "lon": -64.78732,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.74338,
+      "lon": -64.76552,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.69486,
+      "lon": -64.73285,
+      "depth_m": 94.0
+    }
+  ]
+}

@@ -57,3 +57,19 @@ spots:
   - { id: la-pared, name: "La Pared", town: "Luquillo", lat: 18.3773, lon: -65.7151, offshore_direction: 230, swell_window: [345, 115], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-11-04 (websearch-seeded)
   - { id: el-cocal-pr, name: "El Cocal", town: "Yabucoa", lat: 18.0148, lon: -65.8455, offshore_direction: 338, swell_window: [93, 223], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-11-04 (websearch-seeded)
   - { id: punta-tuna, name: "Punta Tuna", town: "Maunabo", lat: 17.9957, lon: -65.8799, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-11-04 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - puerto-rico, 9 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: la-pocita, name: "La Pocita", town: "Isabela", lat: 18.5129, lon: -67.0368, offshore_direction: 204, swell_window: [319, 89], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: playa-sardinera, name: "Playa Sardinera", town: "Sector Los Rodríguez", lat: 18.4923, lon: -66.7933, offshore_direction: 163, swell_window: [278, 48], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: balneario-cerro-gordo, name: "Balneario Cerro Gordo", town: "Villa Retorno", lat: 18.4818, lon: -66.3396, offshore_direction: 144, swell_window: [259, 29], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: public-beach-puerto-rico, name: "Public Beach", town: "Sector Sardinera", lat: 18.4757, lon: -66.3020, offshore_direction: 146, swell_window: [261, 31], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: sardinera-beach, name: "Sardinera Beach", town: "Sector Sardinera", lat: 18.4731, lon: -66.2827, offshore_direction: 171, swell_window: [286, 56], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: selva-playa, name: "Selva Playa", town: "Borrás", lat: 18.3679, lon: -65.6906, offshore_direction: 179, swell_window: [294, 64], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: playa-corcega, name: "Playa Córcega", town: "Sector Maní", lat: 18.3202, lon: -67.2468, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: guayanes-beach, name: "Guayanes Beach", town: "Sector Los Veteranos", lat: 18.0618, lon: -65.8205, offshore_direction: 331, swell_window: [86, 216], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: black-beach, name: "Black Beach", town: "Sector El Cocal", lat: 18.0294, lon: -65.8311, offshore_direction: 296, swell_window: [51, 181], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

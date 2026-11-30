@@ -1,0 +1,72 @@
+{
+  "spot": "keurboomstrand",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.0165,
+    23.4234
+  ],
+  "bearing_seaward_deg": 144.0,
+  "nearshore_depth_m": 11.0,
+  "offshore_depth_m": 96.0,
+  "mean_slope_m_per_km": 4.79,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.01832,
+      "lon": 23.42499,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.02014,
+      "lon": 23.42659,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.02378,
+      "lon": 23.42978,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.03105,
+      "lon": 23.43616,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.03833,
+      "lon": 23.44254,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.05287,
+      "lon": 23.4553,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.07469,
+      "lon": 23.47445,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.10378,
+      "lon": 23.50001,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.14741,
+      "lon": 23.53837,
+      "depth_m": 96.0
+    }
+  ]
+}

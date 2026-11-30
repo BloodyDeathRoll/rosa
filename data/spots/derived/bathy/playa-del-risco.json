@@ -1,0 +1,72 @@
+{
+  "spot": "playa-del-risco",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    28.0535,
+    -15.7393
+  ],
+  "bearing_seaward_deg": 325.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 897.0,
+  "mean_slope_m_per_km": 51.15,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 28.05534,
+      "lon": -15.74076,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 28.05718,
+      "lon": -15.74222,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 28.06087,
+      "lon": -15.74515,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 28.06823,
+      "lon": -15.75099,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 28.0756,
+      "lon": -15.75684,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 28.09033,
+      "lon": -15.76854,
+      "depth_m": 83.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 28.11243,
+      "lon": -15.78609,
+      "depth_m": 104.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 28.14188,
+      "lon": -15.8095,
+      "depth_m": 294.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 28.18606,
+      "lon": -15.84464,
+      "depth_m": 897.0
+    }
+  ]
+}

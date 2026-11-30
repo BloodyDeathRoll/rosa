@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-la-griega",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.5012,
+    -5.2615
+  ],
+  "bearing_seaward_deg": 23.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 145.0,
+  "mean_slope_m_per_km": 8.51,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.50327,
+      "lon": -5.26029,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.50534,
+      "lon": -5.25908,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.50948,
+      "lon": -5.25665,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.51776,
+      "lon": -5.25181,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.52603,
+      "lon": -5.24696,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.54259,
+      "lon": -5.23726,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.56742,
+      "lon": -5.2227,
+      "depth_m": 90.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.60052,
+      "lon": -5.20327,
+      "depth_m": 130.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.65018,
+      "lon": -5.17409,
+      "depth_m": 145.0
+    }
+  ]
+}

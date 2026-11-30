@@ -19,3 +19,12 @@ spots:
   # ==== SEEDED 2026-11-12 - sao-tome, 1 spots (web-search flow; coordinates from OSM /
   # Nominatim / Photon, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
   - { id: porto-alegre, name: "Porto Alegre", town: "Porto Alegre", lat: 0.0348, lon: 6.5366, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: point, <<: *st }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-12-01 - sao-tome, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-grande-sao-tome, name: "Praia Grande", town: "Novo Brazil", lat: 0.0852, lon: 6.5708, offshore_direction: 343, swell_window: [98, 228], offshore_km: 5.0, break_type: beach, <<: *st }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: praia-jale, name: "Praia Jalé", town: "Malanza", lat: 0.0419, lon: 6.5116, offshore_direction: 81, swell_window: [196, 326], offshore_km: 5.0, break_type: beach, <<: *st }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

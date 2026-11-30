@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-velluto",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.7189,
+    13.2221
+  ],
+  "bearing_seaward_deg": 47.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 34.0,
+  "mean_slope_m_per_km": 2.03,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.72043,
+      "lon": 13.22438,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.72197,
+      "lon": 13.22665,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.72503,
+      "lon": 13.2312,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.73117,
+      "lon": 13.2403,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.7373,
+      "lon": 13.24941,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.74956,
+      "lon": 13.26763,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.76794,
+      "lon": 13.29496,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.79245,
+      "lon": 13.33144,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.82918,
+      "lon": 13.38621,
+      "depth_m": 34.0
+    }
+  ]
+}

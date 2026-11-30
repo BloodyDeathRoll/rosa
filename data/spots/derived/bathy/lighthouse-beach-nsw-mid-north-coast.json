@@ -1,0 +1,72 @@
+{
+  "spot": "lighthouse-beach-nsw-mid-north-coast",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -31.5296,
+    152.8785
+  ],
+  "bearing_seaward_deg": 133.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 89.0,
+  "mean_slope_m_per_km": 4.96,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -31.53113,
+      "lon": 152.88043,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -31.53267,
+      "lon": 152.88236,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -31.53573,
+      "lon": 152.88622,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -31.54187,
+      "lon": 152.89393,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -31.548,
+      "lon": 152.90165,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -31.56026,
+      "lon": 152.91709,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -31.57865,
+      "lon": 152.94026,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -31.60317,
+      "lon": 152.97117,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -31.63993,
+      "lon": 153.01756,
+      "depth_m": 89.0
+    }
+  ]
+}

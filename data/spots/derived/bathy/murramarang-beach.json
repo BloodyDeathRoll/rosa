@@ -1,0 +1,72 @@
+{
+  "spot": "murramarang-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.5227,
+    150.4023
+  ],
+  "bearing_seaward_deg": 89.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 127.0,
+  "mean_slope_m_per_km": 7.1,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.52266,
+      "lon": 150.40506,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.52262,
+      "lon": 150.40782,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.52254,
+      "lon": 150.41335,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.52238,
+      "lon": 150.4244,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.52222,
+      "lon": 150.43544,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.5219,
+      "lon": 150.45754,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.52141,
+      "lon": 150.49068,
+      "depth_m": 104.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.52074,
+      "lon": 150.53487,
+      "depth_m": 117.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.51971,
+      "lon": 150.60116,
+      "depth_m": 127.0
+    }
+  ]
+}

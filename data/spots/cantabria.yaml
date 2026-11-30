@@ -61,3 +61,11 @@ spots:
   # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
   # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
   - { id: playa-de-la-arnia, name: "Playa de La Arnía", town: "Barrio La Arnía", lat: 43.4744, lon: -3.9156, offshore_direction: 241, swell_window: [356, 126], offshore_km: 5.0, break_type: beach, <<: *can }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - cantabria, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-de-dicido, name: "Playa de Dicido", town: "Mioño", lat: 43.3637, lon: -3.1940, offshore_direction: 184, swell_window: [299, 69], offshore_km: 5.0, break_type: beach, <<: *can }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)

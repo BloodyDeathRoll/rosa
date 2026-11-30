@@ -1,0 +1,72 @@
+{
+  "spot": "sand-beach-maine",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    44.3292,
+    -68.1819
+  ],
+  "bearing_seaward_deg": 170.0,
+  "nearshore_depth_m": 34.0,
+  "offshore_depth_m": 54.0,
+  "mean_slope_m_per_km": 1.13,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 44.32699,
+      "lon": -68.18135,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 44.32477,
+      "lon": -68.18081,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 44.32034,
+      "lon": -68.17972,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 44.31149,
+      "lon": -68.17754,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 44.30263,
+      "lon": -68.17535,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 44.28492,
+      "lon": -68.17099,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 44.25835,
+      "lon": -68.16446,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 44.22292,
+      "lon": -68.15575,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 44.16977,
+      "lon": -68.14271,
+      "depth_m": 54.0
+    }
+  ]
+}

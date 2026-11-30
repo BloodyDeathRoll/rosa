@@ -1,0 +1,72 @@
+{
+  "spot": "carters-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    45.4809,
+    -61.2398
+  ],
+  "bearing_seaward_deg": 141.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 19.0,
+  "mean_slope_m_per_km": 1.18,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 45.47915,
+      "lon": -61.23778,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 45.47741,
+      "lon": -61.23576,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 45.47391,
+      "lon": -61.23173,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 45.46692,
+      "lon": -61.22366,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 45.45993,
+      "lon": -61.21559,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 45.44595,
+      "lon": -61.19947,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 45.42497,
+      "lon": -61.17529,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 45.39699,
+      "lon": -61.14308,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 45.35501,
+      "lon": -61.09483,
+      "depth_m": 19.0
+    }
+  ]
+}

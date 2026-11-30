@@ -60,3 +60,11 @@ spots:
   - { id: praia-do-mosquito, name: "Praia do Mosquito", town: "Cabeça de Tarafes", lat: 16.1091, lon: -22.6734, offshore_direction: 266, swell_window: [21, 151], offshore_km: 5.0, break_type: beach, <<: *cv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: praia-sao-roque, name: "Praia São Roque", town: "Povoação Velha", lat: 16.0397, lon: -22.9642, offshore_direction: 66, swell_window: [181, 311], offshore_km: 5.0, break_type: beach, <<: *cv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: praia-do-curralinho, name: "Praia do Curralinho", town: "Povoação Velha", lat: 16.0123, lon: -22.9464, offshore_direction: 39, swell_window: [154, 284], offshore_km: 5.0, break_type: beach, <<: *cv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - cape-verde, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-de-santa-monica, name: "Praia de Santa Mónica", town: "Povoação Velha", lat: 15.9831, lon: -22.8856, offshore_direction: 48, swell_window: [163, 293], offshore_km: 5.0, break_type: beach, <<: *cv }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

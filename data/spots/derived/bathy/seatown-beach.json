@@ -1,0 +1,72 @@
+{
+  "spot": "seatown-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.7219,
+    -2.8235
+  ],
+  "bearing_seaward_deg": 200.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 31.0,
+  "mean_slope_m_per_km": 1.46,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.71979,
+      "lon": -2.82471,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.71767,
+      "lon": -2.82593,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.71345,
+      "lon": -2.82836,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.705,
+      "lon": -2.83321,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.69655,
+      "lon": -2.83807,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.67964,
+      "lon": -2.84777,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.65429,
+      "lon": -2.86231,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.62048,
+      "lon": -2.88168,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 50.56975,
+      "lon": -2.91067,
+      "depth_m": 31.0
+    }
+  ]
+}

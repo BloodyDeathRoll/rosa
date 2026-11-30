@@ -61,3 +61,11 @@ spots:
   - { id: cola-beach, name: "Cola Beach", town: "Cola", lat: 15.0590, lon: 73.9702, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: talpona-beach, name: "Talpona Beach", town: "Talpona", lat: 14.9782, lon: 74.0417, offshore_direction: 66, swell_window: [181, 311], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: xandrem-beach, name: "Xandrem Beach", town: "Loliem", lat: 14.9384, lon: 74.0458, offshore_direction: 78, swell_window: [193, 323], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - goa, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: sinquerim-beach, name: "Sinquerim beach", town: "Sinquerim", lat: 15.5016, lon: 73.7676, offshore_direction: 81, swell_window: [196, 326], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

@@ -23,3 +23,12 @@ spots:
   - { id: grand-anse-mahe, name: "Grand Anse", town: "Barbarons", lat: -4.6786, lon: 55.4483, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, break_type: beach, <<: *sey }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.75)
   - { id: anse-bougainville, name: "Anse Bougainville", town: "Anse Royale", lat: -4.7607, lon: 55.5192, offshore_direction: 255, swell_window: [10, 140], offshore_km: 5.0, break_type: reef, <<: *sey }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
   - { id: anse-intendance, name: "Anse Intendance", town: "Quatre Bornes", lat: -4.7845, lon: 55.4994, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: beach, <<: *sey }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.8)
+
+  # ==== SEEDED 2026-12-01 - seychelles, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: beau-vallon, name: "Beau Vallon", town: "Mare Anglaise", lat: -4.6117, lon: 55.4282, offshore_direction: 130, swell_window: [245, 15], offshore_km: 5.0, break_type: beach, <<: *sey }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: police-bay, name: "Police Bay", town: "Quatre Bornes", lat: -4.8024, lon: 55.5221, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, break_type: beach, <<: *sey }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

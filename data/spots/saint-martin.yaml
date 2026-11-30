@@ -22,3 +22,13 @@ spots:
   - { id: le-galion, name: "Le Galion", town: "Orient Bay", lat: 18.0753, lon: -63.0141, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: reef, <<: *sxm }  # sat-verified 2026-11-12 (websearch-seeded)
   - { id: baie-aux-prunes, name: "Baie aux Prunes", town: "Terres Basses", lat: 18.0666, lon: -63.1489, offshore_direction: 130, swell_window: [245, 15], offshore_km: 5.0, break_type: point, <<: *sxm }  # sat-verified 2026-11-12 (websearch-seeded)
   - { id: mullet-bay, name: "Mullet Bay", town: "Cupecoy", lat: 18.0456, lon: -63.1255, offshore_direction: 60, swell_window: [175, 305], offshore_km: 5.0, break_type: beach, <<: *sxm }  # sat-verified 2026-11-12 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - saint-martin, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: crocus-bay-beach, name: "Crocus Bay Beach", town: "Crocus Hill", lat: 18.2192, lon: -63.0678, offshore_direction: 131, swell_window: [246, 16], offshore_km: 5.0, break_type: beach, <<: *sxm }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: dawn-beach, name: "Dawn Beach", town: "Oyster Pond", lat: 18.0498, lon: -63.0167, offshore_direction: 278, swell_window: [33, 163], offshore_km: 5.0, break_type: beach, <<: *sxm }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: guana-bay-beach, name: "Guana Bay Beach", town: "Dawn Beach", lat: 18.0339, lon: -63.0235, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: beach, <<: *sxm }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-reghaia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.7834,
+    3.3498
+  ],
+  "bearing_seaward_deg": 357.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 2261.0,
+  "mean_slope_m_per_km": 127.15,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.78565,
+      "lon": 3.34965,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.78789,
+      "lon": 3.34951,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.79238,
+      "lon": 3.34921,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.80136,
+      "lon": 3.34862,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.81034,
+      "lon": 3.34804,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.8283,
+      "lon": 3.34686,
+      "depth_m": 131.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.85525,
+      "lon": 3.34509,
+      "depth_m": 740.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.89117,
+      "lon": 3.34274,
+      "depth_m": 1295.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.94506,
+      "lon": 3.3392,
+      "depth_m": 2261.0
+    }
+  ]
+}

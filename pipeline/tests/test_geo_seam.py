@@ -141,6 +141,7 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
     2026-09-11 Algeria's Oran pair (Ain El Turk 0.79 W, Cap Ivi 0.22 E) and since 2026-10-29
     the Valencian and Murcian coasts (Castellon to Cartagena), since 2026-11-30 five more
     beaches on those same coasts (Les Andalouses, La Macta, Dachria; La Devesa, Carabassi),
+    since 2026-12-01 four in Sussex and Normandy (Saltdean, Duke's Mound, Selsey, Antifer),
     and the old code clipped those windows at column 0 and lost the cells across the seam. They are
     asserted separately: same centre cell, full-width window, and it must actually wrap.
     """
@@ -152,7 +153,7 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
     lons = np.arange(0.125, 360.0, 0.25)
     reach = int(NEAREST_MAX_DEG / 0.25)
     spots = load_spots(Path(__file__).resolve().parents[2] / "data" / "spots")
-    assert len(spots) == 6342
+    assert len(spots) == 6819
 
     near_seam = []
     for s in spots.values():
@@ -192,6 +193,7 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
         "crook-ness",
         "deauville",
         "derecha-de-la-cala",
+        "duke-s-mound-naturist-beach",
         "east-wittering",
         "el-arenal",
         "el-cantal-roig",
@@ -206,6 +208,7 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
         "hastings",
         "hayling-island",
         "hot-pipe",
+        "indiiana-s-sandpit",
         "kokrobite",
         "korle-gorhno-beach",
         "la-calita",
@@ -229,6 +232,7 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
         "oliva-beach",
         "pico-madrid",
         "plage-ain-brahim",
+        "plage-d-antifer",
         "plage-dachria",
         "plage-la-macta",
         "plage-oureah",
@@ -272,6 +276,7 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
         "sagunto",
         "sainte-adresse",
         "saltburn",
+        "saltdean-beach",
         "sandsend",
         "scarborough-north-bay",
         "senya-beraku",

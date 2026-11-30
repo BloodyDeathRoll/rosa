@@ -1,0 +1,72 @@
+{
+  "spot": "ingram-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.8132,
+    -78.6845
+  ],
+  "bearing_seaward_deg": 155.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 15.0,
+  "mean_slope_m_per_km": 0.73,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.81116,
+      "lon": -78.68336,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.80912,
+      "lon": -78.68221,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.80505,
+      "lon": -78.67993,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.7969,
+      "lon": -78.67535,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.78875,
+      "lon": -78.67078,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.77244,
+      "lon": -78.66164,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.74799,
+      "lon": -78.64793,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.71538,
+      "lon": -78.62967,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.66646,
+      "lon": -78.6023,
+      "depth_m": 15.0
+    }
+  ]
+}

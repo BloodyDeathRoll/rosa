@@ -1,0 +1,72 @@
+{
+  "spot": "huntington-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.5069,
+    -79.0581
+  ],
+  "bearing_seaward_deg": 134.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 13.0,
+  "mean_slope_m_per_km": 0.62,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.50534,
+      "lon": -79.05616,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.50378,
+      "lon": -79.05422,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.50065,
+      "lon": -79.05034,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.4944,
+      "lon": -79.04259,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.48816,
+      "lon": -79.03483,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.47566,
+      "lon": -79.01932,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.45691,
+      "lon": -78.99607,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.4319,
+      "lon": -78.96508,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.39437,
+      "lon": -78.91863,
+      "depth_m": 13.0
+    }
+  ]
+}

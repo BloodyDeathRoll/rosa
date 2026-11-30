@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-portinho",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -20.8377,
+    -40.7081
+  ],
+  "bearing_seaward_deg": 147.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 21.0,
+  "mean_slope_m_per_km": 0.85,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -20.83959,
+      "lon": -40.70679,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -20.84147,
+      "lon": -40.70548,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -20.84524,
+      "lon": -40.70286,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -20.85278,
+      "lon": -40.69762,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -20.86033,
+      "lon": -40.69238,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -20.87541,
+      "lon": -40.68189,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -20.89803,
+      "lon": -40.66616,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -20.9282,
+      "lon": -40.64517,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -20.97344,
+      "lon": -40.61368,
+      "depth_m": 21.0
+    }
+  ]
+}

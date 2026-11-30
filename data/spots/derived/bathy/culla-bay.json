@@ -1,0 +1,72 @@
+{
+  "spot": "culla-bay",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    57.459,
+    -7.4027
+  ],
+  "bearing_seaward_deg": 288.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 17.0,
+  "mean_slope_m_per_km": 0.96,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 57.45969,
+      "lon": -7.40668,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 57.46039,
+      "lon": -7.41065,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 57.46178,
+      "lon": -7.4186,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 57.46455,
+      "lon": -7.43451,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 57.46733,
+      "lon": -7.45041,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 57.47287,
+      "lon": -7.48223,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 57.48117,
+      "lon": -7.52998,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 57.4922,
+      "lon": -7.59368,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 57.5087,
+      "lon": -7.6893,
+      "depth_m": 17.0
+    }
+  ]
+}

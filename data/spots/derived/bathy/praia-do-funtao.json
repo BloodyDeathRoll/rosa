@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-funtao",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.2562,
+    -8.7239
+  ],
+  "bearing_seaward_deg": 266.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 68.0,
+  "mean_slope_m_per_km": 3.66,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.25604,
+      "lon": -8.72688,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.25589,
+      "lon": -8.72987,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.25557,
+      "lon": -8.73583,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.25494,
+      "lon": -8.74777,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.25431,
+      "lon": -8.7597,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.25305,
+      "lon": -8.78357,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.25114,
+      "lon": -8.81936,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.24858,
+      "lon": -8.86709,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.24471,
+      "lon": -8.93867,
+      "depth_m": 68.0
+    }
+  ]
+}

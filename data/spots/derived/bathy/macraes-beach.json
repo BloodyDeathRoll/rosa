@@ -1,0 +1,72 @@
+{
+  "spot": "macraes-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    46.3295,
+    -61.2239
+  ],
+  "bearing_seaward_deg": 318.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 61.0,
+  "mean_slope_m_per_km": 2.99,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 46.33117,
+      "lon": -61.22608,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 46.33284,
+      "lon": -61.22826,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 46.33618,
+      "lon": -61.23262,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 46.34287,
+      "lon": -61.24133,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 46.34955,
+      "lon": -61.25005,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 46.36291,
+      "lon": -61.2675,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 46.38294,
+      "lon": -61.29369,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 46.40965,
+      "lon": -61.32863,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 46.44969,
+      "lon": -61.38111,
+      "depth_m": 61.0
+    }
+  ]
+}

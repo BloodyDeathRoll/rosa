@@ -1,0 +1,72 @@
+{
+  "spot": "jacob-riis-park-beach-5",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.5651,
+    -73.8719
+  ],
+  "bearing_seaward_deg": 158.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 35.0,
+  "mean_slope_m_per_km": 1.52,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.56302,
+      "lon": -73.87079,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.56093,
+      "lon": -73.86968,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.55676,
+      "lon": -73.86747,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.54842,
+      "lon": -73.86303,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.54008,
+      "lon": -73.8586,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.52341,
+      "lon": -73.84974,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.49839,
+      "lon": -73.83646,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.46503,
+      "lon": -73.81876,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.41498,
+      "lon": -73.79225,
+      "depth_m": 35.0
+    }
+  ]
+}

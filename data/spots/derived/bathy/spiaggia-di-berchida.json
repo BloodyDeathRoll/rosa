@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-berchida",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.4791,
+    9.8108
+  ],
+  "bearing_seaward_deg": 97.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 1327.0,
+  "mean_slope_m_per_km": 74.65,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.47883,
+      "lon": 9.81373,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.47855,
+      "lon": 9.81667,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.478,
+      "lon": 9.82253,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.47691,
+      "lon": 9.83427,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.47581,
+      "lon": 9.846,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.47361,
+      "lon": 9.86947,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.47029,
+      "lon": 9.90467,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.46586,
+      "lon": 9.95159,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.45918,
+      "lon": 10.02197,
+      "depth_m": 1327.0
+    }
+  ]
+}

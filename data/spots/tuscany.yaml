@@ -42,3 +42,18 @@ spots:
   # judged at z16, re-read by the coordinator on contact sheets; tools/spot-seed/work/c3-osm/).
   # North to south.
   - { id: pontile-di-tonfano, name: "Pontile di Tonfano", town: "Marina di Pietrasanta", lat: 43.9248, lon: 10.1948, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, break_type: beach, <<: *tus }  # sat-verified 2026-11-26 (osm-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-12-01 - tuscany, 8 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: spiaggia-libera-tuscany, name: "Spiaggia Libera", town: "Cinquale", lat: 43.9900, lon: 10.1247, offshore_direction: 47, swell_window: [162, 292], offshore_km: 5.0, break_type: beach, <<: *tus }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: lecciona, name: "Lecciona", town: "Viareggio", lat: 43.8385, lon: 10.2477, offshore_direction: 68, swell_window: [183, 313], offshore_km: 5.0, break_type: beach, <<: *tus }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: spiaggia-libera, name: "Spiaggia libera", town: "Calambrone", lat: 43.6107, lon: 10.2891, offshore_direction: 83, swell_window: [198, 328], offshore_km: 5.0, break_type: beach, <<: *tus }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: bibbona, name: "Bibbona", town: "Marina di Bibbona", lat: 43.2453, lon: 10.5245, offshore_direction: 76, swell_window: [191, 321], offshore_km: 5.0, break_type: beach, <<: *tus }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: spiaggia-libera-tuscany-2, name: "Spiaggia Libera", town: "Zona Industriale", lat: 43.0816, lon: 10.5362, offshore_direction: 97, swell_window: [212, 342], offshore_km: 5.0, break_type: beach, <<: *tus }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: spiaggia-della-biodola, name: "Spiaggia della Biodola", town: "Biodola", lat: 42.8014, lon: 10.2678, offshore_direction: 121, swell_window: [236, 6], offshore_km: 5.0, break_type: beach, <<: *tus }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: riva-del-sole, name: "Riva del sole", town: "Roccamare", lat: 42.7710, lon: 10.8355, offshore_direction: 13, swell_window: [128, 258], offshore_km: 5.0, break_type: beach, <<: *tus }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: spiaggia-di-capalbio, name: "Spiaggia di Capalbio", town: "Capalbio Scalo", lat: 42.3969, lon: 11.3748, offshore_direction: 11, swell_window: [126, 256], offshore_km: 5.0, break_type: beach, <<: *tus }  # sat-verified 2026-12-01 (osm-seeded, opus 0.86)

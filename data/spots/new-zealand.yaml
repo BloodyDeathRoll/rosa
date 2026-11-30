@@ -114,3 +114,12 @@ spots:
   - { id: bluecliffs-beach, name: "Bluecliffs Beach", town: "Papatotara", lat: -46.1755, lon: 167.5662, offshore_direction: 24, swell_window: [139, 269], offshore_km: 5.0, break_type: beach, <<: *nz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: aropaki, name: "Aropaki", town: "Orepuki", lat: -46.2901, lon: 167.7299, offshore_direction: 97, swell_window: [212, 342], offshore_km: 5.0, break_type: beach, <<: *nz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: little-beach, name: "Little Beach", town: "Progress Valley", lat: -46.6405, lon: 169.2360, offshore_direction: 286, swell_window: [41, 171], offshore_km: 5.0, break_type: beach, <<: *nz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - new-zealand, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: sydney-beach, name: "Sydney Beach", town: "Milford Sound", lat: -44.4397, lon: 167.8719, offshore_direction: 126, swell_window: [241, 11], offshore_km: 5.0, break_type: beach, <<: *nz }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: smoky-beach, name: "Smoky Beach", town: "Oban", lat: -46.7015, lon: 167.8432, offshore_direction: 153, swell_window: [268, 38], offshore_km: 5.0, break_type: beach, <<: *nz }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

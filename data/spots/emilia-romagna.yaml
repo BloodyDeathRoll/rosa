@@ -24,3 +24,11 @@ spots:
   - { id: canalino, name: "Canalino", town: "Milano Marittima", lat: 44.2809, lon: 12.3546, offshore_direction: 250, swell_window: [5, 135], offshore_km: 5.0, break_type: jetty, <<: *emr }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: porto-di-cervia, name: "Porto di Cervia", town: "Cervia", lat: 44.2694, lon: 12.3588, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, break_type: jetty, <<: *emr }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: rock-island-rimini, name: "Rock Island", town: "Rimini", lat: 44.0796, lon: 12.5757, offshore_direction: 230, swell_window: [345, 115], offshore_km: 5.0, break_type: jetty, <<: *emr }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-12-01 - emilia-romagna, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: bassona, name: "Bassona", town: "Lido di Dante", lat: 44.3728, lon: 12.3220, offshore_direction: 264, swell_window: [19, 149], offshore_km: 5.0, break_type: beach, <<: *emr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

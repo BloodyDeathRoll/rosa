@@ -1,0 +1,72 @@
+{
+  "spot": "lourdas-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.1117,
+    20.6369
+  ],
+  "bearing_seaward_deg": 207.0,
+  "nearshore_depth_m": -39.0,
+  "offshore_depth_m": 392.0,
+  "mean_slope_m_per_km": 24.28,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.1097,
+      "lon": 20.6356,
+      "depth_m": -39.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.10769,
+      "lon": 20.63431,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.10369,
+      "lon": 20.63171,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.09567,
+      "lon": 20.62652,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.08766,
+      "lon": 20.62134,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.07163,
+      "lon": 20.61097,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.04759,
+      "lon": 20.59542,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.01553,
+      "lon": 20.57471,
+      "depth_m": 177.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.96743,
+      "lon": 20.54368,
+      "depth_m": 392.0
+    }
+  ]
+}

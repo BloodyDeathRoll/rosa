@@ -27,3 +27,12 @@ spots:
   - { id: entella, name: "Entella", town: "Chiavari", lat: 44.3101, lon: 9.3313, offshore_direction: 20, swell_window: [135, 265], offshore_km: 5.0, break_type: beach, <<: *lig }  # sat-verified 2026-11-04 (websearch-seeded)
   - { id: levanto, name: "Levanto", town: "Levanto", lat: 44.1693, lon: 9.6092, offshore_direction: 60, swell_window: [175, 305], offshore_km: 5.0, break_type: beach, <<: *lig }  # sat-verified 2026-11-04 (websearch-seeded)
   - { id: lerici-venere-azzurra, name: "Venere Azzurra", town: "Lerici", lat: 44.0811, lon: 9.9072, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, break_type: beach, <<: *lig }  # sat-verified 2026-11-04 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - liguria, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: spiaggia-libera-dai-surf, name: "Spiaggia Libera Dai surf", town: "Cogoleto", lat: 44.3887, lon: 8.6461, offshore_direction: 314, swell_window: [69, 199], offshore_km: 5.0, <<: *lig }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: spiaggia-dei-bianchi, name: "Spiaggia dei Bianchi", town: "Finale Ligure", lat: 44.1686, lon: 8.3455, offshore_direction: 344, swell_window: [99, 229], offshore_km: 5.0, break_type: beach, <<: *lig }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

@@ -1,0 +1,72 @@
+{
+  "spot": "grenaa-strand",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    56.3768,
+    10.9168
+  ],
+  "bearing_seaward_deg": 92.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 19.0,
+  "mean_slope_m_per_km": 0.85,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 56.37672,
+      "lon": 10.92086,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 56.37664,
+      "lon": 10.92492,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 56.37649,
+      "lon": 10.93303,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 56.37617,
+      "lon": 10.94926,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 56.37585,
+      "lon": 10.96549,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 56.3752,
+      "lon": 10.99795,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 56.37422,
+      "lon": 11.04664,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 56.37288,
+      "lon": 11.11156,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 56.37081,
+      "lon": 11.20892,
+      "depth_m": 19.0
+    }
+  ]
+}

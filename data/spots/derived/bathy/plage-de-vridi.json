@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-vridi",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    5.2528,
+    -4.0004
+  ],
+  "bearing_seaward_deg": 175.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 601.0,
+  "mean_slope_m_per_km": 34.2,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 5.25056,
+      "lon": -4.0002,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 5.24832,
+      "lon": -4.00001,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 5.24384,
+      "lon": -3.99961,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 5.23488,
+      "lon": -3.99883,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 5.22592,
+      "lon": -3.99804,
+      "depth_m": 83.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 5.20801,
+      "lon": -3.99646,
+      "depth_m": 122.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 5.18113,
+      "lon": -3.9941,
+      "depth_m": 116.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 5.14529,
+      "lon": -3.99096,
+      "depth_m": 548.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 5.09154,
+      "lon": -3.98624,
+      "depth_m": 601.0
+    }
+  ]
+}

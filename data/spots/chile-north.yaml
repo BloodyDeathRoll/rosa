@@ -78,3 +78,11 @@ spots:
   - { id: playa-cachinales, name: "Playa Cachinales", town: "Cachinales", lat: -25.1733, lon: -70.4467, offshore_direction: 56, swell_window: [171, 301], offshore_km: 5.0, break_type: beach, <<: *cln }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: playa-tierra-del-moro, name: "Playa Tierra del Moro", town: "Caleta El Hueso", lat: -25.3852, lon: -70.4584, offshore_direction: 141, swell_window: [256, 26], offshore_km: 5.0, break_type: beach, <<: *cln }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: playa-dulce, name: "Playa Dulce", town: "Chañaral", lat: -26.3281, lon: -70.6314, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, break_type: beach, <<: *cln }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-12-01 - chile-north, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-arenillas-negras, name: "Playa Arenillas Negras", town: "Arica", lat: -18.5018, lon: -70.3212, offshore_direction: 43, swell_window: [158, 288], offshore_km: 5.0, break_type: beach, <<: *cln }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

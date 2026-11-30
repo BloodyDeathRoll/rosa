@@ -34,3 +34,15 @@ spots:
   - { id: china-beach, name: "China Beach", town: "Jordan River", lat: 48.4334, lon: -124.0938, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, break_type: beach, <<: *vi }  # sat-verified 2026-11-04 (websearch-seeded)
   - { id: jordan-river, name: "Jordan River", town: "Jordan River", lat: 48.4202, lon: -124.0570, offshore_direction: 15, swell_window: [130, 260], offshore_km: 5.0, break_type: point, <<: *vi }  # sat-verified 2026-11-04 (websearch-seeded)
   - { id: gordons-beach, name: "Gordon's Beach", town: "Sooke", lat: 48.3709, lon: -123.8374, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, break_type: beach, <<: *vi }  # sat-verified 2026-11-04 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - vancouver-island, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: half-moon-beach, name: "Half Moon Beach", town: "Long Beach", lat: 48.9774, lon: -125.6145, offshore_direction: 66, swell_window: [181, 311], offshore_km: 5.0, break_type: beach, <<: *vi }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: ucluth-beach, name: "Ucluth Beach", town: "Long Beach", lat: 48.9646, lon: -125.6043, offshore_direction: 84, swell_window: [199, 329], offshore_km: 5.0, break_type: beach, <<: *vi }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: keeha-beach, name: "Keeha Beach", town: "Anaqtl'a", lat: 48.7853, lon: -125.1728, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, break_type: beach, <<: *vi }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: stanley-beach, name: "Stanley Beach", town: "Anaqtl'a", lat: 48.6648, lon: -124.8405, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, break_type: beach, <<: *vi }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: dare-beach, name: "Dare Beach", town: "Port Renfrew", lat: 48.6249, lon: -124.7671, offshore_direction: 73, swell_window: [188, 318], offshore_km: 5.0, break_type: beach, <<: *vi }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)

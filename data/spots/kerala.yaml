@@ -104,3 +104,11 @@ spots:
   - { id: kollam-beach, name: "Kollam Beach", town: "Thamarakkulam", lat: 8.8751, lon: 76.5888, offshore_direction: 21, swell_window: [136, 266], offshore_km: 5.0, break_type: beach, <<: *kl }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: thanni-beach, name: "Thanni Beach", town: "Mayyanad", lat: 8.8399, lon: 76.6285, offshore_direction: 49, swell_window: [164, 294], offshore_km: 5.0, break_type: beach, <<: *kl }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: arattuvazhi-beach, name: "Arattuvazhi Beach", town: "Puthenthope", lat: 8.5544, lon: 76.8498, offshore_direction: 51, swell_window: [166, 296], offshore_km: 5.0, break_type: beach, <<: *kl }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-12-01 - kerala, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: muzhapilangad-beach, name: "Muzhapilangad Beach", town: "Mavilakadappuram", lat: 12.1959, lon: 75.1221, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, break_type: beach, <<: *kl }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

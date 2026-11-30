@@ -55,3 +55,16 @@ spots:
   - { id: serra-grande, name: "Serra Grande", town: "Serra Grande", lat: -14.4791, lon: -39.0304, offshore_direction: 279, swell_window: [34, 164], offshore_km: 5.0, <<: *ba }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: tirraras-point, name: "Tirraras Point", town: "Ilhéus", lat: -14.7417, lon: -39.0631, offshore_direction: 263, swell_window: [18, 148], offshore_km: 5.0, <<: *ba }  # sat-verified 2026-09-11 (osm-seeded)
   - { id: milionarios, name: "Milionários", town: "Ilhéus", lat: -14.8649, lon: -39.0241, offshore_direction: 266, swell_window: [21, 151], offshore_km: 5.0, <<: *ba }  # sat-verified 2026-09-11 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - bahia, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-da-boca-do-rio, name: "Praia da Boca do Rio", town: "Salvador", lat: -12.9815, lon: -38.4274, offshore_direction: 320, swell_window: [75, 205], offshore_km: 5.0, break_type: beach, <<: *ba }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: praia-da-paciencia, name: "Praia da Paciência", town: "Salvador", lat: -13.0110, lon: -38.4971, offshore_direction: 344, swell_window: [99, 229], offshore_km: 5.0, break_type: beach, <<: *ba }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: praia-dos-tres-coqueiros, name: "Praia dos Três Coqueiros", town: "Ponta do Mutá", lat: -13.8839, lon: -38.9405, offshore_direction: 232, swell_window: [347, 117], offshore_km: 5.0, break_type: beach, <<: *ba }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: praia-dos-coqueiros, name: "Praia dos Coqueiros", town: "Luzimares", lat: -14.5612, lon: -39.0448, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, break_type: beach, <<: *ba }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: praia-de-batuba, name: "Praia de Batuba", town: "Olivença", lat: -14.9429, lon: -39.0111, offshore_direction: 250, swell_window: [5, 135], offshore_km: 5.0, break_type: beach, <<: *ba }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: praia-mestre-charles, name: "Praia Mestre Charles", town: "Totorão Dois", lat: -17.2140, lon: -39.2145, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: beach, <<: *ba }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

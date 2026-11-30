@@ -1,0 +1,72 @@
+{
+  "spot": "playa-brava-colombia-caribbean-2",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.3384,
+    -73.9903
+  ],
+  "bearing_seaward_deg": 34.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 544.0,
+  "mean_slope_m_per_km": 31.04,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.34026,
+      "lon": -73.98902,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.34213,
+      "lon": -73.98774,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.34586,
+      "lon": -73.98517,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.35331,
+      "lon": -73.98004,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.36077,
+      "lon": -73.97491,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.37568,
+      "lon": -73.96465,
+      "depth_m": 173.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.39804,
+      "lon": -73.94926,
+      "depth_m": 307.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.42786,
+      "lon": -73.92873,
+      "depth_m": 442.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.47259,
+      "lon": -73.89793,
+      "depth_m": 544.0
+    }
+  ]
+}

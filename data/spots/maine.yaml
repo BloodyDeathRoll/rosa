@@ -46,3 +46,15 @@ spots:
   # offshore_direction = nearest coastline candidate's shore normal unless noted, checked by the 3c
   # gate on the cut profile. North to south.
   - { id: doc-browns, name: "Doc Browns", town: "Cape Elizabeth", lat: 43.5619, lon: -70.2312, offshore_direction: 328, swell_window: [83, 213], offshore_km: 5.0, break_type: reef, <<: *me }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
+
+  # ==== SEEDED 2026-12-01 - maine, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: sand-beach-maine, name: "Sand Beach", town: "Bar Harbor", lat: 44.3292, lon: -68.1819, offshore_direction: 350, swell_window: [105, 235], offshore_km: 5.0, break_type: beach, <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: seawall-beach, name: "Seawall Beach", town: "Sebasco", lat: 43.7267, lon: -69.8218, offshore_direction: 331, swell_window: [86, 216], offshore_km: 5.0, break_type: beach, <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: surfside-beach-maine, name: "Surfside Beach", town: "Old Orchard Beach", lat: 43.5299, lon: -70.3594, offshore_direction: 307, swell_window: [62, 192], offshore_km: 5.0, <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: ferry-beach, name: "Ferry Beach", town: "Old Orchard Beach", lat: 43.4747, lon: -70.3838, offshore_direction: 267, swell_window: [22, 152], offshore_km: 5.0, break_type: beach, <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: seapoint-beach, name: "Seapoint Beach", town: "York", lat: 43.0888, lon: -70.6622, offshore_direction: 274, swell_window: [29, 159], offshore_km: 5.0, break_type: beach, <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

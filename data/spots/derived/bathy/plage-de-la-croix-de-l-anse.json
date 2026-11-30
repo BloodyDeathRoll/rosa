@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-la-croix-de-l-anse",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    47.3381,
+    -2.5057
+  ],
+  "bearing_seaward_deg": 254.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 37.0,
+  "mean_slope_m_per_km": 1.86,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 47.33748,
+      "lon": -2.50889,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 47.33686,
+      "lon": -2.51208,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 47.33562,
+      "lon": -2.51846,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 47.33314,
+      "lon": -2.53121,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 47.33066,
+      "lon": -2.54396,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 47.32569,
+      "lon": -2.56947,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 47.31822,
+      "lon": -2.60771,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 47.30825,
+      "lon": -2.65869,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 47.29325,
+      "lon": -2.73513,
+      "depth_m": 37.0
+    }
+  ]
+}

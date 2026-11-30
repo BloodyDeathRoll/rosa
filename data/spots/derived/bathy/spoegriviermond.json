@@ -1,0 +1,72 @@
+{
+  "spot": "spoegriviermond",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -30.4705,
+    17.3583
+  ],
+  "bearing_seaward_deg": 250.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 146.0,
+  "mean_slope_m_per_km": 8.17,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -30.47127,
+      "lon": 17.35585,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -30.47204,
+      "lon": 17.3534,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -30.47358,
+      "lon": 17.34849,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -30.47665,
+      "lon": 17.33869,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -30.47972,
+      "lon": 17.32888,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -30.48587,
+      "lon": 17.30927,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -30.49508,
+      "lon": 17.27984,
+      "depth_m": 126.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -30.50736,
+      "lon": 17.2406,
+      "depth_m": 134.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -30.52575,
+      "lon": 17.18171,
+      "depth_m": 146.0
+    }
+  ]
+}

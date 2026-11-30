@@ -91,3 +91,11 @@ spots:
   - { id: boat-harbor-beach, name: "Boat Harbor Beach", town: "Delamere", lat: -35.6388, lon: 138.2834, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: king-george-beach, name: "King George Beach", town: "Parndana", lat: -35.6514, lon: 137.1226, offshore_direction: 153, swell_window: [268, 38], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: snelling-beach, name: "Snelling Beach", town: "Parndana", lat: -35.6671, lon: 137.0731, offshore_direction: 122, swell_window: [237, 7], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - south-australia, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: carrickalinga-beach, name: "Carrickalinga Beach", town: "Normanville", lat: -35.4249, lon: 138.3212, offshore_direction: 130, swell_window: [245, 15], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

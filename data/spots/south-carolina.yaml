@@ -34,3 +34,18 @@ spots:
   - { id: folly-beach-pier, name: "Folly Beach Pier", town: "Folly Beach", lat: 32.6539, lon: -79.9385, offshore_direction: 341, swell_window: [96, 226], offshore_km: 5.0, <<: *sc }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: edisto-beach, name: "Edisto Beach", town: "Edisto Beach", lat: 32.4775, lon: -80.3348, offshore_direction: 29, swell_window: [144, 274], offshore_km: 5.0, <<: *sc }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: hunting-island, name: "Hunting Island", town: "Hunting Island", lat: 32.3593, lon: -80.4425, offshore_direction: 291, swell_window: [46, 176], offshore_km: 5.0, <<: *sc }  # sat-verified 2026-10-09 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - south-carolina, 8 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: waites-island-beach, name: "Waites Island Beach", town: "Little River", lat: 33.8464, lon: -78.5718, offshore_direction: 350, swell_window: [105, 235], offshore_km: 5.0, break_type: beach, <<: *sc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: ingram-beach, name: "Ingram Beach", town: "Ingram Beach", lat: 33.8132, lon: -78.6845, offshore_direction: 335, swell_window: [90, 220], offshore_km: 5.0, break_type: beach, <<: *sc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: crescent-beach-south-carolina, name: "Crescent Beach", town: "Crescent Beach", lat: 33.8047, lon: -78.7046, offshore_direction: 333, swell_window: [88, 218], offshore_km: 5.0, break_type: beach, <<: *sc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.95)
+  - { id: pirateland-beach, name: "Pirateland Beach", town: "Market Common District", lat: 33.6352, lon: -78.9428, offshore_direction: 312, swell_window: [67, 197], offshore_km: 5.0, break_type: beach, <<: *sc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: ocean-lakes-beach, name: "Ocean Lakes Beach", town: "Surfside Beach", lat: 33.6211, lon: -78.9564, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *sc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: huntington-beach, name: "Huntington Beach", town: "North Litchfield Beach", lat: 33.5069, lon: -79.0581, offshore_direction: 314, swell_window: [69, 199], offshore_km: 5.0, break_type: beach, <<: *sc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: north-litchfield-beach, name: "North Litchfield Beach", town: "North Litchfield Beach", lat: 33.4889, lon: -79.0786, offshore_direction: 308, swell_window: [63, 193], offshore_km: 5.0, break_type: beach, <<: *sc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.95)
+  - { id: edingsville-beach, name: "Edingsville Beach", town: "Edisto Island", lat: 32.5236, lon: -80.2686, offshore_direction: 323, swell_window: [78, 208], offshore_km: 5.0, break_type: beach, <<: *sc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

@@ -44,3 +44,12 @@ spots:
   # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
   # coordinator on contact sheets; tools/spot-seed/work/gap3-beaches/). North to south.
   - { id: freshwater-teewah, name: "Teewah Beach (Freshwater)", town: "Rainbow Beach", lat: -26.0058, lon: 153.1539, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-12-01 - queensland-central, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: mon-repos-beach, name: "Mon Repos Beach", town: "Mon Repos", lat: -24.7957, lon: 152.4420, offshore_direction: 235, swell_window: [350, 120], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: kellys-beach, name: "Kellys Beach", town: "Bargara", lat: -24.8219, lon: 152.4663, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

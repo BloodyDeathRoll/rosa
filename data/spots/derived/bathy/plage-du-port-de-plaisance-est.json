@@ -1,0 +1,72 @@
+{
+  "spot": "plage-du-port-de-plaisance-est",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.4338,
+    3.7807
+  ],
+  "bearing_seaward_deg": 147.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 83.0,
+  "mean_slope_m_per_km": 4.45,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.43191,
+      "lon": 3.78239,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.43003,
+      "lon": 3.78407,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.42626,
+      "lon": 3.78744,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.41871,
+      "lon": 3.79419,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.41117,
+      "lon": 3.80093,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.39608,
+      "lon": 3.8144,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.37345,
+      "lon": 3.83461,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.34326,
+      "lon": 3.86152,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.29797,
+      "lon": 3.90184,
+      "depth_m": 83.0
+    }
+  ]
+}

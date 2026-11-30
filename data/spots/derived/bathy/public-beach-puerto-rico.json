@@ -1,0 +1,72 @@
+{
+  "spot": "public-beach-puerto-rico",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    18.4757,
+    -66.302
+  ],
+  "bearing_seaward_deg": 326.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 1174.0,
+  "mean_slope_m_per_km": 66.08,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 18.47756,
+      "lon": -66.30333,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 18.47943,
+      "lon": -66.30465,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 18.48316,
+      "lon": -66.3073,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 18.49061,
+      "lon": -66.31261,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 18.49807,
+      "lon": -66.31791,
+      "depth_m": 171.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 18.51298,
+      "lon": -66.32852,
+      "depth_m": 255.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 18.53534,
+      "lon": -66.34443,
+      "depth_m": 622.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 18.56516,
+      "lon": -66.36566,
+      "depth_m": 835.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 18.60988,
+      "lon": -66.39751,
+      "depth_m": 1174.0
+    }
+  ]
+}

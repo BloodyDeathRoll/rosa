@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-santa-monica",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    15.9831,
+    -22.8856
+  ],
+  "bearing_seaward_deg": 228.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 78.0,
+  "mean_slope_m_per_km": 4.85,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 15.9816,
+      "lon": -22.88734,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 15.98009,
+      "lon": -22.88908,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 15.97708,
+      "lon": -22.89255,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 15.97106,
+      "lon": -22.8995,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 15.96505,
+      "lon": -22.90645,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 15.95301,
+      "lon": -22.92035,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 15.93495,
+      "lon": -22.9412,
+      "depth_m": 120.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 15.91087,
+      "lon": -22.96899,
+      "depth_m": 91.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 15.87475,
+      "lon": -23.01067,
+      "depth_m": 78.0
+    }
+  ]
+}

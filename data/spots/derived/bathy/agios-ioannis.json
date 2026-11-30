@@ -1,0 +1,72 @@
+{
+  "spot": "agios-ioannis",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.8426,
+    20.6821
+  ],
+  "bearing_seaward_deg": 307.0,
+  "nearshore_depth_m": 13.0,
+  "offshore_depth_m": 218.0,
+  "mean_slope_m_per_km": 11.55,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.84395,
+      "lon": 20.67979,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.84531,
+      "lon": 20.67749,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.84801,
+      "lon": 20.67288,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.85342,
+      "lon": 20.66365,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.85883,
+      "lon": 20.65443,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.86965,
+      "lon": 20.63598,
+      "depth_m": 82.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.88587,
+      "lon": 20.60828,
+      "depth_m": 114.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.90749,
+      "lon": 20.57134,
+      "depth_m": 151.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.9399,
+      "lon": 20.51589,
+      "depth_m": 218.0
+    }
+  ]
+}

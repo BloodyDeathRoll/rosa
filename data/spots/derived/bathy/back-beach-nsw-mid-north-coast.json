@@ -1,0 +1,72 @@
+{
+  "spot": "back-beach-nsw-mid-north-coast",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.3754,
+    153.371
+  ],
+  "bearing_seaward_deg": 98.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 59.0,
+  "mean_slope_m_per_km": 3.27,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.37571,
+      "lon": 153.37355,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.37603,
+      "lon": 153.37611,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.37665,
+      "lon": 153.38122,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.3779,
+      "lon": 153.39144,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.37915,
+      "lon": 153.40166,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.38165,
+      "lon": 153.4221,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.38539,
+      "lon": 153.45277,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.39036,
+      "lon": 153.49365,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.3978,
+      "lon": 153.55499,
+      "depth_m": 59.0
+    }
+  ]
+}

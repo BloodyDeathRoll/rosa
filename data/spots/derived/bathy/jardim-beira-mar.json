@@ -1,0 +1,72 @@
+{
+  "spot": "jardim-beira-mar",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.7224,
+    -49.9914
+  ],
+  "bearing_seaward_deg": 117.0,
+  "nearshore_depth_m": 19.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 0.62,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.72342,
+      "lon": -49.98909,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.72444,
+      "lon": -49.98679,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.72648,
+      "lon": -49.98217,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.73056,
+      "lon": -49.97294,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.73465,
+      "lon": -49.96372,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.74281,
+      "lon": -49.94526,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.75504,
+      "lon": -49.91756,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.77135,
+      "lon": -49.88062,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.79579,
+      "lon": -49.82519,
+      "depth_m": 30.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "grapefield-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    12.4551,
+    -69.8783
+  ],
+  "bearing_seaward_deg": 77.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 934.0,
+  "mean_slope_m_per_km": 52.79,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 12.45561,
+      "lon": -69.87606,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 12.45611,
+      "lon": -69.87381,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 12.45712,
+      "lon": -69.86933,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 12.45915,
+      "lon": -69.86035,
+      "depth_m": 166.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 12.46117,
+      "lon": -69.85138,
+      "depth_m": 295.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 12.46521,
+      "lon": -69.83343,
+      "depth_m": 424.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 12.47127,
+      "lon": -69.8065,
+      "depth_m": 586.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 12.47936,
+      "lon": -69.7706,
+      "depth_m": 798.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 12.49147,
+      "lon": -69.71675,
+      "depth_m": 934.0
+    }
+  ]
+}

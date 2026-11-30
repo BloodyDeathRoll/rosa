@@ -1,0 +1,72 @@
+{
+  "spot": "playa-los-cocos-venezuela",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.69,
+    -68.2988
+  ],
+  "bearing_seaward_deg": 73.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 50.0,
+  "mean_slope_m_per_km": 3.04,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.69066,
+      "lon": -68.29661,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.69131,
+      "lon": -68.29442,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.69263,
+      "lon": -68.29005,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.69526,
+      "lon": -68.2813,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.69789,
+      "lon": -68.27254,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.70314,
+      "lon": -68.25504,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.71103,
+      "lon": -68.22878,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.72153,
+      "lon": -68.19376,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.73729,
+      "lon": -68.14124,
+      "depth_m": 50.0
+    }
+  ]
+}

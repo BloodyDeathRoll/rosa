@@ -82,3 +82,11 @@ spots:
   - { id: kenneggy-cove, name: "Kenneggy Cove", town: "Prussia Cove", lat: 50.1038, lon: -5.4105, offshore_direction: 354, swell_window: [109, 239], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: church-cove, name: "Church Cove", town: "Mullion", lat: 50.0383, lon: -5.2676, offshore_direction: 113, swell_window: [228, 358], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: pedn-y-ke, name: "Pedn-y-ke", town: "Trenance", lat: 50.0227, lon: -5.2565, offshore_direction: 112, swell_window: [227, 357], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - cornwall-devon, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: gyllyngvase-beach, name: "Gyllyngvase Beach", town: "Falmouth", lat: 50.1444, lon: -5.0676, offshore_direction: 357, swell_window: [112, 242], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

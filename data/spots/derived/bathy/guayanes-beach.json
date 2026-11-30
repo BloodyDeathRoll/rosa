@@ -1,0 +1,72 @@
+{
+  "spot": "guayanes-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    18.0618,
+    -65.8205
+  ],
+  "bearing_seaward_deg": 151.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 1977.0,
+  "mean_slope_m_per_km": 111.55,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 18.05983,
+      "lon": -65.81935,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 18.05787,
+      "lon": -65.81821,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 18.05393,
+      "lon": -65.81591,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 18.04607,
+      "lon": -65.81133,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 18.0382,
+      "lon": -65.80674,
+      "depth_m": 137.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 18.02247,
+      "lon": -65.79758,
+      "depth_m": 747.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 17.99887,
+      "lon": -65.78383,
+      "depth_m": 1033.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 17.9674,
+      "lon": -65.7655,
+      "depth_m": 1721.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 17.9202,
+      "lon": -65.73802,
+      "depth_m": 1977.0
+    }
+  ]
+}

@@ -62,3 +62,11 @@ spots:
   # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
   - { id: lighthouse-beach-long-island, name: "Lighthouse Beach", town: "Kismet", lat: 40.6319, lon: -73.2083, offshore_direction: 344, swell_window: [99, 229], offshore_km: 5.0, break_type: beach, <<: *li }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: fort-tilden-beach, name: "Fort Tilden Beach", town: "New York", lat: 40.5587, lon: -73.8930, offshore_direction: 337, swell_window: [92, 222], offshore_km: 5.0, break_type: beach, <<: *li }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - long-island, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: jacob-riis-park-beach-5, name: "Jacob Riis Park Beach 5", town: "Long Beach", lat: 40.5651, lon: -73.8719, offshore_direction: 338, swell_window: [93, 223], offshore_km: 5.0, break_type: beach, <<: *li }  # sat-verified 2026-12-01 (osm-seeded, opus 0.86)

@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-siculiana-marina",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.3411,
+    13.3824
+  ],
+  "bearing_seaward_deg": 231.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 250.0,
+  "mean_slope_m_per_km": 13.92,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.33969,
+      "lon": 13.3802,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.33827,
+      "lon": 13.378,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.33544,
+      "lon": 13.37361,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.32978,
+      "lon": 13.36482,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.32412,
+      "lon": 13.35603,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.31279,
+      "lon": 13.33846,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.2958,
+      "lon": 13.31212,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.27314,
+      "lon": 13.27701,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.23912,
+      "lon": 13.22438,
+      "depth_m": 250.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-el-litre",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -33.4888,
+    -71.6406
+  ],
+  "bearing_seaward_deg": 298.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 141.0,
+  "mean_slope_m_per_km": 8.23,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -33.48774,
+      "lon": -71.64298,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -33.48669,
+      "lon": -71.64536,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -33.48458,
+      "lon": -71.65012,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -33.48035,
+      "lon": -71.65964,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -33.47613,
+      "lon": -71.66916,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -33.46768,
+      "lon": -71.68819,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -33.455,
+      "lon": -71.71674,
+      "depth_m": 106.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -33.43808,
+      "lon": -71.75479,
+      "depth_m": 118.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -33.41269,
+      "lon": -71.81183,
+      "depth_m": 141.0
+    }
+  ]
+}

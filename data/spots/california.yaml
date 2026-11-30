@@ -288,3 +288,15 @@ spots:
   - { id: shipwreck-shore, name: "Shipwreck Shore", town: "Las Flores", lat: 33.2961, lon: -117.4700, offshore_direction: 54, swell_window: [169, 299], offshore_km: 5.0, break_type: beach, <<: *ca }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: boomer-beach-california, name: "Boomer Beach", town: "Rheba", lat: 32.8507, lon: -117.2741, offshore_direction: 159, swell_window: [274, 44], offshore_km: 5.0, break_type: beach, <<: *ca }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: north-beach-california-2, name: "North Beach", town: "Coronado", lat: 32.6862, lon: -117.1925, offshore_direction: 13, swell_window: [128, 258], offshore_km: 5.0, break_type: beach, <<: *ca }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - california, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: sand-beach, name: "Sand Beach", town: "Pescadero", lat: 37.2712, lon: -122.4103, offshore_direction: 97, swell_window: [212, 342], offshore_km: 5.0, break_type: beach, <<: *ca }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: sand-plant-beach, name: "Sand Plant Beach", town: "Santa Cruz", lat: 36.9546, lon: -122.0911, offshore_direction: 36, swell_window: [151, 281], offshore_km: 5.0, break_type: beach, <<: *ca }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: port-hueneme-beach, name: "Port Hueneme Beach", town: "Port Hueneme", lat: 34.1426, lon: -119.1953, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, break_type: beach, <<: *ca }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: buccaneer-beach, name: "Buccaneer Beach", town: "Oceanside", lat: 33.1808, lon: -117.3728, offshore_direction: 54, swell_window: [169, 299], offshore_km: 5.0, break_type: beach, <<: *ca }  # sat-verified 2026-12-01 (osm-seeded, opus 0.95)
+  - { id: saint-malo-beach, name: "Saint Malo Beach", town: "Carlsbad", lat: 33.1664, lon: -117.3605, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, break_type: beach, <<: *ca }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)

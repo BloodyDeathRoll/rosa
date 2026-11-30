@@ -35,3 +35,11 @@ spots:
   - { id: ormond-beach, name: "Ormond Beach", town: "Ormond Beach", lat: 29.2849, lon: -81.0337, offshore_direction: 246, swell_window: [1, 131], offshore_km: 5.0, <<: *fne }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: daytona-main-street-pier, name: "Daytona Main Street Pier", town: "Daytona Beach", lat: 29.2271, lon: -81.0058, offshore_direction: 246, swell_window: [1, 131], offshore_km: 5.0, <<: *fne }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: sunglow-pier, name: "Sunglow Pier", town: "Daytona Beach Shores", lat: 29.1468, lon: -80.9640, offshore_direction: 244, swell_window: [359, 129], offshore_km: 5.0, <<: *fne }  # sat-verified 2026-10-09 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - florida-northeast, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: mickler-s-landing, name: "Mickler's Landing", town: "Palm Valley", lat: 30.1621, lon: -81.3557, offshore_direction: 257, swell_window: [12, 142], offshore_km: 5.0, break_type: beach, <<: *fne }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

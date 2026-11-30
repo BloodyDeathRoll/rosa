@@ -117,3 +117,12 @@ spots:
   - { id: kelly-s-beach, name: "Kelly's beach", town: "Port Alfred", lat: -33.6103, lon: 26.8902, offshore_direction: 279, swell_window: [34, 164], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: shelley-bay, name: "Shelley Bay", town: "Bushman's River Mouth", lat: -33.6951, lon: 26.6671, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: kabeljous-beach, name: "Kabeljous Beach", town: "Jeffreys Bay", lat: -34.0049, lon: 24.9391, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - south-africa-east, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pollock-beach, name: "Pollock Beach", town: "Gqeberha", lat: -33.9865, lon: 25.6727, offshore_direction: 249, swell_window: [4, 134], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: the-tanks, name: "The Tanks", town: "Gqeberha", lat: -34.0412, lon: 25.5398, offshore_direction: 0, swell_window: [115, 245], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

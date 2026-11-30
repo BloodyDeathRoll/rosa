@@ -43,3 +43,11 @@ spots:
   # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
   # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
   - { id: playa-de-punta-de-algas, name: "Playa de Punta de Algas", town: "San Pedro del Pinatar", lat: 37.7929, lon: -0.7504, offshore_direction: 262, swell_window: [17, 147], offshore_km: 5.0, break_type: beach, <<: *mur }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - murcia, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-del-salar, name: "Playa del Salar", town: "Mazarrón", lat: 37.5501, lon: -1.3557, offshore_direction: 317, swell_window: [72, 202], offshore_km: 5.0, break_type: beach, <<: *mur }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

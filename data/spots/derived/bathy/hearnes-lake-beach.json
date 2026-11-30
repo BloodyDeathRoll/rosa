@@ -1,0 +1,72 @@
+{
+  "spot": "hearnes-lake-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -30.1379,
+    153.2012
+  ],
+  "bearing_seaward_deg": 100.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 87.0,
+  "mean_slope_m_per_km": 5.01,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -30.13829,
+      "lon": 153.20376,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -30.13868,
+      "lon": 153.20632,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -30.13946,
+      "lon": 153.21144,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -30.14102,
+      "lon": 153.22168,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -30.14258,
+      "lon": 153.23192,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -30.1457,
+      "lon": 153.25241,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -30.15037,
+      "lon": 153.28314,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -30.15658,
+      "lon": 153.32411,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -30.16588,
+      "lon": 153.38559,
+      "depth_m": 87.0
+    }
+  ]
+}

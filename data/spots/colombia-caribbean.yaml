@@ -46,3 +46,15 @@ spots:
   - { id: marbella-cartagena, name: "Marbella", town: "Cartagena", lat: 10.4364, lon: -75.5398, offshore_direction: 177, swell_window: [292, 62], offshore_km: 5.0, <<: *cc }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: cartagena-jetty, name: "Cartagena Jetty", town: "Cartagena", lat: 10.4016, lon: -75.5593, offshore_direction: 125, swell_window: [240, 10], offshore_km: 5.0, <<: *cc }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: hilton-cartagena, name: "Hilton", town: "Cartagena", lat: 10.3934, lon: -75.5618, offshore_direction: 112, swell_window: [227, 357], offshore_km: 5.0, <<: *cc }  # sat-verified 2026-10-09 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - colombia-caribbean, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-brava-colombia-caribbean-2, name: "Playa Brava", town: "Colinas de Calabazo", lat: 11.3384, lon: -73.9903, offshore_direction: 214, swell_window: [329, 99], offshore_km: 5.0, break_type: beach, <<: *cc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-brava-colombia-caribbean, name: "Playa Brava", town: "Playa Cristal", lat: 11.3211, lon: -74.0988, offshore_direction: 217, swell_window: [332, 102], offshore_km: 5.0, break_type: beach, <<: *cc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-bocatocino, name: "Playa Bocatocino", town: "Bocatocino", lat: 10.8177, lon: -75.2031, offshore_direction: 180, swell_window: [295, 65], offshore_km: 5.0, break_type: beach, <<: *cc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: playa-punta-astilleros, name: "Playa Punta Astilleros", town: "Punta Astilleros", lat: 10.7966, lon: -75.2232, offshore_direction: 166, swell_window: [281, 51], offshore_km: 5.0, break_type: beach, <<: *cc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-emilse, name: "Playa Emilse", town: "Palmarito", lat: 10.7029, lon: -75.2938, offshore_direction: 152, swell_window: [267, 37], offshore_km: 5.0, break_type: beach, <<: *cc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

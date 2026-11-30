@@ -44,3 +44,15 @@ spots:
   - { id: bai-tam-mo-ong, name: "Bãi tắm Mộ Ông", town: "Phước Hải", lat: 10.4303, lon: 107.3016, offshore_direction: 309, swell_window: [64, 194], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: long-hai-beach, name: "Long Hai Beach", town: "Long Hai", lat: 10.3858, lon: 107.2338, offshore_direction: 26, swell_window: [141, 271], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: bai-tam-long-cung, name: "Bãi tắm Long Cung", town: "Long Hai", lat: 10.3730, lon: 107.1276, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-12-01 - vietnam, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: vanessa-beach, name: "Vanessa Beach", town: "Hà Quảng Đông", lat: 15.9704, lon: 108.2874, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: cua-dai-beach, name: "Cua Dai Beach", town: "Hoi An", lat: 15.8981, lon: 108.3662, offshore_direction: 195, swell_window: [310, 80], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: zoclet-beach, name: "Zoclet Beach", town: "Ninh Hòa", lat: 12.5510, lon: 109.2304, offshore_direction: 276, swell_window: [31, 161], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: binh-tien-becn, name: "Binh Tien Becn", town: "Bình Tiên", lat: 11.8087, lon: 109.1860, offshore_direction: 298, swell_window: [53, 183], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: bai-tm-eo-nuc-ngt, name: "Bãi tm Đèo Nưc Ngt", town: "Long Hai", lat: 10.3816, lon: 107.2577, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

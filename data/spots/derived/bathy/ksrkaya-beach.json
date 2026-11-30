@@ -1,0 +1,72 @@
+{
+  "spot": "ksrkaya-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.2533,
+    28.9698
+  ],
+  "bearing_seaward_deg": 28.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 83.0,
+  "mean_slope_m_per_km": 4.56,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.25529,
+      "lon": 28.9712,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.25727,
+      "lon": 28.97261,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.26124,
+      "lon": 28.97542,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.26918,
+      "lon": 28.98103,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.27712,
+      "lon": 28.98665,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.293,
+      "lon": 28.9979,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.31682,
+      "lon": 29.01477,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.34857,
+      "lon": 29.03729,
+      "depth_m": 79.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.39619,
+      "lon": 29.07111,
+      "depth_m": 83.0
+    }
+  ]
+}

@@ -35,3 +35,11 @@ spots:
   - { id: plage-du-peru, name: "Plage du Peru", town: "Frimicaghiola", lat: 42.1449, lon: 8.5935, offshore_direction: 62, swell_window: [177, 307], offshore_km: 5.0, break_type: beach, <<: *cor }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: plage-du-liamone, name: "Plage du Liamone", town: "Tiuccia", lat: 42.0728, lon: 8.7198, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, break_type: beach, <<: *cor }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: plage-de-tenutella, name: "Plage de Tenutella", town: "Olmeto Plage", lat: 41.7076, lon: 8.8286, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: beach, <<: *cor }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-12-01 - corsica, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: menasina, name: "Menasina", town: "Menasina", lat: 42.1334, lon: 8.6153, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: beach, <<: *cor }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

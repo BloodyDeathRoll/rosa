@@ -21,3 +21,11 @@ spots:
   - { id: anse-des-cayes, name: "Anse des Cayes", town: "Anse des Cayes", lat: 17.9125, lon: -62.8445, offshore_direction: 230, swell_window: [345, 115], offshore_km: 5.0, break_type: reef, <<: *bl }  # sat-verified 2026-11-12 (websearch-seeded)
   - { id: lorient, name: "Lorient", town: "Lorient", lat: 17.9076, lon: -62.8218, offshore_direction: 160, swell_window: [275, 45], offshore_km: 5.0, break_type: reef, <<: *bl }  # sat-verified 2026-11-12 (websearch-seeded)
   - { id: toiny, name: "Toiny", town: "Toiny", lat: 17.8970, lon: -62.7985, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, break_type: reef, <<: *bl }  # sat-verified 2026-11-12 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - saint-barthelemy, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-de-saline, name: "Plage de Saline", town: "Gustavia", lat: 17.8875, lon: -62.8213, offshore_direction: 339, swell_window: [94, 224], offshore_km: 5.0, break_type: beach, <<: *bl }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

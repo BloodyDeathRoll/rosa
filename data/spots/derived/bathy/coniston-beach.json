@@ -1,0 +1,72 @@
+{
+  "spot": "coniston-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.4393,
+    150.9011
+  ],
+  "bearing_seaward_deg": 101.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 131.0,
+  "mean_slope_m_per_km": 7.32,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.43973,
+      "lon": 150.90378,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.44016,
+      "lon": 150.90645,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.44102,
+      "lon": 150.9118,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.44273,
+      "lon": 150.92251,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.44444,
+      "lon": 150.93321,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.44787,
+      "lon": 150.95463,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.453,
+      "lon": 150.98675,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.45982,
+      "lon": 151.02958,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.47004,
+      "lon": 151.09385,
+      "depth_m": 131.0
+    }
+  ]
+}

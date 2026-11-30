@@ -680,6 +680,32 @@ human drop - so only keep >= 0.9 is auto-accepted. Result: 3238 keep / 2078 drop
 - Trap: `rosa-pipeline bathy/tide --spot` resolve `data/spots` from the working directory. Run from
   `pipeline/` they print "unknown spot" and write nothing; run them from the repo root.
 
+**Bulk pass 3: re-seeded regions judged by Claude Opus 5.5 - 6342 -> 6819 (2026-12-01).**
+`seed.py` re-run on 139 regions (86 with their own extract, 53 linked to a shared one; 14 with no local
+extract left out, `papua-new-guinea` has no `seed.py` entry). `bulk_judge.py candidates` now skips every
+beacon already judged and never reuses an id: 4987 new candidates in 206 regions.
+- Pass 1 (z16, keep >= 0.9): 159 of 4987, ~$20. Pass 2 on the 2815 lower keeps: the GEBCO open-arc
+  gate runs FIRST now (free), so only the 2579 that pass it went to Opus (z16 + z14), ~$16; 393 keep
+  >= 0.85. 552 accepted; `prep` held 67 (53 name twins within 5 km, 14 native-script only); 485 emitted.
+- 3c: 177 profiles touch GEBCO land at 0.5 km only (left). 27 crossed land further out: 22 re-aimed to
+  the middle of the open arc and re-cut, all clean; every one rendered at z15 with old and new seaward
+  drawn on and all 22 agree with the tile (Saltdean 275 -> 177, Agios Ioannis off the lagoon onto the
+  open sea). Dropped: baboi-beach and plage-des-camelias (no open arc), druif, silversands and
+  plage-de-montamer (arc 10 / 4 / 16 deg, under the gate's 20).
+- GFS-Wave: 484/485 have a wet node within 0.6 deg (live 2026-11-30 18Z f000); `alepu-beach` (Bulgaria)
+  has none and is dropped, as `crescent-bay` was.
+- `horizon` on the local grid: no shore normal more than 45 deg off. 12 report "blocked by land within
+  40 km" (South Carolina's Grand Strand, Denmark, Normandy, the Hebrides); committed neighbours
+  cherry-grove-pier, apache-pier, pier-14, springmaid-pier and balnakiel-bay report the same - the
+  shallow-shelf artefact. Windows held as emitted.
+- Tide: `brehal` and `plage-de-donville` (beside Granville) carry EOT20 sum-amps of 7.4 m, past
+  `test_committed_constants_are_sane`'s 6 m "nowhere we surf" line - dropped, the test is not moved.
+- Count tests: fleet 6819, Israel 47 (Yud Alef Beach, Ashdod), OISST seam list +4 (Saltdean, Duke's
+  Mound, Indiiana's Sandpit at Selsey, Plage d'Antifer). 718 tests pass. 477 in.
+- Trap: headless Chrome left a temp profile per render in `/tmp` (303 dirs, 46 GB of a RAM-backed
+  tmpfs) and orphaned 182 Chrome processes when a render was killed; pass 2 died on the full disk.
+  `render.py` now removes its profile and kills Chrome on exit, on SIGTERM and with its parent.
+
 **Gap queue (whole areas with zero spots, by box count 2026-11-26):** New Zealand is thin (17). Still
 empty: Mauritania, Gabon, Palau, Yap, the Marshall Islands, Tuvalu, St Vincent, Cambodia, Sulawesi, West
 Timor (each searched 2026-11-26 with nothing kept), the Great Lakes (OPEN-ITEMS 44) and the Black Sea's

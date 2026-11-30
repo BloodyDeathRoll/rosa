@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-fondachello",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.7559,
+    15.2133
+  ],
+  "bearing_seaward_deg": 113.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 1578.0,
+  "mean_slope_m_per_km": 89.35,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.75502,
+      "lon": 15.21592,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.75414,
+      "lon": 15.21854,
+      "depth_m": 90.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.75239,
+      "lon": 15.22377,
+      "depth_m": 124.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.74887,
+      "lon": 15.23424,
+      "depth_m": 287.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.74535,
+      "lon": 15.24471,
+      "depth_m": 384.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.73832,
+      "lon": 15.26564,
+      "depth_m": 222.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.72776,
+      "lon": 15.29703,
+      "depth_m": 668.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.71367,
+      "lon": 15.33887,
+      "depth_m": 1035.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.6925,
+      "lon": 15.40161,
+      "depth_m": 1578.0
+    }
+  ]
+}

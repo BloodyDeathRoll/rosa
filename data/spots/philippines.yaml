@@ -145,3 +145,11 @@ spots:
   - { id: cream-sand-long-beach, name: "Cream Sand Long Beach", town: "Baybay", lat: 7.7652, lon: 126.4762, offshore_direction: 231, swell_window: [346, 116], offshore_km: 5.0, break_type: beach, <<: *phe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
   - { id: agawon-beach, name: "Agawon Beach", town: "Caraga", lat: 7.3297, lon: 126.5692, offshore_direction: 282, swell_window: [37, 167], offshore_km: 5.0, break_type: beach, <<: *phe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: kiambing-beach, name: "Kiambing Beach", town: "Linao", lat: 6.0266, lon: 124.5140, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *phw }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - philippines, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: cabongaoan-beach, name: "Cabongaoan Beach", town: "Cabongaoan", lat: 15.9894, lon: 119.7630, offshore_direction: 99, swell_window: [214, 344], offshore_km: 5.0, break_type: beach, <<: *phw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

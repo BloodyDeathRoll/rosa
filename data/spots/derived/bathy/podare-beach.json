@@ -1,0 +1,72 @@
+{
+  "spot": "podare-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    35.1444,
+    24.518
+  ],
+  "bearing_seaward_deg": 205.0,
+  "nearshore_depth_m": -16.0,
+  "offshore_depth_m": 1782.0,
+  "mean_slope_m_per_km": 101.3,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 35.14236,
+      "lon": 24.51684,
+      "depth_m": -16.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 35.14032,
+      "lon": 24.51568,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 35.13625,
+      "lon": 24.51335,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 35.1281,
+      "lon": 24.50871,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 35.11995,
+      "lon": 24.50406,
+      "depth_m": 220.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 35.10364,
+      "lon": 24.49477,
+      "depth_m": 506.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 35.07919,
+      "lon": 24.48085,
+      "depth_m": 1100.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 35.04658,
+      "lon": 24.46229,
+      "depth_m": 1205.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.99766,
+      "lon": 24.43449,
+      "depth_m": 1782.0
+    }
+  ]
+}

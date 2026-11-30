@@ -1,0 +1,72 @@
+{
+  "spot": "north-litchfield-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.4889,
+    -79.0786
+  ],
+  "bearing_seaward_deg": 128.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 12.0,
+  "mean_slope_m_per_km": 0.56,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.48752,
+      "lon": -79.07648,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.48613,
+      "lon": -79.07435,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.48336,
+      "lon": -79.0701,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.47783,
+      "lon": -79.06161,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.47229,
+      "lon": -79.05311,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.46121,
+      "lon": -79.03613,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.44459,
+      "lon": -79.01066,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.42242,
+      "lon": -78.97671,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.38914,
+      "lon": -78.92582,
+      "depth_m": 12.0
+    }
+  ]
+}

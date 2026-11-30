@@ -1,0 +1,72 @@
+{
+  "spot": "nai-thon-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    8.0578,
+    98.2775
+  ],
+  "bearing_seaward_deg": 259.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 65.0,
+  "mean_slope_m_per_km": 3.83,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 8.05737,
+      "lon": 98.27527,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 8.05694,
+      "lon": 98.27304,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 8.05608,
+      "lon": 98.26858,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 8.05437,
+      "lon": 98.25967,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 8.05265,
+      "lon": 98.25075,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 8.04922,
+      "lon": 98.23292,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 8.04407,
+      "lon": 98.20617,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 8.03719,
+      "lon": 98.17051,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 8.02688,
+      "lon": 98.11702,
+      "depth_m": 65.0
+    }
+  ]
+}

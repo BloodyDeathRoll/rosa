@@ -1,0 +1,72 @@
+{
+  "spot": "racecourse-beach-nsw-south-coast",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.5372,
+    150.3927
+  ],
+  "bearing_seaward_deg": 118.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 135.0,
+  "mean_slope_m_per_km": 8.0,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.53826,
+      "lon": 150.39514,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.53931,
+      "lon": 150.39758,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.54142,
+      "lon": 150.40246,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.54564,
+      "lon": 150.41222,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.54986,
+      "lon": 150.42198,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.5583,
+      "lon": 150.4415,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.57095,
+      "lon": 150.4708,
+      "depth_m": 112.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.58781,
+      "lon": 150.50987,
+      "depth_m": 120.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.61307,
+      "lon": 150.56851,
+      "depth_m": 135.0
+    }
+  ]
+}

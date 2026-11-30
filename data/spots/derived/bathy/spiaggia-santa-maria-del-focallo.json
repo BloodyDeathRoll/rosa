@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-santa-maria-del-focallo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.7214,
+    14.9151
+  ],
+  "bearing_seaward_deg": 213.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 88.0,
+  "mean_slope_m_per_km": 4.85,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.71951,
+      "lon": 14.91357,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.71763,
+      "lon": 14.91204,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.71386,
+      "lon": 14.90899,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.70631,
+      "lon": 14.90288,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.69877,
+      "lon": 14.89677,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.68368,
+      "lon": 14.88456,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.66105,
+      "lon": 14.86625,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.63087,
+      "lon": 14.84186,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.58559,
+      "lon": 14.8053,
+      "depth_m": 88.0
+    }
+  ]
+}

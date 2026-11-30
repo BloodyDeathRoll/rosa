@@ -950,7 +950,9 @@ def main():
     def get_coastline():
         if use_local_osm:
             coast, _b = _local_osm()
-            return [{"geometry": [{"lat": la, "lon": lo} for la, lo in w]} for w in coast]
+            s, w, n, e = bbox  # a shared (whole-continent) extract: keep the ways near this box
+            near = [c for c in coast if any(s - 0.3 <= la <= n + 0.3 and w - 0.3 <= lo <= e + 0.3 for la, lo in c)]
+            return [{"geometry": [{"lat": la, "lon": lo} for la, lo in c]} for c in near]
         return fetch_coastline(bbox)
 
     def get_beacons():

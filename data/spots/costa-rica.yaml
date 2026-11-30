@@ -137,3 +137,11 @@ spots:
   - { id: playa-rincon, name: "Playa Rincon", town: "Agujitas de Drake", lat: 8.6558, lon: -83.7138, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, break_type: beach, <<: *pac }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
   - { id: playa-sirena, name: "Playa Sirena", town: "Sirena", lat: 8.4672, lon: -83.5927, offshore_direction: 94, swell_window: [209, 339], offshore_km: 5.0, break_type: beach, <<: *pac }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
   - { id: playa-sombrero, name: "Playa Sombrero", town: "Sombrero", lat: 8.4142, lon: -83.2791, offshore_direction: 315, swell_window: [70, 200], offshore_km: 5.0, break_type: beach, <<: *carib }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - costa-rica, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-bajamar, name: "Playa Bajamar", town: "Bajamar", lat: 9.8465, lon: -84.6840, offshore_direction: 41, swell_window: [156, 286], offshore_km: 5.0, break_type: beach, <<: *pac }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)

@@ -79,3 +79,11 @@ spots:
   - { id: mariposa-beach, name: "Mariposa Beach", town: "Falmouth", lat: -41.5215, lon: 148.2803, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
   - { id: front-beach, name: "Front Beach", town: "Rocky Hills", lat: -42.2634, lon: 148.0210, offshore_direction: 311, swell_window: [66, 196], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: banwell-beach, name: "Banwell Beach", town: "Pontypool", lat: -42.3624, lon: 148.0107, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-12-01 - tasmania, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: spring-beach, name: "Spring Beach", town: "Spring Beach", lat: -42.5787, lon: 147.9100, offshore_direction: 254, swell_window: [9, 139], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

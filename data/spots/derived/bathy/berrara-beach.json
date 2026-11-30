@@ -1,0 +1,72 @@
+{
+  "spot": "berrara-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.2141,
+    150.543
+  ],
+  "bearing_seaward_deg": 130.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 121.0,
+  "mean_slope_m_per_km": 7.1,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.21555,
+      "lon": 150.54511,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.21699,
+      "lon": 150.54722,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.21988,
+      "lon": 150.55143,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.22566,
+      "lon": 150.55987,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.23144,
+      "lon": 150.5683,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.243,
+      "lon": 150.58518,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.26033,
+      "lon": 150.6105,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.28343,
+      "lon": 150.64427,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.31806,
+      "lon": 150.69498,
+      "depth_m": 121.0
+    }
+  ]
+}

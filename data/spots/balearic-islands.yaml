@@ -43,3 +43,11 @@ spots:
   - { id: cala-nova, name: "Cala Nova", town: "es Canar", lat: 39.0091, lon: 1.5824, offshore_direction: 285, swell_window: [40, 170], offshore_km: 5.0, <<: *bal }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: platja-de-llevant, name: "Platja de Llevant", town: "Formentera", lat: 38.7378, lon: 1.4446, offshore_direction: 263, swell_window: [18, 148], offshore_km: 5.0, <<: *bal }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: platja-de-migjorn, name: "Platja de Migjorn", town: "Formentera", lat: 38.6849, lon: 1.4569, offshore_direction: 358, swell_window: [113, 243], offshore_km: 5.0, <<: *bal }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - balearic-islands, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: cala-de-s-escar, name: "Cala de s'Escar", town: "Ca'n Picafort", lat: 39.7627, lon: 3.1647, offshore_direction: 253, swell_window: [8, 138], offshore_km: 5.0, break_type: beach, <<: *bal }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

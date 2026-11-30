@@ -1,0 +1,72 @@
+{
+  "spot": "playa-taquiene",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.6845,
+    -63.3827
+  ],
+  "bearing_seaward_deg": 31.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 51.0,
+  "mean_slope_m_per_km": 3.21,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.68643,
+      "lon": -63.38152,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.68835,
+      "lon": -63.38034,
+      "depth_m": -16.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.69221,
+      "lon": -63.37799,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.69992,
+      "lon": -63.37327,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.70763,
+      "lon": -63.36856,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.72304,
+      "lon": -63.35913,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.74617,
+      "lon": -63.34498,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.777,
+      "lon": -63.32612,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.82324,
+      "lon": -63.29782,
+      "depth_m": 51.0
+    }
+  ]
+}

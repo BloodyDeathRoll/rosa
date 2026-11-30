@@ -53,3 +53,16 @@ spots:
   # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
   # coordinator on contact sheets; tools/spot-seed/work/gap3-nordic/). North to south.
   - { id: balka, name: "Balka", town: "Balka", lat: 55.0353, lon: 15.1106, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-12-01 - denmark, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: bratten-strand, name: "Bratten Strand", town: "Bratten", lat: 57.5163, lon: 10.4716, offshore_direction: 233, swell_window: [348, 118], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: grenaa-strand, name: "Grenaa Strand", town: "Grenaa Strand", lat: 56.3768, lon: 10.9168, offshore_direction: 272, swell_window: [27, 157], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: stngehus-strand, name: "Stængehus Strand", town: "Karsemose Overdrev", lat: 56.0396, lon: 12.0265, offshore_direction: 134, swell_window: [249, 19], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: trekanten, name: "Trekanten", town: "Hundested", lat: 55.9676, lon: 11.8470, offshore_direction: 163, swell_window: [278, 48], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.86)
+  - { id: houstrup-strand, name: "Houstrup Strand", town: "Nymindegab", lat: 55.7854, lon: 8.1759, offshore_direction: 86, swell_window: [201, 331], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.95)
+  - { id: ulvshale-strand, name: "Ulvshale Strand", town: "Ulvshale Strand", lat: 55.0379, lon: 12.2849, offshore_direction: 228, swell_window: [343, 113], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

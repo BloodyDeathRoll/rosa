@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-prumari",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.4339,
+    9.6316
+  ],
+  "bearing_seaward_deg": 112.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 1230.0,
+  "mean_slope_m_per_km": 69.07,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.43306,
+      "lon": 9.6343,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.43222,
+      "lon": 9.637,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.43053,
+      "lon": 9.6424,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.42716,
+      "lon": 9.65319,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.42379,
+      "lon": 9.66398,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.41704,
+      "lon": 9.68557,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.40692,
+      "lon": 9.71793,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.3934,
+      "lon": 9.76108,
+      "depth_m": 504.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.3731,
+      "lon": 9.82576,
+      "depth_m": 1230.0
+    }
+  ]
+}

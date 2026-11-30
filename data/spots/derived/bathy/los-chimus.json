@@ -1,0 +1,72 @@
+{
+  "spot": "los-chimus",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -9.3214,
+    -78.4663
+  ],
+  "bearing_seaward_deg": 189.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 90.0,
+  "mean_slope_m_per_km": 5.46,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -9.32362,
+      "lon": -78.46666,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -9.32584,
+      "lon": -78.46701,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -9.33028,
+      "lon": -78.46773,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -9.33916,
+      "lon": -78.46915,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -9.34805,
+      "lon": -78.47058,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -9.36581,
+      "lon": -78.47343,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -9.39246,
+      "lon": -78.47771,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -9.42799,
+      "lon": -78.48341,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -9.48128,
+      "lon": -78.49197,
+      "depth_m": 90.0
+    }
+  ]
+}

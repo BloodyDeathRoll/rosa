@@ -1,0 +1,72 @@
+{
+  "spot": "indiiana-s-sandpit",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.7383,
+    -0.7681
+  ],
+  "bearing_seaward_deg": 113.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 16.0,
+  "mean_slope_m_per_km": 0.85,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.73742,
+      "lon": -0.76483,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.73654,
+      "lon": -0.76156,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.73479,
+      "lon": -0.75502,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.73127,
+      "lon": -0.74194,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.72775,
+      "lon": -0.72887,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.72071,
+      "lon": -0.70272,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.71014,
+      "lon": -0.66352,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.69603,
+      "lon": -0.61127,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 50.67481,
+      "lon": -0.53297,
+      "depth_m": 16.0
+    }
+  ]
+}

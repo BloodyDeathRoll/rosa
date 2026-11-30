@@ -131,3 +131,15 @@ spots:
   # coordinator on contact sheets; tools/spot-seed/work/cand-capes/). North to south.
   - { id: walker-point, name: "Walker Point", town: "Buffelsbaai", lat: -34.0909, lon: 22.9789, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: reef, <<: *saw }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.75)
   - { id: 365s, name: "365s", town: "Kommetjie", lat: -34.1577, lon: 18.3225, offshore_direction: 63, swell_window: [178, 308], offshore_km: 5.0, break_type: reef, <<: *saw }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-12-01 - south-africa-west, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: spoegriviermond, name: "Spoegriviermond", town: "Hondeklipbaai", lat: -30.4705, lon: 17.3583, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, break_type: beach, <<: *saw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: keurboomstrand, name: "Keurboomstrand", town: "Keurboomstrand", lat: -34.0165, lon: 23.4234, offshore_direction: 324, swell_window: [79, 209], offshore_km: 5.0, break_type: beach, <<: *saw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: eersterivierstrand, name: "Eersterivierstrand", town: "Oubosstrand", lat: -34.0711, lon: 24.2155, offshore_direction: 8, swell_window: [123, 253], offshore_km: 5.0, break_type: beach, <<: *saw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: 1st-beach, name: "1st Beach", town: "Danabaai", lat: -34.2072, lon: 22.0328, offshore_direction: 343, swell_window: [98, 228], offshore_km: 5.0, break_type: beach, <<: *saw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: hippo-pools, name: "Hippo Pools", town: "De Hoop Village", lat: -34.4781, lon: 20.5122, offshore_direction: 34, swell_window: [149, 279], offshore_km: 5.0, break_type: beach, <<: *saw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

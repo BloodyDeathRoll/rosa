@@ -60,3 +60,12 @@ spots:
   # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
   # coordinator on contact sheets; tools/spot-seed/work/gap3-nordic/). North to south.
   - { id: schiermonnikoog, name: "Schiermonnikoog", town: "Schiermonnikoog", lat: 53.4952, lon: 6.1436, offshore_direction: 151, shore_normal: 320, swell_window: [266, 36], offshore_km: 5.0, break_type: beach, <<: *nl }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-12-01 - netherlands, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: high-5-surfschool, name: "High 5 Surfschool", town: "Julianadorp", lat: 52.8941, lon: 4.7123, offshore_direction: 109, swell_window: [224, 354], offshore_km: 5.0, <<: *nl }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: naturist-beach-westduinpark, name: "Naturist Beach Westduinpark", town: "The Hague", lat: 52.0814, lon: 4.2343, offshore_direction: 132, swell_window: [247, 17], offshore_km: 5.0, break_type: beach, <<: *nl }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
