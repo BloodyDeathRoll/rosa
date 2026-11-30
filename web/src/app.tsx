@@ -15,6 +15,7 @@ import { SettingsPage } from "./pages/SettingsPage";
 import { SearchPage } from "./pages/SearchPage";
 import { SpotPage } from "./pages/SpotPage";
 import { SpotsPage } from "./pages/SpotsPage";
+import { RegionPage, RegionsPage } from "./pages/RegionsPage";
 import { scrollToTop } from "./scroller";
 import { TodayPage } from "./pages/TodayPage";
 import { applyTheme, initialTheme, saveTheme, type Theme } from "./theme";
@@ -77,7 +78,7 @@ export function App() {
 
   // the section a route belongs to: none on a spot page, Profile for About
   const active: Tab | null =
-    route.page === "spot" || route.page === "search"
+    route.page === "spot" || route.page === "search" || route.page === "regions" || route.page === "region"
       ? null
       : route.page === "about"
         ? "settings"
@@ -100,6 +101,10 @@ export function App() {
         <SearchPage />
       ) : route.page === "settings" ? (
         <SettingsPage theme={theme} onSetTheme={onSetTheme} />
+      ) : route.page === "regions" ? (
+        <RegionsPage />
+      ) : route.page === "region" ? (
+        <RegionPage slug={route.slug} />
       ) : route.page === "about" ? (
         <AboutPage doc={route.doc} />
       ) : (

@@ -8,5 +8,8 @@ export function renderAbout(doc: AboutDoc): string {
   return render(<AboutPage doc={doc} />);
 }
 
+// the shells and the app slug regions the same way
+export { regionSlug } from "./regions";
+
 // the per-spot share card template, run by scripts/og-cards.mjs at build time
 export { OG_CARD_VERSION, OG_H, OG_W, cardWhere, ogCardSvg, satBbox } from "./ogCard";

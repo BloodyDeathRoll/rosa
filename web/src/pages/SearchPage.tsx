@@ -195,7 +195,9 @@ export function SearchPage() {
                 </div>
               </div>
             ) : (
-              <p class="search-empty">Search for a spot or region.</p>
+              <p class="search-empty">
+                Search for a spot or region, or <a href="/regions">browse all regions</a>.
+              </p>
             )
           ) : (
             <>

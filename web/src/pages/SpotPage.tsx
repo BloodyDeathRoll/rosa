@@ -74,6 +74,7 @@ import { TideSection } from "../components/TideSection";
 import { MapCard, setPendingPin } from "./MapPage";
 import { fmtClock, sunTimes } from "../sun";
 import { fmtH, fmtTemp, fmtWind, heightUnit, useUnits, windUnit, type Units } from "../units";
+import { regionSlug } from "../regions";
 import type { DayEntry, HourEntry, IndexEntry, SpotPayload } from "../types";
 
 const NEARBY_KM = 50; // the app's nearby radius, same as the cam picker's
@@ -1026,11 +1027,19 @@ export function SpotPage({ id }: { id: string }) {
   // boot, and a page of only numbers (or a lone "Loading…") reads as a soft 404
   // to Google. Same wording as head.ts spotHead.
   const sp = data?.spot ?? curEntry;
-  const where = sp ? [sp.town, sp.region].filter((s) => s && s !== sp.name).join(", ") : "";
+  const town = sp?.town && sp.town !== sp.name ? sp.town : "";
+  const region = sp?.region && sp.region !== sp.name ? sp.region : "";
   const about = sp && (
     <p class="spot-about">
-      Free 16-day surf forecast for {sp.name}{where ? `, ${where}` : ""}: wave height, swell, period, wind,
-      tide and water temperature for every hour, updated four times a day. <a href="/about/how">How it works</a>
+      Free 16-day surf forecast for {sp.name}
+      {town && `, ${town}`}
+      {region && (
+        <>
+          , <a href={`/region/${regionSlug(region)}`}>{region}</a>
+        </>
+      )}
+      : wave height, swell, period, wind, tide and water temperature for every hour, updated four times a day.{" "}
+      <a href="/about/how">How it works</a>
     </p>
   );
 

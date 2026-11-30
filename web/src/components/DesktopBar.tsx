@@ -145,6 +145,7 @@ export function DesktopFooter() {
   return (
     <footer class="desk-foot">
       <nav class="desk-foot-row" aria-label="About Rosa">
+        <a href="/regions">All regions</a>
         {Object.entries(ABOUT_TITLES).map(([doc, title]) => (
           <a key={doc} href={`/about/${doc}`}>
             {title}

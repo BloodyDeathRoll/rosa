@@ -38,8 +38,16 @@ export function headFor(route: Route): void {
         },
       });
       return;
+    case "regions":
+      setHead({
+        title: "Surf spots by region | Rosa",
+        description: "Every surf spot Rosa forecasts, by country and region. Free 16-day forecasts: waves, wind and tide.",
+        path,
+      });
+      return;
+    case "region":
     case "spot":
-      // SpotPage owns its head (from the index entry, then the payload); setting
+      // SpotPage / RegionPage own their head (from the index entry, then the payload); setting
       // a placeholder here would blank the prerendered title on every cold load
       return;
     case "about":

@@ -18,13 +18,18 @@ export type Route =
   | { page: "charts" }
   | { page: "settings" }
   | { page: "about"; doc: AboutDoc }
-  | { page: "spot"; id: string };
+  | { page: "spot"; id: string }
+  | { page: "regions" }
+  | { page: "region"; slug: string };
 
 /** `/spot/x?ev=..`, `#/spot/x`, `spot/x` all parse the same. */
 export function parseRoute(path: string): Route {
   const p = path.replace(/^#?\/?/, "/");
   const spot = /^\/spot\/([\w-]+)/.exec(p);
   if (spot?.[1]) return { page: "spot", id: spot[1] };
+  const region = /^\/region\/([\w-]+)/.exec(p);
+  if (region?.[1]) return { page: "region", slug: region[1] };
+  if (p.startsWith("/regions")) return { page: "regions" };
   if (p.startsWith("/map")) return { page: "map" };
   if (p.startsWith("/charts")) return { page: "charts" };
   if (p.startsWith("/search")) return { page: "search" };
@@ -45,6 +50,8 @@ export function pathFor(route: Route): string {
       return `/spot/${route.id}`;
     case "about":
       return `/about/${route.doc}`;
+    case "region":
+      return `/region/${route.slug}`;
     default:
       return `/${route.page}`;
   }

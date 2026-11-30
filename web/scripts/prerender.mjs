@@ -117,7 +117,7 @@ function spotPage(id, sp, nearby) {
   };
   const body = `<main class="page seo-static">
         <h1>${esc(sp.name)} surf forecast</h1>
-        <p>${esc(where ? `${sp.name}, ${where}.` : `${sp.name}.`)} ${sp.lat.toFixed(4)}, ${sp.lon.toFixed(4)}.</p>
+        <p>${esc(where ? `${sp.name}, ${where}.` : `${sp.name}.`)} ${sp.lat.toFixed(4)}, ${sp.lon.toFixed(4)}.${sp.region ? ` More spots in <a href="/region/${regionSlug(sp.region)}">${esc(sp.region)}</a>.` : ""}</p>
         <p>Free 15-day surf forecast for ${esc(sp.name)}: wave height, swell size, period and direction, wind speed and direction, tide and water temperature for every hour, updated four times a day from the NOAA GFS-Wave and ECMWF wave models. The rating formula is public - see <a href="/about/how">how it works</a> and <a href="/about/reading">reading the forecast</a>.</p>
         ${
           nearby.length
@@ -127,7 +127,7 @@ function spotPage(id, sp, nearby) {
         </ul>`
             : ""
         }
-        <p><a href="/">Rosa - free surf forecast</a> · <a href="/map">Surf map</a></p>
+        <p><a href="/">Rosa - free surf forecast</a> · <a href="/map">Surf map</a> · <a href="/regions">All regions</a></p>
       </main>`;
   const image = { url: `${SITE}/og/spot/${id}.jpg`, alt: `${sp.name} surf forecast on Rosa` };
   return shell({ title, description, path: `/spot/${id}`, jsonLd, body, image });
@@ -153,7 +153,7 @@ const spots = await loadIndex();
 const ids = Object.keys(spots).sort();
 if (ids.length < 100) throw new Error(`prerender: only ${ids.length} spots in the index`);
 
-const { renderAbout } = await import("../dist-ssr/prerender-entry.js");
+const { renderAbout, regionSlug } = await import("../dist-ssr/prerender-entry.js");
 
 // spot shells, each linking its 8 nearest neighbours (crawl paths between spots)
 const entries = ids.map((id) => [id, spots[id]]);
@@ -186,8 +186,60 @@ for (const [screen, [title, description, noindex]] of Object.entries(SCREENS)) {
   }));
 }
 
+// region shells (2026-11-30): /regions lists every region by country, /region/{slug}
+// every spot in it north to south - so each spot page is a few links from the root
+// (src/pages/RegionsPage.tsx renders the same lists in the app)
+const regions = new Map(); // slug -> { name, country, spots: [id, entry][] }
+for (const [id, sp] of entries) {
+  if (!sp.region) continue;
+  const slug = regionSlug(sp.region);
+  const r = regions.get(slug) ?? { name: sp.region, country: sp.country ?? sp.region, spots: [] };
+  r.spots.push([id, sp]);
+  regions.set(slug, r);
+}
+const plural = (n) => `${n} spot${n === 1 ? "" : "s"}`;
+for (const [slug, r] of regions) {
+  r.spots.sort((a, b) => b[1].lat - a[1].lat);
+  const n = r.spots.length;
+  write(`region/${slug}.html`, shell({
+    title: `${r.name} surf spots - forecasts for ${n} breaks | Rosa`,
+    description: `Free 16-day surf forecasts for ${plural(n)} in ${r.name}: waves, wind and tide, updated four times a day.`,
+    path: `/region/${slug}`,
+    body: `<main class="page seo-static">
+        <h1>${esc(r.name)} surf spots</h1>
+        <p>Free 16-day surf forecasts for ${plural(n)} in ${esc(r.name)}, north to south.</p>
+        <ul>
+          ${r.spots.map(([id, sp]) => `<li><a href="/spot/${id}">${esc(sp.name)}</a>${sp.town && sp.town !== sp.name ? ` - ${esc(sp.town)}` : ""}</li>`).join("\n          ")}
+        </ul>
+        <p><a href="/regions">All regions</a> · <a href="/">Rosa - free surf forecast</a></p>
+      </main>`,
+  }));
+}
+const byCountry = new Map();
+for (const [slug, r] of [...regions].sort((a, b) => a[1].name.localeCompare(b[1].name))) {
+  byCountry.set(r.country, [...(byCountry.get(r.country) ?? []), [slug, r]]);
+}
+write("regions.html", shell({
+  title: "Surf spots by region | Rosa",
+  description: "Every surf spot Rosa forecasts, by country and region. Free 16-day forecasts: waves, wind and tide.",
+  path: "/regions",
+  body: `<main class="page seo-static">
+        <h1>Surf spots by region</h1>
+        ${[...byCountry].sort(([a], [b]) => a.localeCompare(b)).map(([country, rs]) => `<h2>${esc(country)}</h2>
+        <ul>
+          ${rs.map(([slug, r]) => `<li><a href="/region/${slug}">${esc(r.name)}</a> - ${plural(r.spots.length)}</li>`).join("\n          ")}
+        </ul>`).join("\n        ")}
+        <p><a href="/">Rosa - free surf forecast</a></p>
+      </main>`,
+}));
+
 // sitemap: the public screens; personal ones (spots, search, settings) are noindex
-const urls = ["/", "/map", "/charts", ...Object.keys(ABOUT).map((d) => `/about/${d}`), ...ids.map((id) => `/spot/${id}`)];
+const urls = [
+  "/", "/map", "/charts", "/regions",
+  ...Object.keys(ABOUT).map((d) => `/about/${d}`),
+  ...[...regions.keys()].sort().map((s) => `/region/${s}`),
+  ...ids.map((id) => `/spot/${id}`),
+];
 write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -200,4 +252,4 @@ const og = await writeCards(entries, DIST);
 console.log(
   `prerender: ${og.cards} share cards (${og.rendered} rendered, ${og.cards - og.rendered} cached, ${og.plain} without imagery) in ${(og.ms / 1000).toFixed(1)} s, ${(og.bytes / 1e6).toFixed(1)} MB`,
 );
-console.log(`prerender: ${ids.length} spot pages, ${Object.keys(ABOUT).length} about pages, ${Object.keys(SCREENS).length} screens, sitemap ${urls.length} urls`);
+console.log(`prerender: ${ids.length} spot pages, ${regions.size} region pages, ${Object.keys(ABOUT).length} about pages, ${Object.keys(SCREENS).length} screens, sitemap ${urls.length} urls`);
