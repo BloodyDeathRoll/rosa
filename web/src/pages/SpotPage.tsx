@@ -1022,6 +1022,18 @@ export function SpotPage({ id }: { id: string }) {
 
   const spotName = splitName(data?.spot.name ?? curEntry?.name ?? "").name;
 
+  // Crawlable words about the spot. The prerendered shell's text is cleared on
+  // boot, and a page of only numbers (or a lone "Loading…") reads as a soft 404
+  // to Google. Same wording as head.ts spotHead.
+  const sp = data?.spot ?? curEntry;
+  const where = sp ? [sp.town, sp.region].filter((s) => s && s !== sp.name).join(", ") : "";
+  const about = sp && (
+    <p class="spot-about">
+      Free 16-day surf forecast for {sp.name}{where ? `, ${where}` : ""}: wave height, swell, period, wind,
+      tide and water temperature for every hour, updated four times a day. <a href="/about/how">How it works</a>
+    </p>
+  );
+
   // Header, one row: back arrow, spot name with its star right beside it, and
   // share and search pinned right - switching spots happens through search now.
   const topBar = (
@@ -1029,7 +1041,7 @@ export function SpotPage({ id }: { id: string }) {
       <button class="spot-back" onClick={goBack} aria-label="Back">
         <ChevronLeftIcon />
       </button>
-      <span class="spot-top-name">{spotName}</span>
+      <h1 class="spot-top-name">{spotName}</h1>
       {data && (
         <StarButton
           on={favs.includes(id)}
@@ -1053,6 +1065,7 @@ export function SpotPage({ id }: { id: string }) {
       <main class="page">
         <div class="spot-sticky">{topBar}</div>
         <p class="state">{error ?? "Loading…"}</p>
+        {about}
       </main>
     );
   }
@@ -1099,6 +1112,7 @@ export function SpotPage({ id }: { id: string }) {
           </div>
         </section>
       )}
+      {about}
     </main>
   );
 }

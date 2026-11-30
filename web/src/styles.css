@@ -1639,6 +1639,7 @@ a.rank-card:hover {
 /* The open spot's name, left-aligned beside the chevron. */
 .spot-top .spot-top-name {
   flex: 0 1 auto;
+  margin: 0;
   min-width: 0;
   font-size: 18.7px;
   font-weight: 700;
@@ -2595,6 +2596,16 @@ a.rank-card:hover {
   padding: 16px 0 22px;
   margin-top: 12px;
   border-top: 1px solid var(--border);
+}
+.spot-about {
+  margin: 0;
+  padding: 0 16px 24px;
+  font-size: 13.2px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.spot-about a {
+  color: inherit;
 }
 .nearby-sec .eyebrow {
   display: block;
