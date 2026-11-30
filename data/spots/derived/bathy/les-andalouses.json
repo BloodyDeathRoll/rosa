@@ -1,0 +1,72 @@
+{
+  "spot": "les-andalouses",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    35.7073,
+    -0.8984
+  ],
+  "bearing_seaward_deg": 3.0,
+  "nearshore_depth_m": 70.0,
+  "offshore_depth_m": 2068.0,
+  "mean_slope_m_per_km": 112.56,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 4,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 35.70955,
+      "lon": -0.89826,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 35.71179,
+      "lon": -0.89811,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 35.71628,
+      "lon": -0.89782,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 35.72526,
+      "lon": -0.89724,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 35.73424,
+      "lon": -0.89666,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 35.7522,
+      "lon": -0.8955,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 35.77915,
+      "lon": -0.89376,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 35.81507,
+      "lon": -0.89143,
+      "depth_m": 458.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 35.86896,
+      "lon": -0.88795,
+      "depth_m": 2068.0
+    }
+  ]
+}

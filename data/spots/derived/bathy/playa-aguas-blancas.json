@@ -1,0 +1,72 @@
+{
+  "spot": "playa-aguas-blancas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -32.6737,
+    -71.4438
+  ],
+  "bearing_seaward_deg": 286.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 180.0,
+  "mean_slope_m_per_km": 9.75,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -32.67308,
+      "lon": -71.44637,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -32.67246,
+      "lon": -71.44893,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -32.67122,
+      "lon": -71.45407,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -32.66874,
+      "lon": -71.46434,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -32.66626,
+      "lon": -71.47461,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -32.6613,
+      "lon": -71.49514,
+      "depth_m": 98.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -32.65384,
+      "lon": -71.52594,
+      "depth_m": 118.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -32.64389,
+      "lon": -71.567,
+      "depth_m": 127.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -32.62895,
+      "lon": -71.62857,
+      "depth_m": 180.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "big-lagoon-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -43.503,
+    146.9644
+  ],
+  "bearing_seaward_deg": 141.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 104.0,
+  "mean_slope_m_per_km": 5.8,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -43.50475,
+      "lon": 146.96635,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -43.50649,
+      "lon": 146.9683,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -43.50999,
+      "lon": 146.9722,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -43.51698,
+      "lon": 146.98001,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -43.52396,
+      "lon": 146.98782,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -43.53794,
+      "lon": 147.00344,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -43.5589,
+      "lon": 147.02688,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -43.58683,
+      "lon": 147.05816,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -43.62872,
+      "lon": 147.10514,
+      "depth_m": 104.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "sandy-beach-new-zealand",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -43.5735,
+    169.6279
+  ],
+  "bearing_seaward_deg": 306.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 96.0,
+  "mean_slope_m_per_km": 6.08,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -43.57218,
+      "lon": 169.62539,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -43.57086,
+      "lon": 169.62288,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -43.56821,
+      "lon": 169.61786,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -43.56293,
+      "lon": 169.60782,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -43.55764,
+      "lon": 169.59778,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -43.54706,
+      "lon": 169.57771,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -43.53118,
+      "lon": 169.54762,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -43.51,
+      "lon": 169.50752,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -43.47821,
+      "lon": 169.44742,
+      "depth_m": 96.0
+    }
+  ]
+}

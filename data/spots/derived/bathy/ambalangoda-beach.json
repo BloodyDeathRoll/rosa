@@ -1,0 +1,72 @@
+{
+  "spot": "ambalangoda-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    6.2486,
+    80.0435
+  ],
+  "bearing_seaward_deg": 237.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 61.0,
+  "mean_slope_m_per_km": 3.94,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 6.24738,
+      "lon": 80.0416,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 6.24615,
+      "lon": 80.03971,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 6.2437,
+      "lon": 80.03591,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 6.2388,
+      "lon": 80.02833,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 6.23391,
+      "lon": 80.02074,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 6.22411,
+      "lon": 80.00556,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 6.20941,
+      "lon": 79.98281,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 6.18982,
+      "lon": 79.95246,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 6.16042,
+      "lon": 79.90695,
+      "depth_m": 61.0
+    }
+  ]
+}

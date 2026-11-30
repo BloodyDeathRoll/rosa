@@ -1,0 +1,72 @@
+{
+  "spot": "azaghar",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.8825,
+    4.6094
+  ],
+  "bearing_seaward_deg": 35.0,
+  "nearshore_depth_m": 50.0,
+  "offshore_depth_m": 1804.0,
+  "mean_slope_m_per_km": 98.82,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.88434,
+      "lon": 4.61101,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.88618,
+      "lon": 4.61262,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.88987,
+      "lon": 4.61585,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.89723,
+      "lon": 4.6223,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.9046,
+      "lon": 4.62875,
+      "depth_m": 88.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.91933,
+      "lon": 4.64166,
+      "depth_m": 250.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.94142,
+      "lon": 4.66103,
+      "depth_m": 820.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.97088,
+      "lon": 4.68688,
+      "depth_m": 1211.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.01505,
+      "lon": 4.72568,
+      "depth_m": 1804.0
+    }
+  ]
+}

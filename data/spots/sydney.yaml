@@ -59,3 +59,12 @@ spots:
   - { id: sandshoes-reef, name: "Sandshoes Reef", town: "Cronulla", lat: -34.0630, lon: 151.1565, offshore_direction: 284, swell_window: [39, 169], offshore_km: 5.0, <<: *syd }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: garie-beach, name: "Garie Beach", town: "Royal National Park", lat: -34.1696, lon: 151.0689, offshore_direction: 314, swell_window: [69, 199], offshore_km: 5.0, <<: *syd }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: era-beach, name: "Era Beach", town: "Royal National Park", lat: -34.1810, lon: 151.0531, offshore_direction: 297, swell_window: [52, 182], offshore_km: 5.0, <<: *syd }  # sat-verified 2026-08-31 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - sydney, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: little-marley-beach, name: "Little Marley Beach", town: "Little Garie", lat: -34.1210, lon: 151.1354, offshore_direction: 288, swell_window: [43, 173], offshore_km: 5.0, break_type: beach, <<: *syd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: bulgo-beach, name: "Bulgo Beach", town: "Bulgo", lat: -34.2148, lon: 151.0116, offshore_direction: 352, swell_window: [107, 237], offshore_km: 5.0, break_type: beach, <<: *syd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)

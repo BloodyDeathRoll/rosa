@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-carneiro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.1485,
+    -8.6759
+  ],
+  "bearing_seaward_deg": 243.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 52.0,
+  "mean_slope_m_per_km": 2.76,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.14748,
+      "lon": -8.67856,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.14646,
+      "lon": -8.68122,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.14442,
+      "lon": -8.68654,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.14033,
+      "lon": -8.69718,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.13625,
+      "lon": -8.70782,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.12807,
+      "lon": -8.72909,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.11581,
+      "lon": -8.76099,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.09944,
+      "lon": -8.8035,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.07485,
+      "lon": -8.86723,
+      "depth_m": 52.0
+    }
+  ]
+}

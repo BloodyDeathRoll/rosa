@@ -1,0 +1,72 @@
+{
+  "spot": "playa-carate",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    8.4408,
+    -83.4562
+  ],
+  "bearing_seaward_deg": 191.0,
+  "nearshore_depth_m": -14.0,
+  "offshore_depth_m": 1336.0,
+  "mean_slope_m_per_km": 76.06,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 8.43859,
+      "lon": -83.45663,
+      "depth_m": -14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 8.43639,
+      "lon": -83.45707,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 8.43197,
+      "lon": -83.45793,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 8.42314,
+      "lon": -83.45967,
+      "depth_m": 104.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 8.41432,
+      "lon": -83.4614,
+      "depth_m": 198.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 8.39666,
+      "lon": -83.46487,
+      "depth_m": 325.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 8.37018,
+      "lon": -83.47008,
+      "depth_m": 684.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 8.33486,
+      "lon": -83.47701,
+      "depth_m": 787.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 8.2819,
+      "lon": -83.48741,
+      "depth_m": 1336.0
+    }
+  ]
+}

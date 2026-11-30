@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-moracey",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.4745,
+    -5.2065
+  ],
+  "bearing_seaward_deg": 7.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 146.0,
+  "mean_slope_m_per_km": 7.89,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.47673,
+      "lon": -5.20612,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.47896,
+      "lon": -5.20574,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.48343,
+      "lon": -5.20499,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.49235,
+      "lon": -5.20348,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.50128,
+      "lon": -5.20197,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.51913,
+      "lon": -5.19894,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.54591,
+      "lon": -5.1944,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.58161,
+      "lon": -5.18834,
+      "depth_m": 121.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.63517,
+      "lon": -5.17924,
+      "depth_m": 146.0
+    }
+  ]
+}

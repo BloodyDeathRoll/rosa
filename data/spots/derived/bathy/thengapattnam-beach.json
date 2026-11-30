@@ -1,0 +1,72 @@
+{
+  "spot": "thengapattnam-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    8.2232,
+    77.182
+  ],
+  "bearing_seaward_deg": 235.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 52.0,
+  "mean_slope_m_per_km": 3.55,
+  "land_samples": 3,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 8.22191,
+      "lon": 77.18014,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 8.22062,
+      "lon": 77.17828,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 8.21804,
+      "lon": 77.17456,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 8.21288,
+      "lon": 77.16711,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 8.20772,
+      "lon": 77.15967,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 8.19741,
+      "lon": 77.14479,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 8.18193,
+      "lon": 77.12246,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 8.16129,
+      "lon": 77.09269,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 8.13033,
+      "lon": 77.04805,
+      "depth_m": 52.0
+    }
+  ]
+}

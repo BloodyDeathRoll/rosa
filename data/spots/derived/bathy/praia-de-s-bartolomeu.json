@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-s-bartolomeu",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.5736,
+    -8.7988
+  ],
+  "bearing_seaward_deg": 266.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 85.0,
+  "mean_slope_m_per_km": 4.62,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.57344,
+      "lon": -8.8018,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.57329,
+      "lon": -8.8048,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.57297,
+      "lon": -8.81079,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.57234,
+      "lon": -8.82278,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.57171,
+      "lon": -8.83478,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.57045,
+      "lon": -8.85876,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.56854,
+      "lon": -8.89473,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.56598,
+      "lon": -8.94269,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.56211,
+      "lon": -9.01462,
+      "depth_m": 85.0
+    }
+  ]
+}

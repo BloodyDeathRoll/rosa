@@ -1,0 +1,72 @@
+{
+  "spot": "platja-de-la-devesa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.3293,
+    -0.3021
+  ],
+  "bearing_seaward_deg": 72.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 85.0,
+  "mean_slope_m_per_km": 4.34,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.32999,
+      "lon": -0.29934,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.33069,
+      "lon": -0.29657,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.33208,
+      "lon": -0.29104,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.33486,
+      "lon": -0.27998,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.33763,
+      "lon": -0.26892,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.34318,
+      "lon": -0.2468,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.3515,
+      "lon": -0.21361,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.36257,
+      "lon": -0.16935,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.37915,
+      "lon": -0.10293,
+      "depth_m": 85.0
+    }
+  ]
+}

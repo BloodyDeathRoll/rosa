@@ -1,0 +1,72 @@
+{
+  "spot": "charankattu-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.6453,
+    76.294
+  ],
+  "bearing_seaward_deg": 264.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 27.0,
+  "mean_slope_m_per_km": 2.2,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.64506,
+      "lon": 76.29173,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.64483,
+      "lon": 76.28946,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.64436,
+      "lon": 76.28493,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.64342,
+      "lon": 76.27586,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.64248,
+      "lon": 76.26678,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.6406,
+      "lon": 76.24864,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.63777,
+      "lon": 76.22142,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.634,
+      "lon": 76.18514,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.62834,
+      "lon": 76.13071,
+      "depth_m": 27.0
+    }
+  ]
+}

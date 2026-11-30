@@ -49,3 +49,11 @@ spots:
   - { id: pointe-du-diable, name: "Pointe du Diable", town: "Saint-Pierre", lat: -21.3310, lon: 55.4509, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, <<: *re }  # sat-verified 2026-10-29 (websearch-seeded; normal re-aimed to the open arc's middle, seaward 210)
   - { id: saint-pierre, name: "Saint-Pierre", town: "Saint-Pierre", lat: -21.3468, lon: 55.4756, offshore_direction: 18, swell_window: [133, 263], offshore_km: 5.0, <<: *re }  # sat-verified 2026-10-29 (websearch-seeded; normal re-aimed to the open arc's middle, seaward 198)
   - { id: manapany, name: "Manapany", town: "Manapany-les-Bains", lat: -21.3769, lon: 55.5896, offshore_direction: 20, swell_window: [135, 265], offshore_km: 5.0, <<: *re }  # sat-verified 2026-10-29 (websearch-seeded; normal re-aimed to the open arc's middle, seaward 200)
+
+  # ==== SEEDED 2026-11-30 - reunion, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: grande-anse-reunion, name: "Grande Anse", town: "Petite-Île", lat: -21.3692, lon: 55.5475, offshore_direction: 12, swell_window: [127, 257], offshore_km: 5.0, break_type: beach, <<: *re }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)

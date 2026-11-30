@@ -1,0 +1,72 @@
+{
+  "spot": "east-beach-rhode-island",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.3451,
+    -71.6823
+  ],
+  "bearing_seaward_deg": 158.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 24.0,
+  "mean_slope_m_per_km": 1.69,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.34302,
+      "lon": -71.68118,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.34093,
+      "lon": -71.68006,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.33676,
+      "lon": -71.67781,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.32842,
+      "lon": -71.67333,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.32008,
+      "lon": -71.66884,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.30341,
+      "lon": -71.65988,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.27839,
+      "lon": -71.64644,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.24503,
+      "lon": -71.62853,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.19498,
+      "lon": -71.60171,
+      "depth_m": 24.0
+    }
+  ]
+}

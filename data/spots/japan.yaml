@@ -275,3 +275,26 @@ spots:
   - { id: hime, name: "Hime", town: "Kushimoto", lat: 33.4992, lon: 135.7981, offshore_direction: 312, swell_window: [67, 197], offshore_km: 5.0, break_type: beach, shore_normal: 104, <<: *jp }  # sat-verified 2026-11-26 (osm-seeded, conf 0.6)
   - { id: kushimoto, name: "Kushimoto", town: "Kushimoto", lat: 33.4641, lon: 135.7763, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-26 (osm-seeded, conf 0.55)
   - { id: shionomisaki, name: "Shionomisaki", town: "Kushimoto", lat: 33.4373, lon: 135.7544, offshore_direction: 12, swell_window: [127, 257], offshore_km: 5.0, break_type: reef, <<: *jp }  # sat-verified 2026-11-26 (osm-seeded, conf 0.6)
+
+  # ==== SEEDED 2026-11-30 - japan, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: wadahama-beach, name: "Wadahama Beach", town: "Niijima", lat: 34.3911, lon: 139.2571, offshore_direction: 107, swell_window: [222, 352], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: miike-beach, name: "Miike Beach", town: "Miyake", lat: 34.0849, lon: 139.5614, offshore_direction: 249, swell_window: [4, 134], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: mitoma-beach, name: "Mitoma Beach", town: "Shingū", lat: 33.7007, lon: 130.4139, offshore_direction: 126, swell_window: [241, 11], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - japan, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: kamayahama-beach, name: "Kamayahama beach", town: "Mitane", lat: 40.1008, lon: 139.9612, offshore_direction: 106, swell_window: [221, 351], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: tozaki-beach, name: "Tōzaki Beach", town: "Joetsu", lat: 37.1217, lon: 138.0369, offshore_direction: 163, swell_window: [278, 48], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: lavender-beach, name: "Lavender Beach", town: "Itoigawa", lat: 37.0281, lon: 137.8048, offshore_direction: 154, swell_window: [269, 39], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: kotohiki-beach, name: "Kotohiki Beach", town: "Kyotango", lat: 35.7031, lon: 135.0500, offshore_direction: 166, swell_window: [281, 51], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: taito-beach, name: "Taitō Beach", town: "Isumi", lat: 35.3302, lon: 140.3986, offshore_direction: 211, swell_window: [326, 96], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: katurahama-beach, name: "Katurahama Beach", town: "Kochi", lat: 33.4974, lon: 133.5749, offshore_direction: 332, swell_window: [87, 217], offshore_km: 5.0, break_type: beach, <<: *jp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

@@ -55,3 +55,24 @@ spots:
   # coordinator on contact sheets; tools/spot-seed/work/cand-spain/). North to south.
   - { id: punta-del-moral, name: "Punta del Moral", town: "Ayamonte", lat: 37.1807, lon: -7.3392, offshore_direction: 335, swell_window: [90, 220], offshore_km: 5.0, break_type: beach, <<: *cad }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
   - { id: mazagon, name: "Mazagón", town: "Mazagón", lat: 37.1426, lon: -6.8558, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *cad }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.75)
+
+  # ==== SEEDED 2026-11-30 - cadiz, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-de-atlanterra, name: "Playa de Atlanterra", town: "Zahara de los Atunes", lat: 36.1147, lon: -5.8324, offshore_direction: 61, swell_window: [176, 306], offshore_km: 5.0, break_type: beach, <<: *cad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: playa-de-los-alemanes, name: "Playa de los Alemanes", town: "Zahara de los Atunes", lat: 36.0954, lon: -5.8142, offshore_direction: 59, swell_window: [174, 304], offshore_km: 5.0, break_type: beach, <<: *cad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - cadiz, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-del-inglesito, name: "Playa del Inglesito", town: "Sanlúcar de Barrameda", lat: 36.8259, lon: -6.4054, offshore_direction: 69, swell_window: [184, 314], offshore_km: 5.0, break_type: beach, <<: *cad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-de-peginas, name: "Playa de Peginas", town: "Rota", lat: 36.6554, lon: -6.3980, offshore_direction: 69, swell_window: [184, 314], offshore_km: 5.0, break_type: beach, <<: *cad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-de-punta-candor, name: "Playa de Punta Candor", town: "Rota", lat: 36.6400, lon: -6.3931, offshore_direction: 106, swell_window: [221, 351], offshore_km: 5.0, break_type: beach, <<: *cad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-de-puntalillo, name: "Playa de Puntalillo", town: "Rota", lat: 36.6242, lon: -6.3761, offshore_direction: 29, swell_window: [144, 274], offshore_km: 5.0, break_type: beach, <<: *cad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-de-torregorda, name: "Playa de Torregorda", town: "San Fernando", lat: 36.4521, lon: -6.2496, offshore_direction: 64, swell_window: [179, 309], offshore_km: 5.0, break_type: beach, <<: *cad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

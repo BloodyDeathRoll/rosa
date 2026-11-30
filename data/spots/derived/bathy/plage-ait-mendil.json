@@ -1,0 +1,72 @@
+{
+  "spot": "plage-ait-mendil",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.8808,
+    4.7098
+  ],
+  "bearing_seaward_deg": 358.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 1645.0,
+  "mean_slope_m_per_km": 93.18,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.88305,
+      "lon": 4.7097,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.88529,
+      "lon": 4.7096,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.88979,
+      "lon": 4.70941,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.89878,
+      "lon": 4.70902,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.90776,
+      "lon": 4.70862,
+      "depth_m": 149.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.92574,
+      "lon": 4.70784,
+      "depth_m": 655.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.9527,
+      "lon": 4.70666,
+      "depth_m": 1202.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.98865,
+      "lon": 4.70508,
+      "depth_m": 1528.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.04258,
+      "lon": 4.70272,
+      "depth_m": 1645.0
+    }
+  ]
+}

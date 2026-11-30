@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-redonda-leixao",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.3769,
+    -8.7685
+  ],
+  "bearing_seaward_deg": 235.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 74.0,
+  "mean_slope_m_per_km": 3.77,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.37561,
+      "lon": -8.77095,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.37432,
+      "lon": -8.77341,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.37174,
+      "lon": -8.77832,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.36658,
+      "lon": -8.78813,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.36142,
+      "lon": -8.79795,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.3511,
+      "lon": -8.81757,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.33561,
+      "lon": -8.84699,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.31494,
+      "lon": -8.8862,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.28392,
+      "lon": -8.94496,
+      "depth_m": 74.0
+    }
+  ]
+}

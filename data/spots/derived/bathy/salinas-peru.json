@@ -1,0 +1,72 @@
+{
+  "spot": "salinas-peru",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -10.0307,
+    -78.1845
+  ],
+  "bearing_seaward_deg": 231.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 117.0,
+  "mean_slope_m_per_km": 6.87,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -10.03211,
+      "lon": -78.18627,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -10.03353,
+      "lon": -78.18805,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -10.03636,
+      "lon": -78.1916,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -10.04202,
+      "lon": -78.1987,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -10.04768,
+      "lon": -78.20579,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -10.059,
+      "lon": -78.21999,
+      "depth_m": 74.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -10.07597,
+      "lon": -78.24129,
+      "depth_m": 91.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -10.0986,
+      "lon": -78.26969,
+      "depth_m": 102.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -10.13255,
+      "lon": -78.3123,
+      "depth_m": 117.0
+    }
+  ]
+}

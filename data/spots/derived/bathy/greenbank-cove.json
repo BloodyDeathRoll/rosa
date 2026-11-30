@@ -1,0 +1,72 @@
+{
+  "spot": "greenbank-cove",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.2446,
+    -5.325
+  ],
+  "bearing_seaward_deg": 326.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 47.0,
+  "mean_slope_m_per_km": 2.2,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.24646,
+      "lon": -5.32697,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.24833,
+      "lon": -5.32893,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.25206,
+      "lon": -5.33286,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.25951,
+      "lon": -5.34073,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.26696,
+      "lon": -5.3486,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.28187,
+      "lon": -5.36435,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.30423,
+      "lon": -5.38799,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.33403,
+      "lon": -5.41954,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 50.37872,
+      "lon": -5.46695,
+      "depth_m": 47.0
+    }
+  ]
+}

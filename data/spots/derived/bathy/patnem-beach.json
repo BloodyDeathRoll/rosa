@@ -1,0 +1,72 @@
+{
+  "spot": "patnem-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    14.9975,
+    74.0325
+  ],
+  "bearing_seaward_deg": 261.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 27.0,
+  "mean_slope_m_per_km": 1.35,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 14.99715,
+      "lon": 74.0302,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 14.9968,
+      "lon": 74.0279,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 14.99609,
+      "lon": 74.0233,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 14.99469,
+      "lon": 74.01411,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 14.99328,
+      "lon": 74.00491,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 14.99046,
+      "lon": 73.98652,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 14.98623,
+      "lon": 73.95894,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 14.98059,
+      "lon": 73.92216,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 14.97212,
+      "lon": 73.867,
+      "depth_m": 27.0
+    }
+  ]
+}

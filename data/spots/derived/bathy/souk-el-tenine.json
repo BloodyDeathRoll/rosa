@@ -1,0 +1,72 @@
+{
+  "spot": "souk-el-tenine",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.6405,
+    5.3269
+  ],
+  "bearing_seaward_deg": 356.0,
+  "nearshore_depth_m": 33.0,
+  "offshore_depth_m": 1203.0,
+  "mean_slope_m_per_km": 65.92,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.64274,
+      "lon": 5.3267,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.64499,
+      "lon": 5.32651,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.64947,
+      "lon": 5.32612,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.65844,
+      "lon": 5.32534,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.66741,
+      "lon": 5.32455,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.68536,
+      "lon": 5.32299,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.71227,
+      "lon": 5.32064,
+      "depth_m": 273.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.74816,
+      "lon": 5.3175,
+      "depth_m": 783.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.80198,
+      "lon": 5.3128,
+      "depth_m": 1203.0
+    }
+  ]
+}

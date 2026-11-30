@@ -1,0 +1,72 @@
+{
+  "spot": "playa-guacalillo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.824,
+    -84.6664
+  ],
+  "bearing_seaward_deg": 230.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 61.0,
+  "mean_slope_m_per_km": 3.15,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.82255,
+      "lon": -84.66815,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.82111,
+      "lon": -84.6699,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.81822,
+      "lon": -84.67339,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.81244,
+      "lon": -84.68038,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.80666,
+      "lon": -84.68737,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.79509,
+      "lon": -84.70136,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.77775,
+      "lon": -84.72233,
+      "depth_m": 85.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.75462,
+      "lon": -84.75028,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.71992,
+      "lon": -84.79221,
+      "depth_m": 61.0
+    }
+  ]
+}

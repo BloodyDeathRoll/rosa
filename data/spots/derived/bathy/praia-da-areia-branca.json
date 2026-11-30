@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-areia-branca",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.0529,
+    -8.6559
+  ],
+  "bearing_seaward_deg": 266.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 53.0,
+  "mean_slope_m_per_km": 2.7,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.05274,
+      "lon": -8.65887,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.05259,
+      "lon": -8.66185,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.05227,
+      "lon": -8.6678,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.05164,
+      "lon": -8.67969,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.05101,
+      "lon": -8.69159,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.04975,
+      "lon": -8.71538,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.04784,
+      "lon": -8.75107,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.04528,
+      "lon": -8.79864,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.04141,
+      "lon": -8.87,
+      "depth_m": 53.0
+    }
+  ]
+}

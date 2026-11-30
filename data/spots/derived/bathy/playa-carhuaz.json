@@ -1,0 +1,72 @@
+{
+  "spot": "playa-carhuaz",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -14.2183,
+    -76.1563
+  ],
+  "bearing_seaward_deg": 185.0,
+  "nearshore_depth_m": -38.0,
+  "offshore_depth_m": 119.0,
+  "mean_slope_m_per_km": 8.85,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -14.22054,
+      "lon": -76.1565,
+      "depth_m": -38.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -14.22278,
+      "lon": -76.1567,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -14.22726,
+      "lon": -76.15711,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -14.23622,
+      "lon": -76.15792,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -14.24518,
+      "lon": -76.15873,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -14.26309,
+      "lon": -76.16034,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -14.28997,
+      "lon": -76.16277,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -14.32581,
+      "lon": -76.16601,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -14.37956,
+      "lon": -76.17086,
+      "depth_m": 119.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-la-nora",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.5472,
+    -5.5898
+  ],
+  "bearing_seaward_deg": 19.0,
+  "nearshore_depth_m": -39.0,
+  "offshore_depth_m": 145.0,
+  "mean_slope_m_per_km": 10.37,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.54933,
+      "lon": -5.58879,
+      "depth_m": -39.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.55145,
+      "lon": -5.58778,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.5557,
+      "lon": -5.58576,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.56421,
+      "lon": -5.58172,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.57271,
+      "lon": -5.57768,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.58971,
+      "lon": -5.56959,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.61522,
+      "lon": -5.55745,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.64923,
+      "lon": -5.54124,
+      "depth_m": 83.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.70024,
+      "lon": -5.5169,
+      "depth_m": 145.0
+    }
+  ]
+}

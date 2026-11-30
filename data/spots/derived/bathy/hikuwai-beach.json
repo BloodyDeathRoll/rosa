@@ -1,0 +1,72 @@
+{
+  "spot": "hikuwai-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -37.9898,
+    177.3102
+  ],
+  "bearing_seaward_deg": 5.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 63.0,
+  "mean_slope_m_per_km": 3.44,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -37.98756,
+      "lon": 177.31045,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -37.98532,
+      "lon": 177.3107,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -37.98084,
+      "lon": 177.31119,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -37.97188,
+      "lon": 177.31219,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -37.96292,
+      "lon": 177.31318,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -37.945,
+      "lon": 177.31517,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -37.91813,
+      "lon": 177.31815,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -37.88229,
+      "lon": 177.32212,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -37.82854,
+      "lon": 177.32806,
+      "depth_m": 63.0
+    }
+  ]
+}

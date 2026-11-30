@@ -1,0 +1,72 @@
+{
+  "spot": "playa-tierra-del-moro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -25.3852,
+    -70.4584
+  ],
+  "bearing_seaward_deg": 321.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 506.0,
+  "mean_slope_m_per_km": 29.01,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -25.38345,
+      "lon": -70.45997,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -25.38171,
+      "lon": -70.46153,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -25.37821,
+      "lon": -70.46466,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -25.37122,
+      "lon": -70.47093,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -25.36423,
+      "lon": -70.47719,
+      "depth_m": 91.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -25.35025,
+      "lon": -70.48971,
+      "depth_m": 121.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -25.32928,
+      "lon": -70.50849,
+      "depth_m": 241.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -25.30131,
+      "lon": -70.53352,
+      "depth_m": 272.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -25.25935,
+      "lon": -70.57104,
+      "depth_m": 506.0
+    }
+  ]
+}

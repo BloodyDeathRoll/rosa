@@ -1,0 +1,72 @@
+{
+  "spot": "shipwreck-shore",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.2961,
+    -117.47
+  ],
+  "bearing_seaward_deg": 234.0,
+  "nearshore_depth_m": 95.0,
+  "offshore_depth_m": 811.0,
+  "mean_slope_m_per_km": 40.34,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.29478,
+      "lon": -117.47218,
+      "depth_m": 95.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.29346,
+      "lon": -117.47435,
+      "depth_m": 95.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.29081,
+      "lon": -117.4787,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.28553,
+      "lon": -117.48741,
+      "depth_m": 124.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.28024,
+      "lon": -117.49611,
+      "depth_m": 137.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.26966,
+      "lon": -117.51351,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.25379,
+      "lon": -117.5396,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.23262,
+      "lon": -117.57438,
+      "depth_m": 562.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.20085,
+      "lon": -117.62651,
+      "depth_m": 811.0
+    }
+  ]
+}

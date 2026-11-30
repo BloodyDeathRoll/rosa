@@ -1,0 +1,72 @@
+{
+  "spot": "canavial-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0839,
+    -8.6791
+  ],
+  "bearing_seaward_deg": 195.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 106.0,
+  "mean_slope_m_per_km": 5.8,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.08173,
+      "lon": -8.67983,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.07956,
+      "lon": -8.68056,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.07521,
+      "lon": -8.68202,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.06653,
+      "lon": -8.68493,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.05784,
+      "lon": -8.68785,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.04047,
+      "lon": -8.69368,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.0144,
+      "lon": -8.70242,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.97965,
+      "lon": -8.71406,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.92753,
+      "lon": -8.73151,
+      "depth_m": 106.0
+    }
+  ]
+}

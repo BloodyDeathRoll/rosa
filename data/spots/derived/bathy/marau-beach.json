@@ -1,0 +1,72 @@
+{
+  "spot": "marau-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -38.2816,
+    178.3344
+  ],
+  "bearing_seaward_deg": 52.0,
+  "nearshore_depth_m": -38.0,
+  "offshore_depth_m": 75.0,
+  "mean_slope_m_per_km": 6.37,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -38.28022,
+      "lon": 178.33666,
+      "depth_m": -38.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -38.27883,
+      "lon": 178.33891,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -38.27606,
+      "lon": 178.34343,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -38.27053,
+      "lon": 178.35245,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -38.26499,
+      "lon": 178.36148,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -38.25391,
+      "lon": 178.37952,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -38.23728,
+      "lon": 178.40658,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -38.21511,
+      "lon": 178.44264,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -38.18183,
+      "lon": 178.49668,
+      "depth_m": 75.0
+    }
+  ]
+}

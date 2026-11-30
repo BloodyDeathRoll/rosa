@@ -1,0 +1,72 @@
+{
+  "spot": "plage-treguennec",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    47.8909,
+    -4.3668
+  ],
+  "bearing_seaward_deg": 249.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 76.0,
+  "mean_slope_m_per_km": 4.28,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 47.89009,
+      "lon": -4.36993,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 47.88929,
+      "lon": -4.37306,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 47.88768,
+      "lon": -4.37932,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 47.88445,
+      "lon": -4.39184,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 47.88123,
+      "lon": -4.40436,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 47.87477,
+      "lon": -4.42939,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 47.86507,
+      "lon": -4.46692,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 47.85213,
+      "lon": -4.51694,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 47.83267,
+      "lon": -4.59193,
+      "depth_m": 76.0
+    }
+  ]
+}

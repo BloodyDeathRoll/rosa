@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-la-arnia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.4744,
+    -3.9156
+  ],
+  "bearing_seaward_deg": 61.0,
+  "nearshore_depth_m": 13.0,
+  "offshore_depth_m": 83.0,
+  "mean_slope_m_per_km": 3.94,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.47549,
+      "lon": -3.91289,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.47658,
+      "lon": -3.91018,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.47876,
+      "lon": -3.90476,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.48312,
+      "lon": -3.89392,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.48748,
+      "lon": -3.88308,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.49619,
+      "lon": -3.86139,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.50925,
+      "lon": -3.82884,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.52665,
+      "lon": -3.78542,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.55271,
+      "lon": -3.72025,
+      "depth_m": 83.0
+    }
+  ]
+}

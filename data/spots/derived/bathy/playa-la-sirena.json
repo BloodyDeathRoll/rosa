@@ -1,0 +1,72 @@
+{
+  "spot": "playa-la-sirena",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.5053,
+    -72.0279
+  ],
+  "bearing_seaward_deg": 277.0,
+  "nearshore_depth_m": -17.0,
+  "offshore_depth_m": 676.0,
+  "mean_slope_m_per_km": 39.04,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.50503,
+      "lon": -72.03061,
+      "depth_m": -17.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.50475,
+      "lon": -72.03332,
+      "depth_m": -17.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.5042,
+      "lon": -72.03873,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.50311,
+      "lon": -72.04956,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.50201,
+      "lon": -72.06039,
+      "depth_m": 71.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.49981,
+      "lon": -72.08206,
+      "depth_m": 98.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.4965,
+      "lon": -72.11454,
+      "depth_m": 147.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.49208,
+      "lon": -72.15786,
+      "depth_m": 142.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.48542,
+      "lon": -72.22283,
+      "depth_m": 676.0
+    }
+  ]
+}

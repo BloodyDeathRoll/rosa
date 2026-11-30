@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-costa-nova",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.6191,
+    -8.7529
+  ],
+  "bearing_seaward_deg": 279.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 58.0,
+  "mean_slope_m_per_km": 3.1,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.61945,
+      "lon": -8.75583,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.6198,
+      "lon": -8.75875,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.62051,
+      "lon": -8.7646,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.62191,
+      "lon": -8.77631,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.62332,
+      "lon": -8.78801,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.62612,
+      "lon": -8.81142,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.63032,
+      "lon": -8.84653,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.6359,
+      "lon": -8.89336,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.64423,
+      "lon": -8.96362,
+      "depth_m": 58.0
+    }
+  ]
+}

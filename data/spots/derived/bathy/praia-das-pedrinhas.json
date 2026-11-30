@@ -1,0 +1,72 @@
+{
+  "spot": "praia-das-pedrinhas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -21.1571,
+    -40.8934
+  ],
+  "bearing_seaward_deg": 139.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 21.0,
+  "mean_slope_m_per_km": 1.24,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -21.1588,
+      "lon": -40.89182,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -21.16049,
+      "lon": -40.89024,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -21.16389,
+      "lon": -40.88707,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -21.17067,
+      "lon": -40.88075,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -21.17746,
+      "lon": -40.87442,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -21.19103,
+      "lon": -40.86176,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -21.21139,
+      "lon": -40.84277,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -21.23853,
+      "lon": -40.81744,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -21.27923,
+      "lon": -40.77943,
+      "depth_m": 21.0
+    }
+  ]
+}

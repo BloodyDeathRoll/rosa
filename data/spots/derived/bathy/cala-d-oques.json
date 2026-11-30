@@ -1,0 +1,72 @@
+{
+  "spot": "cala-d-oques",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.9772,
+    0.9037
+  ],
+  "bearing_seaward_deg": 168.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 75.0,
+  "mean_slope_m_per_km": 4.06,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.975,
+      "lon": 0.90432,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.9728,
+      "lon": 0.90494,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.9684,
+      "lon": 0.90618,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.95961,
+      "lon": 0.90865,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.95081,
+      "lon": 0.91113,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.93322,
+      "lon": 0.91607,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.90682,
+      "lon": 0.92349,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.87164,
+      "lon": 0.93337,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.81885,
+      "lon": 0.94817,
+      "depth_m": 75.0
+    }
+  ]
+}

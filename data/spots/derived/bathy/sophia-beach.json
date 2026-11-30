@@ -1,0 +1,72 @@
+{
+  "spot": "sophia-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.9115,
+    7.1433
+  ],
+  "bearing_seaward_deg": 331.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 264.0,
+  "mean_slope_m_per_km": 14.99,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.91347,
+      "lon": 7.14194,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.91543,
+      "lon": 7.14057,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.91937,
+      "lon": 7.13785,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.92723,
+      "lon": 7.13239,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.9351,
+      "lon": 7.12694,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.95083,
+      "lon": 7.11602,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.97442,
+      "lon": 7.09964,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.00587,
+      "lon": 7.07778,
+      "depth_m": 104.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.05304,
+      "lon": 7.04496,
+      "depth_m": 264.0
+    }
+  ]
+}

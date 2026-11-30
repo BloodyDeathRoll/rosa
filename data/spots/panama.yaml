@@ -60,3 +60,24 @@ spots:
   - { id: playa-el-toro, name: "Playa El Toro", town: "Pedasí", lat: 7.5297, lon: -80.0025, offshore_direction: 250, swell_window: [5, 135], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
   - { id: playa-morrillo, name: "Playa Morrillo", town: "Morrillo", lat: 7.4906, lon: -80.9551, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
   - { id: punta-mala, name: "Punta Mala", town: "Punta Mala", lat: 7.4679, lon: -79.9997, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-11-30 - panama, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-maggi, name: "Playa Maggi", town: "Ailidub", lat: 9.5596, lon: -79.0853, offshore_direction: 210, swell_window: [325, 95], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: dreffe-beach, name: "Dreffe Beach", town: "Old Bank", lat: 9.3454, lon: -82.1809, offshore_direction: 199, swell_window: [314, 84], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - panama, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: cocuye-abajo, name: "Cocuyé Abajo", town: "Santa Isabel", lat: 9.5540, lon: -79.1282, offshore_direction: 159, swell_window: [274, 44], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-paraguito, name: "Playa Paragüito", town: "Bijao", lat: 8.3897, lon: -80.0792, offshore_direction: 325, swell_window: [80, 210], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: farallon, name: "Farallón", town: "Farallon", lat: 8.3598, lon: -80.1309, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-reina, name: "Playa Reina", town: "Mariato", lat: 7.6209, lon: -80.9972, offshore_direction: 16, swell_window: [131, 261], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-panamaes, name: "Playa Panamaes", town: "Pedasí", lat: 7.4411, lon: -80.0761, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)

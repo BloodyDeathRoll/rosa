@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-arnela-galicia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    42.9425,
+    -9.2837
+  ],
+  "bearing_seaward_deg": 343.0,
+  "nearshore_depth_m": -28.0,
+  "offshore_depth_m": 116.0,
+  "mean_slope_m_per_km": 8.11,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 42.94465,
+      "lon": -9.2846,
+      "depth_m": -28.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 42.9468,
+      "lon": -9.2855,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 42.9511,
+      "lon": -9.28729,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 42.9597,
+      "lon": -9.29089,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 42.9683,
+      "lon": -9.29448,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 42.9855,
+      "lon": -9.30167,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.0113,
+      "lon": -9.31247,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.04569,
+      "lon": -9.32687,
+      "depth_m": 71.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.09729,
+      "lon": -9.34852,
+      "depth_m": 116.0
+    }
+  ]
+}

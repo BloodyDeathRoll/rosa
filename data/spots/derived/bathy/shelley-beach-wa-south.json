@@ -1,0 +1,72 @@
+{
+  "spot": "shelley-beach-wa-south",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.0361,
+    116.7394
+  ],
+  "bearing_seaward_deg": 118.0,
+  "nearshore_depth_m": 16.0,
+  "offshore_depth_m": 54.0,
+  "mean_slope_m_per_km": 2.14,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.03716,
+      "lon": 116.74182,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.03821,
+      "lon": 116.74425,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.04032,
+      "lon": 116.7491,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.04454,
+      "lon": 116.7588,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.04876,
+      "lon": 116.7685,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.0572,
+      "lon": 116.7879,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.06985,
+      "lon": 116.81702,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.08671,
+      "lon": 116.85585,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.11197,
+      "lon": 116.91412,
+      "depth_m": 54.0
+    }
+  ]
+}

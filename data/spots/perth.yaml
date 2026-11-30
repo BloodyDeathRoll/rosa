@@ -57,3 +57,12 @@ spots:
   - { id: avalon-point, name: "Avalon Point", town: "Wannanup", lat: -32.5948, lon: 115.6337, offshore_direction: 100, swell_window: [215, 345], offshore_km: 5.0, <<: *per }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: pyramids, name: "Pyramids", town: "Dawesville", lat: -32.6031, lon: 115.6299, offshore_direction: 53, swell_window: [168, 298], offshore_km: 5.0, <<: *per }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: tims-thicket, name: "Tims Thicket", town: "Dawesville", lat: -32.6602, lon: 115.6109, offshore_direction: 116, swell_window: [231, 1], offshore_km: 5.0, <<: *per }  # sat-verified 2026-09-02 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - perth, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: madora-beach, name: "Madora Beach", town: "Mandurah", lat: -32.4691, lon: 115.7466, offshore_direction: 93, swell_window: [208, 338], offshore_km: 5.0, break_type: beach, <<: *per }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: melros-beach, name: "Melros Beach", town: "Mandurah", lat: -32.6340, lon: 115.6191, offshore_direction: 102, swell_window: [217, 347], offshore_km: 5.0, break_type: beach, <<: *per }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)

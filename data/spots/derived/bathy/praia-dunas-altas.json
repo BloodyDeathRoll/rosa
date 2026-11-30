@@ -1,0 +1,72 @@
+{
+  "spot": "praia-dunas-altas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -30.3972,
+    -50.2876
+  ],
+  "bearing_seaward_deg": 126.0,
+  "nearshore_depth_m": 11.0,
+  "offshore_depth_m": 23.0,
+  "mean_slope_m_per_km": 0.68,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -30.39852,
+      "lon": -50.28549,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -30.39984,
+      "lon": -50.28338,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -30.40249,
+      "lon": -50.27916,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -30.40777,
+      "lon": -50.27073,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -30.41306,
+      "lon": -50.26229,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -30.42362,
+      "lon": -50.24541,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -30.43947,
+      "lon": -50.22009,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -30.46059,
+      "lon": -50.18631,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -30.49226,
+      "lon": -50.13562,
+      "depth_m": 23.0
+    }
+  ]
+}

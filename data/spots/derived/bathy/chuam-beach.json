@@ -1,0 +1,72 @@
+{
+  "spot": "chuam-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.4782,
+    129.1596
+  ],
+  "bearing_seaward_deg": 95.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 201.0,
+  "mean_slope_m_per_km": 11.21,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.478,
+      "lon": 129.16242,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.47781,
+      "lon": 129.16524,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.47742,
+      "lon": 129.17089,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.47663,
+      "lon": 129.18218,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.47584,
+      "lon": 129.19347,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.47427,
+      "lon": 129.21604,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.4719,
+      "lon": 129.24991,
+      "depth_m": 125.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.46872,
+      "lon": 129.29505,
+      "depth_m": 178.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.46392,
+      "lon": 129.36277,
+      "depth_m": 201.0
+    }
+  ]
+}

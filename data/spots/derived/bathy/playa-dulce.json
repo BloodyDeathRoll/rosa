@@ -1,0 +1,72 @@
+{
+  "spot": "playa-dulce",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -26.3281,
+    -70.6314
+  ],
+  "bearing_seaward_deg": 257.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 165.0,
+  "mean_slope_m_per_km": 9.24,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -26.32861,
+      "lon": -70.63384,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -26.32911,
+      "lon": -70.63629,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -26.33012,
+      "lon": -70.64118,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -26.33214,
+      "lon": -70.65095,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -26.33417,
+      "lon": -70.66073,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -26.33821,
+      "lon": -70.68029,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -26.34426,
+      "lon": -70.70963,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -26.35233,
+      "lon": -70.74875,
+      "depth_m": 110.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -26.36441,
+      "lon": -70.80744,
+      "depth_m": 165.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-decameron",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    13.5322,
+    -89.8171
+  ],
+  "bearing_seaward_deg": 160.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 64.0,
+  "mean_slope_m_per_km": 3.77,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 13.53009,
+      "lon": -89.81631,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 13.52797,
+      "lon": -89.81552,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 13.52375,
+      "lon": -89.81394,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 13.5153,
+      "lon": -89.81077,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 13.50685,
+      "lon": -89.80761,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 13.48995,
+      "lon": -89.80128,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 13.46459,
+      "lon": -89.7918,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 13.43079,
+      "lon": -89.77915,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 13.38008,
+      "lon": -89.76019,
+      "depth_m": 64.0
+    }
+  ]
+}

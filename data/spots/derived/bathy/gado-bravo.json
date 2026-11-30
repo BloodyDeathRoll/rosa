@@ -1,0 +1,72 @@
+{
+  "spot": "gado-bravo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -4.8648,
+    -37.2326
+  ],
+  "bearing_seaward_deg": 57.0,
+  "nearshore_depth_m": 69.0,
+  "offshore_depth_m": 15.0,
+  "mean_slope_m_per_km": -3.04,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 7,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -4.86358,
+      "lon": -37.23071,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -4.86235,
+      "lon": -37.22882,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -4.8599,
+      "lon": -37.22503,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -4.855,
+      "lon": -37.21746,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -4.85011,
+      "lon": -37.20989,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -4.84031,
+      "lon": -37.19475,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -4.82561,
+      "lon": -37.17205,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -4.80602,
+      "lon": -37.14177,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -4.77662,
+      "lon": -37.09636,
+      "depth_m": 15.0
+    }
+  ]
+}

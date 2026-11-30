@@ -1,0 +1,72 @@
+{
+  "spot": "breamlea-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -38.2993,
+    144.3872
+  ],
+  "bearing_seaward_deg": 160.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 73.0,
+  "mean_slope_m_per_km": 3.66,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -38.30141,
+      "lon": 144.38818,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -38.30353,
+      "lon": 144.38916,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -38.30775,
+      "lon": 144.39112,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -38.3162,
+      "lon": 144.39504,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -38.32465,
+      "lon": 144.39896,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -38.34155,
+      "lon": 144.40681,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -38.3669,
+      "lon": 144.41858,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -38.4007,
+      "lon": 144.4343,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -38.45139,
+      "lon": 144.4579,
+      "depth_m": 73.0
+    }
+  ]
+}

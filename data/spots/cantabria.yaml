@@ -53,3 +53,11 @@ spots:
   - { id: orinon, name: "Oriñón", town: "Oriñón", lat: 43.4020, lon: -3.3233, offshore_direction: 225, swell_window: [340, 110], offshore_km: 5.0, break_type: beach, <<: *can }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.75)
   - { id: gerra, name: "Gerra", town: "San Vicente de la Barquera", lat: 43.4010, lon: -4.3559, offshore_direction: 120, swell_window: [235, 5], offshore_km: 5.0, break_type: beach, <<: *can }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.85)
   - { id: luana, name: "Luaña", town: "Cóbreces", lat: 43.3963, lon: -4.2214, offshore_direction: 170, swell_window: [285, 55], offshore_km: 5.0, break_type: beach, <<: *can }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-11-30 - cantabria, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-de-la-arnia, name: "Playa de La Arnía", town: "Barrio La Arnía", lat: 43.4744, lon: -3.9156, offshore_direction: 241, swell_window: [356, 126], offshore_km: 5.0, break_type: beach, <<: *can }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

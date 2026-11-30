@@ -1,0 +1,72 @@
+{
+  "spot": "plage-dar-manyar",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.2455,
+    -8.4619
+  ],
+  "bearing_seaward_deg": 352.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 48.0,
+  "mean_slope_m_per_km": 2.99,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.24773,
+      "lon": -8.46227,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.24995,
+      "lon": -8.46265,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.25441,
+      "lon": -8.4634,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.26331,
+      "lon": -8.46489,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.27222,
+      "lon": -8.46639,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.29003,
+      "lon": -8.46939,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.31674,
+      "lon": -8.47388,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.35237,
+      "lon": -8.47988,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.4058,
+      "lon": -8.48889,
+      "depth_m": 48.0
+    }
+  ]
+}

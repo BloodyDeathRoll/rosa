@@ -31,3 +31,11 @@ spots:
   - { id: left-point, name: "Left Point", town: "Kruengno", lat: 4.9194, lon: 95.3775, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, <<: *ach }  # sat-verified 2026-10-29 (websearch-seeded)  [normal set by hand from the tile, seaward 255]
   - { id: babah-nipah, name: "Babah Nipah", town: "Babahnipah", lat: 4.8194, lon: 95.4173, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, <<: *ach }  # sat-verified 2026-10-29 (websearch-seeded)  [normal set by hand from the tile, seaward 215]
   - { id: kuala-bubon-lefts, name: "Kuala Bubon Lefts", town: "Lhokbubon", lat: 4.1921, lon: 96.0247, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, <<: *ach }  # sat-verified 2026-10-29 (websearch-seeded)  [normal set by hand from the tile, seaward 205]
+
+  # ==== SEEDED 2026-11-30 - aceh, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: lange, name: "Lange", town: "Meunasahlamgirek", lat: 5.5133, lon: 95.2059, offshore_direction: 53, swell_window: [168, 298], offshore_km: 5.0, break_type: beach, <<: *ach }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)

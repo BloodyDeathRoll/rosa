@@ -1,0 +1,72 @@
+{
+  "spot": "playa-grande-peru",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -11.7924,
+    -77.1839
+  ],
+  "bearing_seaward_deg": 242.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 93.0,
+  "mean_slope_m_per_km": 5.18,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -11.79346,
+      "lon": -77.18593,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -11.79451,
+      "lon": -77.18796,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -11.79662,
+      "lon": -77.19201,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -11.80084,
+      "lon": -77.20012,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -11.80507,
+      "lon": -77.20824,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -11.81351,
+      "lon": -77.22446,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -11.82617,
+      "lon": -77.2488,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -11.84305,
+      "lon": -77.28126,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -11.86836,
+      "lon": -77.32995,
+      "depth_m": 93.0
+    }
+  ]
+}

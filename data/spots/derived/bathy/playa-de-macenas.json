@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-macenas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0839,
+    -1.8502
+  ],
+  "bearing_seaward_deg": 89.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 1245.0,
+  "mean_slope_m_per_km": 69.75,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.08394,
+      "lon": -1.84738,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.08398,
+      "lon": -1.84456,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.08406,
+      "lon": -1.83893,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.08421,
+      "lon": -1.82766,
+      "depth_m": 367.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.08437,
+      "lon": -1.81639,
+      "depth_m": 341.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.08467,
+      "lon": -1.79384,
+      "depth_m": 307.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.08512,
+      "lon": -1.76003,
+      "depth_m": 787.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.08571,
+      "lon": -1.71494,
+      "depth_m": 990.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.08655,
+      "lon": -1.64731,
+      "depth_m": 1245.0
+    }
+  ]
+}

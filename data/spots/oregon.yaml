@@ -60,3 +60,28 @@ spots:
   - { id: pistol-river, name: "Pistol River", town: "Carpenterville", lat: 42.2745, lon: -124.4095, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, <<: *or }  # sat-verified 2026-08-26 (websearch-seeded)
   - { id: harris-beach, name: "Harris Beach", town: "Brookings", lat: 42.0686, lon: -124.3159, offshore_direction: 51, swell_window: [166, 296], offshore_km: 5.0, <<: *or }  # sat-verified 2026-08-26 (websearch-seeded)
   - { id: brookings-sporthaven, name: "Sporthaven Beach", town: "Harbor", lat: 42.0407, lon: -124.2645, offshore_direction: 52, swell_window: [167, 297], offshore_km: 5.0, <<: *or }  # sat-verified 2026-08-26 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - oregon, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: south-beach-oregon, name: "South Beach", town: "Forfar", lat: 44.5679, lon: -124.0710, offshore_direction: 94, swell_window: [209, 339], offshore_km: 5.0, break_type: beach, <<: *or }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: searose-beach, name: "Searose Beach", town: "Searose Beach", lat: 44.2322, lon: -124.1116, offshore_direction: 93, swell_window: [208, 338], offshore_km: 5.0, break_type: beach, <<: *or }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: baker-beach, name: "Baker Beach", town: "Florence", lat: 44.0840, lon: -124.1262, offshore_direction: 99, swell_window: [214, 344], offshore_km: 5.0, break_type: beach, <<: *or }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: agate-beach, name: "Agate Beach", town: "Randolph", lat: 43.2532, lon: -124.3873, offshore_direction: 101, swell_window: [216, 346], offshore_km: 5.0, break_type: beach, <<: *or }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: merchants-beach, name: "Merchants Beach", town: "Randolph", lat: 43.2371, lon: -124.3921, offshore_direction: 104, swell_window: [219, 349], offshore_km: 5.0, break_type: beach, <<: *or }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+
+  # ==== SEEDED 2026-11-30 - oregon, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: kiwanda-beach, name: "Kiwanda Beach", town: "Winema Beach", lat: 45.1373, lon: -123.9769, offshore_direction: 100, swell_window: [215, 345], offshore_km: 5.0, break_type: beach, <<: *or }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: heceta-beach, name: "Heceta Beach", town: "Florence", lat: 44.0366, lon: -124.1344, offshore_direction: 103, swell_window: [218, 348], offshore_km: 5.0, break_type: beach, <<: *or }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: whisky-run-beach, name: "Whisky Run Beach", town: "Randolph", lat: 43.2118, lon: -124.3951, offshore_direction: 97, swell_window: [212, 342], offshore_km: 5.0, break_type: beach, <<: *or }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: wakeman-beach, name: "Wakeman Beach", town: "Nesika Beach", lat: 42.4873, lon: -124.4207, offshore_direction: 111, swell_window: [226, 356], offshore_km: 5.0, break_type: beach, <<: *or }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: lone-ranch-beach, name: "Lone Ranch Beach", town: "Brookings", lat: 42.0984, lon: -124.3429, offshore_direction: 64, swell_window: [179, 309], offshore_km: 5.0, break_type: beach, <<: *or }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: mill-beach, name: "Mill Beach", town: "Brookings", lat: 42.0486, lon: -124.2916, offshore_direction: 89, swell_window: [204, 334], offshore_km: 5.0, break_type: beach, <<: *or }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

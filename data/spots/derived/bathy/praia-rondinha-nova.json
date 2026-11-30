@@ -1,0 +1,72 @@
+{
+  "spot": "praia-rondinha-nova",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.5017,
+    -49.8485
+  ],
+  "bearing_seaward_deg": 123.0,
+  "nearshore_depth_m": 21.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 0.51,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.50292,
+      "lon": -49.84633,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.50415,
+      "lon": -49.84417,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.5066,
+      "lon": -49.83983,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.51149,
+      "lon": -49.83117,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.51639,
+      "lon": -49.8225,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.52618,
+      "lon": -49.80516,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.54087,
+      "lon": -49.77915,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.56044,
+      "lon": -49.74445,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.58977,
+      "lon": -49.69238,
+      "depth_m": 30.0
+    }
+  ]
+}

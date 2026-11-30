@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-barro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    20.9349,
+    -105.3924
+  ],
+  "bearing_seaward_deg": 342.0,
+  "nearshore_depth_m": -44.0,
+  "offshore_depth_m": 84.0,
+  "mean_slope_m_per_km": 7.21,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 20.93704,
+      "lon": -105.39314,
+      "depth_m": -44.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 20.93918,
+      "lon": -105.39389,
+      "depth_m": -14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 20.94345,
+      "lon": -105.39538,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 20.95201,
+      "lon": -105.39835,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 20.96056,
+      "lon": -105.40133,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 20.97766,
+      "lon": -105.40728,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 21.00332,
+      "lon": -105.41621,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 21.03753,
+      "lon": -105.42813,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 21.08885,
+      "lon": -105.44601,
+      "depth_m": 84.0
+    }
+  ]
+}

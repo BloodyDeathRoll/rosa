@@ -1,0 +1,72 @@
+{
+  "spot": "polo-beach-east",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    21.5801,
+    -158.1647
+  ],
+  "bearing_seaward_deg": 355.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 1273.0,
+  "mean_slope_m_per_km": 71.44,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 21.58234,
+      "lon": -158.16491,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 21.58458,
+      "lon": -158.16512,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 21.58906,
+      "lon": -158.16554,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 21.59802,
+      "lon": -158.16639,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 21.60698,
+      "lon": -158.16723,
+      "depth_m": 99.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 21.62489,
+      "lon": -158.16892,
+      "depth_m": 233.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 21.65177,
+      "lon": -158.17145,
+      "depth_m": 346.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 21.68761,
+      "lon": -158.17482,
+      "depth_m": 436.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 21.74136,
+      "lon": -158.17989,
+      "depth_m": 1273.0
+    }
+  ]
+}

@@ -38,3 +38,11 @@ spots:
   - { id: monterrico, name: "Monterrico", town: "Monterrico", lat: 13.8903, lon: -90.4869, offshore_direction: 15, swell_window: [130, 260], offshore_km: 5.0, <<: *gt }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: las-lisas, name: "Las Lisas", town: "Las Lisas", lat: 13.7997, lon: -90.2628, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, <<: *gt }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: barra-de-la-gabina, name: "Barra de la Gabina", town: "La Barrona", lat: 13.7687, lon: -90.1874, offshore_direction: 23, swell_window: [138, 268], offshore_km: 5.0, <<: *gt }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - guatemala, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: la-barrona, name: "La Barrona", town: "Los Estrada", lat: 13.7602, lon: -90.1659, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *gt }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

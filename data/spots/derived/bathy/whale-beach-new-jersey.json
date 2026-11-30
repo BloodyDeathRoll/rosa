@@ -1,0 +1,72 @@
+{
+  "spot": "whale-beach-new-jersey",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.1884,
+    -74.6618
+  ],
+  "bearing_seaward_deg": 131.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 17.0,
+  "mean_slope_m_per_km": 0.73,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.18692,
+      "lon": -74.65961,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.18545,
+      "lon": -74.65742,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.1825,
+      "lon": -74.65304,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.1766,
+      "lon": -74.64429,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.1707,
+      "lon": -74.63554,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.15889,
+      "lon": -74.61803,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.14118,
+      "lon": -74.59179,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.11755,
+      "lon": -74.55682,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.08209,
+      "lon": -74.50441,
+      "depth_m": 17.0
+    }
+  ]
+}

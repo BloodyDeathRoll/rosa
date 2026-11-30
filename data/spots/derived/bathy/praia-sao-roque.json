@@ -1,0 +1,72 @@
+{
+  "spot": "praia-sao-roque",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    16.0397,
+    -22.9642
+  ],
+  "bearing_seaward_deg": 246.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 1004.0,
+  "mean_slope_m_per_km": 56.9,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 16.03879,
+      "lon": -22.96634,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 16.03787,
+      "lon": -22.96847,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 16.03604,
+      "lon": -22.97275,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 16.03238,
+      "lon": -22.9813,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 16.02872,
+      "lon": -22.98984,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 16.02141,
+      "lon": -23.00694,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 16.01043,
+      "lon": -23.03258,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 15.99578,
+      "lon": -23.06676,
+      "depth_m": 142.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 15.9738,
+      "lon": -23.11802,
+      "depth_m": 1004.0
+    }
+  ]
+}

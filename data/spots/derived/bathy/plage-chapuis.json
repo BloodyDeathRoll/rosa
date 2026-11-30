@@ -1,0 +1,72 @@
+{
+  "spot": "plage-chapuis",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.9276,
+    7.7611
+  ],
+  "bearing_seaward_deg": 69.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 74.0,
+  "mean_slope_m_per_km": 4.06,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.92841,
+      "lon": 7.76373,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.92921,
+      "lon": 7.76635,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.93082,
+      "lon": 7.7716,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.93404,
+      "lon": 7.78211,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.93726,
+      "lon": 7.79261,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.9437,
+      "lon": 7.81363,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.95335,
+      "lon": 7.84515,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.96621,
+      "lon": 7.8872,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.98546,
+      "lon": 7.95029,
+      "depth_m": 74.0
+    }
+  ]
+}

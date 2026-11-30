@@ -1,0 +1,72 @@
+{
+  "spot": "patzcuaro-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    20.8482,
+    -105.4623
+  ],
+  "bearing_seaward_deg": 280.0,
+  "nearshore_depth_m": -16.0,
+  "offshore_depth_m": 104.0,
+  "mean_slope_m_per_km": 6.76,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 20.84859,
+      "lon": -105.46467,
+      "depth_m": -16.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 20.84898,
+      "lon": -105.46704,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 20.84976,
+      "lon": -105.47178,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 20.85132,
+      "lon": -105.48125,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 20.85288,
+      "lon": -105.49073,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 20.856,
+      "lon": -105.50969,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 20.86068,
+      "lon": -105.53812,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 20.8669,
+      "lon": -105.57604,
+      "depth_m": 106.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 20.87623,
+      "lon": -105.63292,
+      "depth_m": 104.0
+    }
+  ]
+}

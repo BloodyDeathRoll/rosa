@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-ubatuba",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -24.8898,
+    -47.7441
+  ],
+  "bearing_seaward_deg": 139.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 19.0,
+  "mean_slope_m_per_km": 1.35,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -24.8915,
+      "lon": -47.74247,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -24.89319,
+      "lon": -47.74085,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -24.89659,
+      "lon": -47.7376,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -24.90337,
+      "lon": -47.73109,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -24.91016,
+      "lon": -47.72458,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -24.92373,
+      "lon": -47.71157,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -24.94409,
+      "lon": -47.69204,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -24.97123,
+      "lon": -47.666,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -25.01192,
+      "lon": -47.62691,
+      "depth_m": 19.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "basham-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.5224,
+    138.6954
+  ],
+  "bearing_seaward_deg": 127.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 28.0,
+  "mean_slope_m_per_km": 1.52,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.52375,
+      "lon": 138.69761,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.52511,
+      "lon": 138.69981,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.52781,
+      "lon": 138.70423,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.53322,
+      "lon": 138.71305,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.53863,
+      "lon": 138.72188,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.54945,
+      "lon": 138.73954,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.56568,
+      "lon": 138.76604,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.5873,
+      "lon": 138.80138,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.61972,
+      "lon": 138.85444,
+      "depth_m": 28.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "wrinklers-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -41.4477,
+    148.2705
+  ],
+  "bearing_seaward_deg": 105.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 108.0,
+  "mean_slope_m_per_km": 5.97,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -41.44828,
+      "lon": 148.2734,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -41.44886,
+      "lon": 148.27629,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -41.45003,
+      "lon": 148.28209,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -41.45235,
+      "lon": 148.29368,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -41.45468,
+      "lon": 148.30527,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -41.45932,
+      "lon": 148.32846,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -41.46628,
+      "lon": 148.36324,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -41.47555,
+      "lon": 148.40963,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -41.48941,
+      "lon": 148.47924,
+      "depth_m": 108.0
+    }
+  ]
+}

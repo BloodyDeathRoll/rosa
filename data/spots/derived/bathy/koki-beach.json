@@ -1,0 +1,72 @@
+{
+  "spot": "koki-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    20.7289,
+    -155.9857
+  ],
+  "bearing_seaward_deg": 90.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 1290.0,
+  "mean_slope_m_per_km": 72.56,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 20.7289,
+      "lon": -155.9833,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 20.7289,
+      "lon": -155.98089,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 20.7289,
+      "lon": -155.97608,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 20.7289,
+      "lon": -155.96647,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 20.7289,
+      "lon": -155.95685,
+      "depth_m": 88.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 20.72889,
+      "lon": -155.93762,
+      "depth_m": 593.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 20.72888,
+      "lon": -155.90877,
+      "depth_m": 793.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 20.72886,
+      "lon": -155.87031,
+      "depth_m": 1073.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 20.72881,
+      "lon": -155.81262,
+      "depth_m": 1290.0
+    }
+  ]
+}

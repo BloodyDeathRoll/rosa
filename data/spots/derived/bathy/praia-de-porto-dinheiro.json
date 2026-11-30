@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-porto-dinheiro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.2162,
+    -9.3435
+  ],
+  "bearing_seaward_deg": 290.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 72.0,
+  "mean_slope_m_per_km": 3.66,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.21697,
+      "lon": -9.34623,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.21774,
+      "lon": -9.34895,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.21928,
+      "lon": -9.35441,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.22235,
+      "lon": -9.36532,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.22542,
+      "lon": -9.37623,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.23157,
+      "lon": -9.39805,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.24077,
+      "lon": -9.43079,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.25304,
+      "lon": -9.47446,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.2714,
+      "lon": -9.53999,
+      "depth_m": 72.0
+    }
+  ]
+}

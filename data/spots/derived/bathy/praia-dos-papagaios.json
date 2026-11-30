@@ -1,0 +1,72 @@
+{
+  "spot": "praia-dos-papagaios",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -24.9645,
+    -47.832
+  ],
+  "bearing_seaward_deg": 134.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 19.0,
+  "mean_slope_m_per_km": 1.07,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -24.96606,
+      "lon": -47.83022,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -24.96762,
+      "lon": -47.82843,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -24.97075,
+      "lon": -47.82486,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -24.97699,
+      "lon": -47.81773,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -24.98324,
+      "lon": -47.81059,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -24.99573,
+      "lon": -47.79631,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -25.01447,
+      "lon": -47.77489,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -25.03944,
+      "lon": -47.74632,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -25.07689,
+      "lon": -47.70344,
+      "depth_m": 19.0
+    }
+  ]
+}

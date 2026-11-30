@@ -1,0 +1,72 @@
+{
+  "spot": "platja-de-can-sopa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    42.1822,
+    3.1107
+  ],
+  "bearing_seaward_deg": 91.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 107.0,
+  "mean_slope_m_per_km": 5.86,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 42.18216,
+      "lon": 3.11373,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 42.18212,
+      "lon": 3.11677,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 42.18204,
+      "lon": 3.12283,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 42.18188,
+      "lon": 3.13497,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 42.18172,
+      "lon": 3.1471,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 42.1814,
+      "lon": 3.17137,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 42.1809,
+      "lon": 3.20777,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 42.18022,
+      "lon": 3.25631,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 42.17917,
+      "lon": 3.32911,
+      "depth_m": 107.0
+    }
+  ]
+}

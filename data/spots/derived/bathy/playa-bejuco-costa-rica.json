@@ -1,0 +1,72 @@
+{
+  "spot": "playa-bejuco-costa-rica",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.8314,
+    -85.3457
+  ],
+  "bearing_seaward_deg": 209.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 363.0,
+  "mean_slope_m_per_km": 20.9,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.82943,
+      "lon": -85.34681,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.82747,
+      "lon": -85.34791,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.82353,
+      "lon": -85.35012,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.81567,
+      "lon": -85.35455,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.8078,
+      "lon": -85.35897,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.79207,
+      "lon": -85.36782,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.76847,
+      "lon": -85.38109,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.73701,
+      "lon": -85.39878,
+      "depth_m": 87.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.68981,
+      "lon": -85.42532,
+      "depth_m": 363.0
+    }
+  ]
+}

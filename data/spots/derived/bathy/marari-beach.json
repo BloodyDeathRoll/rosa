@@ -1,0 +1,72 @@
+{
+  "spot": "marari-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.6035,
+    76.298
+  ],
+  "bearing_seaward_deg": 260.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 28.0,
+  "mean_slope_m_per_km": 1.41,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.60311,
+      "lon": 76.29575,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.60272,
+      "lon": 76.29351,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.60194,
+      "lon": 76.28902,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.60038,
+      "lon": 76.28004,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.59881,
+      "lon": 76.27105,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.59569,
+      "lon": 76.25309,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.591,
+      "lon": 76.22614,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.58474,
+      "lon": 76.19022,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.57535,
+      "lon": 76.13633,
+      "depth_m": 28.0
+    }
+  ]
+}

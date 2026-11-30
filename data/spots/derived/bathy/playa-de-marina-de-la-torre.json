@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-marina-de-la-torre",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.1607,
+    -1.824
+  ],
+  "bearing_seaward_deg": 92.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 943.0,
+  "mean_slope_m_per_km": 53.52,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.16062,
+      "lon": -1.82118,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.16054,
+      "lon": -1.81836,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.16039,
+      "lon": -1.81272,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.16007,
+      "lon": -1.80144,
+      "depth_m": 243.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.15975,
+      "lon": -1.79017,
+      "depth_m": 365.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.15912,
+      "lon": -1.76761,
+      "depth_m": 536.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.15815,
+      "lon": -1.73378,
+      "depth_m": 673.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.15686,
+      "lon": -1.68867,
+      "depth_m": 966.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.15488,
+      "lon": -1.62102,
+      "depth_m": 943.0
+    }
+  ]
+}

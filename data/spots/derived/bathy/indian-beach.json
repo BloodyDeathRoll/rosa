@@ -1,0 +1,72 @@
+{
+  "spot": "indian-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.6879,
+    -76.8712
+  ],
+  "bearing_seaward_deg": 176.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 19.0,
+  "mean_slope_m_per_km": 1.01,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.68566,
+      "lon": -76.87101,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.68341,
+      "lon": -76.87082,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.67893,
+      "lon": -76.87044,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.66996,
+      "lon": -76.86967,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.66099,
+      "lon": -76.86891,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.64304,
+      "lon": -76.86739,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.61613,
+      "lon": -76.8651,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.58024,
+      "lon": -76.86206,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.52642,
+      "lon": -76.85749,
+      "depth_m": 19.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "long-beach-wa-south",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.5276,
+    118.7811
+  ],
+  "bearing_seaward_deg": 137.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 64.0,
+  "mean_slope_m_per_km": 3.04,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.52924,
+      "lon": 118.78296,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.53089,
+      "lon": 118.78482,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.53418,
+      "lon": 118.78855,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.54075,
+      "lon": 118.79599,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.54733,
+      "lon": 118.80344,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.56048,
+      "lon": 118.81834,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.5802,
+      "lon": 118.8407,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.60649,
+      "lon": 118.87052,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.64592,
+      "lon": 118.9153,
+      "depth_m": 64.0
+    }
+  ]
+}

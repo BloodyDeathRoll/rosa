@@ -53,3 +53,16 @@ spots:
   - { id: altafulla, name: "Altafulla", town: "Altafulla", lat: 41.1326, lon: 1.3733, offshore_direction: 339, swell_window: [94, 224], offshore_km: 5.0, <<: *cat }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: comandancia, name: "Comandancia", town: "Tarragona", lat: 41.1104, lon: 1.2537, offshore_direction: 304, swell_window: [59, 189], offshore_km: 5.0, <<: *cat }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: miami-platja, name: "Miami Platja", town: "Miami Platja", lat: 41.0087, lon: 0.9430, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, <<: *cat }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - catalonia, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: platja-de-can-sopa, name: "Platja de Can Sopa", town: "Sant Pere Pescador", lat: 42.1822, lon: 3.1107, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, break_type: beach, <<: *cat }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: platja-de-la-platera, name: "Platja de la Platera", town: "l'Estartit", lat: 42.0295, lon: 3.1944, offshore_direction: 273, swell_window: [28, 158], offshore_km: 5.0, break_type: beach, <<: *cat }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: platja-de-canet, name: "Platja de Canet", town: "Canet de Mar", lat: 41.5862, lon: 2.5822, offshore_direction: 333, swell_window: [88, 218], offshore_km: 5.0, break_type: beach, <<: *cat }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: cala-del-castell, name: "Cala del Castell", town: "Mataró", lat: 41.5456, lon: 2.4680, offshore_direction: 317, swell_window: [72, 202], offshore_km: 5.0, break_type: beach, <<: *cat }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: platja-nudista, name: "Platja nudista", town: "Creixell", lat: 41.1525, lon: 1.4336, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, break_type: beach, <<: *cat }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: cala-d-oques, name: "Cala d'Oques", town: "l'Hospitalet de l'Infant", lat: 40.9772, lon: 0.9037, offshore_direction: 348, swell_window: [103, 233], offshore_km: 5.0, break_type: beach, <<: *cat }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

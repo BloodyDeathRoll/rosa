@@ -1,0 +1,72 @@
+{
+  "spot": "arakkal-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.6425,
+    75.5605
+  ],
+  "bearing_seaward_deg": 241.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 31.0,
+  "mean_slope_m_per_km": 1.63,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.64141,
+      "lon": 75.55849,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.64032,
+      "lon": 75.55648,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.63814,
+      "lon": 75.55247,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.63378,
+      "lon": 75.54444,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.62942,
+      "lon": 75.53641,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.6207,
+      "lon": 75.52035,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.60761,
+      "lon": 75.49626,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.59016,
+      "lon": 75.46415,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.56398,
+      "lon": 75.41599,
+      "depth_m": 31.0
+    }
+  ]
+}

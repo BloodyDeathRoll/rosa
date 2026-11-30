@@ -1,0 +1,72 @@
+{
+  "spot": "praia-rasa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -22.7505,
+    -41.948
+  ],
+  "bearing_seaward_deg": 63.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 45.0,
+  "mean_slope_m_per_km": 2.25,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -22.74948,
+      "lon": -41.94583,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -22.74846,
+      "lon": -41.94366,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -22.74642,
+      "lon": -41.93931,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -22.74233,
+      "lon": -41.93062,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -22.73825,
+      "lon": -41.92194,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -22.73008,
+      "lon": -41.90456,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -22.71782,
+      "lon": -41.8785,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -22.70147,
+      "lon": -41.84377,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -22.67693,
+      "lon": -41.79168,
+      "depth_m": 45.0
+    }
+  ]
+}

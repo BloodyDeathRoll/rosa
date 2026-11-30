@@ -1,0 +1,72 @@
+{
+  "spot": "playa-mar-manzo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.5355,
+    -72.0461
+  ],
+  "bearing_seaward_deg": 295.0,
+  "nearshore_depth_m": -14.0,
+  "offshore_depth_m": 667.0,
+  "mean_slope_m_per_km": 38.37,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.53455,
+      "lon": -72.04857,
+      "depth_m": -14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.5336,
+      "lon": -72.05105,
+      "depth_m": -17.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.5317,
+      "lon": -72.05599,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.5279,
+      "lon": -72.06589,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.52409,
+      "lon": -72.07578,
+      "depth_m": 63.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.51649,
+      "lon": -72.09556,
+      "depth_m": 96.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.50507,
+      "lon": -72.12522,
+      "depth_m": 162.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.48983,
+      "lon": -72.16477,
+      "depth_m": 159.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.46696,
+      "lon": -72.22405,
+      "depth_m": 667.0
+    }
+  ]
+}

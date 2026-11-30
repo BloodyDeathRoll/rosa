@@ -1,0 +1,72 @@
+{
+  "spot": "south-beach-new-zealand",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -42.5201,
+    171.1577
+  ],
+  "bearing_seaward_deg": 291.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 124.0,
+  "mean_slope_m_per_km": 6.82,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -42.51929,
+      "lon": 171.15485,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -42.51849,
+      "lon": 171.152,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -42.51688,
+      "lon": 171.14631,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -42.51365,
+      "lon": 171.13492,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -42.51043,
+      "lon": 171.12353,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -42.50397,
+      "lon": 171.10076,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -42.49428,
+      "lon": 171.06661,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -42.48134,
+      "lon": 171.02109,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -42.46191,
+      "lon": 170.95285,
+      "depth_m": 124.0
+    }
+  ]
+}

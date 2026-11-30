@@ -1,0 +1,72 @@
+{
+  "spot": "praia-camboim",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.5342,
+    -49.8722
+  ],
+  "bearing_seaward_deg": 123.0,
+  "nearshore_depth_m": 21.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 0.51,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.53542,
+      "lon": -49.87003,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.53665,
+      "lon": -49.86787,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.5391,
+      "lon": -49.86353,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.54399,
+      "lon": -49.85486,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.54889,
+      "lon": -49.84619,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.55868,
+      "lon": -49.82885,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.57337,
+      "lon": -49.80282,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.59294,
+      "lon": -49.76811,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.62227,
+      "lon": -49.71603,
+      "depth_m": 30.0
+    }
+  ]
+}

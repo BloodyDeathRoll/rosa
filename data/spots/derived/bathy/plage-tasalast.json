@@ -1,0 +1,72 @@
+{
+  "spot": "plage-tasalast",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.8903,
+    4.111
+  ],
+  "bearing_seaward_deg": 352.0,
+  "nearshore_depth_m": 21.0,
+  "offshore_depth_m": 2011.0,
+  "mean_slope_m_per_km": 112.11,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.89253,
+      "lon": 4.11061,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.89475,
+      "lon": 4.11022,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.89921,
+      "lon": 4.10943,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.90811,
+      "lon": 4.10787,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.91702,
+      "lon": 4.1063,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.93483,
+      "lon": 4.10317,
+      "depth_m": 379.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.96154,
+      "lon": 4.09847,
+      "depth_m": 1132.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.99717,
+      "lon": 4.09219,
+      "depth_m": 1739.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.0506,
+      "lon": 4.08277,
+      "depth_m": 2011.0
+    }
+  ]
+}

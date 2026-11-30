@@ -1,0 +1,72 @@
+{
+  "spot": "waipati-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -46.61,
+    169.3798
+  ],
+  "bearing_seaward_deg": 143.0,
+  "nearshore_depth_m": -27.0,
+  "offshore_depth_m": 106.0,
+  "mean_slope_m_per_km": 7.49,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -46.6118,
+      "lon": 169.38177,
+      "depth_m": -27.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -46.61359,
+      "lon": 169.38374,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -46.61718,
+      "lon": 169.38768,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -46.62436,
+      "lon": 169.39556,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -46.63154,
+      "lon": 169.40345,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -46.6459,
+      "lon": 169.41922,
+      "depth_m": 63.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -46.66744,
+      "lon": 169.4429,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -46.69615,
+      "lon": 169.47449,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -46.73919,
+      "lon": 169.52195,
+      "depth_m": 106.0
+    }
+  ]
+}

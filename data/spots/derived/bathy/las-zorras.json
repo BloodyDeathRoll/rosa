@@ -1,0 +1,72 @@
+{
+  "spot": "las-zorras",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -10.2934,
+    -78.0644
+  ],
+  "bearing_seaward_deg": 223.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 118.0,
+  "mean_slope_m_per_km": 7.21,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -10.29504,
+      "lon": -78.06596,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -10.29669,
+      "lon": -78.06752,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -10.29998,
+      "lon": -78.07063,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -10.30655,
+      "lon": -78.07687,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -10.31313,
+      "lon": -78.0831,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -10.32628,
+      "lon": -78.09557,
+      "depth_m": 89.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -10.34601,
+      "lon": -78.11428,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -10.37232,
+      "lon": -78.13922,
+      "depth_m": 112.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -10.41177,
+      "lon": -78.17665,
+      "depth_m": 118.0
+    }
+  ]
+}

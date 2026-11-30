@@ -71,7 +71,11 @@ def render_tiles(spots, out_dir, zoom=16, http_port=None, cdp_port=None):
     cdp_port = cdp_port or _free_port()
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    sj = out_dir / "spots.json"
+    # a per-call input file: a fixed out_dir/spots.json let parallel runs into one out_dir
+    # overwrite each other's list and all shoot the same spots (2026-11-30)
+    fd, name = tempfile.mkstemp(prefix="spots-", suffix=".json", dir=out_dir)
+    os.close(fd)
+    sj = Path(name)
     sj.write_text(json.dumps(spots))
     srv = subprocess.Popen(
         [sys.executable, "-m", "http.server", str(http_port)],
@@ -102,6 +106,7 @@ def render_tiles(spots, out_dir, zoom=16, http_port=None, cdp_port=None):
     finally:
         srv.terminate()
         chrome.terminate()
+        sj.unlink(missing_ok=True)
     pngs = sorted(out_dir.glob("*.png"))
     return out_dir, pngs
 

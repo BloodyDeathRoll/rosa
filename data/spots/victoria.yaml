@@ -98,3 +98,35 @@ spots:
   - { id: peterborough-beach, name: "Peterborough Beach", town: "Peterborough", lat: -38.6098, lon: 142.8909, offshore_direction: 16, swell_window: [131, 261], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-26 (websearch-seeded, conf 0.7)
   - { id: port-campbell, name: "Port Campbell", town: "Port Campbell", lat: -38.6219, lon: 142.9913, offshore_direction: 356, swell_window: [111, 241], offshore_km: 5.0, break_type: reef, <<: *vic }  # sat-verified 2026-11-26 (websearch-seeded, conf 0.7)
   - { id: gibson-steps, name: "Gibson Steps", town: "Princetown", lat: -38.6686, lon: 143.1087, offshore_direction: 34, swell_window: [149, 279], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-26 (osm-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-11-30 - victoria, 9 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: bancoora-beach, name: "Bancoora Beach", town: "Breamlea", lat: -38.2919, lon: 144.4088, offshore_direction: 325, swell_window: [80, 210], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: breamlea-beach, name: "Breamlea Beach", town: "Breamlea", lat: -38.2993, lon: 144.3872, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: whites-beach-victoria, name: "Whites Beach", town: "Torquay", lat: -38.3201, lon: 144.3428, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: number-sixteen-beach, name: "Number Sixteen Beach", town: "Fingal", lat: -38.3935, lon: 144.7914, offshore_direction: 34, swell_window: [149, 279], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: eumeralla, name: "Eumeralla", town: "Anglesea", lat: -38.4000, lon: 144.2232, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: sandy-gully-beach, name: "Sandy Gully Beach", town: "Aireys Inlet", lat: -38.4601, lon: 144.1119, offshore_direction: 322, swell_window: [77, 207], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: bushrangers-bay, name: "Bushrangers Bay", town: "Cape Schanck", lat: -38.4904, lon: 144.9151, offshore_direction: 54, swell_window: [169, 299], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: berrys-beach, name: "Berrys Beach", town: "Smiths Beach", lat: -38.5196, lon: 145.2053, offshore_direction: 24, swell_window: [139, 269], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: the-colonnades, name: "The Colonnades", town: "Cape Woolamai", lat: -38.5297, lon: 145.3221, offshore_direction: 47, swell_window: [162, 292], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-11-30 - victoria, 9 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: nudist-beach, name: "Nudist Beach", town: "Breamlea", lat: -38.3112, lon: 144.3701, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: cheviot-beach, name: "Cheviot Beach", town: "Queenscliff", lat: -38.3130, lon: 144.6673, offshore_direction: 52, swell_window: [167, 297], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: koonya-ocean-beach, name: "Koonya Ocean Beach", town: "Fingal", lat: -38.3648, lon: 144.7529, offshore_direction: 31, swell_window: [146, 276], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: bridgewater-bay-beach, name: "Bridgewater Bay Beach", town: "Fingal", lat: -38.3740, lon: 144.7665, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: reedy-creek-beach, name: "Reedy Creek Beach", town: "Lorne", lat: -38.5116, lon: 143.9986, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: thorny-beach, name: "Thorny Beach", town: "Ventnor", lat: -38.5138, lon: 145.1841, offshore_direction: 311, swell_window: [66, 196], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: punchbowl, name: "Punchbowl", town: "San Remo", lat: -38.5371, lon: 145.4095, offshore_direction: 18, swell_window: [133, 263], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: griffith-point, name: "Griffith Point", town: "San Remo", lat: -38.5372, lon: 145.3780, offshore_direction: 308, swell_window: [63, 193], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: godfrey-creek, name: "Godfrey Creek", town: "Separation Creek", lat: -38.6097, lon: 143.9171, offshore_direction: 288, swell_window: [43, 173], offshore_km: 5.0, break_type: beach, <<: *vic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

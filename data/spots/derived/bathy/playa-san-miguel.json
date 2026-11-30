@@ -1,0 +1,72 @@
+{
+  "spot": "playa-san-miguel",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.813,
+    -85.3129
+  ],
+  "bearing_seaward_deg": 207.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 438.0,
+  "mean_slope_m_per_km": 25.07,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.811,
+      "lon": -85.31394,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.80899,
+      "lon": -85.31497,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.80499,
+      "lon": -85.31704,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.79697,
+      "lon": -85.32119,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.78896,
+      "lon": -85.32533,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.77293,
+      "lon": -85.33361,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.74889,
+      "lon": -85.34604,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.71684,
+      "lon": -85.36261,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.66876,
+      "lon": -85.38745,
+      "depth_m": 438.0
+    }
+  ]
+}

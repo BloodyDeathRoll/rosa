@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-lacem",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.142,
+    -7.571
+  ],
+  "bearing_seaward_deg": 154.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 89.0,
+  "mean_slope_m_per_km": 4.96,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.13998,
+      "lon": -7.56976,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.13796,
+      "lon": -7.56853,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.13392,
+      "lon": -7.56605,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.12583,
+      "lon": -7.56111,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.11775,
+      "lon": -7.55617,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.10158,
+      "lon": -7.54629,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.07733,
+      "lon": -7.53147,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.04499,
+      "lon": -7.51173,
+      "depth_m": 79.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.99647,
+      "lon": -7.48215,
+      "depth_m": 89.0
+    }
+  ]
+}

@@ -31,3 +31,22 @@ spots:
   - { id: whitby, name: "Whitby", town: "Whitby", lat: 54.4971, lon: -0.6428, offshore_direction: 199, swell_window: [314, 84], offshore_km: 5.0, <<: *nee }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: scarborough-north-bay, name: "Scarborough North Bay", town: "Scarborough", lat: 54.2951, lon: -0.4082, offshore_direction: 246, swell_window: [1, 131], offshore_km: 5.0, <<: *nee }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: cayton-bay, name: "Cayton Bay", town: "Cayton Bay", lat: 54.2459, lon: -0.3621, offshore_direction: 201, swell_window: [316, 86], offshore_km: 5.0, <<: *nee }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - north-east-england, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: hendon-beach, name: "Hendon Beach", town: "Sunderland", lat: 54.8887, lon: -1.3585, offshore_direction: 254, swell_window: [9, 139], offshore_km: 5.0, break_type: beach, <<: *nee }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: north-sands, name: "North Sands", town: "Hartlepool", lat: 54.7077, lon: -1.2039, offshore_direction: 215, swell_window: [330, 100], offshore_km: 5.0, break_type: beach, <<: *nee }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - north-east-england, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: hawthorn-hive, name: "Hawthorn Hive", town: "Seaham", lat: 54.8079, lon: -1.3137, offshore_direction: 272, swell_window: [27, 157], offshore_km: 5.0, break_type: beach, <<: *nee }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: cattersty-sands, name: "Cattersty Sands", town: "Skinningrove", lat: 54.5775, lon: -0.9087, offshore_direction: 224, swell_window: [339, 109], offshore_km: 5.0, break_type: beach, <<: *nee }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: crook-ness, name: "Crook Ness", town: "Burniston", lat: 54.3263, lon: -0.4217, offshore_direction: 248, swell_window: [3, 133], offshore_km: 5.0, break_type: beach, <<: *nee }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

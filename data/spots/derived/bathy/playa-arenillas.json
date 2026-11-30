@@ -1,0 +1,72 @@
+{
+  "spot": "playa-arenillas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -11.2736,
+    -77.6409
+  ],
+  "bearing_seaward_deg": 259.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 100.0,
+  "mean_slope_m_per_km": 5.75,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -11.27403,
+      "lon": -77.64315,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -11.27446,
+      "lon": -77.6454,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -11.27532,
+      "lon": -77.6499,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -11.27703,
+      "lon": -77.6589,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -11.27875,
+      "lon": -77.66791,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -11.28218,
+      "lon": -77.68591,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -11.28732,
+      "lon": -77.71292,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -11.29417,
+      "lon": -77.74893,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -11.30444,
+      "lon": -77.80295,
+      "depth_m": 100.0
+    }
+  ]
+}

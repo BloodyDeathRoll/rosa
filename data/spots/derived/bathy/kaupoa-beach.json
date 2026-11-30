@@ -1,0 +1,72 @@
+{
+  "spot": "kaupoa-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    21.1288,
+    -157.2967
+  ],
+  "bearing_seaward_deg": 210.0,
+  "nearshore_depth_m": 12.0,
+  "offshore_depth_m": 276.0,
+  "mean_slope_m_per_km": 14.87,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 21.12685,
+      "lon": -157.29791,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 21.12491,
+      "lon": -157.29911,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 21.12101,
+      "lon": -157.30152,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 21.11322,
+      "lon": -157.30634,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 21.10543,
+      "lon": -157.31116,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 21.08986,
+      "lon": -157.3208,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 21.06649,
+      "lon": -157.33525,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 21.03533,
+      "lon": -157.35451,
+      "depth_m": 88.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 20.98859,
+      "lon": -157.38339,
+      "depth_m": 276.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "miike-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.0849,
+    139.5614
+  ],
+  "bearing_seaward_deg": 69.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 877.0,
+  "mean_slope_m_per_km": 49.24,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.08571,
+      "lon": 139.56393,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.08651,
+      "lon": 139.56647,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.08812,
+      "lon": 139.57154,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.09134,
+      "lon": 139.58168,
+      "depth_m": 97.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.09456,
+      "lon": 139.59182,
+      "depth_m": 233.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.101,
+      "lon": 139.6121,
+      "depth_m": 366.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.11066,
+      "lon": 139.64252,
+      "depth_m": 563.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.12351,
+      "lon": 139.6831,
+      "depth_m": 721.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.14278,
+      "lon": 139.744,
+      "depth_m": 877.0
+    }
+  ]
+}

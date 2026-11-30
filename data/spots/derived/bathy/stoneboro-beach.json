@@ -1,0 +1,72 @@
+{
+  "spot": "stoneboro-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.9838,
+    -123.711
+  ],
+  "bearing_seaward_deg": 301.0,
+  "nearshore_depth_m": 14.0,
+  "offshore_depth_m": 123.0,
+  "mean_slope_m_per_km": 6.14,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.98496,
+      "lon": -123.71348,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.98612,
+      "lon": -123.71596,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.98843,
+      "lon": -123.72092,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.99306,
+      "lon": -123.73084,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.99769,
+      "lon": -123.74076,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.00695,
+      "lon": -123.7606,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.02083,
+      "lon": -123.79038,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.03932,
+      "lon": -123.8301,
+      "depth_m": 97.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.06704,
+      "lon": -123.88972,
+      "depth_m": 123.0
+    }
+  ]
+}

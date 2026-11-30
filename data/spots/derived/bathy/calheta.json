@@ -1,0 +1,72 @@
+{
+  "spot": "calheta",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.0246,
+    -16.3797
+  ],
+  "bearing_seaward_deg": 106.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 1556.0,
+  "mean_slope_m_per_km": 87.55,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.02398,
+      "lon": -16.37712,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.02336,
+      "lon": -16.37454,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.02212,
+      "lon": -16.36939,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.01964,
+      "lon": -16.35908,
+      "depth_m": 80.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.01716,
+      "lon": -16.34877,
+      "depth_m": 515.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.0122,
+      "lon": -16.32815,
+      "depth_m": 751.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.00474,
+      "lon": -16.29723,
+      "depth_m": 1359.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 32.99479,
+      "lon": -16.25601,
+      "depth_m": 1054.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 32.97984,
+      "lon": -16.1942,
+      "depth_m": 1556.0
+    }
+  ]
+}

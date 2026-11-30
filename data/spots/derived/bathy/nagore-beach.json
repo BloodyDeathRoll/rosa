@@ -1,0 +1,72 @@
+{
+  "spot": "nagore-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.8122,
+    79.8509
+  ],
+  "bearing_seaward_deg": 86.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 29.0,
+  "mean_slope_m_per_km": 1.35,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.81236,
+      "lon": 79.85318,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.81251,
+      "lon": 79.85547,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.81283,
+      "lon": 79.86003,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.81345,
+      "lon": 79.86917,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.81408,
+      "lon": 79.8783,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.81533,
+      "lon": 79.89657,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.81721,
+      "lon": 79.92397,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.81971,
+      "lon": 79.9605,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.82345,
+      "lon": 80.01531,
+      "depth_m": 29.0
+    }
+  ]
+}

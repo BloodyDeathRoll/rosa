@@ -1,0 +1,72 @@
+{
+  "spot": "makua-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    21.5328,
+    -158.23
+  ],
+  "bearing_seaward_deg": 255.0,
+  "nearshore_depth_m": 13.0,
+  "offshore_depth_m": 2333.0,
+  "mean_slope_m_per_km": 130.7,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 21.53222,
+      "lon": -158.23233,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 21.53164,
+      "lon": -158.23467,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 21.53047,
+      "lon": -158.23934,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 21.52814,
+      "lon": -158.24868,
+      "depth_m": 308.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 21.52581,
+      "lon": -158.25801,
+      "depth_m": 453.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 21.52116,
+      "lon": -158.27669,
+      "depth_m": 696.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 21.51416,
+      "lon": -158.3047,
+      "depth_m": 938.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 21.50483,
+      "lon": -158.34204,
+      "depth_m": 1303.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 21.49082,
+      "lon": -158.39804,
+      "depth_m": 2333.0
+    }
+  ]
+}

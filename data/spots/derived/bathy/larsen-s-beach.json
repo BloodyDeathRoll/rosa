@@ -1,0 +1,72 @@
+{
+  "spot": "larsen-s-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    22.2062,
+    -159.3389
+  ],
+  "bearing_seaward_deg": 23.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 2760.0,
+  "mean_slope_m_per_km": 155.38,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 22.20827,
+      "lon": -159.33795,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 22.21034,
+      "lon": -159.337,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 22.21448,
+      "lon": -159.3351,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 22.22276,
+      "lon": -159.33131,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 22.23103,
+      "lon": -159.32751,
+      "depth_m": 142.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 22.24759,
+      "lon": -159.31992,
+      "depth_m": 497.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 22.27242,
+      "lon": -159.30852,
+      "depth_m": 740.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 22.30553,
+      "lon": -159.29332,
+      "depth_m": 1678.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 22.35519,
+      "lon": -159.27051,
+      "depth_m": 2760.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-cortegaca",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.9367,
+    -8.6592
+  ],
+  "bearing_seaward_deg": 283.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 50.0,
+  "mean_slope_m_per_km": 3.49,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.93721,
+      "lon": -8.6621,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.93771,
+      "lon": -8.665,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.93872,
+      "lon": -8.6708,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.94074,
+      "lon": -8.6824,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.94276,
+      "lon": -8.694,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.9468,
+      "lon": -8.71721,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.95285,
+      "lon": -8.75202,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.96089,
+      "lon": -8.79845,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.97293,
+      "lon": -8.86811,
+      "depth_m": 50.0
+    }
+  ]
+}

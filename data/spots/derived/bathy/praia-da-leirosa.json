@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-leirosa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.0584,
+    -8.8902
+  ],
+  "bearing_seaward_deg": 287.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 74.0,
+  "mean_slope_m_per_km": 3.89,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.05906,
+      "lon": -8.89301,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.05971,
+      "lon": -8.89582,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.06103,
+      "lon": -8.90144,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.06366,
+      "lon": -8.91267,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.06628,
+      "lon": -8.92391,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.07153,
+      "lon": -8.94639,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.0794,
+      "lon": -8.98012,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.08987,
+      "lon": -9.0251,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.10555,
+      "lon": -9.0926,
+      "depth_m": 74.0
+    }
+  ]
+}

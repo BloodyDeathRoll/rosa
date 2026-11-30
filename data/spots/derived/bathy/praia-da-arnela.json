@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-arnela",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.3069,
+    -8.6437
+  ],
+  "bearing_seaward_deg": 302.0,
+  "nearshore_depth_m": -36.0,
+  "offshore_depth_m": 98.0,
+  "mean_slope_m_per_km": 7.55,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.30809,
+      "lon": -8.64632,
+      "depth_m": -36.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.30928,
+      "lon": -8.64894,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.31167,
+      "lon": -8.65418,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.31643,
+      "lon": -8.66466,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.32119,
+      "lon": -8.67515,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.33072,
+      "lon": -8.69612,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.34499,
+      "lon": -8.7276,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.36402,
+      "lon": -8.76959,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.39253,
+      "lon": -8.83262,
+      "depth_m": 98.0
+    }
+  ]
+}

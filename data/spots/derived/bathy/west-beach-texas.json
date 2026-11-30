@@ -1,0 +1,72 @@
+{
+  "spot": "west-beach-texas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    29.1592,
+    -95.0085
+  ],
+  "bearing_seaward_deg": 144.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 15.0,
+  "mean_slope_m_per_km": 0.73,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 29.15738,
+      "lon": -95.00699,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 29.15556,
+      "lon": -95.00547,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 29.15192,
+      "lon": -95.00245,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 29.14465,
+      "lon": -94.9964,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 29.13737,
+      "lon": -94.99034,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 29.12282,
+      "lon": -94.97824,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 29.10099,
+      "lon": -94.9601,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 29.07187,
+      "lon": -94.93592,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 29.02819,
+      "lon": -94.89968,
+      "depth_m": 15.0
+    }
+  ]
+}

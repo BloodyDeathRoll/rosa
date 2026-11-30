@@ -1,0 +1,72 @@
+{
+  "spot": "nattika-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.42,
+    76.0823
+  ],
+  "bearing_seaward_deg": 248.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 29.0,
+  "mean_slope_m_per_km": 1.63,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.41916,
+      "lon": 76.08018,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.41832,
+      "lon": 76.07806,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.41663,
+      "lon": 76.07382,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.41326,
+      "lon": 76.06534,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.40989,
+      "lon": 76.05687,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.40315,
+      "lon": 76.03991,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.39304,
+      "lon": 76.01448,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.37956,
+      "lon": 75.98058,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.35932,
+      "lon": 75.92972,
+      "depth_m": 29.0
+    }
+  ]
+}

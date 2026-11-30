@@ -7,7 +7,7 @@ returned nothing. Nearest `place` node within 12 km wins, except that a town or 
 ("Punta Roca Surf") is useless as a town. Roughly one spot in twelve still needs a hand
 override; those live in tools/spot-seed/town_overrides.json.
 
-Usage: towns.py <spots.json> <out.json>   where spots.json is [{id, name, region, lat, lon}].
+Usage: towns.py <spots.json> <out.json> [max_m]   where spots.json is [{id, name, region, lat, lon}].
 """
 
 import json
@@ -262,6 +262,14 @@ REGION_PBF = {
     "Ceara": "ceara",
     "Maranhao": "brazil-nordeste-latest",
     "Para": "brazil-norte-latest",
+    "Paraiba": "paraiba",
+    "Chile North": "chile-north",
+    "Chile Central": "chile-central",
+    "Chile South": "chile-south",
+    "Ecuador": "ecuador",
+    "Alagoas": "alagoas",
+    "Mar Del Plata": "mar-del-plata",
+    "Vanuatu": "vanuatu",
     "Hainan": "hainan",
     "Guangdong": "guangdong",
     "Hong Kong": "hong-kong",
@@ -319,6 +327,7 @@ class Places(osmium.SimpleHandler):
 
 
 spots = json.load(open(sys.argv[1]))  # [{id, name, region, lat, lon}]
+MAX_M = float(sys.argv[3]) if len(sys.argv) > 3 else 12000  # optional: a wider radius for remote coast
 out = {}
 for region, stem in REGION_PBF.items():
     rows = [s for s in spots if s["region"] == region]
@@ -335,7 +344,7 @@ for region, stem in REGION_PBF.items():
     rank = {"city": 0, "town": 1, "village": 2, "hamlet": 3}
     for s in rows:
         cands = [(hav(s["lat"], s["lon"], p[1], p[2]), p) for p in h.hits]
-        cands = [c for c in cands if c[0] <= 12000]
+        cands = [c for c in cands if c[0] <= MAX_M]
         if not cands:
             out[s["id"]] = None
             continue

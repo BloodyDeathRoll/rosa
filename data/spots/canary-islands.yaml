@@ -89,3 +89,34 @@ spots:
   - { id: punta-del-tigre, name: "Punta del Tigre", town: "Puertito de la Cruz", lat: 28.0780, lon: -14.5032, offshore_direction: 95, swell_window: [210, 340], offshore_km: 5.0, break_type: reef, <<: *ic }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.75)
   - { id: punta-salinas, name: "Punta Salinas", town: "Puertito de la Cruz", lat: 28.0764, lon: -14.4719, offshore_direction: 15, swell_window: [130, 260], offshore_km: 5.0, break_type: reef, <<: *ic }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
   - { id: cruz-roja, name: "Cruz Roja", town: "Morro Jable", lat: 28.0441, lon: -14.3321, offshore_direction: 355, swell_window: [110, 240], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-11-30 - canary-islands, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-de-las-conchas, name: "Playa de Las Conchas", town: "Pedro Barba", lat: 29.2763, lon: -13.5155, offshore_direction: 52, swell_window: [167, 297], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: playa-de-la-laja, name: "Playa de La Laja", town: "Lomo el Sabinal", lat: 28.0575, lon: -15.4177, offshore_direction: 236, swell_window: [351, 121], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - canary-islands, 15 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-de-la-lambra, name: "Playa de La Lambra", town: "Pedro Barba", lat: 29.2821, lon: -13.4963, offshore_direction: 235, swell_window: [350, 120], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-baja-del-ganado, name: "Playa Baja del Ganado", town: "Caleta del Sebo", lat: 29.2635, lon: -13.5216, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-de-puerto-naos, name: "Playa de Puerto Naos", town: "Puerto Naos", lat: 28.5853, lon: -17.9102, offshore_direction: 11, swell_window: [126, 256], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-jardin, name: "Playa Jardín", town: "Puerto de la Cruz", lat: 28.4126, lon: -16.5599, offshore_direction: 109, swell_window: [224, 354], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-de-las-aguas, name: "Playa de las Aguas", town: "Garachico", lat: 28.3711, lon: -16.7509, offshore_direction: 171, swell_window: [286, 56], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-del-fraile, name: "Playa del Fraile", town: "Buenavista del Norte", lat: 28.3682, lon: -16.8800, offshore_direction: 157, swell_window: [272, 42], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-de-santa-catalina, name: "Playa de Santa Catalina", town: "Guillama", lat: 28.2025, lon: -17.3104, offshore_direction: 186, swell_window: [301, 71], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-del-salmo, name: "Playa del Salmo", town: "Risco del Paso", lat: 28.1026, lon: -14.2712, offshore_direction: 299, swell_window: [54, 184], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-del-ingles-canary-islands, name: "Playa del Inglés", town: "Lepanto", lat: 28.1007, lon: -17.3473, offshore_direction: 119, swell_window: [234, 4], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-de-bocabarranco, name: "Playa de Bocabarranco", town: "La Primavera", lat: 28.0318, lon: -15.3968, offshore_direction: 211, swell_window: [326, 96], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-de-la-arenita, name: "Playa de la Arenita", town: "Los Cristianos", lat: 28.0262, lon: -16.7052, offshore_direction: 88, swell_window: [203, 333], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-de-la-aldea, name: "Playa de la Aldea", town: "Playa de San Nicolás", lat: 28.0012, lon: -15.8186, offshore_direction: 123, swell_window: [238, 8], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: ojos-de-garza, name: "Ojos de Garza", town: "Gando", lat: 27.9505, lon: -15.3808, offshore_direction: 231, swell_window: [346, 116], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-de-gui-gui, name: "Playa de Güi-Güí", town: "Las Rosas", lat: 27.9446, lon: -15.8279, offshore_direction: 91, swell_window: [206, 336], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-del-tasarte, name: "Playa del Tasarte", town: "Casas del Inglés", lat: 27.8702, lon: -15.8052, offshore_direction: 23, swell_window: [138, 268], offshore_km: 5.0, break_type: beach, <<: *ic }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

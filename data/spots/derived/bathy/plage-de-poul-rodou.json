@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-poul-rodou",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    48.6909,
+    -3.7008
+  ],
+  "bearing_seaward_deg": 9.0,
+  "nearshore_depth_m": -35.0,
+  "offshore_depth_m": 62.0,
+  "mean_slope_m_per_km": 5.46,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 48.69312,
+      "lon": -3.70027,
+      "depth_m": -35.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 48.69534,
+      "lon": -3.69973,
+      "depth_m": -27.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 48.69978,
+      "lon": -3.69867,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 48.70866,
+      "lon": -3.69654,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 48.71755,
+      "lon": -3.6944,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 48.73531,
+      "lon": -3.69013,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 48.76196,
+      "lon": -3.68373,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 48.79749,
+      "lon": -3.67517,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 48.85078,
+      "lon": -3.66232,
+      "depth_m": 62.0
+    }
+  ]
+}

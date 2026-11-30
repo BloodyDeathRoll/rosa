@@ -1,0 +1,72 @@
+{
+  "spot": "playa-los-choros",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -21.5351,
+    -70.0726
+  ],
+  "bearing_seaward_deg": 331.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 88.0,
+  "mean_slope_m_per_km": 4.9,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -21.53313,
+      "lon": -70.07377,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -21.53117,
+      "lon": -70.07494,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -21.52723,
+      "lon": -70.07729,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -21.51937,
+      "lon": -70.08197,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -21.5115,
+      "lon": -70.08666,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -21.49577,
+      "lon": -70.09603,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -21.47217,
+      "lon": -70.11008,
+      "depth_m": 79.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -21.4407,
+      "lon": -70.12881,
+      "depth_m": 87.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -21.3935,
+      "lon": -70.15689,
+      "depth_m": 88.0
+    }
+  ]
+}

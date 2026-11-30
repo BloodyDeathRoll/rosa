@@ -54,3 +54,23 @@ spots:
   - { id: holden-beach, name: "Holden Beach", town: "Holden Beach", lat: 33.9099, lon: -78.2972, offshore_direction: 354, swell_window: [109, 239], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: oak-island-pier, name: "Oak Island Pier", town: "Oak Island", lat: 33.9030, lon: -78.0814, offshore_direction: 14, swell_window: [129, 259], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: ocean-isle-beach-pier, name: "Ocean Isle Beach Pier", town: "Ocean Isle Beach", lat: 33.8868, lon: -78.4352, offshore_direction: 344, swell_window: [99, 229], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - outer-banks, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: coquina-beach, name: "Coquina Beach", town: "Wanchese", lat: 35.8341, lon: -75.5577, offshore_direction: 252, swell_window: [7, 137], offshore_km: 5.0, break_type: beach, <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: bald-beach, name: "Bald Beach", town: "Little Kinnakeet", lat: 35.4132, lon: -75.4846, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: beach, <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: indian-beach, name: "Indian Beach", town: "Salter Path", lat: 34.6879, lon: -76.8712, offshore_direction: 356, swell_window: [111, 241], offshore_km: 5.0, break_type: beach, <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: sea-haven-beach, name: "Sea Haven Beach", town: "North Topsail Beach", lat: 34.4641, lon: -77.4766, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: beach, <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: masonboro-island-reserve, name: "Masonboro Island Reserve", town: "Myrtle Grove", lat: 34.1225, lon: -77.8517, offshore_direction: 294, swell_window: [49, 179], offshore_km: 5.0, break_type: beach, <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - outer-banks, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: bare-sand-beach, name: "Bare Sand Beach", town: "Harkers Island", lat: 34.6757, lon: -76.4844, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

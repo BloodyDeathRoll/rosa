@@ -1,0 +1,72 @@
+{
+  "spot": "ransons-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -40.8429,
+    147.6897
+  ],
+  "bearing_seaward_deg": 56.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 1.3,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -40.84164,
+      "lon": 147.69216,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -40.84039,
+      "lon": 147.69463,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -40.83787,
+      "lon": 147.69955,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -40.83284,
+      "lon": 147.70941,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -40.82781,
+      "lon": 147.71926,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -40.81774,
+      "lon": 147.73896,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -40.80264,
+      "lon": 147.7685,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -40.78249,
+      "lon": 147.80786,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -40.75224,
+      "lon": 147.86686,
+      "depth_m": 30.0
+    }
+  ]
+}

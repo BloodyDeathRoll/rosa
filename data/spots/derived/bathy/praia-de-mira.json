@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-mira",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.4524,
+    -8.8048
+  ],
+  "bearing_seaward_deg": 286.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 63.0,
+  "mean_slope_m_per_km": 3.61,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.45302,
+      "lon": -8.80764,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.45364,
+      "lon": -8.81048,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.45488,
+      "lon": -8.81616,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.45736,
+      "lon": -8.82752,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.45983,
+      "lon": -8.83889,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.46478,
+      "lon": -8.86161,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.4722,
+      "lon": -8.89571,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.48207,
+      "lon": -8.94119,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.49684,
+      "lon": -9.00943,
+      "depth_m": 63.0
+    }
+  ]
+}

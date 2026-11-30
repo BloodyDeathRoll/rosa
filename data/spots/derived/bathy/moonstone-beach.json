@@ -1,0 +1,72 @@
+{
+  "spot": "moonstone-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    35.5745,
+    -121.1136
+  ],
+  "bearing_seaward_deg": 203.0,
+  "nearshore_depth_m": -16.0,
+  "offshore_depth_m": 335.0,
+  "mean_slope_m_per_km": 19.77,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 35.57243,
+      "lon": -121.11468,
+      "depth_m": -16.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 35.57036,
+      "lon": -121.11576,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 35.56622,
+      "lon": -121.11792,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 35.55794,
+      "lon": -121.12224,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 35.54966,
+      "lon": -121.12656,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 35.53311,
+      "lon": -121.13519,
+      "depth_m": 80.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 35.50827,
+      "lon": -121.14813,
+      "depth_m": 125.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 35.47515,
+      "lon": -121.16538,
+      "depth_m": 268.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 35.42547,
+      "lon": -121.19122,
+      "depth_m": 335.0
+    }
+  ]
+}

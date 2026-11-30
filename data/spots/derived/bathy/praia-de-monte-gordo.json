@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-monte-gordo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.1773,
+    -7.4484
+  ],
+  "bearing_seaward_deg": 183.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 93.0,
+  "mean_slope_m_per_km": 5.63,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.17505,
+      "lon": -7.44855,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.17281,
+      "lon": -7.4487,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.16832,
+      "lon": -7.44899,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.15934,
+      "lon": -7.44958,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.15036,
+      "lon": -7.45017,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.1324,
+      "lon": -7.45135,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.10545,
+      "lon": -7.45312,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.06953,
+      "lon": -7.45548,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.01564,
+      "lon": -7.45901,
+      "depth_m": 93.0
+    }
+  ]
+}

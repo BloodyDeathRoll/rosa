@@ -67,3 +67,29 @@ spots:
   - { id: playa-del-cura, name: "Playa del Cura", town: "Torrevieja", lat: 37.9767, lon: -0.6695, offshore_direction: 294, swell_window: [49, 179], offshore_km: 5.0, <<: *vlc }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: punta-prima, name: "Punta Prima", town: "Torrevieja", lat: 37.9414, lon: -0.7109, offshore_direction: 315, swell_window: [70, 200], offshore_km: 5.0, <<: *vlc }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: la-zenia, name: "La Zenia", town: "Orihuela Costa", lat: 37.9243, lon: -0.7216, offshore_direction: 284, swell_window: [39, 169], offshore_km: 5.0, <<: *vlc }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - valencia, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: platja-de-la-devesa, name: "Platja de la Devesa", town: "el Perellonet", lat: 39.3293, lon: -0.3021, offshore_direction: 252, swell_window: [7, 137], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: platja-del-carabassi, name: "Platja del Carabassí", town: "Cases del Cap", lat: 38.2341, lon: -0.5131, offshore_direction: 259, swell_window: [14, 144], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - valencia, 10 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: platja-del-gurugu, name: "Platja del Gurugú", town: "Benicarló", lat: 40.4059, lon: 0.4233, offshore_direction: 304, swell_window: [59, 189], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: platja-de-la-pedra-roja, name: "Platja de la Pedra Roja", town: "Moncofa", lat: 39.8055, lon: -0.1260, offshore_direction: 308, swell_window: [63, 193], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: platja-de-la-malva-rosa-de-corinto, name: "Platja de la Malva-rosa de Corinto", town: "Corinto", lat: 39.7184, lon: -0.1906, offshore_direction: 286, swell_window: [41, 171], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: platja-del-puig, name: "Platja del Puig", town: "el Puig de Santa Maria", lat: 39.5711, lon: -0.2778, offshore_direction: 312, swell_window: [67, 197], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: platja-dels-molins, name: "Platja dels Molins", town: "els Poblets", lat: 38.8637, lon: 0.0245, offshore_direction: 204, swell_window: [319, 89], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: les-bovetes, name: "Les Bovetes", town: "Dénia", lat: 38.8596, lon: 0.0653, offshore_direction: 205, swell_window: [320, 90], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: platja-del-paradis, name: "Platja del Paradís", town: "la Vila Joiosa", lat: 38.4979, lon: -0.2538, offshore_direction: 338, swell_window: [93, 223], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-de-perros, name: "Playa de Perros", town: "Urbanova", lat: 38.3015, lon: -0.5185, offshore_direction: 287, swell_window: [42, 172], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: platja-dels-vivers, name: "Platja dels Vivers", town: "Guardamar del Segura", lat: 38.1041, lon: -0.6442, offshore_direction: 283, swell_window: [38, 168], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: platja-de-les-ortigues, name: "Platja de les Ortigues", town: "Lomas de Polo-Pinomar", lat: 38.0417, lon: -0.6521, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, break_type: beach, <<: *vlc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-quizales",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.6875,
+    -85.0181
+  ],
+  "bearing_seaward_deg": 170.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 261.0,
+  "mean_slope_m_per_km": 15.15,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.68529,
+      "lon": -85.0177,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.68307,
+      "lon": -85.01731,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.67864,
+      "lon": -85.01652,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.66979,
+      "lon": -85.01493,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.66093,
+      "lon": -85.01335,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.64322,
+      "lon": -85.01018,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.61665,
+      "lon": -85.00543,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.58122,
+      "lon": -84.9991,
+      "depth_m": 106.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.52808,
+      "lon": -84.9896,
+      "depth_m": 261.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "vellanathuruth-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.0138,
+    76.5195
+  ],
+  "bearing_seaward_deg": 256.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 41.0,
+  "mean_slope_m_per_km": 2.76,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.01326,
+      "lon": 76.51729,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.01271,
+      "lon": 76.51508,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.01162,
+      "lon": 76.51066,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.00945,
+      "lon": 76.50183,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.00727,
+      "lon": 76.49299,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.00292,
+      "lon": 76.47533,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 8.99639,
+      "lon": 76.44882,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 8.98768,
+      "lon": 76.41349,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 8.9746,
+      "lon": 76.36048,
+      "depth_m": 41.0
+    }
+  ]
+}

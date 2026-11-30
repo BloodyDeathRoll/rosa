@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-esteiro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.7484,
+    -7.7246
+  ],
+  "bearing_seaward_deg": 315.0,
+  "nearshore_depth_m": -34.0,
+  "offshore_depth_m": 144.0,
+  "mean_slope_m_per_km": 10.03,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.74999,
+      "lon": -7.7268,
+      "depth_m": -34.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.75158,
+      "lon": -7.729,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.75476,
+      "lon": -7.7334,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.76112,
+      "lon": -7.74221,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.76747,
+      "lon": -7.75102,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.78019,
+      "lon": -7.76864,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.79925,
+      "lon": -7.79508,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.82466,
+      "lon": -7.83037,
+      "depth_m": 115.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.86276,
+      "lon": -7.88336,
+      "depth_m": 144.0
+    }
+  ]
+}

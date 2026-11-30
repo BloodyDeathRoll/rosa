@@ -1,0 +1,72 @@
+{
+  "spot": "raumati-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -40.9243,
+    174.9763
+  ],
+  "bearing_seaward_deg": 277.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 151.0,
+  "mean_slope_m_per_km": 8.39,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -40.92403,
+      "lon": 174.97335,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -40.92375,
+      "lon": 174.97039,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -40.9232,
+      "lon": 174.96449,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -40.92211,
+      "lon": 174.95267,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -40.92101,
+      "lon": 174.94086,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -40.9188,
+      "lon": 174.91724,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -40.91549,
+      "lon": 174.8818,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -40.91106,
+      "lon": 174.83456,
+      "depth_m": 105.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -40.90438,
+      "lon": 174.76372,
+      "depth_m": 151.0
+    }
+  ]
+}

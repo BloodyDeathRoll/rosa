@@ -1,0 +1,72 @@
+{
+  "spot": "north-bengre-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    12.8629,
+    74.82
+  ],
+  "bearing_seaward_deg": 259.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 32.0,
+  "mean_slope_m_per_km": 1.63,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 12.86247,
+      "lon": 74.81774,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 12.86204,
+      "lon": 74.81547,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 12.86118,
+      "lon": 74.81094,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 12.85947,
+      "lon": 74.80189,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 12.85775,
+      "lon": 74.79283,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 12.85432,
+      "lon": 74.77473,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 12.84916,
+      "lon": 74.74756,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 12.84229,
+      "lon": 74.71135,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 12.83196,
+      "lon": 74.65703,
+      "depth_m": 32.0
+    }
+  ]
+}

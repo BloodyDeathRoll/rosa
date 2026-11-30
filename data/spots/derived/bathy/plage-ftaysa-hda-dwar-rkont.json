@@ -1,0 +1,72 @@
+{
+  "spot": "plage-ftaysa-hda-dwar-rkont",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    29.5001,
+    -10.0782
+  ],
+  "bearing_seaward_deg": 305.0,
+  "nearshore_depth_m": -23.0,
+  "offshore_depth_m": 66.0,
+  "mean_slope_m_per_km": 5.01,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 29.50139,
+      "lon": -10.08032,
+      "depth_m": -23.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 29.50268,
+      "lon": -10.08243,
+      "depth_m": -23.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 29.50526,
+      "lon": -10.08666,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 29.51042,
+      "lon": -10.09513,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 29.51557,
+      "lon": -10.1036,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 29.52588,
+      "lon": -10.12053,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 29.54135,
+      "lon": -10.14594,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 29.56196,
+      "lon": -10.17983,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 29.59286,
+      "lon": -10.23069,
+      "depth_m": 66.0
+    }
+  ]
+}

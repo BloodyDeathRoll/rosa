@@ -1,0 +1,72 @@
+{
+  "spot": "tagkawayan-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.8685,
+    118.603
+  ],
+  "bearing_seaward_deg": 314.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 23.0,
+  "mean_slope_m_per_km": 1.97,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.87006,
+      "lon": 118.60136,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.87162,
+      "lon": 118.59972,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.87475,
+      "lon": 118.59643,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.88099,
+      "lon": 118.58987,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.88724,
+      "lon": 118.5833,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.89973,
+      "lon": 118.57017,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.91847,
+      "lon": 118.55046,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.94346,
+      "lon": 118.52419,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.98093,
+      "lon": 118.48477,
+      "depth_m": 23.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-brava-da-fortaleza",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -23.5204,
+    -45.1662
+  ],
+  "bearing_seaward_deg": 111.0,
+  "nearshore_depth_m": -49.0,
+  "offshore_depth_m": 36.0,
+  "mean_slope_m_per_km": 4.79,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -23.52121,
+      "lon": -45.16391,
+      "depth_m": -49.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -23.52201,
+      "lon": -45.16162,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -23.52362,
+      "lon": -45.15704,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -23.52684,
+      "lon": -45.14789,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -23.53007,
+      "lon": -45.13873,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -23.53651,
+      "lon": -45.12041,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -23.54617,
+      "lon": -45.09293,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -23.55904,
+      "lon": -45.05629,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -23.57832,
+      "lon": -45.00131,
+      "depth_m": 36.0
+    }
+  ]
+}

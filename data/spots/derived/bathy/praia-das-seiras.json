@@ -1,0 +1,72 @@
+{
+  "spot": "praia-das-seiras",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    42.672,
+    -9.0344
+  ],
+  "bearing_seaward_deg": 299.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 56.0,
+  "mean_slope_m_per_km": 2.7,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 42.67309,
+      "lon": -9.03707,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 42.67418,
+      "lon": -9.03975,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 42.67636,
+      "lon": -9.0451,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 42.68072,
+      "lon": -9.0558,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 42.68508,
+      "lon": -9.0665,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 42.69379,
+      "lon": -9.08791,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 42.70685,
+      "lon": -9.12003,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 42.72425,
+      "lon": -9.16288,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 42.75032,
+      "lon": -9.22721,
+      "depth_m": 56.0
+    }
+  ]
+}

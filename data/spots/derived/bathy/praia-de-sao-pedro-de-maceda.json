@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-sao-pedro-de-maceda",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.9211,
+    -8.6618
+  ],
+  "bearing_seaward_deg": 279.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 49.0,
+  "mean_slope_m_per_km": 2.59,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.92145,
+      "lon": -8.66474,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.9218,
+      "lon": -8.66768,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.92251,
+      "lon": -8.67356,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.92391,
+      "lon": -8.68531,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.92532,
+      "lon": -8.69707,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.92812,
+      "lon": -8.72058,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.93232,
+      "lon": -8.75586,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.9379,
+      "lon": -8.8029,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.94623,
+      "lon": -8.87348,
+      "depth_m": 49.0
+    }
+  ]
+}

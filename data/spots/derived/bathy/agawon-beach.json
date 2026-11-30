@@ -1,0 +1,72 @@
+{
+  "spot": "agawon-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    7.3297,
+    126.5692
+  ],
+  "bearing_seaward_deg": 102.0,
+  "nearshore_depth_m": 62.0,
+  "offshore_depth_m": 2286.0,
+  "mean_slope_m_per_km": 125.3,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 7.32923,
+      "lon": 126.57142,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 7.32877,
+      "lon": 126.57363,
+      "depth_m": 63.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 7.32783,
+      "lon": 126.57807,
+      "depth_m": 103.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 7.32596,
+      "lon": 126.58694,
+      "depth_m": 221.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 7.32409,
+      "lon": 126.59581,
+      "depth_m": 315.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 7.32035,
+      "lon": 126.61354,
+      "depth_m": 580.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 7.31474,
+      "lon": 126.64015,
+      "depth_m": 983.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 7.30725,
+      "lon": 126.67562,
+      "depth_m": 1588.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 7.29602,
+      "lon": 126.72883,
+      "depth_m": 2286.0
+    }
+  ]
+}

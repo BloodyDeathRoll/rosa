@@ -1,0 +1,72 @@
+{
+  "spot": "warren-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.6239,
+    115.8433
+  ],
+  "bearing_seaward_deg": 219.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 48.0,
+  "mean_slope_m_per_km": 2.48,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.62565,
+      "lon": 115.84158,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.62739,
+      "lon": 115.83986,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.63089,
+      "lon": 115.83642,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.63788,
+      "lon": 115.82954,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.64487,
+      "lon": 115.82266,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.65884,
+      "lon": 115.8089,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.6798,
+      "lon": 115.78824,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.70774,
+      "lon": 115.76068,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.74964,
+      "lon": 115.71931,
+      "depth_m": 48.0
+    }
+  ]
+}

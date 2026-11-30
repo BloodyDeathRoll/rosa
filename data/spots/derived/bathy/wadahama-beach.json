@@ -1,0 +1,72 @@
+{
+  "spot": "wadahama-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.3911,
+    139.2571
+  ],
+  "bearing_seaward_deg": 287.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 717.0,
+  "mean_slope_m_per_km": 40.28,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.39176,
+      "lon": 139.25449,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.39241,
+      "lon": 139.25189,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.39373,
+      "lon": 139.24668,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.39636,
+      "lon": 139.23625,
+      "depth_m": 94.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.39898,
+      "lon": 139.22583,
+      "depth_m": 133.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.40424,
+      "lon": 139.20498,
+      "depth_m": 298.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.41211,
+      "lon": 139.1737,
+      "depth_m": 405.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.42259,
+      "lon": 139.13199,
+      "depth_m": 485.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.43829,
+      "lon": 139.0694,
+      "depth_m": 717.0
+    }
+  ]
+}

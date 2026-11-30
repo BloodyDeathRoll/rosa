@@ -1,0 +1,72 @@
+{
+  "spot": "galway-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -43.3936,
+    169.8851
+  ],
+  "bearing_seaward_deg": 330.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 193.0,
+  "mean_slope_m_per_km": 10.42,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -43.39165,
+      "lon": 169.88355,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -43.38971,
+      "lon": 169.88201,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -43.38581,
+      "lon": 169.87891,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -43.37802,
+      "lon": 169.87273,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -43.37023,
+      "lon": 169.86654,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -43.35465,
+      "lon": 169.85418,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -43.33128,
+      "lon": 169.83565,
+      "depth_m": 117.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -43.30012,
+      "lon": 169.81096,
+      "depth_m": 141.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -43.25336,
+      "lon": 169.77397,
+      "depth_m": 193.0
+    }
+  ]
+}

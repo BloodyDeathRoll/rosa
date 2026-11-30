@@ -1,0 +1,72 @@
+{
+  "spot": "kiwanda-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    45.1373,
+    -123.9769
+  ],
+  "bearing_seaward_deg": 280.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 141.0,
+  "mean_slope_m_per_km": 7.61,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 45.13769,
+      "lon": -123.98004,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 45.13808,
+      "lon": -123.98318,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 45.13886,
+      "lon": -123.98946,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 45.14042,
+      "lon": -124.00201,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 45.14198,
+      "lon": -124.01457,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 45.14509,
+      "lon": -124.03968,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 45.14975,
+      "lon": -124.07736,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 45.15594,
+      "lon": -124.12761,
+      "depth_m": 96.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 45.16519,
+      "lon": -124.203,
+      "depth_m": 141.0
+    }
+  ]
+}

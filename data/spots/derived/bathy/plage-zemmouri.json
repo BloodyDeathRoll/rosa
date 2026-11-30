@@ -1,0 +1,72 @@
+{
+  "spot": "plage-zemmouri",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.8097,
+    3.5936
+  ],
+  "bearing_seaward_deg": 343.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 1642.0,
+  "mean_slope_m_per_km": 92.73,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.81185,
+      "lon": 3.59278,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.814,
+      "lon": 3.59196,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.8183,
+      "lon": 3.59032,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.8269,
+      "lon": 3.58703,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.8355,
+      "lon": 3.58374,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.8527,
+      "lon": 3.57717,
+      "depth_m": 123.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.8785,
+      "lon": 3.5673,
+      "depth_m": 430.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.9129,
+      "lon": 3.55414,
+      "depth_m": 920.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.96449,
+      "lon": 3.53437,
+      "depth_m": 1642.0
+    }
+  ]
+}

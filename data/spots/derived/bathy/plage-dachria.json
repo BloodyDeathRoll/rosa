@@ -1,0 +1,72 @@
+{
+  "spot": "plage-dachria",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.3344,
+    0.7488
+  ],
+  "bearing_seaward_deg": 357.0,
+  "nearshore_depth_m": 11.0,
+  "offshore_depth_m": 1891.0,
+  "mean_slope_m_per_km": 105.92,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.33665,
+      "lon": 0.74865,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.33889,
+      "lon": 0.74851,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.34338,
+      "lon": 0.74822,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.35236,
+      "lon": 0.74763,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.36134,
+      "lon": 0.74705,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.3793,
+      "lon": 0.74588,
+      "depth_m": 118.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.40625,
+      "lon": 0.74412,
+      "depth_m": 227.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.44217,
+      "lon": 0.74178,
+      "depth_m": 899.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.49606,
+      "lon": 0.73826,
+      "depth_m": 1891.0
+    }
+  ]
+}

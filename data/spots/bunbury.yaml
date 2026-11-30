@@ -30,3 +30,11 @@ spots:
   - { id: bunbury-back-beach, name: "Bunbury Back Beach", town: "Bunbury", lat: -33.3271, lon: 115.6294, offshore_direction: 99, swell_window: [214, 344], offshore_km: 5.0, <<: *bun }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: dalyellup, name: "Dalyellup", town: "Dalyellup", lat: -33.4061, lon: 115.6008, offshore_direction: 107, swell_window: [222, 352], offshore_km: 5.0, <<: *bun }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: peppermint-grove, name: "Peppermint Grove", town: "Peppermint Grove Beach", lat: -33.5146, lon: 115.5165, offshore_direction: 137, swell_window: [252, 22], offshore_km: 5.0, <<: *bun }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - bunbury, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: mindalong-beach, name: "Mindalong Beach", town: "Bunbury", lat: -33.3589, lon: 115.6175, offshore_direction: 105, swell_window: [220, 350], offshore_km: 5.0, break_type: beach, <<: *bun }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

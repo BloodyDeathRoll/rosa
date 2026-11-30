@@ -53,3 +53,38 @@ spots:
   # North to south.
   - { id: trestel, name: "Trestel", town: "Trévou-Tréguignec", lat: 48.8233, lon: -3.3556, offshore_direction: 154, swell_window: [269, 39], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-26 (osm-seeded, conf 0.8)
   - { id: greve-blanche, name: "Grève Blanche", town: "Plouguerneau", lat: 48.6309, lon: -4.5296, offshore_direction: 192, swell_window: [307, 77], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-26 (osm-seeded, conf 0.8)
+
+  # ==== SEEDED 2026-11-30 - brittany, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: trez-mesperleuc, name: "Trez Mesperleuc", town: "Trez Kerouer", lat: 47.9999, lon: -4.4980, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: plage-de-kerannouat, name: "Plage de Kerannouat", town: "Kerouini", lat: 47.8150, lon: -3.8715, offshore_direction: 56, swell_window: [171, 301], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: plage-du-lines, name: "Plage du Linés", town: "Le Prieuré", lat: 47.6842, lon: -3.2845, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-de-kervegan, name: "Plage de Kervégan", town: "Magouër", lat: 47.6541, lon: -3.2306, offshore_direction: 38, swell_window: [153, 283], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: plage-de-kerouriec, name: "Plage de Kerouriec", town: "Kerouriec", lat: 47.6210, lon: -3.1890, offshore_direction: 47, swell_window: [162, 292], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-de-kerhilio, name: "Plage de Kerhilio", town: "Kerhillio", lat: 47.6094, lon: -3.1645, offshore_direction: 42, swell_window: [157, 287], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - brittany, 15 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-de-goas-lagorn, name: "Plage de Goas-Lagorn", town: "Beg-Léguer", lat: 48.7456, lon: -3.5495, offshore_direction: 82, swell_window: [197, 327], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: les-amiets, name: "Les Amiets", town: "Kerrien", lat: 48.6939, lon: -4.1394, offshore_direction: 172, swell_window: [287, 57], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-de-poul-rodou, name: "Plage de Poul Rodou", town: "Poul Rodou", lat: 48.6909, lon: -3.7008, offshore_direction: 189, swell_window: [304, 74], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-naturiste, name: "Plage naturiste", town: "Ruscumunoc", lat: 48.4204, lon: -4.7911, offshore_direction: 169, swell_window: [284, 54], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-de-porz-liogan, name: "Plage de Porz Liogan", town: "Teven Huela", lat: 48.3473, lon: -4.7705, offshore_direction: 47, swell_window: [162, 292], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: gwendrez, name: "Gwendrez", town: "Dregan", lat: 47.9915, lon: -4.4806, offshore_direction: 39, swell_window: [154, 284], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-treguennec, name: "Plage Treguennec", town: "Keramoine", lat: 47.8909, lon: -4.3668, offshore_direction: 69, swell_window: [184, 314], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-de-kerler, name: "Plage de Kerler", town: "Kermaout", lat: 47.8596, lon: -4.0724, offshore_direction: 14, swell_window: [129, 259], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-du-teven, name: "Plage du Teven", town: "Beg ar Fri", lat: 47.8526, lon: -4.1539, offshore_direction: 323, swell_window: [78, 208], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-de-trevignon, name: "Plage de Trévignon", town: "Penloc'h", lat: 47.8038, lon: -3.8558, offshore_direction: 52, swell_window: [167, 297], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-de-lehan, name: "Plage de Léhan", town: "Léhan", lat: 47.7922, lon: -4.2560, offshore_direction: 350, swell_window: [105, 235], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: raguenes, name: "Raguenès", town: "Kerstalen", lat: 47.7910, lon: -3.7894, offshore_direction: 346, swell_window: [101, 231], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: crique-des-amoureux, name: "Crique des Amoureux", town: "Le Loch", lat: 47.7501, lon: -3.5105, offshore_direction: 54, swell_window: [169, 299], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-de-l-isthme, name: "Plage de l'isthme", town: "Penthièvre", lat: 47.5502, lon: -3.1360, offshore_direction: 78, swell_window: [193, 323], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-du-pouladen, name: "plage du Pouladen", town: "Portivy", lat: 47.5350, lon: -3.1420, offshore_direction: 94, swell_window: [209, 339], offshore_km: 5.0, break_type: beach, <<: *bre }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

@@ -1,0 +1,72 @@
+{
+  "spot": "mill-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    42.0486,
+    -124.2916
+  ],
+  "bearing_seaward_deg": 269.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 114.0,
+  "mean_slope_m_per_km": 6.7,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 42.04856,
+      "lon": -124.29463,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 42.04852,
+      "lon": -124.29765,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 42.04844,
+      "lon": -124.30371,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 42.04828,
+      "lon": -124.31582,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 42.04812,
+      "lon": -124.32793,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 42.0478,
+      "lon": -124.35214,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 42.0473,
+      "lon": -124.38847,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 42.04662,
+      "lon": -124.4369,
+      "depth_m": 91.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 42.04557,
+      "lon": -124.50955,
+      "depth_m": 114.0
+    }
+  ]
+}

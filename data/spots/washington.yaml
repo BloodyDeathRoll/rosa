@@ -43,3 +43,12 @@ spots:
   - { id: seaview, name: "Seaview", town: "Oceanview", lat: 46.3306, lon: -124.0700, offshore_direction: 94, swell_window: [209, 339], offshore_km: 5.0, <<: *wa }  # sat-verified 2026-08-26 (websearch-seeded)
   - { id: waikiki-beach-cape-disappointment, name: "Waikiki Beach (Cape Disappointment)", town: "Ilwaco", lat: 46.2810, lon: -124.0590, offshore_direction: 20, swell_window: [135, 265], offshore_km: 5.0, <<: *wa }  # sat-verified 2026-08-26 (websearch-seeded; shore normal set by hand off the tile)
   - { id: benson-beach, name: "Benson Beach", town: "Ilwaco", lat: 46.2713, lon: -124.0757, offshore_direction: 52, swell_window: [167, 297], offshore_km: 5.0, <<: *wa }  # sat-verified 2026-08-26 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - washington, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: crescent-beach-washington, name: "Crescent Beach", town: "Port Crescent", lat: 48.1605, lon: -123.7141, offshore_direction: 153, swell_window: [268, 38], offshore_km: 5.0, break_type: beach, <<: *wa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: kalaloch-beach-1, name: "Kalaloch Beach 1", town: "Kalaloch", lat: 47.5776, lon: -124.3654, offshore_direction: 81, swell_window: [196, 326], offshore_km: 5.0, break_type: beach, <<: *wa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)

@@ -1,0 +1,72 @@
+{
+  "spot": "broad-haven-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    51.7818,
+    -5.1033
+  ],
+  "bearing_seaward_deg": 278.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 50.0,
+  "mean_slope_m_per_km": 2.25,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 51.78211,
+      "lon": -5.1069,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 51.78243,
+      "lon": -5.1105,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 51.78305,
+      "lon": -5.1177,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 51.7843,
+      "lon": -5.13209,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 51.78555,
+      "lon": -5.14649,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 51.78804,
+      "lon": -5.17529,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 51.79176,
+      "lon": -5.21849,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 51.79669,
+      "lon": -5.2761,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 51.80404,
+      "lon": -5.36254,
+      "depth_m": 50.0
+    }
+  ]
+}

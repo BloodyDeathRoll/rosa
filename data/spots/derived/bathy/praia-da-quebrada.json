@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-quebrada",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.2378,
+    -8.7243
+  ],
+  "bearing_seaward_deg": 188.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 1.97,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.23557,
+      "lon": -8.72472,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.23335,
+      "lon": -8.72513,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.22889,
+      "lon": -8.72596,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.21999,
+      "lon": -8.72763,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.21108,
+      "lon": -8.72929,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.19327,
+      "lon": -8.73262,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.16655,
+      "lon": -8.7376,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.13093,
+      "lon": -8.74424,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.07749,
+      "lon": -8.75419,
+      "depth_m": 30.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "plage-la-macta",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    35.7892,
+    -0.1305
+  ],
+  "bearing_seaward_deg": 4.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 82.0,
+  "mean_slope_m_per_km": 4.85,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 35.79144,
+      "lon": -0.13031,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 35.79369,
+      "lon": -0.13011,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 35.79817,
+      "lon": -0.12973,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 35.80714,
+      "lon": -0.12895,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 35.81611,
+      "lon": -0.12818,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 35.83406,
+      "lon": -0.12663,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 35.86097,
+      "lon": -0.12431,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 35.89686,
+      "lon": -0.12121,
+      "depth_m": 74.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 35.95068,
+      "lon": -0.11655,
+      "depth_m": 82.0
+    }
+  ]
+}

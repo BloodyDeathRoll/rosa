@@ -1,0 +1,72 @@
+{
+  "spot": "wylie-head-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -33.8358,
+    121.9639
+  ],
+  "bearing_seaward_deg": 210.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 58.0,
+  "mean_slope_m_per_km": 3.04,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -33.83775,
+      "lon": 121.96255,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -33.83969,
+      "lon": 121.96119,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -33.84359,
+      "lon": 121.95849,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -33.85138,
+      "lon": 121.95307,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -33.85916,
+      "lon": 121.94766,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -33.87474,
+      "lon": 121.93682,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -33.8981,
+      "lon": 121.92056,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -33.92924,
+      "lon": 121.89887,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -33.97595,
+      "lon": 121.8663,
+      "depth_m": 58.0
+    }
+  ]
+}

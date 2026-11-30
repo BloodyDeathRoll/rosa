@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-sesmaria",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.1242,
+    -8.7951
+  ],
+  "bearing_seaward_deg": 287.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 142.0,
+  "mean_slope_m_per_km": 7.55,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.12486,
+      "lon": -8.79783,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.12551,
+      "lon": -8.80057,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.12683,
+      "lon": -8.80603,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.12946,
+      "lon": -8.81697,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.13208,
+      "lon": -8.8279,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.13733,
+      "lon": -8.84977,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.1452,
+      "lon": -8.88258,
+      "depth_m": 106.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.15568,
+      "lon": -8.92635,
+      "depth_m": 121.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.17136,
+      "lon": -8.99201,
+      "depth_m": 142.0
+    }
+  ]
+}

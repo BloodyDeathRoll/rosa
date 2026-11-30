@@ -26,3 +26,11 @@ spots:
   - { id: dapinglan, name: "Dapinglan", town: "Qingdao", lat: 36.1259, lon: 120.6488, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, <<: *sd }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: shilaoren, name: "Shilaoren", town: "Qingdao", lat: 36.0907, lon: 120.4689, offshore_direction: 331, swell_window: [86, 216], offshore_km: 5.0, <<: *sd }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: golden-sand-beach, name: "Golden Sand Beach Huangdao", town: "Qingdao", lat: 35.9584, lon: 120.2448, offshore_direction: 309, swell_window: [64, 194], offshore_km: 5.0, <<: *sd }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - shandong, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: silver-beach-bathing-beach, name: "Silver Beach Bathing Beach", town: "Huangdao", lat: 35.9168, lon: 120.1987, offshore_direction: 313, swell_window: [68, 198], offshore_km: 5.0, break_type: beach, <<: *sd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

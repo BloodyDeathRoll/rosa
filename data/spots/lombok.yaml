@@ -39,3 +39,11 @@ spots:
   - { id: gerupuk-don-don, name: "Gerupuk Don-Don", town: "Gerupuk", lat: -8.9109, lon: 116.3548, offshore_direction: 0, swell_window: [115, 245], offshore_km: 5.0, <<: *lom }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: gerupuk-outside-left, name: "Gerupuk Outside Left", town: "Gerupuk", lat: -8.9248, lon: 116.3514, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, <<: *lom }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: gerupuk-outside-right, name: "Gerupuk Outside Right", town: "Gerupuk", lat: -8.9305, lon: 116.3511, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, <<: *lom }  # sat-verified 2026-09-02 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - lombok, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pantai-annie, name: "Pantai Annie", town: "Aik Muan", lat: -8.8703, lon: 116.0993, offshore_direction: 341, swell_window: [96, 226], offshore_km: 5.0, break_type: beach, <<: *lom }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

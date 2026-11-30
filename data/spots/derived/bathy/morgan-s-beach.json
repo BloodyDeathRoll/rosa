@@ -1,0 +1,72 @@
+{
+  "spot": "morgan-s-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.5948,
+    138.1059
+  ],
+  "bearing_seaward_deg": 338.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 40.0,
+  "mean_slope_m_per_km": 2.2,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.59272,
+      "lon": 138.10486,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.59063,
+      "lon": 138.10383,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.58646,
+      "lon": 138.10176,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.57812,
+      "lon": 138.09762,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.56978,
+      "lon": 138.09347,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.55311,
+      "lon": 138.0852,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.52809,
+      "lon": 138.07278,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.49473,
+      "lon": 138.05625,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.44469,
+      "lon": 138.03147,
+      "depth_m": 40.0
+    }
+  ]
+}

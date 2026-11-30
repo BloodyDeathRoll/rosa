@@ -1,0 +1,72 @@
+{
+  "spot": "dianas-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -41.3831,
+    148.2927
+  ],
+  "bearing_seaward_deg": 102.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 109.0,
+  "mean_slope_m_per_km": 5.92,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -41.38357,
+      "lon": 148.29563,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -41.38403,
+      "lon": 148.29856,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -41.38497,
+      "lon": 148.30442,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -41.38684,
+      "lon": 148.31615,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -41.3887,
+      "lon": 148.32788,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -41.39243,
+      "lon": 148.35133,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -41.39802,
+      "lon": 148.38651,
+      "depth_m": 73.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -41.40545,
+      "lon": 148.43344,
+      "depth_m": 103.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -41.41656,
+      "lon": 148.50384,
+      "depth_m": 109.0
+    }
+  ]
+}

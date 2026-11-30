@@ -1,0 +1,72 @@
+{
+  "spot": "whites-beach-victoria",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -38.3201,
+    144.3428
+  ],
+  "bearing_seaward_deg": 149.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 74.0,
+  "mean_slope_m_per_km": 3.89,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -38.32203,
+      "lon": 144.34428,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -38.32395,
+      "lon": 144.34575,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -38.32781,
+      "lon": 144.3487,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -38.33552,
+      "lon": 144.35461,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -38.34322,
+      "lon": 144.36052,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -38.35864,
+      "lon": 144.37233,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -38.38176,
+      "lon": 144.39007,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -38.41258,
+      "lon": 144.41374,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -38.45881,
+      "lon": 144.44927,
+      "depth_m": 74.0
+    }
+  ]
+}

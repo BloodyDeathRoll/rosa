@@ -1,0 +1,72 @@
+{
+  "spot": "pebble-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.7644,
+    -124.2305
+  ],
+  "bearing_seaward_deg": 231.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 106.0,
+  "mean_slope_m_per_km": 6.31,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.76299,
+      "lon": -124.23284,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.76157,
+      "lon": -124.23518,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.75874,
+      "lon": -124.23987,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.75308,
+      "lon": -124.24924,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.74742,
+      "lon": -124.2586,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.73609,
+      "lon": -124.27733,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.7191,
+      "lon": -124.30541,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.69643,
+      "lon": -124.34282,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.6624,
+      "lon": -124.39889,
+      "depth_m": 106.0
+    }
+  ]
+}

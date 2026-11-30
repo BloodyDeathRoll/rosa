@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-canal",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.2671,
+    -8.8606
+  ],
+  "bearing_seaward_deg": 267.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 137.0,
+  "mean_slope_m_per_km": 7.55,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.26698,
+      "lon": -8.86342,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.26686,
+      "lon": -8.86624,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.26663,
+      "lon": -8.87188,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.26616,
+      "lon": -8.88317,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.26568,
+      "lon": -8.89445,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.26473,
+      "lon": -8.91702,
+      "depth_m": 63.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.2633,
+      "lon": -8.95088,
+      "depth_m": 85.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.26137,
+      "lon": -8.99601,
+      "depth_m": 104.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.25845,
+      "lon": -9.06371,
+      "depth_m": 137.0
+    }
+  ]
+}

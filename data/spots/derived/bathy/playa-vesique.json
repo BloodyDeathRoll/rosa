@@ -1,0 +1,72 @@
+{
+  "spot": "playa-vesique",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -9.2093,
+    -78.4845
+  ],
+  "bearing_seaward_deg": 237.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 92.0,
+  "mean_slope_m_per_km": 5.58,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -9.21052,
+      "lon": -78.48641,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -9.21175,
+      "lon": -78.48832,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -9.2142,
+      "lon": -78.49214,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -9.2191,
+      "lon": -78.49978,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -9.22399,
+      "lon": -78.50742,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -9.23379,
+      "lon": -78.52271,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -9.24848,
+      "lon": -78.54563,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -9.26806,
+      "lon": -78.57621,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -9.29744,
+      "lon": -78.62207,
+      "depth_m": 92.0
+    }
+  ]
+}

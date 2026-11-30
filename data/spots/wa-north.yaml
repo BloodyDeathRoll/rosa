@@ -33,3 +33,20 @@ spots:
   - { id: back-beach, name: "Back Beach", town: "Geraldton", lat: -28.7942, lon: 114.6112, offshore_direction: 56, swell_window: [171, 301], offshore_km: 5.0, <<: *wan }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: greenough, name: "Greenough", town: "Greenough", lat: -28.9642, lon: 114.7266, offshore_direction: 44, swell_window: [159, 289], offshore_km: 5.0, <<: *wan }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: flat-rocks, name: "Flat Rocks", town: "Greenough", lat: -29.0139, lon: 114.7786, offshore_direction: 47, swell_window: [162, 292], offshore_km: 5.0, <<: *wan }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - wa-north, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: false-entrance-beach, name: "False Entrance Beach", town: "Useless Loop", lat: -26.3888, lon: 113.3073, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, break_type: beach, <<: *wan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - wa-north, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: lucky-bay-wa-north, name: "Lucky Bay", town: "Gregory", lat: -28.0481, lon: 114.1614, offshore_direction: 39, swell_window: [154, 284], offshore_km: 5.0, break_type: beach, <<: *wan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: double-beach, name: "Double Beach", town: "Cape Burney", lat: -28.8641, lon: 114.6356, offshore_direction: 86, swell_window: [201, 331], offshore_km: 5.0, break_type: beach, <<: *wan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

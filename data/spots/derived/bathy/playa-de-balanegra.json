@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-balanegra",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.7477,
+    -2.9138
+  ],
+  "bearing_seaward_deg": 227.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 319.0,
+  "mean_slope_m_per_km": 18.25,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.74617,
+      "lon": -2.91585,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.74463,
+      "lon": -2.9179,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.74157,
+      "lon": -2.92201,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.73543,
+      "lon": -2.93021,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.7293,
+      "lon": -2.93842,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.71703,
+      "lon": -2.95483,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.69862,
+      "lon": -2.97943,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.67406,
+      "lon": -3.01221,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.63721,
+      "lon": -3.06134,
+      "depth_m": 319.0
+    }
+  ]
+}

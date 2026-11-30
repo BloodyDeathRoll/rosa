@@ -1,0 +1,72 @@
+{
+  "spot": "roaring-beach-tasmania",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -43.4343,
+    146.9935
+  ],
+  "bearing_seaward_deg": 150.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 89.0,
+  "mean_slope_m_per_km": 4.9,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -43.43625,
+      "lon": 146.99505,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -43.43819,
+      "lon": 146.9966,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -43.44209,
+      "lon": 146.99969,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -43.44988,
+      "lon": 147.00589,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -43.45766,
+      "lon": 147.01208,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -43.47324,
+      "lon": 147.02448,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -43.4966,
+      "lon": 147.04309,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -43.52774,
+      "lon": 147.06792,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -43.57444,
+      "lon": 147.10522,
+      "depth_m": 89.0
+    }
+  ]
+}

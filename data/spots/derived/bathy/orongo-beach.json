@@ -1,0 +1,72 @@
+{
+  "spot": "orongo-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -38.7656,
+    177.9506
+  ],
+  "bearing_seaward_deg": 115.0,
+  "nearshore_depth_m": -13.0,
+  "offshore_depth_m": 46.0,
+  "mean_slope_m_per_km": 3.32,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -38.76655,
+      "lon": 177.95321,
+      "depth_m": -13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -38.7675,
+      "lon": 177.95583,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -38.7694,
+      "lon": 177.96105,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -38.7732,
+      "lon": 177.97151,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -38.777,
+      "lon": 177.98197,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -38.78459,
+      "lon": 178.00288,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -38.79598,
+      "lon": 178.03426,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -38.81114,
+      "lon": 178.07612,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -38.83386,
+      "lon": 178.13894,
+      "depth_m": 46.0
+    }
+  ]
+}

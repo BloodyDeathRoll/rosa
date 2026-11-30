@@ -1,0 +1,72 @@
+{
+  "spot": "las-ballenas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -37.0295,
+    -73.5495
+  ],
+  "bearing_seaward_deg": 252.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 147.0,
+  "mean_slope_m_per_km": 8.56,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -37.03019,
+      "lon": -73.55218,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -37.03089,
+      "lon": -73.55486,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -37.03228,
+      "lon": -73.56021,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -37.03506,
+      "lon": -73.57093,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -37.03783,
+      "lon": -73.58164,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -37.04338,
+      "lon": -73.60308,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -37.0517,
+      "lon": -73.63523,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -37.06278,
+      "lon": -73.67812,
+      "depth_m": 103.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -37.07937,
+      "lon": -73.74247,
+      "depth_m": 147.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-dos-canudos",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.8821,
+    -8.7958
+  ],
+  "bearing_seaward_deg": 279.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 138.0,
+  "mean_slope_m_per_km": 7.66,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.88245,
+      "lon": -8.79861,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.8828,
+      "lon": -8.80143,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.88351,
+      "lon": -8.80705,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.88491,
+      "lon": -8.81831,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.88632,
+      "lon": -8.82956,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.88912,
+      "lon": -8.85208,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.89332,
+      "lon": -8.88585,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.89891,
+      "lon": -8.93088,
+      "depth_m": 90.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.90725,
+      "lon": -8.99844,
+      "depth_m": 138.0
+    }
+  ]
+}

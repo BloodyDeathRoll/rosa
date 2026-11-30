@@ -1,0 +1,72 @@
+{
+  "spot": "playa-pavones",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.8914,
+    -85.6154
+  ],
+  "bearing_seaward_deg": 184.0,
+  "nearshore_depth_m": -21.0,
+  "offshore_depth_m": 188.0,
+  "mean_slope_m_per_km": 11.77,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.88916,
+      "lon": -85.61556,
+      "depth_m": -21.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.88691,
+      "lon": -85.61572,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.88243,
+      "lon": -85.61604,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.87346,
+      "lon": -85.61667,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.86449,
+      "lon": -85.61731,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.84654,
+      "lon": -85.61858,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.81963,
+      "lon": -85.62049,
+      "depth_m": 95.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.78374,
+      "lon": -85.62304,
+      "depth_m": 103.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.72992,
+      "lon": -85.62686,
+      "depth_m": 188.0
+    }
+  ]
+}

@@ -48,3 +48,11 @@ spots:
   # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
   # coordinator on contact sheets; tools/spot-seed/work/cand-capes/). North to south.
   - { id: backdoor-tofo, name: "Backdoor", town: "Tofo", lat: -23.8735, lon: 35.5533, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: reef, <<: *moz }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-11-30 - mozambique, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-massano, name: "Praia Massano", town: "Quebanhane", lat: -25.0096, lon: 34.0521, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, break_type: beach, <<: *moz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

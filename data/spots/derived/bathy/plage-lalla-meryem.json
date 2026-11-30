@@ -1,0 +1,72 @@
+{
+  "spot": "plage-lalla-meryem",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.5999,
+    -7.6666
+  ],
+  "bearing_seaward_deg": 325.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 92.0,
+  "mean_slope_m_per_km": 5.63,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.60174,
+      "lon": -7.66815,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.60358,
+      "lon": -7.6697,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.60727,
+      "lon": -7.67279,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.61463,
+      "lon": -7.67899,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.622,
+      "lon": -7.68518,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.63673,
+      "lon": -7.69758,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.65882,
+      "lon": -7.71618,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.68828,
+      "lon": -7.74099,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.73245,
+      "lon": -7.77825,
+      "depth_m": 92.0
+    }
+  ]
+}

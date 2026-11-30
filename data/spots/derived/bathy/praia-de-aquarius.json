@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-aquarius",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -22.6149,
+    -41.9981
+  ],
+  "bearing_seaward_deg": 94.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 40.0,
+  "mean_slope_m_per_km": 1.97,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -22.61506,
+      "lon": -41.99567,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -22.61521,
+      "lon": -41.99324,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -22.61553,
+      "lon": -41.98838,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -22.61615,
+      "lon": -41.97866,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -22.61678,
+      "lon": -41.96894,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -22.61803,
+      "lon": -41.94951,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -22.6199,
+      "lon": -41.92035,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -22.62239,
+      "lon": -41.88147,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -22.6261,
+      "lon": -41.82315,
+      "depth_m": 40.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-del-descargador-andalusia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.1387,
+    -1.8283
+  ],
+  "bearing_seaward_deg": 111.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 1333.0,
+  "mean_slope_m_per_km": 75.49,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.13789,
+      "lon": -1.82567,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.13709,
+      "lon": -1.82303,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.13548,
+      "lon": -1.81777,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.13225,
+      "lon": -1.80724,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.12903,
+      "lon": -1.79671,
+      "depth_m": 87.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.12257,
+      "lon": -1.77565,
+      "depth_m": 279.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.11289,
+      "lon": -1.74407,
+      "depth_m": 518.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.09996,
+      "lon": -1.70198,
+      "depth_m": 1072.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.08054,
+      "lon": -1.63887,
+      "depth_m": 1333.0
+    }
+  ]
+}

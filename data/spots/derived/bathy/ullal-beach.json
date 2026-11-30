@@ -1,0 +1,72 @@
+{
+  "spot": "ullal-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    12.8122,
+    74.8408
+  ],
+  "bearing_seaward_deg": 250.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 32.0,
+  "mean_slope_m_per_km": 1.63,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 12.81143,
+      "lon": 74.83863,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 12.81066,
+      "lon": 74.83647,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 12.80912,
+      "lon": 74.83213,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 12.80605,
+      "lon": 74.82347,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 12.80297,
+      "lon": 74.8148,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 12.79682,
+      "lon": 74.79747,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 12.78758,
+      "lon": 74.77147,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 12.77527,
+      "lon": 74.73682,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 12.75679,
+      "lon": 74.68483,
+      "depth_m": 32.0
+    }
+  ]
+}

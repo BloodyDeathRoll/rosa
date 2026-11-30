@@ -1,0 +1,72 @@
+{
+  "spot": "plage-oureah",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    35.8702,
+    0.0332
+  ],
+  "bearing_seaward_deg": 299.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 82.0,
+  "mean_slope_m_per_km": 4.28,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 35.87129,
+      "lon": 0.03077,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 35.87238,
+      "lon": 0.02835,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 35.87456,
+      "lon": 0.02349,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 35.87892,
+      "lon": 0.01378,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 35.88328,
+      "lon": 0.00408,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 35.89199,
+      "lon": -0.01535,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 35.90505,
+      "lon": -0.04449,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 35.92246,
+      "lon": -0.08336,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 35.94855,
+      "lon": -0.14169,
+      "depth_m": 82.0
+    }
+  ]
+}

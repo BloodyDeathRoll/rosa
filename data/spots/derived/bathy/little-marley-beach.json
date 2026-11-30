@@ -1,0 +1,72 @@
+{
+  "spot": "little-marley-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.121,
+    151.1354
+  ],
+  "bearing_seaward_deg": 108.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 140.0,
+  "mean_slope_m_per_km": 8.0,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.12169,
+      "lon": 151.13798,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.12239,
+      "lon": 151.14057,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.12378,
+      "lon": 151.14573,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.12656,
+      "lon": 151.15606,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.12933,
+      "lon": 151.1664,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.13488,
+      "lon": 151.18707,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.1432,
+      "lon": 151.21807,
+      "depth_m": 115.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.15429,
+      "lon": 151.25943,
+      "depth_m": 127.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.17088,
+      "lon": 151.32148,
+      "depth_m": 140.0
+    }
+  ]
+}

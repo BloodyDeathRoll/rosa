@@ -1,0 +1,72 @@
+{
+  "spot": "praia-massano",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -25.0096,
+    34.0521
+  ],
+  "bearing_seaward_deg": 149.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 147.0,
+  "mean_slope_m_per_km": 8.73,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -25.01153,
+      "lon": 34.05338,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -25.01345,
+      "lon": 34.05466,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -25.01731,
+      "lon": 34.05721,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -25.02502,
+      "lon": 34.06232,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -25.03273,
+      "lon": 34.06744,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -25.04814,
+      "lon": 34.07766,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -25.07126,
+      "lon": 34.09301,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -25.10209,
+      "lon": 34.11348,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -25.14833,
+      "lon": 34.1442,
+      "depth_m": 147.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "guadalmansa-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.4524,
+    -5.0548
+  ],
+  "bearing_seaward_deg": 200.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 234.0,
+  "mean_slope_m_per_km": 13.46,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.45029,
+      "lon": -5.05576,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.44817,
+      "lon": -5.05671,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.44395,
+      "lon": -5.05862,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.4355,
+      "lon": -5.06245,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.42705,
+      "lon": -5.06627,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.41014,
+      "lon": -5.07391,
+      "depth_m": 73.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.38479,
+      "lon": -5.08537,
+      "depth_m": 134.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.35098,
+      "lon": -5.10063,
+      "depth_m": 218.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.30027,
+      "lon": -5.1235,
+      "depth_m": 234.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-chica",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -9.7893,
+    -78.2325
+  ],
+  "bearing_seaward_deg": 215.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 101.0,
+  "mean_slope_m_per_km": 6.2,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -9.79114,
+      "lon": -78.23381,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -9.79298,
+      "lon": -78.23512,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -9.79667,
+      "lon": -78.23773,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -9.80403,
+      "lon": -78.24297,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -9.8114,
+      "lon": -78.2482,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -9.82613,
+      "lon": -78.25868,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -9.84823,
+      "lon": -78.27438,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -9.8777,
+      "lon": -78.29533,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -9.92189,
+      "lon": -78.32676,
+      "depth_m": 101.0
+    }
+  ]
+}

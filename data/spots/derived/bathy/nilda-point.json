@@ -1,0 +1,72 @@
+{
+  "spot": "nilda-point",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -23.5917,
+    -70.3974
+  ],
+  "bearing_seaward_deg": 245.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 166.0,
+  "mean_slope_m_per_km": 9.86,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -23.59265,
+      "lon": -70.39962,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -23.5936,
+      "lon": -70.40185,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -23.5955,
+      "lon": -70.40629,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -23.5993,
+      "lon": -70.41519,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -23.6031,
+      "lon": -70.42408,
+      "depth_m": 85.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -23.6107,
+      "lon": -70.44188,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -23.62209,
+      "lon": -70.46857,
+      "depth_m": 123.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -23.63727,
+      "lon": -70.50416,
+      "depth_m": 141.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -23.66003,
+      "lon": -70.55757,
+      "depth_m": 166.0
+    }
+  ]
+}

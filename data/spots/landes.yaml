@@ -49,3 +49,29 @@ spots:
   - { id: parlementia, name: "Parlementia", town: "Guethary", lat: 43.4301, lon: -1.6085, offshore_direction: 136, swell_window: [251, 21], offshore_km: 5.0, <<: *lan }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: lafitenia, name: "Lafitenia", town: "Saint-Jean-de-Luz", lat: 43.4162, lon: -1.6296, offshore_direction: 140, swell_window: [255, 25], offshore_km: 5.0, <<: *lan }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: hendaye, name: "Hendaye", town: "Hendaye", lat: 43.3784, lon: -1.7571, offshore_direction: 150, swell_window: [265, 35], offshore_km: 5.0, <<: *lan }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - landes, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: blockhaus, name: "Blockhaus", town: "Hautes-Rives", lat: 44.5338, lon: -1.2568, offshore_direction: 104, swell_window: [219, 349], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-de-mimizan, name: "Plage de Mimizan", town: "Mimizan", lat: 44.2546, lon: -1.2909, offshore_direction: 101, swell_window: [216, 346], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-de-l-especier, name: "Plage de L'Espécier", town: "Mimizan", lat: 44.1650, lon: -1.3078, offshore_direction: 102, swell_window: [217, 347], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-nord, name: "Plage Nord", town: "Messanges", lat: 43.8169, lon: -1.4060, offshore_direction: 94, swell_window: [209, 339], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: ondarraitz, name: "Ondarraitz", town: "Hendaye", lat: 43.3741, lon: -1.7758, offshore_direction: 174, swell_window: [289, 59], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+
+  # ==== SEEDED 2026-11-30 - landes, 7 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-du-cap-de-l-homy, name: "Plage du Cap de L'Homy", town: "Cap de L'Homy", lat: 44.0410, lon: -1.3405, offshore_direction: 107, swell_window: [222, 352], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: saint-girons-plage, name: "Saint-Girons Plage", town: "Saint-Girons-Plage", lat: 43.9528, lon: -1.3648, offshore_direction: 104, swell_window: [219, 349], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: la-lette-blanche-vielle, name: "La Lette Blanche - Vielle", town: "Moliets-et-Maâ", lat: 43.9009, lon: -1.3787, offshore_direction: 103, swell_window: [218, 348], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-de-soustons, name: "Plage de Soustons", town: "Vieux-Boucau-les-Bains", lat: 43.7754, lon: -1.4183, offshore_direction: 103, swell_window: [218, 348], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: ondres-ocean, name: "Ondres-Océan", town: "Tarnos", lat: 43.5774, lon: -1.4882, offshore_direction: 116, swell_window: [231, 1], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-du-metro, name: "Plage du Métro", town: "Tarnos", lat: 43.5592, lon: -1.5007, offshore_direction: 117, swell_window: [232, 2], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-du-miramar, name: "Plage du Miramar", town: "Biarritz", lat: 43.4912, lon: -1.5529, offshore_direction: 132, swell_window: [247, 17], offshore_km: 5.0, break_type: beach, <<: *lan }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

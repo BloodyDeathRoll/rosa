@@ -93,3 +93,38 @@ spots:
   - { id: marabout-mirleft, name: "Marabout", town: "Mirleft", lat: 29.5695, lon: -10.0529, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
   - { id: tamahroucht, name: "Tamahroucht", town: "Mirleft", lat: 29.5544, lon: -10.0575, offshore_direction: 113, swell_window: [228, 358], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.65)
   - { id: sidi-el-ouafi, name: "Sidi El Ouafi", town: "Mirleft", lat: 29.5370, lon: -10.0670, offshore_direction: 128, swell_window: [243, 13], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-11-30 - morocco, 9 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-madame-choual, name: "Plage Madame Choual", town: "Errahma", lat: 33.5686, lon: -7.7204, offshore_direction: 144, swell_window: [259, 29], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: sdau-plage-morocco, name: "SDAU PLAGE", town: "Douar Lakwahi ⴷⵓⴰⵔ ⵍⴰⴽⵡⴰⵀⵉ دوار لكواهي", lat: 33.3383, lon: -8.3232, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: plage-riad-du-golf, name: "Plage Riad du Golf", town: "Douar Zhihif دوار الزحيحيف ⴷⵓⴰⵔ ⵣⵀⵉ ⵀⵉⴼ", lat: 33.2624, lon: -8.4225, offshore_direction: 157, swell_window: [272, 42], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: sdau-plage, name: "SDAU PLAGE", town: "Ouled Ghanem", lat: 32.9289, lon: -8.8069, offshore_direction: 146, swell_window: [261, 31], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: plage-d-iftane, name: "Plage d'Iftane", town: "Sidi Ahmed Essayeh", lat: 31.1938, lon: -9.8164, offshore_direction: 81, swell_window: [196, 326], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: plage-25, name: "Plage 25", town: "Azazoul", lat: 30.5693, lon: -9.7453, offshore_direction: 64, swell_window: [179, 309], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-ftaysa-hda-dwar-rkont, name: "Plage Ftaysa hda dwar rkont", town: "Aguni", lat: 29.5001, lon: -10.0782, offshore_direction: 125, swell_window: [240, 10], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-blanche, name: "Plage Blanche", town: "Echatea El Abied", lat: 28.9944, lon: -10.5632, offshore_direction: 145, swell_window: [260, 30], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-profonde, name: "plage profonde", town: "Lamhiriz", lat: 22.2185, lon: -16.7648, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+
+  # ==== SEEDED 2026-11-30 - morocco, 12 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-moulay-abdellah, name: "Plage Moulay Abdellah", town: "Sidi Bouknadel", lat: 34.1117, lon: -6.7666, offshore_direction: 128, swell_window: [243, 13], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-rose-marie, name: "plage rose marie", town: "Harhoura", lat: 33.8886, lon: -7.0154, offshore_direction: 124, swell_window: [239, 9], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-lalla-meryem, name: "Plage Lalla Meryem", town: "Casablanca", lat: 33.5999, lon: -7.6666, offshore_direction: 145, swell_window: [260, 30], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: beach-of-sidi-rahal, name: "Beach of Sidi Rahal", town: "Sidi Rahal Chatai", lat: 33.4799, lon: -7.9600, offshore_direction: 164, swell_window: [279, 49], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-dar-manyar, name: "Plage Dar Manyar", town: "Douar El Gharbia ⴷⵓⴰⵔ ⵍⵖⴰⵔⴱⵉⵢⴰ دوار الغربية", lat: 33.2455, lon: -8.4619, offshore_direction: 172, swell_window: [287, 57], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: sdau-plage-morocco-2, name: "SDAU PLAGE", town: "Ouled Ghanem", lat: 32.8517, lon: -8.8906, offshore_direction: 155, swell_window: [270, 40], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-lamaachate, name: "Plage Lamaachate", town: "Baaliten", lat: 32.4150, lon: -9.2497, offshore_direction: 116, swell_window: [231, 1], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: chaaba, name: "chaaba", town: "Souira Qdima", lat: 32.0588, lon: -9.3358, offshore_direction: 129, swell_window: [244, 14], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: saouiria-1-ere-plage, name: "saouiria 1 ere plage", town: "Souira Qdima", lat: 32.0439, lon: -9.3416, offshore_direction: 108, swell_window: [223, 353], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-tabayat, name: "Plage Tabayat", town: "Timizguida Ouftas", lat: 30.9948, lon: -9.8123, offshore_direction: 115, swell_window: [230, 0], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-tanane, name: "Plage Tanane", town: "Aghroud", lat: 30.6021, lon: -9.7787, offshore_direction: 55, swell_window: [170, 300], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: sidi-toual, name: "Sidi Toual", town: "Ben Guemoud", lat: 30.2603, lon: -9.6276, offshore_direction: 121, swell_window: [236, 6], offshore_km: 5.0, break_type: beach, <<: *ma }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

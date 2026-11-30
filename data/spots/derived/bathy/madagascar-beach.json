@@ -1,0 +1,72 @@
+{
+  "spot": "madagascar-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -44.4512,
+    167.8612
+  ],
+  "bearing_seaward_deg": 315.0,
+  "nearshore_depth_m": 12.0,
+  "offshore_depth_m": 2309.0,
+  "mean_slope_m_per_km": 129.41,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -44.44961,
+      "lon": 167.85897,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -44.44802,
+      "lon": 167.85675,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -44.44484,
+      "lon": 167.85229,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -44.43848,
+      "lon": 167.84339,
+      "depth_m": 122.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -44.43212,
+      "lon": 167.83448,
+      "depth_m": 292.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -44.4194,
+      "lon": 167.81668,
+      "depth_m": 439.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -44.4003,
+      "lon": 167.79,
+      "depth_m": 685.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -44.37484,
+      "lon": 167.75444,
+      "depth_m": 1826.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -44.33662,
+      "lon": 167.70116,
+      "depth_m": 2309.0
+    }
+  ]
+}

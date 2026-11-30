@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-marosa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.6746,
+    -7.3736
+  ],
+  "bearing_seaward_deg": 345.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 140.0,
+  "mean_slope_m_per_km": 8.23,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.67677,
+      "lon": -7.3744,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.67894,
+      "lon": -7.37521,
+      "depth_m": -33.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.68329,
+      "lon": -7.37682,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.69197,
+      "lon": -7.38004,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.70066,
+      "lon": -7.38326,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.71803,
+      "lon": -7.3897,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.74409,
+      "lon": -7.39938,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.77883,
+      "lon": -7.41229,
+      "depth_m": 129.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.83095,
+      "lon": -7.43168,
+      "depth_m": 140.0
+    }
+  ]
+}

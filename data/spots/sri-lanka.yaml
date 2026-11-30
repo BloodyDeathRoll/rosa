@@ -98,3 +98,28 @@ spots:
   - { id: dalawella, name: "Dalawella (Wijaya Beach)", town: "Talpe", lat: 5.9992, lon: 80.2640, offshore_direction: 20, swell_window: [135, 265], offshore_km: 5.0, break_type: reef, <<: *sl_s }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
   - { id: talalla, name: "Talalla", town: "Talalla", lat: 5.9459, lon: 80.6247, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
   - { id: dondra-point, name: "Dondra Point", town: "Dondra", lat: 5.9210, lon: 80.5947, offshore_direction: 310, swell_window: [65, 195], offshore_km: 5.0, break_type: reef, <<: *sl_s }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-11-30 - sri-lanka, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: bentota, name: "Bentota", town: "Bentota", lat: 6.4089, lon: 79.9994, offshore_direction: 61, swell_window: [176, 306], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: induruwa-beach, name: "Induruwa Beach", town: "Induruwa", lat: 6.3845, lon: 80.0080, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: ambalangoda-beach, name: "Ambalangoda Beach", town: "Randombe", lat: 6.2486, lon: 80.0435, offshore_direction: 57, swell_window: [172, 302], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: dodanduwa-beach-iii, name: "Dodanduwa Beach III", town: "Rajgama", lat: 6.0946, lon: 80.1338, offshore_direction: 19, swell_window: [134, 264], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: marakolliya-beach, name: "Marakolliya Beach", town: "Marakolliya", lat: 6.0430, lon: 80.8301, offshore_direction: 359, swell_window: [114, 244], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+
+  # ==== SEEDED 2026-11-30 - sri-lanka, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: dehiwala-beach, name: "Dehiwala Beach", town: "Dehiwala", lat: 6.8607, lon: 79.8596, offshore_direction: 106, swell_window: [221, 351], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: ventura, name: "Ventura", town: "Aluthgama", lat: 6.4290, lon: 79.9932, offshore_direction: 67, swell_window: [182, 312], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: balapitiya-beach, name: "Balapitiya Beach", town: "Wellabada", lat: 6.2871, lon: 80.0360, offshore_direction: 89, swell_window: [204, 334], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: akurala-beach, name: "Akurala Beach", town: "Akurala", lat: 6.1909, lon: 80.0637, offshore_direction: 66, swell_window: [181, 311], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: kumarakanda-beach, name: "Kumarakanda Beach", town: "Pinkanda", lat: 6.1090, lon: 80.1245, offshore_direction: 68, swell_window: [183, 313], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: dickwella-beach, name: "Dickwella Beach", town: "Dikwella", lat: 5.9620, lon: 80.6887, offshore_direction: 357, swell_window: [112, 242], offshore_km: 5.0, break_type: beach, <<: *sl_s }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)

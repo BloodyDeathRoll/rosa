@@ -1,0 +1,72 @@
+{
+  "spot": "ripiro-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -36.0165,
+    173.7994
+  ],
+  "bearing_seaward_deg": 253.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 147.0,
+  "mean_slope_m_per_km": 8.73,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -36.01716,
+      "lon": 173.79674,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -36.01781,
+      "lon": 173.79408,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -36.01913,
+      "lon": 173.78877,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -36.02176,
+      "lon": 173.77813,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -36.02438,
+      "lon": 173.7675,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -36.02964,
+      "lon": 173.74623,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -36.0375,
+      "lon": 173.71432,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -36.04798,
+      "lon": 173.67176,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -36.06368,
+      "lon": 173.6079,
+      "depth_m": 147.0
+    }
+  ]
+}

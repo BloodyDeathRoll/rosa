@@ -49,3 +49,19 @@ spots:
   - { id: faja-dos-padres, name: "Fajã dos Padres", town: "Quinta Grande", lat: 32.6552, lon: -17.0232, offshore_direction: 15, swell_window: [130, 260], offshore_km: 5.0, <<: *mad }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: cabo-girao, name: "Cabo Girão", town: "Quinta Grande", lat: 32.6533, lon: -17.0051, offshore_direction: 353, swell_window: [108, 238], offshore_km: 5.0, <<: *mad }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: praia-formosa, name: "Praia Formosa", town: "Funchal", lat: 32.6389, lon: -16.9512, offshore_direction: 42, swell_window: [157, 287], offshore_km: 5.0, break_type: beach, <<: *mad }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - madeira, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pedras-pretas, name: "Pedras Pretas", town: "Vila Baleira", lat: 33.0516, lon: -16.3433, offshore_direction: 308, swell_window: [63, 193], offshore_km: 5.0, break_type: beach, <<: *mad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - madeira, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: calheta, name: "Calheta", town: "Vila Baleira", lat: 33.0246, lon: -16.3797, offshore_direction: 286, swell_window: [41, 171], offshore_km: 5.0, break_type: beach, <<: *mad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

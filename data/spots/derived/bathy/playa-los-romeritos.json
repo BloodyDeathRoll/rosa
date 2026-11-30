@@ -1,0 +1,72 @@
+{
+  "spot": "playa-los-romeritos",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    23.1065,
+    -109.5425
+  ],
+  "bearing_seaward_deg": 152.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 586.0,
+  "mean_slope_m_per_km": 32.51,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 23.10451,
+      "lon": -109.54135,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 23.10253,
+      "lon": -109.5402,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 23.09856,
+      "lon": -109.53791,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 23.09062,
+      "lon": -109.53332,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 23.08268,
+      "lon": -109.52873,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 23.0668,
+      "lon": -109.51956,
+      "depth_m": 103.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 23.04297,
+      "lon": -109.50579,
+      "depth_m": 224.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 23.0112,
+      "lon": -109.48746,
+      "depth_m": 135.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 22.96355,
+      "lon": -109.45996,
+      "depth_m": 586.0
+    }
+  ]
+}

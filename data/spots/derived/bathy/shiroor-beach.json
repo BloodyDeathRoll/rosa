@@ -1,0 +1,72 @@
+{
+  "spot": "shiroor-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    13.9091,
+    74.5899
+  ],
+  "bearing_seaward_deg": 251.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 29.0,
+  "mean_slope_m_per_km": 2.31,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 13.90837,
+      "lon": 74.58771,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 13.90764,
+      "lon": 74.58552,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 13.90617,
+      "lon": 74.58114,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 13.90324,
+      "lon": 74.57238,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 13.90031,
+      "lon": 74.56362,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 13.89446,
+      "lon": 74.5461,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 13.88567,
+      "lon": 74.51983,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 13.87394,
+      "lon": 74.48479,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 13.85635,
+      "lon": 74.43225,
+      "depth_m": 29.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "sagye-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.2249,
+    126.2996
+  ],
+  "bearing_seaward_deg": 140.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 100.0,
+  "mean_slope_m_per_km": 5.46,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.22318,
+      "lon": 126.30133,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.22146,
+      "lon": 126.30306,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.21801,
+      "lon": 126.30651,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.21112,
+      "lon": 126.31342,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.20423,
+      "lon": 126.32033,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.19045,
+      "lon": 126.33414,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.16977,
+      "lon": 126.35485,
+      "depth_m": 94.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.1422,
+      "lon": 126.38245,
+      "depth_m": 97.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.10083,
+      "lon": 126.42381,
+      "depth_m": 100.0
+    }
+  ]
+}

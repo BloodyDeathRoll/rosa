@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-aberta-nova",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.1776,
+    -8.7814
+  ],
+  "bearing_seaward_deg": 277.0,
+  "nearshore_depth_m": 14.0,
+  "offshore_depth_m": 133.0,
+  "mean_slope_m_per_km": 6.7,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.17787,
+      "lon": -8.78424,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.17815,
+      "lon": -8.78708,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.1787,
+      "lon": -8.79276,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.17979,
+      "lon": -8.80411,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.18088,
+      "lon": -8.81547,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.18307,
+      "lon": -8.83818,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.18633,
+      "lon": -8.87225,
+      "depth_m": 102.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.19067,
+      "lon": -8.91768,
+      "depth_m": 124.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.19715,
+      "lon": -8.98585,
+      "depth_m": 133.0
+    }
+  ]
+}

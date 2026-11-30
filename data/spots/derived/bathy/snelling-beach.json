@@ -1,0 +1,72 @@
+{
+  "spot": "snelling-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.6671,
+    137.0731
+  ],
+  "bearing_seaward_deg": 302.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 49.0,
+  "mean_slope_m_per_km": 2.2,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.66591,
+      "lon": 137.07075,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.66472,
+      "lon": 137.06841,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.66233,
+      "lon": 137.06371,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.65757,
+      "lon": 137.05433,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.6528,
+      "lon": 137.04494,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.64326,
+      "lon": 137.02618,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.62895,
+      "lon": 136.99803,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.60986,
+      "lon": 136.96053,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.5812,
+      "lon": 136.9043,
+      "depth_m": 49.0
+    }
+  ]
+}

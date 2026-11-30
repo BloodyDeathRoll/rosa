@@ -1,0 +1,72 @@
+{
+  "spot": "shelley-bay",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -33.6951,
+    26.6671
+  ],
+  "bearing_seaward_deg": 88.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 65.0,
+  "mean_slope_m_per_km": 3.77,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -33.69502,
+      "lon": 26.6698,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -33.69494,
+      "lon": 26.6725,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -33.69479,
+      "lon": 26.6779,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -33.69447,
+      "lon": 26.6887,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -33.69415,
+      "lon": 26.69951,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -33.69352,
+      "lon": 26.72111,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -33.69256,
+      "lon": 26.75352,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -33.69127,
+      "lon": 26.79672,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -33.6893,
+      "lon": 26.86153,
+      "depth_m": 65.0
+    }
+  ]
+}

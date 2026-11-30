@@ -1,0 +1,72 @@
+{
+  "spot": "playa-cangrejo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    16.0647,
+    -95.3665
+  ],
+  "bearing_seaward_deg": 121.0,
+  "nearshore_depth_m": 13.0,
+  "offshore_depth_m": 52.0,
+  "mean_slope_m_per_km": 2.2,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 16.06354,
+      "lon": -95.36449,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 16.06238,
+      "lon": -95.36249,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 16.06007,
+      "lon": -95.35848,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 16.05544,
+      "lon": -95.35046,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 16.0508,
+      "lon": -95.34244,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 16.04154,
+      "lon": -95.32639,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 16.02764,
+      "lon": -95.30234,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 16.0091,
+      "lon": -95.27026,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 15.98128,
+      "lon": -95.22217,
+      "depth_m": 52.0
+    }
+  ]
+}

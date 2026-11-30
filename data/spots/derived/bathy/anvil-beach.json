@@ -1,0 +1,72 @@
+{
+  "spot": "anvil-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.0206,
+    117.3621
+  ],
+  "bearing_seaward_deg": 226.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 48.0,
+  "mean_slope_m_per_km": 2.42,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.02216,
+      "lon": 117.36013,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.02372,
+      "lon": 117.35815,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.02685,
+      "lon": 117.3542,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.03309,
+      "lon": 117.3463,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.03934,
+      "lon": 117.3384,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.05183,
+      "lon": 117.32259,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.07056,
+      "lon": 117.29887,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.09553,
+      "lon": 117.26722,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.13297,
+      "lon": 117.21972,
+      "depth_m": 48.0
+    }
+  ]
+}

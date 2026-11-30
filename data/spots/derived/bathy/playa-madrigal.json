@@ -1,0 +1,72 @@
+{
+  "spot": "playa-madrigal",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    8.4467,
+    -83.4865
+  ],
+  "bearing_seaward_deg": 187.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 1406.0,
+  "mean_slope_m_per_km": 79.61,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 8.44447,
+      "lon": -83.48678,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 8.44224,
+      "lon": -83.48705,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 8.43777,
+      "lon": -83.48761,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 8.42885,
+      "lon": -83.48872,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 8.41992,
+      "lon": -83.48982,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 8.40207,
+      "lon": -83.49204,
+      "depth_m": 395.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 8.37529,
+      "lon": -83.49536,
+      "depth_m": 530.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 8.33959,
+      "lon": -83.49979,
+      "depth_m": 1001.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 8.28603,
+      "lon": -83.50644,
+      "depth_m": 1406.0
+    }
+  ]
+}

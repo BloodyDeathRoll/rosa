@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-la-laja",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    28.0575,
+    -15.4177
+  ],
+  "bearing_seaward_deg": 56.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 1590.0,
+  "mean_slope_m_per_km": 89.01,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 28.05876,
+      "lon": -15.41559,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 28.06001,
+      "lon": -15.41348,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 28.06253,
+      "lon": -15.40925,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 28.06756,
+      "lon": -15.4008,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 28.07258,
+      "lon": -15.39235,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 28.08264,
+      "lon": -15.37545,
+      "depth_m": 82.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 28.09771,
+      "lon": -15.35009,
+      "depth_m": 401.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 28.11781,
+      "lon": -15.31626,
+      "depth_m": 984.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 28.14794,
+      "lon": -15.2655,
+      "depth_m": 1590.0
+    }
+  ]
+}

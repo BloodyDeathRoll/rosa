@@ -1,0 +1,72 @@
+{
+  "spot": "praia-das-primas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.1683,
+    -7.5035
+  ],
+  "bearing_seaward_deg": 161.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 99.0,
+  "mean_slope_m_per_km": 5.46,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.16617,
+      "lon": -7.50258,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.16405,
+      "lon": -7.50166,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.1598,
+      "lon": -7.49983,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.15129,
+      "lon": -7.49615,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.14279,
+      "lon": -7.49248,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.12578,
+      "lon": -7.48514,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.10027,
+      "lon": -7.47413,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.06625,
+      "lon": -7.45947,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.01522,
+      "lon": -7.4375,
+      "depth_m": 99.0
+    }
+  ]
+}

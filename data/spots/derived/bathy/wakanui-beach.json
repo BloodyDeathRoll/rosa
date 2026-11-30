@@ -1,0 +1,72 @@
+{
+  "spot": "wakanui-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -44.0279,
+    171.8629
+  ],
+  "bearing_seaward_deg": 151.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 37.0,
+  "mean_slope_m_per_km": 2.25,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -44.02987,
+      "lon": 171.86442,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -44.03183,
+      "lon": 171.86593,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -44.03577,
+      "lon": 171.86896,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -44.04363,
+      "lon": 171.87503,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -44.0515,
+      "lon": 171.8811,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -44.06722,
+      "lon": 171.89324,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -44.09081,
+      "lon": 171.91146,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -44.12226,
+      "lon": 171.93578,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -44.16943,
+      "lon": 171.97231,
+      "depth_m": 37.0
+    }
+  ]
+}

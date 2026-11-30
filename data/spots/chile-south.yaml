@@ -68,3 +68,32 @@ spots:
   # coordinator on contact sheets; tools/spot-seed/work/gap-americas/). North to south.
   - { id: mar-brava-carelmapu, name: "Mar Brava", town: "Carelmapu", lat: -41.7375, lon: -73.7318, offshore_direction: 136, swell_window: [251, 21], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.75)
   - { id: faro-corona, name: "Faro Corona", town: "Ancud", lat: -41.7813, lon: -73.8797, offshore_direction: 190, swell_window: [305, 75], offshore_km: 5.0, break_type: reef, <<: *cls }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-11-30 - chile-south, 8 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-monolito, name: "Playa Monolito", town: "Chanco", lat: -35.7270, lon: -72.5744, offshore_direction: 63, swell_window: [178, 308], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: playa-rumena, name: "Playa Rumena", town: "Rumena", lat: -37.1751, lon: -73.6150, offshore_direction: 113, swell_window: [228, 358], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: playa-el-fraile, name: "Playa El Fraile", town: "El Cuco", lat: -37.2072, lon: -73.4814, offshore_direction: 183, swell_window: [298, 68], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: playa-pelluco, name: "Playa Pelluco", town: "Pelluco", lat: -39.5729, lon: -73.2807, offshore_direction: 102, swell_window: [217, 347], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: playa-san-ignacio, name: "Playa San Ignacio", town: "San Ignacio", lat: -39.8360, lon: -73.4030, offshore_direction: 114, swell_window: [229, 359], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: playa-las-iglesias, name: "Playa Las Iglesias", town: "La Pobla", lat: -41.2740, lon: -73.8549, offshore_direction: 74, swell_window: [189, 319], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: playa-guaguar, name: "Playa Guaguar", town: "Hua Huar", lat: -41.3220, lon: -73.8346, offshore_direction: 72, swell_window: [187, 317], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: playa-mar-brava, name: "Playa Mar Brava", town: "Mar Brava", lat: -41.8796, lon: -74.0011, offshore_direction: 64, swell_window: [179, 309], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+
+  # ==== SEEDED 2026-11-30 - chile-south, 7 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: los-pellines, name: "Los Pellines", town: "Papirúa", lat: -35.5080, lon: -72.5388, offshore_direction: 149, swell_window: [264, 34], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: peuno, name: "Peuño", town: "Peuño", lat: -35.8698, lon: -72.6621, offshore_direction: 115, swell_window: [230, 0], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: las-ballenas, name: "Las Ballenas", town: "Puerto Sur", lat: -37.0295, lon: -73.5495, offshore_direction: 72, swell_window: [187, 317], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-toro, name: "Playa Toro", town: "Curaco", lat: -37.6900, lon: -73.6550, offshore_direction: 108, swell_window: [223, 353], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-el-faro, name: "Playa El Faro", town: "Las Torrecillas", lat: -38.3746, lon: -73.9473, offshore_direction: 344, swell_window: [99, 229], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-de-colun, name: "Playa de Colún", town: "Punta Galera", lat: -40.0563, lon: -73.6622, offshore_direction: 73, swell_window: [188, 318], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-panguirruca, name: "Playa Panguirruca", town: "San Carlos", lat: -40.9107, lon: -73.8455, offshore_direction: 73, swell_window: [188, 318], offshore_km: 5.0, break_type: beach, <<: *cls }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

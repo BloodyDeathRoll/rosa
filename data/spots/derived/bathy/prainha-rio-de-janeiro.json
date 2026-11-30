@@ -1,0 +1,72 @@
+{
+  "spot": "prainha-rio-de-janeiro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -22.82,
+    -41.9656
+  ],
+  "bearing_seaward_deg": 106.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 52.0,
+  "mean_slope_m_per_km": 2.42,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -22.82062,
+      "lon": -41.96326,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -22.82124,
+      "lon": -41.96091,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -22.82248,
+      "lon": -41.95622,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -22.82496,
+      "lon": -41.94684,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -22.82743,
+      "lon": -41.93746,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -22.83239,
+      "lon": -41.9187,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -22.83981,
+      "lon": -41.89056,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -22.84971,
+      "lon": -41.85303,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -22.86453,
+      "lon": -41.79672,
+      "depth_m": 52.0
+    }
+  ]
+}

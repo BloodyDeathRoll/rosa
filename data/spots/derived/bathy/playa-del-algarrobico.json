@@ -1,0 +1,72 @@
+{
+  "spot": "playa-del-algarrobico",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0304,
+    -1.8777
+  ],
+  "bearing_seaward_deg": 110.0,
+  "nearshore_depth_m": -25.0,
+  "offshore_depth_m": 1054.0,
+  "mean_slope_m_per_km": 60.79,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.02963,
+      "lon": -1.87505,
+      "depth_m": -25.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.02886,
+      "lon": -1.87241,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.02732,
+      "lon": -1.86711,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.02425,
+      "lon": -1.85653,
+      "depth_m": 137.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.02117,
+      "lon": -1.84595,
+      "depth_m": 450.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.01501,
+      "lon": -1.82478,
+      "depth_m": 522.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.00576,
+      "lon": -1.79304,
+      "depth_m": 765.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.99342,
+      "lon": -1.75073,
+      "depth_m": 796.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.97488,
+      "lon": -1.68729,
+      "depth_m": 1054.0
+    }
+  ]
+}

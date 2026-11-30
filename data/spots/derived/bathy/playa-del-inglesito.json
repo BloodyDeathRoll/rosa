@@ -1,0 +1,72 @@
+{
+  "spot": "playa-del-inglesito",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.8259,
+    -6.4054
+  ],
+  "bearing_seaward_deg": 249.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 20.0,
+  "mean_slope_m_per_km": 1.46,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.82509,
+      "lon": -6.40802,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.82429,
+      "lon": -6.41064,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.82268,
+      "lon": -6.41589,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.81945,
+      "lon": -6.42638,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.81623,
+      "lon": -6.43686,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.80977,
+      "lon": -6.45783,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.80009,
+      "lon": -6.48928,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.78716,
+      "lon": -6.5312,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.76774,
+      "lon": -6.59406,
+      "depth_m": 20.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-hermosa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.6672,
+    -85.1936
+  ],
+  "bearing_seaward_deg": 219.0,
+  "nearshore_depth_m": -18.0,
+  "offshore_depth_m": 435.0,
+  "mean_slope_m_per_km": 25.52,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.66545,
+      "lon": -85.19504,
+      "depth_m": -18.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.66371,
+      "lon": -85.19647,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.66021,
+      "lon": -85.19934,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.65322,
+      "lon": -85.20508,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.64623,
+      "lon": -85.21082,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.63225,
+      "lon": -85.2223,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.61128,
+      "lon": -85.23952,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.58332,
+      "lon": -85.26248,
+      "depth_m": 162.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.54138,
+      "lon": -85.2969,
+      "depth_m": 435.0
+    }
+  ]
+}

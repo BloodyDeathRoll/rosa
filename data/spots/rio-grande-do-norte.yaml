@@ -40,3 +40,20 @@ spots:
   - { id: pontal, name: "Pontal", town: "Baía Formosa", lat: -6.3661, lon: -35.0042, offshore_direction: 232, swell_window: [347, 117], offshore_km: 5.0, <<: *rn }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: porto-br, name: "Porto", town: "Baía Formosa", lat: -6.3670, lon: -35.0087, offshore_direction: 214, swell_window: [329, 99], offshore_km: 5.0, <<: *rn }  # sat-verified 2026-09-11 (websearch-seeded) normal re-aimed to seaward 34 (GEBCO arc middle; 264 crossed land)
   - { id: picao, name: "Picão", town: "Baía Formosa", lat: -6.3764, lon: -34.9913, offshore_direction: 253, swell_window: [8, 138], offshore_km: 5.0, <<: *rn }  # sat-verified 2026-09-11 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - rio-grande-do-norte, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: cotovelo, name: "Cotovelo", town: "Hortigranjeira", lat: -5.9524, lon: -35.1518, offshore_direction: 249, swell_window: [4, 134], offshore_km: 5.0, break_type: beach, <<: *rn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - rio-grande-do-norte, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-de-baixa-grande, name: "Praia de Baixa Grande", town: "Pedrinhas", lat: -4.9344, lon: -37.0751, offshore_direction: 216, swell_window: [331, 101], offshore_km: 5.0, break_type: beach, <<: *rn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-de-jacuma, name: "Praia de Jacumã", town: "Maxaranguape", lat: -5.5846, lon: -35.2271, offshore_direction: 279, swell_window: [34, 164], offshore_km: 5.0, break_type: beach, <<: *rn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

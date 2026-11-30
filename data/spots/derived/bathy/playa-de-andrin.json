@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-andrin",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.4108,
+    -4.7083
+  ],
+  "bearing_seaward_deg": 355.0,
+  "nearshore_depth_m": 14.0,
+  "offshore_depth_m": 154.0,
+  "mean_slope_m_per_km": 7.89,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.41304,
+      "lon": -4.70857,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.41528,
+      "lon": -4.70884,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.41976,
+      "lon": -4.70938,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.42872,
+      "lon": -4.71046,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.43768,
+      "lon": -4.71154,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.45559,
+      "lon": -4.7137,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.48247,
+      "lon": -4.71694,
+      "depth_m": 103.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.51831,
+      "lon": -4.72127,
+      "depth_m": 125.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.57206,
+      "lon": -4.72777,
+      "depth_m": 154.0
+    }
+  ]
+}

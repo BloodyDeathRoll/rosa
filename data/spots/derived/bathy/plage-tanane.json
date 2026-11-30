@@ -1,0 +1,72 @@
+{
+  "spot": "plage-tanane",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    30.6021,
+    -9.7787
+  ],
+  "bearing_seaward_deg": 235.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 107.0,
+  "mean_slope_m_per_km": 5.75,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 30.60081,
+      "lon": -9.78084,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 30.59952,
+      "lon": -9.78298,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 30.59694,
+      "lon": -9.78726,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 30.59178,
+      "lon": -9.79582,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 30.58662,
+      "lon": -9.80437,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 30.5763,
+      "lon": -9.82148,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 30.56082,
+      "lon": -9.84714,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 30.54016,
+      "lon": -9.88134,
+      "depth_m": 82.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 30.50916,
+      "lon": -9.93261,
+      "depth_m": 107.0
+    }
+  ]
+}

@@ -90,3 +90,30 @@ spots:
   - { id: uvongo, name: "Uvongo", town: "Uvongo", lat: -30.8344, lon: 30.3969, offshore_direction: 315, swell_window: [70, 200], offshore_km: 5.0, break_type: reef, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.65)
   - { id: lucien-beach, name: "Lucien Beach", town: "Margate", lat: -30.8561, lon: 30.3795, offshore_direction: 315, swell_window: [70, 200], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
   - { id: margate-za, name: "Margate", town: "Margate", lat: -30.8623, lon: 30.3726, offshore_direction: 304, swell_window: [59, 189], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-11-30 - south-africa-east, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: sheffield-beach, name: "Sheffield Beach", town: "Salt Rock", lat: -29.4912, lon: 31.2501, offshore_direction: 311, swell_window: [66, 196], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: glenmore-beach, name: "Glenmore Beach", town: "Glenmore Beach", lat: -31.0093, lon: 30.2589, offshore_direction: 238, swell_window: [353, 123], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+  - { id: ivy-beach, name: "Ivy Beach", town: "Ivy Beach", lat: -31.0322, lon: 30.2380, offshore_direction: 318, swell_window: [73, 203], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: bosbokstrand, name: "Bosbokstrand", town: "Khula Dharma", lat: -32.7927, lon: 28.1622, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-11-30 - south-africa-east, 9 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: trafalgar-beach, name: "Trafalgar Beach", town: "Palm Beach", lat: -30.9517, lon: 30.3010, offshore_direction: 231, swell_window: [346, 116], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: port-edward-beach, name: "Port Edward Beach", town: "North Sand Bluff", lat: -31.0442, lon: 30.2283, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: rennies-beach, name: "Rennies Beach", town: "Rennies Beach", lat: -31.0856, lon: 30.1918, offshore_direction: 311, swell_window: [66, 196], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: mpame, name: "Mpame", town: "Nqileni", lat: -32.0973, lon: 29.0638, offshore_direction: 265, swell_window: [20, 150], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: bead-beach, name: "Bead Beach", town: "Marshstrand", lat: -32.7270, lon: 28.3059, offshore_direction: 347, swell_window: [102, 232], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: hamburg-beach, name: "Hamburg Beach", town: "Hamburg", lat: -33.2854, lon: 27.4844, offshore_direction: 301, swell_window: [56, 186], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: kelly-s-beach, name: "Kelly's beach", town: "Port Alfred", lat: -33.6103, lon: 26.8902, offshore_direction: 279, swell_window: [34, 164], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: shelley-bay, name: "Shelley Bay", town: "Bushman's River Mouth", lat: -33.6951, lon: 26.6671, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: kabeljous-beach, name: "Kabeljous Beach", town: "Jeffreys Bay", lat: -34.0049, lon: 24.9391, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

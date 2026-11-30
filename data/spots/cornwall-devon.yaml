@@ -57,3 +57,28 @@ spots:
   - { id: gwenver, name: "Gwenver", town: "Sennen", lat: 50.0890, lon: -5.6886, offshore_direction: 97, swell_window: [212, 342], offshore_km: 5.0, <<: *cd }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: porthleven, name: "Porthleven", town: "Porthleven", lat: 50.0814, lon: -5.3187, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, <<: *cd }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: sennen-cove, name: "Sennen Cove", town: "Sennen", lat: 50.0813, lon: -5.6948, offshore_direction: 131, swell_window: [246, 16], offshore_km: 5.0, <<: *cd }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - cornwall-devon, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: portreath-beach, name: "Portreath Beach", town: "Portreath", lat: 50.2619, lon: -5.2960, offshore_direction: 158, swell_window: [273, 43], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: gunwalloe-beach, name: "Gunwalloe Beach", town: "Berepper", lat: 50.0615, lon: -5.2857, offshore_direction: 54, swell_window: [169, 299], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-11-30 - cornwall-devon, 9 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: finnygook-beach, name: "Finnygook Beach", town: "Portwrinkle", lat: 50.3613, lon: -4.3078, offshore_direction: 28, swell_window: [143, 273], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: downderry-beach, name: "Downderry Beach", town: "Downderry", lat: 50.3604, lon: -4.3641, offshore_direction: 358, swell_window: [113, 243], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: trevaunance-cove, name: "Trevaunance Cove", town: "St. Agnes", lat: 50.3207, lon: -5.2019, offshore_direction: 185, swell_window: [300, 70], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: greenbank-cove, name: "Greenbank Cove", town: "Coombe", lat: 50.2446, lon: -5.3250, offshore_direction: 146, swell_window: [261, 31], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: hemmick-beach, name: "Hemmick Beach", town: "Boswinger", lat: 50.2303, lon: -4.8140, offshore_direction: 22, swell_window: [137, 267], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: portheras-cove, name: "Portheras Cove", town: "Bojewyan", lat: 50.1643, lon: -5.6578, offshore_direction: 194, swell_window: [309, 79], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: kenneggy-cove, name: "Kenneggy Cove", town: "Prussia Cove", lat: 50.1038, lon: -5.4105, offshore_direction: 354, swell_window: [109, 239], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: church-cove, name: "Church Cove", town: "Mullion", lat: 50.0383, lon: -5.2676, offshore_direction: 113, swell_window: [228, 358], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: pedn-y-ke, name: "Pedn-y-ke", town: "Trenance", lat: 50.0227, lon: -5.2565, offshore_direction: 112, swell_window: [227, 357], offshore_km: 5.0, break_type: beach, <<: *cd }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

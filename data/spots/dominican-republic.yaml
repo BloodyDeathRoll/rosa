@@ -49,3 +49,17 @@ spots:
   - { id: los-patos-do, name: "Los Patos", town: "Los Patos", lat: 17.9564, lon: -71.1830, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, <<: *do }  # sat-verified 2026-10-29 (websearch-seeded); normal re-aimed to seaward 120 (open GEBCO arc, 3c)
   - { id: cabo-mongo, name: "Cabo Mongo", town: "Cabo Mongó", lat: 17.6224, lon: -71.4038, offshore_direction: 320, swell_window: [75, 205], offshore_km: 5.0, <<: *do }  # sat-verified 2026-10-29 (websearch-seeded); normal re-aimed to seaward 140 (open GEBCO arc, 3c)
   - { id: cabo-beata, name: "Cabo Beata", town: "Cabo Esperanza (Piti Cabo)", lat: 17.6090, lon: -71.4202, offshore_direction: 312, swell_window: [67, 197], offshore_km: 5.0, <<: *do }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - dominican-republic, 7 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-cambiaso, name: "Playa Cambiaso", town: "Cambiaso", lat: 19.9006, lon: -70.8809, offshore_direction: 127, swell_window: [242, 12], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-ermita, name: "Playa Ermita", town: "La Ermita", lat: 19.6411, lon: -70.2561, offshore_direction: 182, swell_window: [297, 67], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-las-terrenas, name: "Playa Las Terrenas", town: "Las Terrenas", lat: 19.3225, lon: -69.5411, offshore_direction: 201, swell_window: [316, 86], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-fronton, name: "Playa Frontón", town: "Las Galeras", lat: 19.2971, lon: -69.1516, offshore_direction: 265, swell_window: [20, 150], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-los-cuadritos, name: "Playa Los Cuadritos", town: "Boca de Nigua", lat: 18.3577, lon: -70.0608, offshore_direction: 309, swell_window: [64, 194], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-los-almendros, name: "Playa Los Almendros", town: "Boca Canasta", lat: 18.2271, lon: -70.3246, offshore_direction: 1, swell_window: [116, 246], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-quemaito, name: "Playa Quemaito", town: "Juan Esteban", lat: 18.1225, lon: -71.0683, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: beach, <<: *do }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

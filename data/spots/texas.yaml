@@ -48,3 +48,22 @@ spots:
   - { id: south-padre-island, name: "South Padre Island", town: "South Padre Island", lat: 26.1374, lon: -97.1672, offshore_direction: 263, swell_window: [18, 148], offshore_km: 5.0, <<: *tx }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: isla-blanca, name: "Isla Blanca", town: "South Padre Island", lat: 26.0682, lon: -97.1534, offshore_direction: 265, swell_window: [20, 150], offshore_km: 5.0, <<: *tx }  # sat-verified 2026-10-29 (websearch-seeded); normal set by hand to seaward 85 from the tile
   - { id: boca-chica, name: "Boca Chica", town: "Starbase", lat: 26.0091, lon: -97.1486, offshore_direction: 265, swell_window: [20, 150], offshore_km: 5.0, <<: *tx }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - texas, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: macfadden-beach, name: "MacFadden Beach", town: "Port Arthur", lat: 29.6629, lon: -94.0876, offshore_direction: 341, swell_window: [96, 226], offshore_km: 5.0, break_type: beach, <<: *tx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: crystal-beach-texas, name: "Crystal Beach", town: "Crystal Beach", lat: 29.4527, lon: -94.6296, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, break_type: beach, <<: *tx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: bermuda-beach, name: "Bermuda Beach", town: "Jamaica Beach", lat: 29.2094, lon: -94.9241, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: beach, <<: *tx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: west-beach-texas, name: "West Beach", town: "Jamaica Beach", lat: 29.1592, lon: -95.0085, offshore_direction: 324, swell_window: [79, 209], offshore_km: 5.0, break_type: beach, <<: *tx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+
+  # ==== SEEDED 2026-11-30 - texas, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: ufo-beach, name: "UFO Beach", town: "Port Isabel", lat: 26.2943, lon: -97.1950, offshore_direction: 258, swell_window: [13, 143], offshore_km: 5.0, break_type: beach, <<: *tx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

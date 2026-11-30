@@ -1,0 +1,72 @@
+{
+  "spot": "sandfly-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -43.3184,
+    170.023
+  ],
+  "bearing_seaward_deg": 299.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 170.0,
+  "mean_slope_m_per_km": 9.52,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -43.31731,
+      "lon": 170.0203,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -43.31622,
+      "lon": 170.01759,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -43.31404,
+      "lon": 170.01219,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -43.30968,
+      "lon": 170.00138,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -43.30532,
+      "lon": 169.99057,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -43.29659,
+      "lon": 169.96896,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -43.28349,
+      "lon": 169.93656,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -43.26601,
+      "lon": 169.89338,
+      "depth_m": 129.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -43.23976,
+      "lon": 169.82865,
+      "depth_m": 170.0
+    }
+  ]
+}

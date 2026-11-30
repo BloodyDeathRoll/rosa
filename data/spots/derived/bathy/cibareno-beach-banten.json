@@ -1,0 +1,72 @@
+{
+  "spot": "cibareno-beach-banten",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -6.9795,
+    106.396
+  ],
+  "bearing_seaward_deg": 186.0,
+  "nearshore_depth_m": -50.0,
+  "offshore_depth_m": 252.0,
+  "mean_slope_m_per_km": 17.01,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -6.98174,
+      "lon": 106.39576,
+      "depth_m": -50.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -6.98397,
+      "lon": 106.39553,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -6.98844,
+      "lon": 106.39505,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -6.99739,
+      "lon": 106.39411,
+      "depth_m": 155.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -7.00633,
+      "lon": 106.39316,
+      "depth_m": 250.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -7.02422,
+      "lon": 106.39126,
+      "depth_m": 398.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -7.05105,
+      "lon": 106.38842,
+      "depth_m": 607.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -7.08683,
+      "lon": 106.38463,
+      "depth_m": 679.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -7.14049,
+      "lon": 106.37895,
+      "depth_m": 252.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-brava-rio-de-janeiro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -22.8844,
+    -41.9984
+  ],
+  "bearing_seaward_deg": 144.0,
+  "nearshore_depth_m": 22.0,
+  "offshore_depth_m": 60.0,
+  "mean_slope_m_per_km": 2.14,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -22.88622,
+      "lon": -41.99697,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -22.88804,
+      "lon": -41.99553,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -22.89168,
+      "lon": -41.99266,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -22.89895,
+      "lon": -41.98692,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -22.90623,
+      "lon": -41.98118,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -22.92078,
+      "lon": -41.9697,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -22.9426,
+      "lon": -41.95248,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -22.97169,
+      "lon": -41.9295,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -23.01533,
+      "lon": -41.89502,
+      "depth_m": 60.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-la-laguna",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -32.6277,
+    -71.4304
+  ],
+  "bearing_seaward_deg": 264.0,
+  "nearshore_depth_m": -19.0,
+  "offshore_depth_m": 154.0,
+  "mean_slope_m_per_km": 9.75,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -32.62793,
+      "lon": -71.43305,
+      "depth_m": -19.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -32.62817,
+      "lon": -71.43571,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -32.62864,
+      "lon": -71.44102,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -32.62958,
+      "lon": -71.45164,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -32.63052,
+      "lon": -71.46226,
+      "depth_m": 80.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -32.63239,
+      "lon": -71.4835,
+      "depth_m": 106.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -32.63519,
+      "lon": -71.51537,
+      "depth_m": 118.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -32.63892,
+      "lon": -71.55785,
+      "depth_m": 127.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -32.64448,
+      "lon": -71.62159,
+      "depth_m": 154.0
+    }
+  ]
+}

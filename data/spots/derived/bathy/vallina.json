@@ -1,0 +1,72 @@
+{
+  "spot": "vallina",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.5766,
+    -6.26
+  ],
+  "bearing_seaward_deg": 353.0,
+  "nearshore_depth_m": -40.0,
+  "offshore_depth_m": 269.0,
+  "mean_slope_m_per_km": 17.41,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.57883,
+      "lon": -6.26038,
+      "depth_m": -40.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.58106,
+      "lon": -6.26076,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.58553,
+      "lon": -6.26151,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.59445,
+      "lon": -6.26303,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.60338,
+      "lon": -6.26454,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.62123,
+      "lon": -6.26757,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.64801,
+      "lon": -6.27212,
+      "depth_m": 102.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.68371,
+      "lon": -6.27819,
+      "depth_m": 141.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.73727,
+      "lon": -6.2873,
+      "depth_m": 269.0
+    }
+  ]
+}

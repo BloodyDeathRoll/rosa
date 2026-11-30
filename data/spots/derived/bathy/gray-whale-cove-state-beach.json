@@ -1,0 +1,72 @@
+{
+  "spot": "gray-whale-cove-state-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.5647,
+    -122.514
+  ],
+  "bearing_seaward_deg": 264.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 60.0,
+  "mean_slope_m_per_km": 3.66,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.56446,
+      "lon": -122.51682,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.56423,
+      "lon": -122.51964,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.56376,
+      "lon": -122.52528,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.56282,
+      "lon": -122.53657,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.56188,
+      "lon": -122.54785,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.55999,
+      "lon": -122.57041,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.55715,
+      "lon": -122.60426,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.55334,
+      "lon": -122.64938,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.54761,
+      "lon": -122.71705,
+      "depth_m": 60.0
+    }
+  ]
+}

@@ -53,3 +53,11 @@ spots:
   - { id: praia-das-fontes, name: "Praia das Fontes", town: "Praia das Fontes", lat: -4.1773, lon: -38.0844, offshore_direction: 211, swell_window: [326, 96], offshore_km: 5.0, <<: *ce }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: canoa-quebrada, name: "Canoa Quebrada", town: "Canoa Quebrada", lat: -4.5193, lon: -37.7074, offshore_direction: 216, swell_window: [331, 101], offshore_km: 5.0, <<: *ce }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: majorlandia, name: "Majorlândia", town: "Majorlândia", lat: -4.5507, lon: -37.6729, offshore_direction: 231, swell_window: [346, 116], offshore_km: 5.0, <<: *ce }  # sat-verified 2026-09-11 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - ceara, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: gado-bravo, name: "Gado Bravo", town: "Tibau", lat: -4.8648, lon: -37.2326, offshore_direction: 237, swell_window: [352, 122], offshore_km: 5.0, break_type: beach, <<: *ce }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

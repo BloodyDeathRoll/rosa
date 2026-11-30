@@ -1,0 +1,72 @@
+{
+  "spot": "aravali-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    15.7759,
+    73.659
+  ],
+  "bearing_seaward_deg": 252.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 1.52,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 15.77521,
+      "lon": 73.65678,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 15.77451,
+      "lon": 73.65456,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 15.77312,
+      "lon": 73.65011,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 15.77034,
+      "lon": 73.64122,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 15.76756,
+      "lon": 73.63234,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 15.762,
+      "lon": 73.61456,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 15.75366,
+      "lon": 73.58791,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 15.74253,
+      "lon": 73.55236,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 15.72582,
+      "lon": 73.49906,
+      "depth_m": 30.0
+    }
+  ]
+}

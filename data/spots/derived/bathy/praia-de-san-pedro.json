@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-san-pedro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.224,
+    -8.9715
+  ],
+  "bearing_seaward_deg": 348.0,
+  "nearshore_depth_m": 17.0,
+  "offshore_depth_m": 150.0,
+  "mean_slope_m_per_km": 7.49,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.2262,
+      "lon": -8.97214,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.2284,
+      "lon": -8.97278,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.2328,
+      "lon": -8.97407,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.24159,
+      "lon": -8.97663,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.25039,
+      "lon": -8.9792,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.26798,
+      "lon": -8.98434,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.29437,
+      "lon": -8.99205,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.32956,
+      "lon": -9.00235,
+      "depth_m": 99.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.38233,
+      "lon": -9.01781,
+      "depth_m": 150.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-palmarito",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    15.887,
+    -97.1273
+  ],
+  "bearing_seaward_deg": 213.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 1504.0,
+  "mean_slope_m_per_km": 85.24,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 15.88511,
+      "lon": -97.12857,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 15.88323,
+      "lon": -97.12985,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 15.87946,
+      "lon": -97.13239,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 15.87192,
+      "lon": -97.13748,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 15.86437,
+      "lon": -97.14258,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 15.84929,
+      "lon": -97.15276,
+      "depth_m": 82.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 15.82666,
+      "lon": -97.16803,
+      "depth_m": 247.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 15.79648,
+      "lon": -97.18838,
+      "depth_m": 565.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 15.75122,
+      "lon": -97.2189,
+      "depth_m": 1504.0
+    }
+  ]
+}

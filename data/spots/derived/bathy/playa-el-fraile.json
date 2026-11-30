@@ -1,0 +1,72 @@
+{
+  "spot": "playa-el-fraile",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -37.2072,
+    -73.4814
+  ],
+  "bearing_seaward_deg": 3.0,
+  "nearshore_depth_m": -20.0,
+  "offshore_depth_m": 3.0,
+  "mean_slope_m_per_km": 1.3,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -37.20495,
+      "lon": -73.48125,
+      "depth_m": -20.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -37.20271,
+      "lon": -73.4811,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -37.19822,
+      "lon": -73.48081,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -37.18924,
+      "lon": -73.48022,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -37.18026,
+      "lon": -73.47963,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -37.1623,
+      "lon": -73.47845,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -37.13535,
+      "lon": -73.47668,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -37.09943,
+      "lon": -73.47432,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -37.04554,
+      "lon": -73.47079,
+      "depth_m": 3.0
+    }
+  ]
+}

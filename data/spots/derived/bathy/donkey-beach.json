@@ -1,0 +1,72 @@
+{
+  "spot": "donkey-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    22.1142,
+    -159.2965
+  ],
+  "bearing_seaward_deg": 89.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 2550.0,
+  "mean_slope_m_per_km": 143.61,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 22.11424,
+      "lon": -159.29407,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 22.11428,
+      "lon": -159.29165,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 22.11436,
+      "lon": -159.28679,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 22.11451,
+      "lon": -159.27709,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 22.11467,
+      "lon": -159.26738,
+      "depth_m": 332.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 22.11498,
+      "lon": -159.24797,
+      "depth_m": 769.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 22.11544,
+      "lon": -159.21885,
+      "depth_m": 1756.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 22.11604,
+      "lon": -159.18003,
+      "depth_m": 2431.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 22.11693,
+      "lon": -159.12179,
+      "depth_m": 2550.0
+    }
+  ]
+}

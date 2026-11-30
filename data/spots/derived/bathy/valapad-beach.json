@@ -1,0 +1,72 @@
+{
+  "spot": "valapad-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.4009,
+    76.09
+  ],
+  "bearing_seaward_deg": 248.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 29.0,
+  "mean_slope_m_per_km": 2.08,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.40006,
+      "lon": 76.08788,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.39922,
+      "lon": 76.08576,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.39753,
+      "lon": 76.08152,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.39416,
+      "lon": 76.07305,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.39079,
+      "lon": 76.06457,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.38405,
+      "lon": 76.04761,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.37394,
+      "lon": 76.02218,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.36046,
+      "lon": 75.98828,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.34022,
+      "lon": 75.93743,
+      "depth_m": 29.0
+    }
+  ]
+}

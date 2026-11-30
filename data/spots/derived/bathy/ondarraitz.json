@@ -1,0 +1,72 @@
+{
+  "spot": "ondarraitz",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.3741,
+    -1.7758
+  ],
+  "bearing_seaward_deg": 354.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 128.0,
+  "mean_slope_m_per_km": 7.04,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.37634,
+      "lon": -1.77612,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.37857,
+      "lon": -1.77645,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.38304,
+      "lon": -1.77709,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.39199,
+      "lon": -1.77839,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.40093,
+      "lon": -1.77968,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.41882,
+      "lon": -1.78227,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.44565,
+      "lon": -1.78616,
+      "depth_m": 72.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.48143,
+      "lon": -1.79135,
+      "depth_m": 102.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.53509,
+      "lon": -1.79914,
+      "depth_m": 128.0
+    }
+  ]
+}

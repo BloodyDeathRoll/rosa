@@ -36,3 +36,25 @@ spots:
   - { id: g-land-kongs, name: "G-Land (Kongs)", town: "Grajagan", lat: -8.7283, lon: 114.3472, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: g-land-moneytrees, name: "G-Land (Moneytrees)", town: "Grajagan", lat: -8.7334, lon: 114.3408, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: g-land-speedies, name: "G-Land (Speedies)", town: "Grajagan", lat: -8.7392, lon: 114.3378, offshore_direction: 50, swell_window: [165, 295], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - east-java, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pantai-modangan, name: "Pantai Modangan", town: "Kalitekuk", lat: -8.3494, lon: 112.3607, offshore_direction: 28, swell_window: [143, 273], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: sendiki-beach, name: "Sendiki Beach", town: "Tambakrejo", lat: -8.4170, lon: 112.7248, offshore_direction: 0, swell_window: [115, 245], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: watu-ulo, name: "Watu Ulo", town: "Watuulo", lat: -8.4252, lon: 113.5647, offshore_direction: 354, swell_window: [109, 239], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: pantai-meru, name: "Pantai Meru", town: "Andongrejo", lat: -8.4952, lon: 113.8031, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - east-java, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pantai-pelang, name: "Pantai Pelang", town: "Panggul", lat: -8.2587, lon: 111.4249, offshore_direction: 4, swell_window: [119, 249], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: pantai-pondok-urang, name: "Pantai Pondok Urang", town: "Ngliyep", lat: -8.3989, lon: 112.4856, offshore_direction: 19, swell_window: [134, 264], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: pantai-rajegwesi, name: "Pantai Rajegwesi", town: "Rajegwesi", lat: -8.5589, lon: 113.9387, offshore_direction: 14, swell_window: [129, 259], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: pantai-sukamade, name: "Pantai Sukamade", town: "Rajegwesi", lat: -8.5639, lon: 113.8902, offshore_direction: 22, swell_window: [137, 267], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-las-aguas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    28.3711,
+    -16.7509
+  ],
+  "bearing_seaward_deg": 351.0,
+  "nearshore_depth_m": -35.0,
+  "offshore_depth_m": 1674.0,
+  "mean_slope_m_per_km": 96.28,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 28.37332,
+      "lon": -16.7513,
+      "depth_m": -35.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 28.37554,
+      "lon": -16.7517,
+      "depth_m": -55.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 28.37998,
+      "lon": -16.7525,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 28.38886,
+      "lon": -16.7541,
+      "depth_m": 90.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 28.39775,
+      "lon": -16.7557,
+      "depth_m": 216.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 28.41551,
+      "lon": -16.7589,
+      "depth_m": 715.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 28.44216,
+      "lon": -16.7637,
+      "depth_m": 1142.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 28.47769,
+      "lon": -16.77011,
+      "depth_m": 1452.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 28.53098,
+      "lon": -16.77972,
+      "depth_m": 1674.0
+    }
+  ]
+}

@@ -34,3 +34,30 @@ spots:
   - { id: varca, name: "Varca", town: "Varca", lat: 15.2180, lon: 73.9301, offshore_direction: 72, swell_window: [187, 317], offshore_km: 5.0, <<: *ga }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: agonda, name: "Agonda", town: "Agonda", lat: 15.0423, lon: 73.9865, offshore_direction: 68, swell_window: [183, 313], offshore_km: 5.0, <<: *ga }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: palolem, name: "Palolem", town: "Palolem", lat: 15.0093, lon: 74.0242, offshore_direction: 33, swell_window: [148, 278], offshore_km: 5.0, <<: *ga }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - goa, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: aravali-beach, name: "Aravali beach", town: "Bhagatwadi", lat: 15.7759, lon: 73.6590, offshore_direction: 72, swell_window: [187, 317], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: anjuna-beach, name: "Anjuna Beach", town: "Anjuna", lat: 15.5763, lon: 73.7398, offshore_direction: 64, swell_window: [179, 309], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: patnem-beach, name: "Patnem Beach", town: "Patnam", lat: 14.9975, lon: 74.0325, offshore_direction: 81, swell_window: [196, 326], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - goa, 10 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: kalacha-beach, name: "Kalacha Beach", town: "Querim", lat: 15.6981, lon: 73.6973, offshore_direction: 85, swell_window: [200, 330], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: ozran-beach, name: "Ozran Beach", town: "Vagator", lat: 15.5939, lon: 73.7342, offshore_direction: 135, swell_window: [250, 20], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: arossim-beach, name: "Arossim Beach", town: "Arossim", lat: 15.3351, lon: 73.8929, offshore_direction: 67, swell_window: [182, 312], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: utorda-beach, name: "Utorda Beach", town: "Utorda", lat: 15.3196, lon: 73.8989, offshore_direction: 67, swell_window: [182, 312], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: colva-beach, name: "Colva Beach", town: "Colva", lat: 15.2757, lon: 73.9137, offshore_direction: 72, swell_window: [187, 317], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: zalor-beach, name: "Zalor Beach", town: "Orlim", lat: 15.2007, lon: 73.9345, offshore_direction: 78, swell_window: [193, 323], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: cavelossim-beach, name: "Cavelossim Beach", town: "Cavelossim", lat: 15.1682, lon: 73.9428, offshore_direction: 79, swell_window: [194, 324], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.86)
+  - { id: cola-beach, name: "Cola Beach", town: "Cola", lat: 15.0590, lon: 73.9702, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: talpona-beach, name: "Talpona Beach", town: "Talpona", lat: 14.9782, lon: 74.0417, offshore_direction: 66, swell_window: [181, 311], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: xandrem-beach, name: "Xandrem Beach", town: "Loliem", lat: 14.9384, lon: 74.0458, offshore_direction: 78, swell_window: [193, 323], offshore_km: 5.0, break_type: beach, <<: *ga }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

@@ -1,0 +1,72 @@
+{
+  "spot": "south-beach-oregon",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    44.5679,
+    -124.071
+  ],
+  "bearing_seaward_deg": 274.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 83.0,
+  "mean_slope_m_per_km": 4.51,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 44.56806,
+      "lon": -124.07415,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 44.56821,
+      "lon": -124.0773,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 44.56853,
+      "lon": -124.08359,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 44.56915,
+      "lon": -124.09619,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 44.56978,
+      "lon": -124.10878,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 44.57102,
+      "lon": -124.13397,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 44.57287,
+      "lon": -124.17175,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 44.57533,
+      "lon": -124.22213,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 44.57897,
+      "lon": -124.29771,
+      "depth_m": 83.0
+    }
+  ]
+}

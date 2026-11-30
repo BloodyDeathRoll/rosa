@@ -1,0 +1,72 @@
+{
+  "spot": "portuguese-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.3805,
+    -123.0812
+  ],
+  "bearing_seaward_deg": 261.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 106.0,
+  "mean_slope_m_per_km": 5.8,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.38015,
+      "lon": -123.08403,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.3798,
+      "lon": -123.08687,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.37909,
+      "lon": -123.09253,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.37768,
+      "lon": -123.10386,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.37627,
+      "lon": -123.11519,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.37345,
+      "lon": -123.13785,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.36921,
+      "lon": -123.17183,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.36354,
+      "lon": -123.21714,
+      "depth_m": 87.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.355,
+      "lon": -123.28509,
+      "depth_m": 106.0
+    }
+  ]
+}

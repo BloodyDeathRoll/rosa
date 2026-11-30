@@ -1,0 +1,72 @@
+{
+  "spot": "playa-ned-creek",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.6156,
+    -82.6181
+  ],
+  "bearing_seaward_deg": 52.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 1172.0,
+  "mean_slope_m_per_km": 65.97,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.61698,
+      "lon": -82.6163,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.61837,
+      "lon": -82.61451,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.62114,
+      "lon": -82.61091,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.62667,
+      "lon": -82.60372,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.63221,
+      "lon": -82.59654,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.64328,
+      "lon": -82.58216,
+      "depth_m": 110.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.65989,
+      "lon": -82.56059,
+      "depth_m": 822.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.68203,
+      "lon": -82.53183,
+      "depth_m": 808.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.71524,
+      "lon": -82.48868,
+      "depth_m": 1172.0
+    }
+  ]
+}

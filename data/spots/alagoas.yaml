@@ -48,3 +48,11 @@ spots:
   - { id: pontal-de-coruripe, name: "Pontal de Coruripe", town: "Coruripe", lat: -10.1604, lon: -36.1348, offshore_direction: 311, swell_window: [66, 196], offshore_km: 5.0, <<: *al }  # sat-verified 2026-09-16 (websearch-seeded)
   - { id: feliz-deserto, name: "Feliz Deserto", town: "Feliz Deserto", lat: -10.2992, lon: -36.2905, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, <<: *al }  # sat-verified 2026-09-16 (websearch-seeded)
   - { id: pontal-do-peba, name: "Pontal do Peba", town: "Pontal do Peba", lat: -10.3447, lon: -36.3013, offshore_direction: 246, swell_window: [1, 131], offshore_km: 5.0, <<: *al }  # sat-verified 2026-09-16 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - alagoas, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-da-lagoa-azeda, name: "Praia da Lagoa Azeda", town: "Povoado Jequiazinho", lat: -9.9696, lon: -35.9780, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *al }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

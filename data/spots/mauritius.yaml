@@ -31,3 +31,11 @@ spots:
   - { id: riviere-des-galets, name: "Riviere des Galets", town: "Riviere des Galets", lat: -20.5100, lon: 57.4600, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, <<: *mau }  # sat-verified 2026-09-04 (websearch-seeded)
   - { id: souillac, name: "Souillac", town: "Souillac", lat: -20.5250, lon: 57.5180, offshore_direction: 338, swell_window: [93, 223], offshore_km: 5.0, <<: *mau }  # sat-verified 2026-09-04 (websearch-seeded)
   - { id: graveyards, name: "Graveyards", town: "Souillac", lat: -20.5300, lon: 57.5100, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, <<: *mau }  # sat-verified 2026-09-04 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - mauritius, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: savinia-beach, name: "Savinia Beach", town: "L’Escalier", lat: -20.4901, lon: 57.6459, offshore_direction: 1, swell_window: [116, 246], offshore_km: 5.0, break_type: beach, <<: *mau }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

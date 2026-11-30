@@ -45,3 +45,14 @@ spots:
   - { id: pissouri-bay, name: "Pissouri Bay", town: "Pissouri", lat: 34.6496, lon: 32.7277, offshore_direction: 1, swell_window: [116, 246], offshore_km: 5.0, <<: *cy }  # sat-verified 2026-09-10 (websearch-seeded)
   - { id: ladys-mile, name: "Lady's Mile", town: "Limassol", lat: 34.6259, lon: 33.0074, offshore_direction: 278, swell_window: [33, 163], offshore_km: 5.0, <<: *cy }  # sat-verified 2026-09-10 (websearch-seeded)
   - { id: yellows, name: "Yellows", town: "Akrotiri", lat: 34.5906, lon: 32.9378, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, <<: *cy }  # sat-verified 2026-09-10 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - cyprus, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: guzelyal-beach, name: "Güzelyalı Beach", town: "Vasilia", lat: 35.3532, lon: 33.0897, offshore_direction: 173, swell_window: [288, 58], offshore_km: 5.0, break_type: beach, <<: *cy }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: alagadi-turtle-beach-2, name: "Alagadi Turtle Beach 2", town: "Trapeza", lat: 35.3330, lon: 33.4849, offshore_direction: 171, swell_window: [286, 56], offshore_km: 5.0, break_type: beach, <<: *cy }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: mackenzie-beach-cyprus, name: "Mackenzie Beach", town: "Larnaca", lat: 34.8920, lon: 33.6386, offshore_direction: 286, swell_window: [41, 171], offshore_km: 5.0, break_type: beach, <<: *cy }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: lighthouse-beach, name: "Lighthouse Beach", town: "Paphos", lat: 34.7643, lon: 32.4063, offshore_direction: 78, swell_window: [193, 323], offshore_km: 5.0, break_type: beach, <<: *cy }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

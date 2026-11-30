@@ -70,3 +70,25 @@ spots:
   - { id: el-faro-ec, name: "El Faro", town: "Playas", lat: -2.6413, lon: -80.4355, offshore_direction: 56, swell_window: [171, 301], offshore_km: 5.0, <<: *ec }  # sat-verified 2026-09-16 (websearch-seeded)
   - { id: olas-verdes, name: "Olas Verdes", town: "Playas", lat: -2.6449, lon: -80.4094, offshore_direction: 4, swell_window: [119, 249], offshore_km: 5.0, <<: *ec }  # sat-verified 2026-09-16 (websearch-seeded)
   - { id: data-de-posorja, name: "Data de Posorja", town: "Data de Posorja", lat: -2.7212, lon: -80.3041, offshore_direction: 4, swell_window: [119, 249], offshore_km: 5.0, <<: *ec }  # sat-verified 2026-09-16 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - ecuador, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-de-salaite, name: "Playa de Salaite", town: "Salaite", lat: -1.3938, lon: -80.7586, offshore_direction: 61, swell_window: [176, 306], offshore_km: 5.0, break_type: beach, <<: *ec }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - ecuador, 7 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: balneario-las-palmas, name: "Balneario Las Palmas", town: "Puerto Balao", lat: 0.9892, lon: -79.6636, offshore_direction: 146, swell_window: [261, 31], offshore_km: 5.0, break_type: beach, <<: *ec }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-negra-ecuador, name: "Playa Negra", town: "Mompiche", lat: 0.4965, lon: -80.0414, offshore_direction: 122, swell_window: [237, 7], offshore_km: 5.0, break_type: beach, <<: *ec }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: san-lorenzo-beach, name: "San Lorenzo Beach", town: "San Lorenzo", lat: -1.0668, lon: -80.9086, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, break_type: beach, <<: *ec }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: mirador-san-jose-private-beach, name: "Mirador San Jose Private Beach", town: "Mirador San José", lat: -1.2406, lon: -80.8211, offshore_direction: 54, swell_window: [169, 299], offshore_km: 5.0, break_type: beach, <<: *ec }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: la-playita, name: "La Playita", town: "Puerto López", lat: -1.5650, lon: -80.8365, offshore_direction: 120, swell_window: [235, 5], offshore_km: 5.0, break_type: beach, <<: *ec }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-rosada, name: "playa Rosada", town: "Palmar", lat: -2.0070, lon: -80.7498, offshore_direction: 79, swell_window: [194, 324], offshore_km: 5.0, break_type: beach, <<: *ec }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: guaymea-beach, name: "Guaymea Beach", town: "Ancón", lat: -2.3598, lon: -80.8219, offshore_direction: 41, swell_window: [156, 286], offshore_km: 5.0, break_type: beach, <<: *ec }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-apulia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.4828,
+    -8.7778
+  ],
+  "bearing_seaward_deg": 240.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 76.0,
+  "mean_slope_m_per_km": 4.06,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.48168,
+      "lon": -8.7804,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.48055,
+      "lon": -8.783,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.4783,
+      "lon": -8.7882,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.4738,
+      "lon": -8.79859,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.46931,
+      "lon": -8.80898,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.46031,
+      "lon": -8.82976,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.4468,
+      "lon": -8.86092,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.42877,
+      "lon": -8.90245,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.40171,
+      "lon": -8.9647,
+      "depth_m": 76.0
+    }
+  ]
+}

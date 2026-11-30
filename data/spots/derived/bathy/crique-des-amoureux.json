@@ -1,0 +1,72 @@
+{
+  "spot": "crique-des-amoureux",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    47.7501,
+    -3.5105
+  ],
+  "bearing_seaward_deg": 234.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 57.0,
+  "mean_slope_m_per_km": 3.04,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 47.74878,
+      "lon": -3.51321,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 47.74746,
+      "lon": -3.51591,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 47.74481,
+      "lon": -3.52132,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 47.73953,
+      "lon": -3.53214,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 47.73424,
+      "lon": -3.54295,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 47.72366,
+      "lon": -3.56458,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 47.70778,
+      "lon": -3.597,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 47.68659,
+      "lon": -3.64019,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 47.65479,
+      "lon": -3.70492,
+      "depth_m": 57.0
+    }
+  ]
+}

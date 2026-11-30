@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-telheiro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0459,
+    -8.9791
+  ],
+  "bearing_seaward_deg": 267.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 1221.0,
+  "mean_slope_m_per_km": 68.62,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.04578,
+      "lon": -8.98191,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.04566,
+      "lon": -8.98473,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.04543,
+      "lon": -8.99035,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.04496,
+      "lon": -9.0016,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.04448,
+      "lon": -9.01286,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.04353,
+      "lon": -9.03536,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.0421,
+      "lon": -9.06911,
+      "depth_m": 89.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.04018,
+      "lon": -9.11411,
+      "depth_m": 599.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.03726,
+      "lon": -9.18161,
+      "depth_m": 1221.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-las-agatas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -32.6143,
+    -71.4335
+  ],
+  "bearing_seaward_deg": 242.0,
+  "nearshore_depth_m": -46.0,
+  "offshore_depth_m": 148.0,
+  "mean_slope_m_per_km": 10.93,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -32.61536,
+      "lon": -71.43586,
+      "depth_m": -46.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -32.61641,
+      "lon": -71.43821,
+      "depth_m": -19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -32.61852,
+      "lon": -71.44293,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -32.62274,
+      "lon": -71.45236,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -32.62696,
+      "lon": -71.46178,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -32.6354,
+      "lon": -71.48065,
+      "depth_m": 104.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -32.64805,
+      "lon": -71.50894,
+      "depth_m": 115.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -32.66491,
+      "lon": -71.54669,
+      "depth_m": 114.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -32.69018,
+      "lon": -71.60333,
+      "depth_m": 148.0
+    }
+  ]
+}

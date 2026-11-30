@@ -1,0 +1,72 @@
+{
+  "spot": "porters-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -40.97,
+    172.1024
+  ],
+  "bearing_seaward_deg": 253.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 110.0,
+  "mean_slope_m_per_km": 6.54,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -40.97066,
+      "lon": 172.09955,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -40.97131,
+      "lon": 172.0967,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -40.97263,
+      "lon": 172.09101,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -40.97526,
+      "lon": 172.07962,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -40.97788,
+      "lon": 172.06823,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -40.98313,
+      "lon": 172.04544,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -40.991,
+      "lon": 172.01125,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -41.00147,
+      "lon": 171.96565,
+      "depth_m": 99.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -41.01715,
+      "lon": 171.89723,
+      "depth_m": 110.0
+    }
+  ]
+}

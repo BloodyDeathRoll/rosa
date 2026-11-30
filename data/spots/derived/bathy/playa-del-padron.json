@@ -1,0 +1,72 @@
+{
+  "spot": "playa-del-padron",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.4372,
+    -5.1041
+  ],
+  "bearing_seaward_deg": 139.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 357.0,
+  "mean_slope_m_per_km": 19.77,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.4355,
+      "lon": -5.10227,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.43381,
+      "lon": -5.10043,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.43041,
+      "lon": -5.09677,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.42362,
+      "lon": -5.08944,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.41684,
+      "lon": -5.0821,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.40326,
+      "lon": -5.06745,
+      "depth_m": 88.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.38289,
+      "lon": -5.04547,
+      "depth_m": 184.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.35572,
+      "lon": -5.01619,
+      "depth_m": 246.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.31496,
+      "lon": -4.9723,
+      "depth_m": 357.0
+    }
+  ]
+}

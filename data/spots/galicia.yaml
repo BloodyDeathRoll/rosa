@@ -86,3 +86,37 @@ spots:
   - { id: illa-pancha, name: "Illa Pancha", town: "Ribadeo", lat: 43.5573, lon: -7.0421, offshore_direction: 170, swell_window: [285, 55], offshore_km: 5.0, break_type: reef, <<: *gal }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
   - { id: o-portino, name: "O Portiño", town: "A Coruña", lat: 43.3736, lon: -8.4484, offshore_direction: 100, swell_window: [215, 345], offshore_km: 5.0, break_type: reef, <<: *gal }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.65)
   - { id: mar-de-fora, name: "Mar de Fóra", town: "Fisterra", lat: 42.9090, lon: -9.2758, offshore_direction: 85, swell_window: [200, 330], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.75)
+
+  # ==== SEEDED 2026-11-30 - galicia, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-do-picon, name: "Praia do Picón", town: "O Picón", lat: 43.7448, lon: -7.7442, offshore_direction: 201, swell_window: [316, 86], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-de-llas, name: "Praia de Llas", town: "A Vallarosa", lat: 43.5795, lon: -7.2597, offshore_direction: 193, swell_window: [308, 78], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: praia-de-coto, name: "Praia de Coto", town: "A Pena da Salsa", lat: 43.5634, lon: -7.2111, offshore_direction: 190, swell_window: [305, 75], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-das-barreiras, name: "Praia das Barreiras", town: "O Corgo", lat: 42.5822, lon: -9.0777, offshore_direction: 141, swell_window: [256, 26], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - galicia, 16 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-de-esteiro, name: "Praia de Esteiro", town: "Esteiro", lat: 43.7484, lon: -7.7246, offshore_direction: 135, swell_window: [250, 20], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-da-marosa, name: "Praia da Marosa", town: "As Amoreiras", lat: 43.6746, lon: -7.3736, offshore_direction: 165, swell_window: [280, 50], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-das-polas, name: "Praia das Polas", town: "Chelas", lat: 43.6210, lon: -7.3192, offshore_direction: 228, swell_window: [343, 113], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-da-area-longa, name: "Praia da Area Longa", town: "O Picón", lat: 43.6056, lon: -7.3038, offshore_direction: 218, swell_window: [333, 103], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-da-arnela, name: "Praia da Arnela", town: "A Imende", lat: 43.3069, lon: -8.6437, offshore_direction: 122, swell_window: [237, 7], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-de-ninons, name: "Praia de Niñóns", town: "Niñóns", lat: 43.2944, lon: -8.9048, offshore_direction: 120, swell_window: [235, 5], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-do-rias, name: "Praia do Riás", town: "Aviño", lat: 43.2933, lon: -8.7461, offshore_direction: 201, swell_window: [316, 86], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-de-san-pedro, name: "Praia de San Pedro", town: "San Pedro", lat: 43.2240, lon: -8.9715, offshore_direction: 168, swell_window: [283, 53], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-de-lourido, name: "Praia de Lourido", town: "Lourido", lat: 43.0874, lon: -9.2226, offshore_direction: 144, swell_window: [259, 29], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-da-arnela-galicia, name: "Praia da Arnela", town: "Denle", lat: 42.9425, lon: -9.2837, offshore_direction: 163, swell_window: [278, 48], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-de-fonforron, name: "Praia de Fonforrón", town: "Xío", lat: 42.7153, lon: -9.0090, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-das-seiras, name: "Praia das Seiras", town: "A Fonte dos Pescos", lat: 42.6720, lon: -9.0344, offshore_direction: 119, swell_window: [234, 4], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-do-seixo, name: "Praia do Seixo", town: "Os Anovados", lat: 42.6248, lon: -9.0494, offshore_direction: 116, swell_window: [231, 1], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-da-lagoa, name: "Praia da Lagoa", town: "Casalnovo", lat: 42.5624, lon: -9.0379, offshore_direction: 51, swell_window: [166, 296], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-de-tomanauga, name: "Praia de Tomanauga", town: "Liboi", lat: 42.5502, lon: -9.0295, offshore_direction: 88, swell_window: [203, 333], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-de-pragueira, name: "Praia de Pragueira", town: "Pragueira", lat: 42.4112, lon: -8.8652, offshore_direction: 34, swell_window: [149, 279], offshore_km: 5.0, break_type: beach, <<: *gal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)

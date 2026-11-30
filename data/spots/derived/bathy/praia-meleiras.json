@@ -1,0 +1,72 @@
+{
+  "spot": "praia-meleiras",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -18.6545,
+    -39.7401
+  ],
+  "bearing_seaward_deg": 97.0,
+  "nearshore_depth_m": 17.0,
+  "offshore_depth_m": 18.0,
+  "mean_slope_m_per_km": 0.06,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 4,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -18.65477,
+      "lon": -39.73774,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -18.65505,
+      "lon": -39.73539,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -18.6556,
+      "lon": -39.73068,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -18.65669,
+      "lon": -39.72126,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -18.65779,
+      "lon": -39.71184,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -18.65997,
+      "lon": -39.69299,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -18.66325,
+      "lon": -39.66473,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -18.66762,
+      "lon": -39.62704,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -18.67415,
+      "lon": -39.5705,
+      "depth_m": 18.0
+    }
+  ]
+}

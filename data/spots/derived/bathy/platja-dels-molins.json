@@ -1,0 +1,72 @@
+{
+  "spot": "platja-dels-molins",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.8637,
+    0.0245
+  ],
+  "bearing_seaward_deg": 24.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 84.0,
+  "mean_slope_m_per_km": 4.39,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.86575,
+      "lon": 0.02567,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.86781,
+      "lon": 0.02685,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.87192,
+      "lon": 0.0292,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.88013,
+      "lon": 0.0339,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.88835,
+      "lon": 0.0386,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.90478,
+      "lon": 0.048,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.92942,
+      "lon": 0.06212,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.96227,
+      "lon": 0.08095,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.01155,
+      "lon": 0.10924,
+      "depth_m": 84.0
+    }
+  ]
+}

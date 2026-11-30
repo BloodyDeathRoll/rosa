@@ -1,0 +1,72 @@
+{
+  "spot": "playa-norte-mexico",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    23.2278,
+    -106.432
+  ],
+  "bearing_seaward_deg": 217.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 96.0,
+  "mean_slope_m_per_km": 5.01,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 23.226,
+      "lon": -106.43347,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 23.22421,
+      "lon": -106.43494,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 23.22062,
+      "lon": -106.43789,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 23.21343,
+      "lon": -106.44378,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 23.20625,
+      "lon": -106.44967,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 23.19189,
+      "lon": -106.46144,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 23.17033,
+      "lon": -106.4791,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 23.1416,
+      "lon": -106.50263,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 23.09848,
+      "lon": -106.53791,
+      "depth_m": 96.0
+    }
+  ]
+}

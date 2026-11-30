@@ -48,3 +48,20 @@ spots:
   - { id: stone-harbor, name: "Stone Harbor", town: "Stone Harbor", lat: 39.0501, lon: -74.7540, offshore_direction: 302, swell_window: [57, 187], offshore_km: 5.0, <<: *nj }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: wildwood, name: "Wildwood", town: "Wildwood", lat: 38.9814, lon: -74.8076, offshore_direction: 318, swell_window: [73, 203], offshore_km: 5.0, <<: *nj }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: cape-may-cove, name: "Cape May Cove", town: "Cape May", lat: 38.9277, lon: -74.9363, offshore_direction: 355, swell_window: [110, 240], offshore_km: 5.0, <<: *nj }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - new-jersey, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: highlands-beach, name: "Highlands Beach", town: "Navesink Beach", lat: 40.3943, lon: -73.9751, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, break_type: beach, <<: *nj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: whale-beach-new-jersey, name: "Whale Beach", town: "Strathmere", lat: 39.1884, lon: -74.6618, offshore_direction: 311, swell_window: [66, 196], offshore_km: 5.0, break_type: beach, <<: *nj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-11-30 - new-jersey, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: chadwick-beach, name: "Chadwick Beach", town: "Dover Beaches North", lat: 39.9912, lon: -74.0611, offshore_direction: 280, swell_window: [35, 165], offshore_km: 5.0, break_type: beach, <<: *nj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)

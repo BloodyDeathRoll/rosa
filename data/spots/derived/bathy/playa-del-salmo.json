@@ -1,0 +1,72 @@
+{
+  "spot": "playa-del-salmo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    28.1026,
+    -14.2712
+  ],
+  "bearing_seaward_deg": 119.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 1657.0,
+  "mean_slope_m_per_km": 93.97,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 28.10151,
+      "lon": -14.26897,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 28.10042,
+      "lon": -14.26674,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 28.09824,
+      "lon": -14.26228,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 28.09388,
+      "lon": -14.25337,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 28.08952,
+      "lon": -14.24445,
+      "depth_m": 502.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 28.08079,
+      "lon": -14.22662,
+      "depth_m": 1208.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 28.0677,
+      "lon": -14.19989,
+      "depth_m": 1389.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 28.05024,
+      "lon": -14.16425,
+      "depth_m": 1502.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 28.02403,
+      "lon": -14.11081,
+      "depth_m": 1657.0
+    }
+  ]
+}

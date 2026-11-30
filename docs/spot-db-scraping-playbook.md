@@ -48,6 +48,7 @@ big datasets are gitignored (`data/bathy/`, `data/osm/`).
 | `osm_local.py` | local Geofabrik extractor (`--osm local`, default when pbf present); applies `is_business` |
 | `osm_seed.py` | `BIZ_NAME_RE` + `is_business()` (tag AND name business filter, multilingual) |
 | `render.py` | **sat-verify**: renders ESRI crosshair tiles for candidates → read+judge |
+| `bulk_judge.py` | **bulk sat-verify**: named OSM beacons fleet-wide → z16 tiles → Opus 5.5 via the Batch API → keep >= 0.9 → `prep` / `emit` YAML blocks (needs `ANTHROPIC_API_KEY`, `anthropic`, `pillow`) |
 | `multi_geocode.py` | secondary: Google Places + Nominatim + Photon, agreement-spread cross-check. `--file <queue.json>` takes `[[id, query, region], ...]`, `--out <path>` writes the result |
 | `emit_spots.py` | turn a region's reviewed `result.json` into DB YAML (offshore_point/swell derived) |
 | `aim_normal.py` | **post-emit gate**: sweeps seaward bearing every 2 deg on the GEBCO grid and scores the 0.25-18 km ray. **Reports only, never edits a YAML.** Run it after every emit - see 3c |
@@ -222,7 +223,7 @@ the fix on the committed profile, not on the sweep**.
 - Keep the primary and secondary flows **both** running on a region - they find different
   spots (primary = comprehensive coastline incl. unnamed Tier-B; secondary = famous named).
 
-## 5. Session log & queue (as of 2026-11-26, DB = 5226 spots, ALL sat-verified)
+## 5. Session log & queue (as of 2026-11-30, DB = 6342 spots, ALL sat-verified)
 
 **Famous-break gap pass, 3593 -> 3602 (2026-11-04).** A hand-written list of ~470 well-known breaks
 was matched against every DB name (accent-folded tokens), every miss geocoded with Nominatim and
@@ -622,6 +623,62 @@ c4-asia / c4-africa / c4-retry), same brief.
   lodge only), Tabuaeran's channels, Oea Village. Agents flagged, not moved: `libanona` sits on OSM Plage
   Ankoba (Plage Libanona is 1.3 km E); `charlies-point` may belong at the creek mouth 280 m away. Not
   seeded: Aichi's Atsumi peninsula (Akabane, Irago) has 0 spots.
+
+**Bulk pass: OSM named beaches judged by Claude Opus 5.5 - 5226 -> 5635 -> 6342 (2026-11-30).**
+`tools/spot-seed/bulk_judge.py` takes every named OSM beacon in the 289 cached `work/<region>/` dirs
+that is > 1.5 km from every DB spot and <= 0.5 km from a bathy-kept coastline point, dedups them at
+1.5 km (5316 candidates), renders each at z16 and sends it through the Message Batches API to Opus
+5.5 (same prompt and tile as the human sat-verify read). Calibration first, on 246 past human
+verdicts (123 keep / 123 drop): Opus 85% right, and of its 42 keeps at confidence >= 0.9 one was a
+human drop - so only keep >= 0.9 is auto-accepted. Result: 3238 keep / 2078 drop, 458 keep >= 0.9 in
+73 regions, ~$21 of API credit.
+- `prep` held back 49: 15 with no Latin-script name (Arabic, Japanese, Korean, Chinese - the beacon
+  carries only the native name) and 34 that share a name token with a DB spot within 5 km (Papamoa,
+  Waimarama, Witch's Rock = Playa Naranjo, a second Long Beach on Palawan). 409 emitted with
+  full-name ids (`playa-baru`; `-<region>` suffix on a clash), `break_type: beach` (named
+  `natural=beach`; several anchors default to reef), the anchor whose swell window faces the spot's
+  seaward (Costa Rica pac/carib, Philippines phw/phe, Sri Lanka sl_s/sl_e).
+- Towns: 375 at the usual 12 km; 33 remote beaches (WA south coast, Karamea, Peru desert) took the
+  nearest place within 40 km (`towns.py` now takes an optional radius); Christi Beach = Santa Cruz
+  Island (override).
+- 3c: no profile ends dry after the fix; 7 normals came off the wrong side of a spit or a headland
+  (Tiana Beach faced Shinnecock Bay; Playa Nague's ray ended on land) and were re-aimed to the middle
+  of the open arc, then bathy + tide re-cut. Land at 0.5 km only is left as it is (518 committed
+  profiles already look like that).
+- Bad-batch traps: one batch of 2000 tiles passed the 256 MB request cap and the next was refused
+  (413) - batches are 500 now; a `pgrep -f "bulk_judge.py render"` wait loop matched its own command
+  line and never ended.
+- Second look on the 2780 keeps below 0.9 (5635 -> 6343): Opus again with a z14 context tile beside
+  the z16 one. On the calibration set it scored no better as labelled, but 6 of its 9 wrong keeps at
+  >= 0.85 were drops the tile cannot show (geocode, duplicate, region box, no surf source), none of
+  which can happen to an OSM beacon > 1.5 km from the DB. Gate: keep >= 0.85 AND a GEBCO open arc of
+  >= 20 deg (bearings whose 1-18 km ray is all water and >= 20 m deep at 18 km), which cuts 2 of the
+  real misses and 4 of 123 human keeps. 795 passed (~$17); 83 held (46 name twins within 5 km, 37
+  native-script only). 712 emitted; 3 new extracts mapped in `towns.py` (Alagoas, Mar Del Plata,
+  Vanuatu); a same-name id clash in one region now numbers `-2`, `-3`; Three Mile Beach (Fiordland,
+  no place within 40 km) is a town override.
+- 3c on the 712: 104 profiles touch GEBCO land at 0.5 km only (left, the shoreline cell). 23 crossed
+  land further out; 21 re-aimed to the middle of the open arc (sweep with no land past 0.5 km and
+  >= 20 m at 18 km), bathy + tide re-cut, all clean after. Dropped: sopladera and blowhole-beach (open
+  arc 8 and 6 deg, under the gate's 20), and `plage` / `beach` (OSM name was only the word "beach").
+  708 in (707 after the tile check below). Total API spend this session ~$41 of the $100 monthly credit.
+- Playbook tail, run late (it was skipped first and the operator called it out - run it in the batch):
+  every one of the 28 re-aimed pins rendered at z15 with the old and new seaward drawn on. 25 agree
+  with the tile. `praia-do-mosquito`'s open-arc middle ran along the shore (rule 3c.1 again: the arc
+  holding the argmax was the along-shore one) - set to 86, inside the arc that faces the beach.
+  `playa-hermosa-vicente-guerrero` set back to 196 (the tile's normal; GEBCO land to 1 km only, the
+  documented shoreline case). `pantai-kletekan` dropped: every bearing toward the visible sea crosses
+  GEBCO land at 5 km and the only clean ray runs along the shore. DB 6342.
+- GFS-Wave: every new spot has a wet node within 0.6 deg (live 2026-11-30 12Z f000, global, 1117/1117).
+- `horizon` on all 1116: no shore normal more than 45 deg off the YAML seaward. 9 report "blocked by
+  land within 40 km" (Galveston / Bolivar, Espirito Santo, Rio): the shelf there never reaches -20 m in
+  40 km, and 12 long-committed neighbours (pleasure-pier, 61st-street-pier, grumari, prainha-rio, ubu,
+  ...) report the same on the same grid - a check artefact, profiles reach water. Windows are held as
+  emitted (`horizon` reports, never applies); 111 derived windows are under 90 deg.
+- Trap: `rosa-pipeline horizon` has no `--source local`; it reads OpenTopoData (1000 calls/day). For a
+  batch, call `horizon.scan_horizon` with `bathymetry.LocalGebcoSource` in one process (~1 s/spot).
+- Trap: `rosa-pipeline bathy/tide --spot` resolve `data/spots` from the working directory. Run from
+  `pipeline/` they print "unknown spot" and write nothing; run them from the repo root.
 
 **Gap queue (whole areas with zero spots, by box count 2026-11-26):** New Zealand is thin (17). Still
 empty: Mauritania, Gabon, Palau, Yap, the Marshall Islands, Tuvalu, St Vincent, Cambodia, Sulawesi, West

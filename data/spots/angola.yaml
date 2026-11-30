@@ -33,3 +33,21 @@ spots:
   - { id: praia-morena, name: "Praia Morena", town: "Benguela", lat: -12.5779, lon: 13.3954, offshore_direction: 129, swell_window: [244, 14], offshore_km: 5.0, <<: *ao }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: caota, name: "Caota", town: "Caotinha", lat: -12.5868, lon: 13.2700, offshore_direction: 173, swell_window: [288, 58], offshore_km: 5.0, <<: *ao }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: baia-azul, name: "Baia Azul", town: "Baía Azul", lat: -12.6215, lon: 13.2393, offshore_direction: 166, swell_window: [281, 51], offshore_km: 5.0, <<: *ao }  # sat-verified 2026-08-27 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - angola, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-de-pakmerinhas, name: "Praia de Pakmerinhas", town: "Palmeirinhas", lat: -9.1213, lon: 13.0147, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: beach, <<: *ao }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-do-capombo, name: "Praia do Capombo", town: "Evale", lat: -11.7570, lon: 13.7973, offshore_direction: 74, swell_window: [189, 319], offshore_km: 5.0, break_type: beach, <<: *ao }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-do-furado, name: "Praia do Furado", town: "Tiambo", lat: -14.7379, lon: 12.2857, offshore_direction: 61, swell_window: [176, 306], offshore_km: 5.0, break_type: beach, <<: *ao }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-11-30 - angola, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-das-conchas, name: "Praia das Conchas", town: "Sacomar", lat: -15.1184, lon: 12.1171, offshore_direction: 108, swell_window: [223, 353], offshore_km: 5.0, break_type: beach, <<: *ao }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-san-ignacio",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -39.836,
+    -73.403
+  ],
+  "bearing_seaward_deg": 294.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 71.0,
+  "mean_slope_m_per_km": 4.45,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -39.83509,
+      "lon": -73.40567,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -39.83417,
+      "lon": -73.40835,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -39.83234,
+      "lon": -73.4137,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -39.82868,
+      "lon": -73.4244,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -39.82502,
+      "lon": -73.43509,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -39.8177,
+      "lon": -73.45648,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -39.80671,
+      "lon": -73.48856,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -39.79203,
+      "lon": -73.53131,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -39.77,
+      "lon": -73.5954,
+      "depth_m": 71.0
+    }
+  ]
+}

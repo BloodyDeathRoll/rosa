@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-norte",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.6504,
+    -9.2456
+  ],
+  "bearing_seaward_deg": 242.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 107.0,
+  "mean_slope_m_per_km": 5.86,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.64934,
+      "lon": -9.24814,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.64829,
+      "lon": -9.25068,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.64618,
+      "lon": -9.25577,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.64195,
+      "lon": -9.26593,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.63773,
+      "lon": -9.2761,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.62928,
+      "lon": -9.29642,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.6166,
+      "lon": -9.3269,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.59967,
+      "lon": -9.36752,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.57426,
+      "lon": -9.42842,
+      "depth_m": 107.0
+    }
+  ]
+}

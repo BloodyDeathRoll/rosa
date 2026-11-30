@@ -1,0 +1,72 @@
+{
+  "spot": "playa-costa-azul",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -33.528,
+    -71.6043
+  ],
+  "bearing_seaward_deg": 257.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 447.0,
+  "mean_slope_m_per_km": 25.52,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -33.52851,
+      "lon": -71.60693,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -33.52901,
+      "lon": -71.60956,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -33.53002,
+      "lon": -71.61481,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -33.53204,
+      "lon": -71.62532,
+      "depth_m": 88.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -33.53407,
+      "lon": -71.63584,
+      "depth_m": 129.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -33.5381,
+      "lon": -71.65686,
+      "depth_m": 270.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -33.54416,
+      "lon": -71.68841,
+      "depth_m": 362.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -33.55221,
+      "lon": -71.73048,
+      "depth_m": 425.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -33.56427,
+      "lon": -71.79359,
+      "depth_m": 447.0
+    }
+  ]
+}

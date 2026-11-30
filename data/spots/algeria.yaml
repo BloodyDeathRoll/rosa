@@ -42,3 +42,46 @@ spots:
   - { id: beni-haoua, name: "Beni Haoua", town: "Beni Haoua", lat: 36.5358, lon: 1.5695, offshore_direction: 195, swell_window: [310, 80], offshore_km: 5.0, <<: *dz }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: cap-ivi, name: "Cap Ivi", town: "Ben Abdelmalek Ramdane", lat: 36.1117, lon: 0.2156, offshore_direction: 170, swell_window: [285, 55], offshore_km: 5.0, <<: *dz }  # sat-verified 2026-09-11 (websearch-seeded) normal set by hand (coastline gave 347 = into the dunes), then to seaward 350 (GEBCO arc middle)
   - { id: ain-el-turk, name: "Ain El Turk", town: "Ain El Turk", lat: 35.7626, lon: -0.7932, offshore_direction: 228, swell_window: [343, 113], offshore_km: 5.0, <<: *dz }  # sat-verified 2026-09-11 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - algeria, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-de-guerbes-2, name: "Plage de Guerbes 2", town: "روابح ⵔⵡⴰⴱⵃ", lat: 36.9300, lon: 7.1826, offshore_direction: 136, swell_window: [251, 21], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: plage-zemmouri, name: "Plage Zemmouri", town: "Zemmouri", lat: 36.8097, lon: 3.5936, offshore_direction: 163, swell_window: [278, 48], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: aokas, name: "Aokas", town: "Aokas", lat: 36.6402, lon: 5.2562, offshore_direction: 186, swell_window: [301, 71], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: plage-dachria, name: "Plage Dachria", town: "Dechria", lat: 36.3344, lon: 0.7488, offshore_direction: 177, swell_window: [292, 62], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-la-macta, name: "Plage la macta", town: "Mers El Hadjadj", lat: 35.7892, lon: -0.1305, offshore_direction: 184, swell_window: [299, 69], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+  - { id: les-andalouses, name: "Les Andalouses", town: "Les Andalouses", lat: 35.7073, lon: -0.8984, offshore_direction: 183, swell_window: [298, 68], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+
+  # ==== SEEDED 2026-11-30 - algeria, 23 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: oued-el-ghenem, name: "Oued El Ghenem", town: "واد الغنم ⵡⴰⴷ ⵍⵖⵏⵎ", lat: 37.0398, lon: 7.4083, offshore_direction: 233, swell_window: [348, 118], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: la-grande-plage, name: "La Grande Plage", town: "ستورا ⵙⵜⵓⵔⴰ", lat: 36.9329, lon: 6.8550, offshore_direction: 203, swell_window: [318, 88], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-chapuis, name: "Plage Chapuis", town: "Annaba", lat: 36.9276, lon: 7.7611, offshore_direction: 249, swell_window: [4, 134], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: sophia-beach, name: "Sophia Beach", town: "قرية فلفلة ⵜⴰⴷⵛⵉⵔⵜ ⵏ ⴼⵍⴼⵍⴰ", lat: 36.9115, lon: 7.1433, offshore_direction: 151, swell_window: [266, 36], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-tasalast, name: "Plage Tasalast", town: "Tigzirt", lat: 36.8903, lon: 4.1110, offshore_direction: 172, swell_window: [287, 57], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-sidi-khelifa, name: "Plage Sidi Khelifa", town: "Agouni-n-Errehan", lat: 36.8858, lon: 4.5155, offshore_direction: 179, swell_window: [294, 64], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: plage-petit-paradis, name: "Plage petit paradis", town: "Ighil M'hand", lat: 36.8826, lon: 4.5692, offshore_direction: 186, swell_window: [301, 71], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: azaghar, name: "Azaghar", town: "Beni Ksila ⴱⵏⵉ ⴽⵙⵉⵍⴰ بني كسيلة", lat: 36.8825, lon: 4.6094, offshore_direction: 215, swell_window: [330, 100], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-ait-mendil, name: "Plage Ait Mendil", town: "Ath Mendil", lat: 36.8808, lon: 4.7098, offshore_direction: 178, swell_window: [293, 63], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: timri-llehcene, name: "Timri Llehcene", town: "Budawed", lat: 36.8704, lon: 4.8227, offshore_direction: 204, swell_window: [319, 89], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: premier-rocher, name: "Premier Rocher", town: "Sebaa", lat: 36.8620, lon: 8.0036, offshore_direction: 138, swell_window: [253, 23], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-el-batah, name: "Plage El Batah", town: "Echatt", lat: 36.8467, lon: 7.9345, offshore_direction: 171, swell_window: [286, 56], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-le-figuier-1-boumerdas, name: "Plage Le figuier 1 - Boumerdas", town: "El Karma", lat: 36.7735, lon: 3.5072, offshore_direction: 157, swell_window: [272, 42], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: complexe-militaire-crf, name: "Complexe militaire CRF", town: "Boumerdes", lat: 36.7673, lon: 3.4803, offshore_direction: 173, swell_window: [288, 58], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: colonel-abbes, name: "Colonel Abbes", town: "Ain Maamora", lat: 36.6914, lon: 2.7927, offshore_direction: 143, swell_window: [258, 28], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-de-melbou, name: "Plage de Melbou", town: "Melbou ⵎⴻⵍⴱⵓ ملبو", lat: 36.6424, lon: 5.3489, offshore_direction: 173, swell_window: [288, 58], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: souk-el-tenine, name: "Souk El Tenine", town: "Souk El Tenine", lat: 36.6405, lon: 5.3269, offshore_direction: 176, swell_window: [291, 61], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: lota, name: "Lota", town: "Louta", lat: 36.6386, lon: 5.3076, offshore_direction: 139, swell_window: [254, 24], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-turig, name: "PLAGE TURIG", town: "Boukhlidja", lat: 36.5640, lon: 1.8308, offshore_direction: 156, swell_window: [271, 41], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-tighaza-tardjilet, name: "Plage Tighaza Tardjilet", town: "Damous", lat: 36.5528, lon: 1.6792, offshore_direction: 175, swell_window: [290, 60], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-ain-brahim, name: "Plage Aïn Brahim", town: "Ain Brahim عين ابراهيم", lat: 36.2209, lon: 0.4511, offshore_direction: 150, swell_window: [265, 35], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: les-sablettes-algeria, name: "Les Sablettes", town: "Mazagran", lat: 35.8891, lon: 0.0450, offshore_direction: 112, swell_window: [227, 357], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: plage-oureah, name: "Plage Oureah", town: "Oureah", lat: 35.8702, lon: 0.0332, offshore_direction: 119, swell_window: [234, 4], offshore_km: 5.0, break_type: beach, <<: *dz }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

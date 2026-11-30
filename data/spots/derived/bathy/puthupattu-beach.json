@@ -1,0 +1,72 @@
+{
+  "spot": "puthupattu-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    12.0519,
+    79.8787
+  ],
+  "bearing_seaward_deg": 115.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 35.0,
+  "mean_slope_m_per_km": 1.69,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 12.05095,
+      "lon": 79.88078,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 12.05,
+      "lon": 79.88287,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 12.0481,
+      "lon": 79.88703,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 12.0443,
+      "lon": 79.89537,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 12.0405,
+      "lon": 79.9037,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 12.03289,
+      "lon": 79.92037,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 12.02149,
+      "lon": 79.94537,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 12.00627,
+      "lon": 79.97869,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.98345,
+      "lon": 80.02868,
+      "depth_m": 35.0
+    }
+  ]
+}

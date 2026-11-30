@@ -1,0 +1,72 @@
+{
+  "spot": "murdochs-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -40.8771,
+    147.8612
+  ],
+  "bearing_seaward_deg": 322.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 37.0,
+  "mean_slope_m_per_km": 2.03,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -40.87533,
+      "lon": 147.85937,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -40.87356,
+      "lon": 147.85754,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -40.87001,
+      "lon": 147.85388,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -40.86293,
+      "lon": 147.84656,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -40.85584,
+      "lon": 147.83924,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -40.84166,
+      "lon": 147.82461,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -40.82039,
+      "lon": 147.80267,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -40.79203,
+      "lon": 147.77344,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -40.74946,
+      "lon": 147.72965,
+      "depth_m": 37.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-torregorda",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.4521,
+    -6.2496
+  ],
+  "bearing_seaward_deg": 244.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 56.0,
+  "mean_slope_m_per_km": 2.76,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.45111,
+      "lon": -6.25211,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.45013,
+      "lon": -6.25462,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.44816,
+      "lon": -6.25965,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.44421,
+      "lon": -6.2697,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.44027,
+      "lon": -6.27974,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.43238,
+      "lon": -6.29983,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.42053,
+      "lon": -6.32996,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.40473,
+      "lon": -6.37012,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.381,
+      "lon": -6.43032,
+      "depth_m": 56.0
+    }
+  ]
+}

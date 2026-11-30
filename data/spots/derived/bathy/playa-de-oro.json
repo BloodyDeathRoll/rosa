@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-oro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    19.1289,
+    -104.5031
+  ],
+  "bearing_seaward_deg": 196.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 484.0,
+  "mean_slope_m_per_km": 27.66,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 19.12674,
+      "lon": -104.50376,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 19.12458,
+      "lon": -104.50441,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 19.12026,
+      "lon": -104.50572,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 19.11161,
+      "lon": -104.50835,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 19.10297,
+      "lon": -104.51097,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 19.08568,
+      "lon": -104.51622,
+      "depth_m": 139.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 19.05974,
+      "lon": -104.52408,
+      "depth_m": 174.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 19.02516,
+      "lon": -104.53457,
+      "depth_m": 278.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 18.97329,
+      "lon": -104.55028,
+      "depth_m": 484.0
+    }
+  ]
+}

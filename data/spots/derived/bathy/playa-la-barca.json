@@ -1,0 +1,72 @@
+{
+  "spot": "playa-la-barca",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.9224,
+    -71.2778
+  ],
+  "bearing_seaward_deg": 286.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 441.0,
+  "mean_slope_m_per_km": 25.24,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.92178,
+      "lon": -71.28029,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.92116,
+      "lon": -71.28279,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.91992,
+      "lon": -71.28777,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.91744,
+      "lon": -71.29775,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.91496,
+      "lon": -71.30772,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.91,
+      "lon": -71.32767,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.90255,
+      "lon": -71.35758,
+      "depth_m": 82.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.8926,
+      "lon": -71.39746,
+      "depth_m": 185.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.87766,
+      "lon": -71.45726,
+      "depth_m": 441.0
+    }
+  ]
+}

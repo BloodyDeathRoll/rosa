@@ -42,3 +42,13 @@ spots:
   # gate on the cut profile. North to south.
   - { id: fort-pierce-inlet, name: "Fort Pierce Inlet", town: "Fort Pierce", lat: 27.4750, lon: -80.2872, offshore_direction: 289, swell_window: [44, 174], offshore_km: 5.0, <<: *fsc }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
   - { id: walton-rocks, name: "Walton Rocks", town: "Jensen Beach", lat: 27.3466, lon: -80.2349, offshore_direction: 248, swell_window: [3, 133], offshore_km: 5.0, break_type: reef, <<: *fsc }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
+
+  # ==== SEEDED 2026-11-30 - florida-space-coast, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: apollo-beach, name: "Apollo Beach", town: "Oak Hill", lat: 28.8547, lon: -80.7737, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, break_type: beach, <<: *fsc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: eau-gallie-beach, name: "Eau Gallie Beach", town: "Indian Harbour Beach", lat: 28.1389, lon: -80.5798, offshore_direction: 258, swell_window: [13, 143], offshore_km: 5.0, break_type: beach, <<: *fsc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: paradise-beach-florida-space-coast, name: "Paradise Beach", town: "Indian Harbour Beach", lat: 28.1239, lon: -80.5757, offshore_direction: 256, swell_window: [11, 141], offshore_km: 5.0, break_type: beach, <<: *fsc }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)

@@ -1,0 +1,72 @@
+{
+  "spot": "christi-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.0267,
+    -119.876
+  ],
+  "bearing_seaward_deg": 274.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 22.0,
+  "mean_slope_m_per_km": 1.8,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 7,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.02686,
+      "lon": -119.87871,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.02701,
+      "lon": -119.88141,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.02733,
+      "lon": -119.88682,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.02795,
+      "lon": -119.89765,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.02858,
+      "lon": -119.90847,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.02982,
+      "lon": -119.93013,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.03169,
+      "lon": -119.9626,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.03416,
+      "lon": -120.00591,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.03784,
+      "lon": -120.07087,
+      "depth_m": 22.0
+    }
+  ]
+}

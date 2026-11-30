@@ -1,0 +1,72 @@
+{
+  "spot": "playa-nague",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -31.8495,
+    -71.5236
+  ],
+  "bearing_seaward_deg": 197.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 201.0,
+  "mean_slope_m_per_km": 11.04,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -31.85165,
+      "lon": -71.52437,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -31.8538,
+      "lon": -71.52515,
+      "depth_m": -16.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -31.8581,
+      "lon": -71.5267,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -31.8667,
+      "lon": -71.52979,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -31.8753,
+      "lon": -71.53289,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -31.8925,
+      "lon": -71.53908,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -31.9183,
+      "lon": -71.54838,
+      "depth_m": 91.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -31.9527,
+      "lon": -71.56079,
+      "depth_m": 126.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -32.00429,
+      "lon": -71.57941,
+      "depth_m": 201.0
+    }
+  ]
+}

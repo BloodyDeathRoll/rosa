@@ -1,0 +1,72 @@
+{
+  "spot": "induruwa-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    6.3845,
+    80.008
+  ],
+  "bearing_seaward_deg": 250.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 60.0,
+  "mean_slope_m_per_km": 3.83,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 6.38373,
+      "lon": 80.00587,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 6.38296,
+      "lon": 80.00375,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 6.38142,
+      "lon": 79.9995,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 6.37835,
+      "lon": 79.99099,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 6.37527,
+      "lon": 79.98249,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 6.36912,
+      "lon": 79.96548,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 6.35989,
+      "lon": 79.93997,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 6.34758,
+      "lon": 79.90596,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 6.32911,
+      "lon": 79.85495,
+      "depth_m": 60.0
+    }
+  ]
+}

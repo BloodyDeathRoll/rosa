@@ -1,0 +1,72 @@
+{
+  "spot": "praia-das-pedrinhas-portugal",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.4961,
+    -8.7856
+  ],
+  "bearing_seaward_deg": 256.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 80.0,
+  "mean_slope_m_per_km": 4.34,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.49556,
+      "lon": -8.78851,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.49501,
+      "lon": -8.79143,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.49392,
+      "lon": -8.79725,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.49175,
+      "lon": -8.8089,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.48957,
+      "lon": -8.82055,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.48521,
+      "lon": -8.84384,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.47866,
+      "lon": -8.87878,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.46991,
+      "lon": -8.92535,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.45675,
+      "lon": -8.99518,
+      "depth_m": 80.0
+    }
+  ]
+}

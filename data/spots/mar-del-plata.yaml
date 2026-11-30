@@ -77,3 +77,14 @@ spots:
   # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
   # coordinator on contact sheets; tools/spot-seed/work/gap4-southam/). North to south.
   - { id: santa-teresita, name: "Santa Teresita", town: "Santa Teresita", lat: -36.5505, lon: -56.6875, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: beach, <<: *mdp }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.75)
+
+  # ==== SEEDED 2026-11-30 - mar-del-plata, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-dorada, name: "Playa Dorada", town: "Santa Clara del Mar", lat: -37.8768, lon: -57.5154, offshore_direction: 289, swell_window: [44, 174], offshore_km: 5.0, break_type: beach, <<: *mdp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-kaskote, name: "Playa Kaskote", town: "Mar del Plata", lat: -37.9057, lon: -57.5229, offshore_direction: 287, swell_window: [42, 172], offshore_km: 5.0, break_type: beach, <<: *mdp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: playa-escondida, name: "Playa Escondida", town: "Chapadmalal", lat: -38.2266, lon: -57.7265, offshore_direction: 293, swell_window: [48, 178], offshore_km: 5.0, break_type: beach, <<: *mdp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: la-virgen, name: "La Virgen", town: "Miramar", lat: -38.2374, lon: -57.7562, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, break_type: beach, <<: *mdp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)

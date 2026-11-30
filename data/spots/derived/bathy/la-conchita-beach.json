@@ -1,0 +1,72 @@
+{
+  "spot": "la-conchita-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.3639,
+    -119.45
+  ],
+  "bearing_seaward_deg": 234.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 101.0,
+  "mean_slope_m_per_km": 6.14,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.36258,
+      "lon": -119.4522,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.36126,
+      "lon": -119.45441,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.35861,
+      "lon": -119.45881,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.35333,
+      "lon": -119.46763,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.34804,
+      "lon": -119.47644,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.33746,
+      "lon": -119.49406,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.32159,
+      "lon": -119.52048,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.30042,
+      "lon": -119.55569,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.26865,
+      "lon": -119.60847,
+      "depth_m": 101.0
+    }
+  ]
+}

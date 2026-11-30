@@ -46,3 +46,25 @@ spots:
   - { id: san-antolin, name: "San Antolín", town: "Llanes", lat: 43.4422, lon: -4.8705, offshore_direction: 170, swell_window: [285, 55], offshore_km: 5.0, <<: *ast }  # sat-verified 2026-09-10 (websearch-seeded)
   - { id: andrin, name: "Andrín", town: "Llanes", lat: 43.4297, lon: -4.7847, offshore_direction: 185, swell_window: [300, 70], offshore_km: 5.0, <<: *ast }  # sat-verified 2026-09-10 (websearch-seeded) normal re-aimed to seaward 5 (GEBCO arc middle)
   - { id: vidiago, name: "Vidiago", town: "Llanes", lat: 43.4007, lon: -4.6527, offshore_direction: 163, swell_window: [278, 48], offshore_km: 5.0, <<: *ast }  # sat-verified 2026-09-10 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - asturias, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: vallina, name: "Vallina", town: "Valdréu", lat: 43.5766, lon: -6.2600, offshore_direction: 173, swell_window: [288, 58], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: playa-de-oleiros, name: "Playa de Oleiros", town: "Salamir", lat: 43.5729, lon: -6.2016, offshore_direction: 193, swell_window: [308, 78], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+  - { id: playa-arenal-de-moris, name: "Playa Arenal de Morís", town: "La Cantiella", lat: 43.4751, lon: -5.1759, offshore_direction: 171, swell_window: [286, 56], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: playa-de-andrin, name: "Playa de Andrin", town: "Andrín", lat: 43.4108, lon: -4.7083, offshore_direction: 175, swell_window: [290, 60], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - asturias, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-de-arnao, name: "Playa de Arnao", town: "Arnao", lat: 43.5772, lon: -5.9814, offshore_direction: 169, swell_window: [284, 54], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-de-la-nora, name: "Playa de La Ñora", town: "La Ñora", lat: 43.5472, lon: -5.5898, offshore_direction: 199, swell_window: [314, 84], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-de-la-isla, name: "Playa de la Isla", town: "La Isla", lat: 43.4796, lon: -5.2241, offshore_direction: 222, swell_window: [337, 107], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-de-moracey, name: "Playa de Moracey", town: "La Espasa", lat: 43.4745, lon: -5.2065, offshore_direction: 187, swell_window: [302, 72], offshore_km: 5.0, break_type: beach, <<: *ast }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)

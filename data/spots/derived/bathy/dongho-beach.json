@@ -1,0 +1,72 @@
+{
+  "spot": "dongho-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.0576,
+    128.6839
+  ],
+  "bearing_seaward_deg": 53.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 979.0,
+  "mean_slope_m_per_km": 54.93,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.05895,
+      "lon": 128.68618,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.06031,
+      "lon": 128.68846,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.06301,
+      "lon": 128.69302,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.06842,
+      "lon": 128.70215,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.07383,
+      "lon": 128.71127,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.08465,
+      "lon": 128.72953,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.10088,
+      "lon": 128.75692,
+      "depth_m": 162.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.1225,
+      "lon": 128.79346,
+      "depth_m": 500.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.15491,
+      "lon": 128.84831,
+      "depth_m": 979.0
+    }
+  ]
+}

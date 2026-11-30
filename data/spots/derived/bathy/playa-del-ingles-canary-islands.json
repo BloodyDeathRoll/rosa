@@ -1,0 +1,72 @@
+{
+  "spot": "playa-del-ingles-canary-islands",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    28.1007,
+    -17.3473
+  ],
+  "bearing_seaward_deg": 299.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 1697.0,
+  "mean_slope_m_per_km": 95.21,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 28.10179,
+      "lon": -17.34953,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 28.10288,
+      "lon": -17.35176,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 28.10506,
+      "lon": -17.35622,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 28.10942,
+      "lon": -17.36513,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 28.11378,
+      "lon": -17.37405,
+      "depth_m": 89.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 28.12249,
+      "lon": -17.39189,
+      "depth_m": 235.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 28.13556,
+      "lon": -17.41866,
+      "depth_m": 351.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 28.15298,
+      "lon": -17.45435,
+      "depth_m": 936.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 28.17909,
+      "lon": -17.50792,
+      "depth_m": 1697.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "nagok-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.1266,
+    129.3713
+  ],
+  "bearing_seaward_deg": 123.0,
+  "nearshore_depth_m": -13.0,
+  "offshore_depth_m": 176.0,
+  "mean_slope_m_per_km": 10.65,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.12538,
+      "lon": 129.37366,
+      "depth_m": -13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.12415,
+      "lon": 129.37603,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.1217,
+      "lon": 129.38076,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.1168,
+      "lon": 129.39022,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.1119,
+      "lon": 129.39967,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.1021,
+      "lon": 129.41858,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.08739,
+      "lon": 129.44694,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.06777,
+      "lon": 129.48473,
+      "depth_m": 103.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.03831,
+      "lon": 129.54138,
+      "depth_m": 176.0
+    }
+  ]
+}

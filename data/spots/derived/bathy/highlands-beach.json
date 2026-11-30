@@ -1,0 +1,72 @@
+{
+  "spot": "highlands-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.3943,
+    -73.9751
+  ],
+  "bearing_seaward_deg": 88.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 32.0,
+  "mean_slope_m_per_km": 1.35,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.39438,
+      "lon": -73.97215,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.39446,
+      "lon": -73.9692,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.39461,
+      "lon": -73.9633,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.39493,
+      "lon": -73.9515,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.39524,
+      "lon": -73.9397,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.39585,
+      "lon": -73.91609,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.39677,
+      "lon": -73.88069,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.39798,
+      "lon": -73.83348,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.39976,
+      "lon": -73.76266,
+      "depth_m": 32.0
+    }
+  ]
+}

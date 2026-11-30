@@ -1,0 +1,72 @@
+{
+  "spot": "seal-beach-california",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.7371,
+    -120.6229
+  ],
+  "bearing_seaward_deg": 262.0,
+  "nearshore_depth_m": 21.0,
+  "offshore_depth_m": 113.0,
+  "mean_slope_m_per_km": 5.18,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.73679,
+      "lon": -120.62561,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.73647,
+      "lon": -120.62832,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.73585,
+      "lon": -120.63374,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.73459,
+      "lon": -120.64457,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.73334,
+      "lon": -120.65541,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.73083,
+      "lon": -120.67708,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.72706,
+      "lon": -120.70959,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.72201,
+      "lon": -120.75292,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.71442,
+      "lon": -120.81791,
+      "depth_m": 113.0
+    }
+  ]
+}

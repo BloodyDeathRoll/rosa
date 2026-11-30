@@ -1,0 +1,72 @@
+{
+  "spot": "jasper-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.4419,
+    115.6103
+  ],
+  "bearing_seaward_deg": 213.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 38.0,
+  "mean_slope_m_per_km": 2.03,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.44379,
+      "lon": 115.60882,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.44567,
+      "lon": 115.60733,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.44944,
+      "lon": 115.60436,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.45698,
+      "lon": 115.59842,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.46453,
+      "lon": 115.59248,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.47961,
+      "lon": 115.58059,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.50223,
+      "lon": 115.56275,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.53239,
+      "lon": 115.53895,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.57762,
+      "lon": 115.50322,
+      "depth_m": 38.0
+    }
+  ]
+}

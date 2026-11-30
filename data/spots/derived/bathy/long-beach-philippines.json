@@ -1,0 +1,72 @@
+{
+  "spot": "long-beach-philippines",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.6072,
+    119.3236
+  ],
+  "bearing_seaward_deg": 276.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 29.0,
+  "mean_slope_m_per_km": 1.58,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.60744,
+      "lon": 119.32133,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.60767,
+      "lon": 119.31905,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.60814,
+      "lon": 119.3145,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.60908,
+      "lon": 119.3054,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.61002,
+      "lon": 119.2963,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.6119,
+      "lon": 119.2781,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.61471,
+      "lon": 119.2508,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.61846,
+      "lon": 119.2144,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.62408,
+      "lon": 119.1598,
+      "depth_m": 29.0
+    }
+  ]
+}

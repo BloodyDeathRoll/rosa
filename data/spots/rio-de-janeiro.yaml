@@ -74,3 +74,33 @@ spots:
   - { id: praia-do-sono, name: "Praia do Sono", town: "Paraty", lat: -23.3370, lon: -44.6288, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, <<: *rj }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: brava-trindade, name: "Praia Brava (Trindade)", town: "Trindade", lat: -23.3402, lon: -44.7028, offshore_direction: 358, swell_window: [113, 243], offshore_km: 5.0, <<: *rj }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: cepilho, name: "Cepilho", town: "Trindade", lat: -23.3471, lon: -44.7196, offshore_direction: 297, swell_window: [52, 182], offshore_km: 5.0, <<: *rj }  # sat-verified 2026-09-11 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - rio-de-janeiro, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-campista, name: "Praia Campista", town: "Macaé", lat: -22.3973, lon: -41.7851, offshore_direction: 327, swell_window: [82, 212], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-de-aquarius, name: "Praia de Aquarius", town: "Barra de São João", lat: -22.6149, lon: -41.9981, offshore_direction: 274, swell_window: [29, 159], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: praia-grande-rio-de-janeiro, name: "Praia Grande", town: "Figueira", lat: -22.9466, lon: -42.1721, offshore_direction: 357, swell_window: [112, 242], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: praia-do-sul, name: "Praia do Sul", town: "Praia de Araçatiba", lat: -23.1775, lon: -44.2955, offshore_direction: 350, swell_window: [105, 235], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.97)
+  - { id: praia-do-leste, name: "Praia do Leste", town: "Parnaioca", lat: -23.1782, lon: -44.2793, offshore_direction: 8, swell_window: [123, 253], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.96)
+  - { id: praia-de-dois-rios, name: "Praia de Dois Rios", town: "Dois Rios", lat: -23.1831, lon: -44.1880, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+
+  # ==== SEEDED 2026-11-30 - rio-de-janeiro, 10 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-de-guaxindiba, name: "Praia de Guaxindiba", town: "São Francisco de Itabapoana", lat: -21.4796, lon: -41.0574, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-do-sossego, name: "Praia do Sossego", town: "São Francisco de Itabapoana", lat: -21.4927, lon: -41.0665, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-do-carrilho, name: "Praia do Carrilho", town: "Quissamã", lat: -22.1582, lon: -41.2838, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-rasa, name: "Praia Rasa", town: "Armação dos Búzios", lat: -22.7505, lon: -41.9480, offshore_direction: 243, swell_window: [358, 128], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: prainha-rio-de-janeiro, name: "Prainha", town: "Pontal do Peró", lat: -22.8200, lon: -41.9656, offshore_direction: 286, swell_window: [41, 171], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-brava-rio-de-janeiro, name: "Praia Brava", town: "Cabo Frio", lat: -22.8844, lon: -41.9984, offshore_direction: 324, swell_window: [79, 209], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-do-pontal, name: "Praia do Pontal", town: "Arraial do Cabo", lat: -22.9413, lon: -42.0348, offshore_direction: 257, swell_window: [12, 142], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-do-sossego-rio-de-janeiro, name: "Praia do Sossego", town: "Região Oceânica", lat: -22.9581, lon: -43.0700, offshore_direction: 33, swell_window: [148, 278], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-do-inferno, name: "Praia do Inferno", town: "Araçatiba", lat: -23.0593, lon: -43.5459, offshore_direction: 333, swell_window: [88, 218], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-de-proveta, name: "Praia de Provetá", town: "Provetá", lat: -23.1815, lon: -44.3424, offshore_direction: 60, swell_window: [175, 305], offshore_km: 5.0, break_type: beach, <<: *rj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

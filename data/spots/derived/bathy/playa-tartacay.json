@@ -1,0 +1,72 @@
+{
+  "spot": "playa-tartacay",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -11.2333,
+    -77.6451
+  ],
+  "bearing_seaward_deg": 256.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 106.0,
+  "mean_slope_m_per_km": 6.42,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -11.23384,
+      "lon": -77.64732,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -11.23439,
+      "lon": -77.64955,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -11.23548,
+      "lon": -77.654,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -11.23765,
+      "lon": -77.66289,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -11.23983,
+      "lon": -77.67179,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -11.24417,
+      "lon": -77.68958,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -11.2507,
+      "lon": -77.71628,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -11.25939,
+      "lon": -77.75187,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -11.27242,
+      "lon": -77.80526,
+      "depth_m": 106.0
+    }
+  ]
+}

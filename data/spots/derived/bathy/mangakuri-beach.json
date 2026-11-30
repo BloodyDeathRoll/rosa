@@ -1,0 +1,72 @@
+{
+  "spot": "mangakuri-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -39.972,
+    176.9164
+  ],
+  "bearing_seaward_deg": 114.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 196.0,
+  "mean_slope_m_per_km": 11.38,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -39.97291,
+      "lon": 176.91908,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -39.97383,
+      "lon": 176.92176,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -39.97566,
+      "lon": 176.92712,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -39.97931,
+      "lon": 176.93784,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -39.98297,
+      "lon": 176.94857,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -39.99028,
+      "lon": 176.97002,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -40.00123,
+      "lon": 177.0022,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -40.01582,
+      "lon": 177.04513,
+      "depth_m": 109.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -40.03768,
+      "lon": 177.10955,
+      "depth_m": 196.0
+    }
+  ]
+}

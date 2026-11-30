@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-gameleira",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -18.9082,
+    -39.7442
+  ],
+  "bearing_seaward_deg": 89.0,
+  "nearshore_depth_m": 16.0,
+  "offshore_depth_m": 20.0,
+  "mean_slope_m_per_km": 0.23,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -18.90816,
+      "lon": -39.74182,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -18.90812,
+      "lon": -39.73945,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -18.90804,
+      "lon": -39.7347,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -18.90789,
+      "lon": -39.72519,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -18.90773,
+      "lon": -39.71569,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -18.90741,
+      "lon": -39.69668,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -18.90693,
+      "lon": -39.66816,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -18.90628,
+      "lon": -39.63014,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -18.9053,
+      "lon": -39.57312,
+      "depth_m": 20.0
+    }
+  ]
+}

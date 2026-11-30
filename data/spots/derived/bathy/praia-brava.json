@@ -1,0 +1,72 @@
+{
+  "spot": "praia-brava",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -23.7981,
+    -45.6111
+  ],
+  "bearing_seaward_deg": 169.0,
+  "nearshore_depth_m": 13.0,
+  "offshore_depth_m": 35.0,
+  "mean_slope_m_per_km": 1.24,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -23.80031,
+      "lon": -45.61063,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -23.80251,
+      "lon": -45.61016,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -23.80693,
+      "lon": -45.60922,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -23.81576,
+      "lon": -45.60735,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -23.82458,
+      "lon": -45.60547,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -23.84224,
+      "lon": -45.60172,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -23.86872,
+      "lon": -45.59609,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -23.90403,
+      "lon": -45.58858,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -23.957,
+      "lon": -45.5773,
+      "depth_m": 35.0
+    }
+  ]
+}

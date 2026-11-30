@@ -78,3 +78,34 @@ spots:
   - { id: jureia, name: "Juréia", town: "Iguape", lat: -24.6164, lon: -47.3201, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, <<: *sp }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: boqueirao-norte, name: "Boqueirão Norte", town: "Ilha Comprida", lat: -24.7513, lon: -47.5497, offshore_direction: 327, swell_window: [82, 212], offshore_km: 5.0, <<: *sp }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: boqueirao-sul, name: "Boqueirão Sul", town: "Ilha Comprida", lat: -25.0256, lon: -47.8811, offshore_direction: 292, swell_window: [47, 177], offshore_km: 5.0, <<: *sp }  # sat-verified 2026-09-11 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - sao-paulo, 7 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-brava, name: "Praia Brava", town: "Caraguatatuba", lat: -23.7981, lon: -45.6111, offshore_direction: 349, swell_window: [104, 234], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-branca, name: "Praia Branca", town: "Bertioga", lat: -23.8668, lon: -46.1351, offshore_direction: 318, swell_window: [73, 203], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: praia-da-barra-do-ribeira, name: "Praia da Barra do Ribeira", town: "Barra do Ribeira", lat: -24.6545, lon: -47.3829, offshore_direction: 335, swell_window: [90, 220], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: praia-do-viareggio, name: "Praia do Viaréggio", town: "Vila Nova", lat: -24.8390, lon: -47.6784, offshore_direction: 319, swell_window: [74, 204], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-de-ubatuba, name: "Praia de Ubatuba", town: "Ubatuba", lat: -24.8898, lon: -47.7441, offshore_direction: 319, swell_window: [74, 204], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-dos-papagaios, name: "Praia dos Papagaios", town: "Juruvaúva", lat: -24.9645, lon: -47.8320, offshore_direction: 314, swell_window: [69, 199], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-da-boa-vista, name: "Praia da Boa Vista", town: "São Paulo Bagre", lat: -24.9847, lon: -47.8509, offshore_direction: 309, swell_window: [64, 194], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - sao-paulo, 10 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-brava-da-fortaleza, name: "Praia Brava da Fortaleza", town: "Ubatuba", lat: -23.5204, lon: -45.1662, offshore_direction: 291, swell_window: [46, 176], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-vera-cruz, name: "Praia Vera Cruz", town: "Mongaguá", lat: -24.1049, lon: -46.6366, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-plataforma, name: "Praia Plataforma", town: "Itanhaem", lat: -24.1308, lon: -46.6876, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-do-araca, name: "Praia do Araçá", town: "Icapara", lat: -24.7112, lon: -47.4787, offshore_direction: 331, swell_window: [86, 216], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-adriana, name: "Praia Adriana", town: "Ilha Comprida", lat: -24.7301, lon: -47.5147, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-do-recanto, name: "Praia do Recanto", town: "Ilha Comprida", lat: -24.7587, lon: -47.5644, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-de-maratayama, name: "Praia de Maratayama", town: "Ilha Comprida", lat: -24.7893, lon: -47.6112, offshore_direction: 323, swell_window: [78, 208], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-janaina, name: "Praia Janaína", town: "Ilha Comprida", lat: -24.7992, lon: -47.6253, offshore_direction: 318, swell_window: [73, 203], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-samambaias, name: "Praia Samambaias", town: "Vila Nova", lat: -24.8178, lon: -47.6500, offshore_direction: 321, swell_window: [76, 206], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-do-castelo-sao-paulo, name: "Praia do Castelo", town: "Vila Nova", lat: -24.8539, lon: -47.6985, offshore_direction: 321, swell_window: [76, 206], offshore_km: 5.0, break_type: beach, <<: *sp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

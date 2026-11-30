@@ -1,0 +1,72 @@
+{
+  "spot": "laguna-point-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.4907,
+    -123.7967
+  ],
+  "bearing_seaward_deg": 323.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 138.0,
+  "mean_slope_m_per_km": 8.17,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.4925,
+      "lon": -123.79845,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.49429,
+      "lon": -123.80021,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.49788,
+      "lon": -123.80371,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.50506,
+      "lon": -123.81073,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.51224,
+      "lon": -123.81775,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.52661,
+      "lon": -123.83178,
+      "depth_m": 71.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.54814,
+      "lon": -123.85285,
+      "depth_m": 94.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.57686,
+      "lon": -123.88096,
+      "depth_m": 117.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.61991,
+      "lon": -123.92317,
+      "depth_m": 138.0
+    }
+  ]
+}

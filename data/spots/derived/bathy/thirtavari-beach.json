@@ -1,0 +1,72 @@
+{
+  "spot": "thirtavari-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    12.1946,
+    79.9698
+  ],
+  "bearing_seaward_deg": 125.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 200.0,
+  "mean_slope_m_per_km": 11.04,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 12.19331,
+      "lon": 79.97168,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 12.19202,
+      "lon": 79.97357,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 12.18944,
+      "lon": 79.97734,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 12.18428,
+      "lon": 79.98487,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 12.17912,
+      "lon": 79.99241,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 12.16881,
+      "lon": 80.00748,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 12.15333,
+      "lon": 80.03009,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 12.13269,
+      "lon": 80.06022,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 12.10172,
+      "lon": 80.10542,
+      "depth_m": 200.0
+    }
+  ]
+}

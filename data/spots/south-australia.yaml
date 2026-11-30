@@ -66,3 +66,28 @@ spots:
 
   # ==== USER-VERIFIED 2026-11-04 - pin supplied by the user, sat-checked
   - { id: blackfellows, name: "Blackfellows", town: "Elliston", lat: -33.6200, lon: 134.8320, offshore_direction: 135, swell_window: [250, 20], offshore_km: 5.0, break_type: reef, <<: *sa }  # user-verified 2026-11-04 (user pin, sat-checked)
+
+  # ==== SEEDED 2026-11-30 - south-australia, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: browns-beach, name: "Browns Beach", town: "Marion Bay", lat: -35.1731, lon: 136.8945, offshore_direction: 101, swell_window: [216, 346], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: morgan-s-beach, name: "Morgan's Beach", town: "Cape Jervis", lat: -35.5948, lon: 138.1059, offshore_direction: 158, swell_window: [273, 43], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: sheepies-beach, name: "Sheepies Beach", town: "Victor Harbor", lat: -35.6300, lon: 138.4502, offshore_direction: 52, swell_window: [167, 297], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: tunkalilla-beach, name: "Tunkalilla Beach", town: "Normanville", lat: -35.6390, lon: 138.3259, offshore_direction: 9, swell_window: [124, 254], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-11-30 - south-australia, 7 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: butterfish-bay, name: "Butterfish Bay", town: "Marion Bay", lat: -35.2263, lon: 137.0759, offshore_direction: 359, swell_window: [114, 244], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: basham-beach, name: "Basham Beach", town: "Victor Harbor", lat: -35.5224, lon: 138.6954, offshore_direction: 307, swell_window: [62, 192], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: stokes-bay-beach, name: "Stokes Bay Beach", town: "Emu Bay", lat: -35.6214, lon: 137.2089, offshore_direction: 119, swell_window: [234, 4], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: callawonga-beach, name: "Callawonga Beach", town: "Normanville", lat: -35.6381, lon: 138.3870, offshore_direction: 349, swell_window: [104, 234], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: boat-harbor-beach, name: "Boat Harbor Beach", town: "Delamere", lat: -35.6388, lon: 138.2834, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: king-george-beach, name: "King George Beach", town: "Parndana", lat: -35.6514, lon: 137.1226, offshore_direction: 153, swell_window: [268, 38], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: snelling-beach, name: "Snelling Beach", town: "Parndana", lat: -35.6671, lon: 137.0731, offshore_direction: 122, swell_window: [237, 7], offshore_km: 5.0, break_type: beach, <<: *sa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

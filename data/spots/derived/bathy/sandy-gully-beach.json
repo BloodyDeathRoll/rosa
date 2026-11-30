@@ -1,0 +1,72 @@
+{
+  "spot": "sandy-gully-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -38.4601,
+    144.1119
+  ],
+  "bearing_seaward_deg": 142.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 75.0,
+  "mean_slope_m_per_km": 4.06,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -38.46187,
+      "lon": 144.11367,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -38.46364,
+      "lon": 144.11544,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -38.46719,
+      "lon": 144.11897,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -38.47427,
+      "lon": 144.12604,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -38.48136,
+      "lon": 144.13312,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -38.49553,
+      "lon": 144.14727,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -38.51678,
+      "lon": 144.16851,
+      "depth_m": 71.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -38.54511,
+      "lon": 144.19685,
+      "depth_m": 73.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -38.58759,
+      "lon": 144.2394,
+      "depth_m": 75.0
+    }
+  ]
+}

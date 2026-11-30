@@ -45,3 +45,37 @@ spots:
   - { id: bluff-hill-point, name: "Bluff Hill Point", town: "Arthur River", lat: -41.0065, lon: 144.6082, offshore_direction: 90, swell_window: [205, 335], offshore_km: 5.0, break_type: reef, <<: *tas }  # sat-verified 2026-11-04 (websearch-seeded)
   - { id: arthur-river, name: "Arthur River", town: "Arthur River", lat: -41.0497, lon: 144.6542, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-04 (websearch-seeded)
   - { id: sundown-point, name: "Sundown Point", town: "Nelson Bay", lat: -41.1210, lon: 144.6650, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: reef, <<: *tas }  # sat-verified 2026-11-04 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - tasmania, 15 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: boobyalla-beach, name: "Boobyalla Beach", town: "Boobyalla", lat: -40.8269, lon: 147.9220, offshore_direction: 117, swell_window: [232, 2], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: murdochs-beach, name: "Murdochs Beach", town: "Boobyalla", lat: -40.8771, lon: 147.8612, offshore_direction: 142, swell_window: [257, 27], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: east-beach, name: "East Beach", town: "Low Head", lat: -41.0613, lon: 146.8083, offshore_direction: 149, swell_window: [264, 34], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: swimcart-beach, name: "Swimcart Beach", town: "Binalong Bay", lat: -41.2324, lon: 148.2871, offshore_direction: 249, swell_window: [4, 134], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: dianas-beach, name: "Dianas Beach", town: "Beaumaris", lat: -41.3831, lon: 148.2927, offshore_direction: 282, swell_window: [37, 167], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: beaumaris-beach, name: "Beaumaris Beach", town: "Beaumaris", lat: -41.4176, lon: 148.2803, offshore_direction: 284, swell_window: [39, 169], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: wrinklers-beach, name: "Wrinklers Beach", town: "Scamander", lat: -41.4477, lon: 148.2705, offshore_direction: 285, swell_window: [40, 170], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: steels-beach, name: "Steels Beach", town: "Scamander", lat: -41.4804, lon: 148.2667, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: mcintyres-beach, name: "McIntyres Beach", town: "Four Mile Creek", lat: -41.5688, lon: 148.3055, offshore_direction: 236, swell_window: [351, 121], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: denison-beach, name: "Denison Beach", town: "Bicheno", lat: -41.8230, lon: 148.2670, offshore_direction: 257, swell_window: [12, 142], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: kelvedon-beach, name: "Kelvedon Beach", town: "Rocky Hills", lat: -42.2004, lon: 148.0501, offshore_direction: 325, swell_window: [80, 210], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: hope-beach, name: "Hope Beach", town: "South Arm", lat: -43.0364, lon: 147.4503, offshore_direction: 343, swell_window: [98, 228], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: miles-beach, name: "Miles Beach", town: "Great Bay", lat: -43.2419, lon: 147.4098, offshore_direction: 352, swell_window: [107, 237], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: roaring-beach-tasmania, name: "Roaring Beach", town: "Southport", lat: -43.4343, lon: 146.9935, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: big-lagoon-beach, name: "Big Lagoon Beach", town: "Southport", lat: -43.5030, lon: 146.9644, offshore_direction: 321, swell_window: [76, 206], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-11-30 - tasmania, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: ransons-beach, name: "Ransons Beach", town: "Tomahawk", lat: -40.8429, lon: 147.6897, offshore_direction: 236, swell_window: [351, 121], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: taylors-beach, name: "Taylors Beach", town: "The Gardens", lat: -41.1952, lon: 148.2723, offshore_direction: 263, swell_window: [18, 148], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: mariposa-beach, name: "Mariposa Beach", town: "Falmouth", lat: -41.5215, lon: 148.2803, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: front-beach, name: "Front Beach", town: "Rocky Hills", lat: -42.2634, lon: 148.0210, offshore_direction: 311, swell_window: [66, 196], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: banwell-beach, name: "Banwell Beach", town: "Pontypool", lat: -42.3624, lon: 148.0107, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *tas }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-parede",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.6857,
+    -9.3538
+  ],
+  "bearing_seaward_deg": 174.0,
+  "nearshore_depth_m": -18.0,
+  "offshore_depth_m": 113.0,
+  "mean_slope_m_per_km": 7.38,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.68346,
+      "lon": -9.3535,
+      "depth_m": -18.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.68123,
+      "lon": -9.3532,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.67676,
+      "lon": -9.3526,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.66781,
+      "lon": -9.35139,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.65887,
+      "lon": -9.35019,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.64098,
+      "lon": -9.34778,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.61415,
+      "lon": -9.34418,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.57837,
+      "lon": -9.33937,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.52471,
+      "lon": -9.33217,
+      "depth_m": 113.0
+    }
+  ]
+}

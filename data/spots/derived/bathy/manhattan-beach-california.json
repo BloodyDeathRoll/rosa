@@ -1,0 +1,72 @@
+{
+  "spot": "manhattan-beach-california",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.4308,
+    -122.44
+  ],
+  "bearing_seaward_deg": 243.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 70.0,
+  "mean_slope_m_per_km": 3.89,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.42978,
+      "lon": -122.44252,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.42876,
+      "lon": -122.44505,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.42672,
+      "lon": -122.45009,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.42263,
+      "lon": -122.46018,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.41855,
+      "lon": -122.47027,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.41038,
+      "lon": -122.49044,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.39811,
+      "lon": -122.52069,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.38174,
+      "lon": -122.56101,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.35717,
+      "lon": -122.62146,
+      "depth_m": 70.0
+    }
+  ]
+}

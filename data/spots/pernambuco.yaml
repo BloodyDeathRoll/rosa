@@ -31,3 +31,12 @@ spots:
   - { id: porto-de-galinhas, name: "Porto de Galinhas", town: "Porto de Galinhas", lat: -8.5033, lon: -34.9981, offshore_direction: 263, swell_window: [18, 148], offshore_km: 5.0, break_type: reef, <<: *pe }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: maracaipe, name: "Maracaípe", town: "Porto de Galinhas", lat: -8.5221, lon: -35.0066, offshore_direction: 278, swell_window: [33, 163], offshore_km: 5.0, <<: *pe }  # sat-verified 2026-09-11 (osm-seeded)
   - { id: serrambi, name: "Serrambi", town: "Serrambi", lat: -8.5634, lon: -35.0054, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: reef, <<: *pe }  # sat-verified 2026-09-11 (websearch-seeded) normal re-aimed to seaward 110 (GEBCO arc middle)
+
+  # ==== SEEDED 2026-11-30 - pernambuco, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-de-boa-viagem, name: "Praia de Boa Viagem", town: "Jardim Beira Rio", lat: -8.1230, lon: -34.8950, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *pe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-do-guaiamum, name: "Praia do Guaiamum", town: "Aver-o-Mar", lat: -8.6440, lon: -35.0678, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *pe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

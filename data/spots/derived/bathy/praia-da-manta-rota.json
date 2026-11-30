@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-manta-rota",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.1612,
+    -7.523
+  ],
+  "bearing_seaward_deg": 153.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 95.0,
+  "mean_slope_m_per_km": 5.35,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.1592,
+      "lon": -7.52172,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.15719,
+      "lon": -7.52044,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.15319,
+      "lon": -7.51788,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.14517,
+      "lon": -7.51276,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.13716,
+      "lon": -7.50764,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.12113,
+      "lon": -7.4974,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.09709,
+      "lon": -7.48205,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.06503,
+      "lon": -7.4616,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.01693,
+      "lon": -7.43096,
+      "depth_m": 95.0
+    }
+  ]
+}

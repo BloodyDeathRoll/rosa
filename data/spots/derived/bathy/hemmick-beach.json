@@ -1,0 +1,72 @@
+{
+  "spot": "hemmick-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.2303,
+    -4.814
+  ],
+  "bearing_seaward_deg": 202.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 64.0,
+  "mean_slope_m_per_km": 3.32,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.22822,
+      "lon": -4.81532,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.22613,
+      "lon": -4.81663,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.22196,
+      "lon": -4.81927,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.21362,
+      "lon": -4.82453,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.20528,
+      "lon": -4.82979,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.18861,
+      "lon": -4.84031,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.16359,
+      "lon": -4.85607,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.13022,
+      "lon": -4.87706,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 50.08017,
+      "lon": -4.9085,
+      "depth_m": 64.0
+    }
+  ]
+}

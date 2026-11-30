@@ -1,0 +1,72 @@
+{
+  "spot": "north-beach-hawaii",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    21.4547,
+    -157.748
+  ],
+  "bearing_seaward_deg": 19.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 1519.0,
+  "mean_slope_m_per_km": 85.13,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 21.45683,
+      "lon": -157.74721,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 21.45895,
+      "lon": -157.74643,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 21.4632,
+      "lon": -157.74485,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 21.47171,
+      "lon": -157.74171,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 21.48021,
+      "lon": -157.73856,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 21.49722,
+      "lon": -157.73227,
+      "depth_m": 312.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 21.52272,
+      "lon": -157.72282,
+      "depth_m": 638.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 21.55673,
+      "lon": -157.71022,
+      "depth_m": 829.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 21.60775,
+      "lon": -157.69131,
+      "depth_m": 1519.0
+    }
+  ]
+}

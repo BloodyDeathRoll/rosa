@@ -1,0 +1,72 @@
+{
+  "spot": "praia-pontal-do-ipiranga",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -19.1883,
+    -39.7075
+  ],
+  "bearing_seaward_deg": 81.0,
+  "nearshore_depth_m": 12.0,
+  "offshore_depth_m": 23.0,
+  "mean_slope_m_per_km": 0.62,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -19.18795,
+      "lon": -39.70515,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -19.1876,
+      "lon": -39.7028,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -19.18689,
+      "lon": -39.6981,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -19.18549,
+      "lon": -39.68869,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -19.18408,
+      "lon": -39.67929,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -19.18126,
+      "lon": -39.66048,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -19.17703,
+      "lon": -39.63227,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -19.17138,
+      "lon": -39.59465,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -19.1629,
+      "lon": -39.53824,
+      "depth_m": 23.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "hamburg-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -33.2854,
+    27.4844
+  ],
+  "bearing_seaward_deg": 121.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 88.0,
+  "mean_slope_m_per_km": 5.46,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -33.28656,
+      "lon": 27.48671,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -33.28772,
+      "lon": 27.48901,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -33.29003,
+      "lon": 27.49362,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -33.29466,
+      "lon": 27.50284,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -33.29929,
+      "lon": 27.51207,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -33.30855,
+      "lon": 27.53052,
+      "depth_m": 63.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -33.32243,
+      "lon": 27.5582,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -33.34093,
+      "lon": 27.59513,
+      "depth_m": 85.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -33.36866,
+      "lon": 27.65055,
+      "depth_m": 88.0
+    }
+  ]
+}

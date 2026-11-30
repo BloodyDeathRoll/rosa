@@ -1,0 +1,72 @@
+{
+  "spot": "mandalay-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.1925,
+    -119.2461
+  ],
+  "bearing_seaward_deg": 248.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 231.0,
+  "mean_slope_m_per_km": 12.51,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.19166,
+      "lon": -119.24862,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.19082,
+      "lon": -119.25114,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.18913,
+      "lon": -119.25618,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.18576,
+      "lon": -119.26626,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.18239,
+      "lon": -119.27634,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.17565,
+      "lon": -119.29649,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.16552,
+      "lon": -119.32672,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.15201,
+      "lon": -119.36701,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.13173,
+      "lon": -119.42742,
+      "depth_m": 231.0
+    }
+  ]
+}

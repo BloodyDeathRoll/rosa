@@ -31,3 +31,11 @@ spots:
   - { id: breakas, name: "Breakas", town: "Efate", lat: -17.7758, lon: 168.2947, offshore_direction: 354, swell_window: [79, 269], offshore_km: 5.0, <<: *vu }  # sat-verified 2026-09-21 (websearch-seeded); adjacent to Faat Faar, same reef line; normal re-aimed by GEBCO arc sweep (0 clipped land, 354 is the sweep's best available, 1 near-shore cell remains)
   - { id: erakor-point, name: "Erakor Point", town: "Efate", lat: -17.7840, lon: 168.3134, offshore_direction: 318, swell_window: [43, 233], offshore_km: 5.0, <<: *vu }  # sat-verified 2026-09-21 (websearch-seeded); reef edge visible west; normal re-aimed by GEBCO arc sweep (90 crossed land x2, 318 is the sweep's best but still clips 2 near-shore cells - shallow lagoon reef, non-disqualifying per the NZ precedent)
   - { id: eratap, name: "Eratap", town: "Efate", lat: -17.7986, lon: 168.3496, offshore_direction: 58, swell_window: [143, 333], offshore_km: 5.0, <<: *vu }  # sat-verified 2026-09-21 (websearch-seeded); reef break visible SW of the lagoon-side pin; normal re-aimed by GEBCO arc sweep (90 clipped land, 58 is the sweep's best, 1 near-shore cell remains)
+
+  # ==== SEEDED 2026-11-30 - vanuatu, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: dry-creek-beach, name: "Dry Creek Beach", town: "Eton", lat: -17.7859, lon: 168.5572, offshore_direction: 303, swell_window: [58, 188], offshore_km: 5.0, break_type: beach, <<: *vu }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

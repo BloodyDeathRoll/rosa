@@ -42,3 +42,21 @@ spots:
   # North to south.
   - { id: sandy-beach-sao-vicente, name: "Sandy Beach", town: "Calhau", lat: 16.8118, lon: -24.8712, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: beach, <<: *cv }  # sat-verified 2026-11-26 (websearch-seeded, conf 0.65)
   - { id: tarrafal-surf, name: "Tarrafal Surf Beach", town: "Tarrafal", lat: 15.2725, lon: -23.7587, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *cv }  # sat-verified 2026-11-26 (osm-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-11-30 - cape-verde, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-do-castelo, name: "Praia do Castelo", town: "Calhau", lat: 16.7530, lon: -24.7171, offshore_direction: 199, swell_window: [314, 84], offshore_km: 5.0, break_type: beach, <<: *cv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - cape-verde, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-do-mosquito, name: "Praia do Mosquito", town: "Cabeça de Tarafes", lat: 16.1091, lon: -22.6734, offshore_direction: 266, swell_window: [21, 151], offshore_km: 5.0, break_type: beach, <<: *cv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-sao-roque, name: "Praia São Roque", town: "Povoação Velha", lat: 16.0397, lon: -22.9642, offshore_direction: 66, swell_window: [181, 311], offshore_km: 5.0, break_type: beach, <<: *cv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-do-curralinho, name: "Praia do Curralinho", town: "Povoação Velha", lat: 16.0123, lon: -22.9464, offshore_direction: 39, swell_window: [154, 284], offshore_km: 5.0, break_type: beach, <<: *cv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

@@ -1,0 +1,72 @@
+{
+  "spot": "xandrem-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    14.9384,
+    74.0458
+  ],
+  "bearing_seaward_deg": 258.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 2.31,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 14.93793,
+      "lon": 74.04352,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 14.93747,
+      "lon": 74.04125,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 14.93653,
+      "lon": 74.0367,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 14.93466,
+      "lon": 74.02759,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 14.93279,
+      "lon": 74.01849,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 14.92905,
+      "lon": 74.00028,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 14.92343,
+      "lon": 73.97297,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 14.91594,
+      "lon": 73.93656,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 14.90469,
+      "lon": 73.88195,
+      "depth_m": 30.0
+    }
+  ]
+}

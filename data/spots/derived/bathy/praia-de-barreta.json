@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-barreta",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -6.1036,
+    -35.1006
+  ],
+  "bearing_seaward_deg": 91.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 1.63,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -6.10364,
+      "lon": -35.09834,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -6.10368,
+      "lon": -35.09608,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -6.10376,
+      "lon": -35.09156,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -6.10391,
+      "lon": -35.08251,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -6.10407,
+      "lon": -35.07347,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -6.10438,
+      "lon": -35.05538,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -6.10485,
+      "lon": -35.02826,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -6.10547,
+      "lon": -34.99208,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -6.1064,
+      "lon": -34.93782,
+      "depth_m": 30.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "san-lorenzo-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -1.0668,
+    -80.9086
+  ],
+  "bearing_seaward_deg": 245.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 190.0,
+  "mean_slope_m_per_km": 10.42,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -1.06775,
+      "lon": -80.91064,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -1.0687,
+      "lon": -80.91268,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -1.0706,
+      "lon": -80.91675,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -1.0744,
+      "lon": -80.9249,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -1.0782,
+      "lon": -80.93306,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -1.0858,
+      "lon": -80.94936,
+      "depth_m": 98.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -1.0972,
+      "lon": -80.97382,
+      "depth_m": 149.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -1.11241,
+      "lon": -81.00643,
+      "depth_m": 185.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -1.13521,
+      "lon": -81.05534,
+      "depth_m": 190.0
+    }
+  ]
+}

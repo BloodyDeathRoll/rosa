@@ -28,3 +28,11 @@ spots:
   - { id: iho-taewoo, name: "Iho Taewoo", town: "Jeju", lat: 33.4987, lon: 126.4531, offshore_direction: 140, swell_window: [255, 25], offshore_km: 5.0, <<: *jj }  # sat-verified 2026-10-29 (websearch-seeded; normal re-aimed to seaward 320 by hand (3c))
   - { id: gwakji, name: "Gwakji", town: "Jeju", lat: 33.4512, lon: 126.3051, offshore_direction: 87, swell_window: [202, 332], offshore_km: 5.0, <<: *jj }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: jungmun, name: "Jungmun", town: "Seogwipo", lat: 33.2450, lon: 126.4108, offshore_direction: 357, swell_window: [112, 242], offshore_km: 5.0, <<: *jj }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - jeju, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: sagye-beach, name: "Sagye Beach", town: "Sagye-ri", lat: 33.2249, lon: 126.2996, offshore_direction: 320, swell_window: [75, 205], offshore_km: 5.0, break_type: beach, <<: *jj }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

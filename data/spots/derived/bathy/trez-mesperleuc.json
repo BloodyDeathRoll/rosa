@@ -1,0 +1,72 @@
+{
+  "spot": "trez-mesperleuc",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    47.9999,
+    -4.498
+  ],
+  "bearing_seaward_deg": 215.0,
+  "nearshore_depth_m": -16.0,
+  "offshore_depth_m": 68.0,
+  "mean_slope_m_per_km": 4.73,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 47.99806,
+      "lon": -4.49993,
+      "depth_m": -16.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 47.99622,
+      "lon": -4.50185,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 47.99253,
+      "lon": -4.50571,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 47.98517,
+      "lon": -4.51341,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 47.9778,
+      "lon": -4.52112,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 47.96306,
+      "lon": -4.53652,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 47.94095,
+      "lon": -4.5596,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 47.91146,
+      "lon": -4.59035,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 47.86721,
+      "lon": -4.63641,
+      "depth_m": 68.0
+    }
+  ]
+}

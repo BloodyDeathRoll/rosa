@@ -1,0 +1,72 @@
+{
+  "spot": "plage-lamaachate",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    32.415,
+    -9.2497
+  ],
+  "bearing_seaward_deg": 296.0,
+  "nearshore_depth_m": -45.0,
+  "offshore_depth_m": 50.0,
+  "mean_slope_m_per_km": 5.35,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 32.41599,
+      "lon": -9.25209,
+      "depth_m": -45.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 32.41697,
+      "lon": -9.25449,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 32.41894,
+      "lon": -9.25928,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 32.42288,
+      "lon": -9.26885,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 32.42682,
+      "lon": -9.27843,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 32.4347,
+      "lon": -9.29759,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 32.44652,
+      "lon": -9.32633,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 32.46226,
+      "lon": -9.36466,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 32.48585,
+      "lon": -9.42218,
+      "depth_m": 50.0
+    }
+  ]
+}

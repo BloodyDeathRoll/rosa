@@ -1,0 +1,72 @@
+{
+  "spot": "cordinup-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.7037,
+    118.5616
+  ],
+  "bearing_seaward_deg": 174.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 62.0,
+  "mean_slope_m_per_km": 3.27,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.70594,
+      "lon": 118.56189,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.70817,
+      "lon": 118.56217,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.71264,
+      "lon": 118.56274,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.72159,
+      "lon": 118.56389,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.73053,
+      "lon": 118.56503,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.74842,
+      "lon": 118.56732,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.77525,
+      "lon": 118.57076,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.81103,
+      "lon": 118.57534,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.86469,
+      "lon": 118.58222,
+      "depth_m": 62.0
+    }
+  ]
+}

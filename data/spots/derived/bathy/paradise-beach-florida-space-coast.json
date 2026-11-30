@@ -1,0 +1,72 @@
+{
+  "spot": "paradise-beach-florida-space-coast",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    28.1239,
+    -80.5757
+  ],
+  "bearing_seaward_deg": 76.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 18.0,
+  "mean_slope_m_per_km": 0.68,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 28.12444,
+      "lon": -80.57323,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 28.12499,
+      "lon": -80.57075,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 28.12608,
+      "lon": -80.56581,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 28.12825,
+      "lon": -80.55591,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 28.13042,
+      "lon": -80.54602,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 28.13477,
+      "lon": -80.52622,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 28.14128,
+      "lon": -80.49653,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 28.14996,
+      "lon": -80.45694,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 28.16295,
+      "lon": -80.39754,
+      "depth_m": 18.0
+    }
+  ]
+}

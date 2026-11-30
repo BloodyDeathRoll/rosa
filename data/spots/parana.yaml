@@ -31,3 +31,11 @@ spots:
   - { id: praia-central-guaratuba, name: "Praia Central (Guaratuba)", town: "Guaratuba", lat: -25.8848, lon: -48.5683, offshore_direction: 264, swell_window: [19, 149], offshore_km: 5.0, <<: *pr }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: pico-de-guaratuba, name: "Pico de Guaratuba", town: "Guaratuba", lat: -25.8913, lon: -48.5613, offshore_direction: 297, swell_window: [52, 182], offshore_km: 5.0, <<: *pr }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: coroados, name: "Coroados", town: "Guaratuba", lat: -25.9560, lon: -48.5908, offshore_direction: 286, swell_window: [41, 171], offshore_km: 5.0, <<: *pr }  # sat-verified 2026-09-11 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - parana, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-da-fortaleza, name: "Praia da Fortaleza", town: "Fortaleza", lat: -25.5195, lon: -48.3106, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, break_type: beach, <<: *pr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)

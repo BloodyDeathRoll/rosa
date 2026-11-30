@@ -35,3 +35,11 @@ spots:
   - { id: houhai, name: "Houhai", town: "Sanya", lat: 18.2699, lon: 109.7213, offshore_direction: 264, swell_window: [19, 149], offshore_km: 5.0, <<: *hn }  # sat-verified 2026-10-29 (websearch-seeded); 3c: normal set by hand to seaward 84 (open arc on a full 0.25-18 km sweep)
   - { id: jinzonglu, name: "Jinzonglu", town: "Sanya", lat: 18.2322, lon: 109.6459, offshore_direction: 20, swell_window: [135, 265], offshore_km: 5.0, <<: *hn }  # sat-verified 2026-10-29 (websearch-seeded); 3c: normal set by hand to seaward 200 (middle of the open arc on the GEBCO sweep; coastline candidate gave seaward 167)
   - { id: dadonghai, name: "Dadonghai", town: "Sanya", lat: 18.2221, lon: 109.5179, offshore_direction: 357, swell_window: [112, 242], offshore_km: 5.0, <<: *hn }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - hainan, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: jade-belt-beach, name: "Jade Belt Beach", town: "Bo'ao", lat: 19.1457, lon: 110.5805, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: beach, <<: *hn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

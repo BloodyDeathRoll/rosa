@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-tocha",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.3342,
+    -8.8429
+  ],
+  "bearing_seaward_deg": 293.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 65.0,
+  "mean_slope_m_per_km": 3.89,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.33508,
+      "lon": -8.84562,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.33596,
+      "lon": -8.84833,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.33771,
+      "lon": -8.85376,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.34123,
+      "lon": -8.86462,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.34474,
+      "lon": -8.87548,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.35176,
+      "lon": -8.89721,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.36228,
+      "lon": -8.92982,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.37629,
+      "lon": -8.9733,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.39729,
+      "lon": -9.03856,
+      "depth_m": 65.0
+    }
+  ]
+}

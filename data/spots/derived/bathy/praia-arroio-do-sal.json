@@ -1,0 +1,72 @@
+{
+  "spot": "praia-arroio-do-sal",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.5519,
+    -49.8853
+  ],
+  "bearing_seaward_deg": 122.0,
+  "nearshore_depth_m": 18.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 0.68,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.55309,
+      "lon": -49.88311,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.55428,
+      "lon": -49.88092,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.55667,
+      "lon": -49.87653,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.56143,
+      "lon": -49.86776,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.56619,
+      "lon": -49.85899,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.57572,
+      "lon": -49.84145,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.59001,
+      "lon": -49.81514,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.60905,
+      "lon": -49.78003,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.63759,
+      "lon": -49.72736,
+      "depth_m": 30.0
+    }
+  ]
+}

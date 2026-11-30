@@ -1,0 +1,72 @@
+{
+  "spot": "plage-tabayat",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    30.9948,
+    -9.8123
+  ],
+  "bearing_seaward_deg": 295.0,
+  "nearshore_depth_m": -21.0,
+  "offshore_depth_m": 99.0,
+  "mean_slope_m_per_km": 6.76,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 30.99575,
+      "lon": -9.81468,
+      "depth_m": -21.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 30.9967,
+      "lon": -9.81705,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 30.9986,
+      "lon": -9.82181,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 31.0024,
+      "lon": -9.83132,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 31.0062,
+      "lon": -9.84083,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 31.01379,
+      "lon": -9.85985,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 31.02518,
+      "lon": -9.88839,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 31.04036,
+      "lon": -9.92645,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 31.0631,
+      "lon": -9.98357,
+      "depth_m": 99.0
+    }
+  ]
+}

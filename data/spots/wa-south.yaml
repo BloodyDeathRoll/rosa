@@ -44,3 +44,48 @@ spots:
   # North to south.
   - { id: surfers-cove, name: "Surfers Cove", town: "Lake Jasper", lat: -34.4164, lon: 115.5594, offshore_direction: 13, swell_window: [128, 258], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-26 (osm-seeded, conf 0.65)
   - { id: black-point-wa, name: "Black Point", town: "Lake Jasper", lat: -34.4168, lon: 115.5418, offshore_direction: 107, swell_window: [222, 352], offshore_km: 5.0, break_type: reef, <<: *was }  # sat-verified 2026-11-26 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-11-30 - wa-south, 21 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: jasper-beach, name: "Jasper Beach", town: "Pemberton", lat: -34.4419, lon: 115.6103, offshore_direction: 33, swell_window: [148, 278], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.96)
+  - { id: banky-beach, name: "Banky Beach", town: "Bremer Bay", lat: -34.4590, lon: 119.3919, offshore_direction: 320, swell_window: [75, 205], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: dillion-beach, name: "Dillion Beach", town: "Bremer Bay", lat: -34.4661, lon: 119.2727, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: twin-karri-beach, name: "Twin Karri Beach", town: "Pemberton", lat: -34.4767, lon: 115.6633, offshore_direction: 55, swell_window: [170, 300], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: stream-beach, name: "Stream Beach", town: "Bremer Bay", lat: -34.4840, lon: 119.2755, offshore_direction: 309, swell_window: [64, 194], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: long-beach-wa-south, name: "Long Beach", town: "Wellstead", lat: -34.5276, lon: 118.7811, offshore_direction: 317, swell_window: [72, 202], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: yeagarup-beach, name: "Yeagarup Beach", town: "Pemberton", lat: -34.5601, lon: 115.7674, offshore_direction: 53, swell_window: [168, 298], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.96)
+  - { id: malimup-beach, name: "Malimup Beach", town: "Northcliffe", lat: -34.6820, lon: 115.9053, offshore_direction: 42, swell_window: [157, 287], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: cordinup-beach, name: "Cordinup Beach", town: "Wellstead", lat: -34.7037, lon: 118.5616, offshore_direction: 354, swell_window: [109, 239], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: normans-beach, name: "Normans Beach", town: "Manypeaks", lat: -34.9235, lon: 118.2194, offshore_direction: 317, swell_window: [72, 202], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: ben-dearg-beach, name: "Ben Dearg Beach", town: "Albany", lat: -35.0051, lon: 118.0553, offshore_direction: 317, swell_window: [72, 202], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: lost-beach, name: "Lost Beach", town: "Walpole", lat: -35.0172, lon: 116.5643, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: quarram-beach, name: "Quarram Beach", town: "Peaceful Bay", lat: -35.0225, lon: 116.9810, offshore_direction: 14, swell_window: [129, 259], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: back-beach-wa-south, name: "Back Beach", town: "Denmark", lat: -35.0302, lon: 117.2979, offshore_direction: 4, swell_window: [119, 249], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: circus-beach, name: "Circus Beach", town: "Walpole", lat: -35.0310, lon: 116.7138, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: parrys-beach, name: "Parrys Beach", town: "Denmark", lat: -35.0337, lon: 117.1603, offshore_direction: 286, swell_window: [41, 171], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: shelley-beach-wa-south, name: "Shelley Beach", town: "Walpole", lat: -35.0361, lon: 116.7394, offshore_direction: 298, swell_window: [53, 183], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: bornholm-beach, name: "Bornholm Beach", town: "Kronkup", lat: -35.0917, lon: 117.5683, offshore_direction: 38, swell_window: [153, 283], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: shelley-beach, name: "Shelley Beach", town: "Kronkup", lat: -35.1098, lon: 117.6302, offshore_direction: 288, swell_window: [43, 173], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: golden-gates-beach, name: "Golden Gates Beach", town: "Kronkup", lat: -35.1145, lon: 117.6049, offshore_direction: 53, swell_window: [168, 298], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: cable-beach, name: "Cable Beach", town: "Albany", lat: -35.1147, lon: 117.9065, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-11-30 - wa-south, 10 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: back-beach-wa-south-2, name: "Back Beach", town: "Bremer Bay", lat: -34.4075, lon: 119.3967, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: reef-beach-wa-south, name: "Reef Beach", town: "Bremer Bay", lat: -34.4731, lon: 119.1173, offshore_direction: 63, swell_window: [178, 308], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: fosters-beach, name: "Fosters Beach", town: "Bremer Bay", lat: -34.4970, lon: 119.2098, offshore_direction: 22, swell_window: [137, 267], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: boatharbour-beach, name: "Boatharbour Beach", town: "Wellstead", lat: -34.5128, lon: 118.8056, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: warren-beach, name: "Warren Beach", town: "Northcliffe", lat: -34.6239, lon: 115.8433, offshore_direction: 39, swell_window: [154, 284], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: willyun-beach, name: "Willyun Beach", town: "Wellstead", lat: -34.6748, lon: 118.6564, offshore_direction: 317, swell_window: [72, 202], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: gardner-beach, name: "Gardner Beach", town: "Windy Harbour", lat: -34.8451, lon: 116.1168, offshore_direction: 352, swell_window: [107, 237], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: anvil-beach, name: "Anvil Beach", town: "Denmark", lat: -35.0206, lon: 117.3621, offshore_direction: 46, swell_window: [161, 291], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: salmon-bay-beach, name: "Salmon Bay Beach", town: "Peaceful Bay", lat: -35.0486, lon: 116.8822, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: dingo-beach, name: "Dingo Beach", town: "Kronkup", lat: -35.0873, lon: 117.6403, offshore_direction: 322, swell_window: [77, 207], offshore_km: 5.0, break_type: beach, <<: *was }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

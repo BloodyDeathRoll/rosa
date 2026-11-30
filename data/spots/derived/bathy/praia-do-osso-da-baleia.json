@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-osso-da-baleia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.004,
+    -8.9134
+  ],
+  "bearing_seaward_deg": 297.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 77.0,
+  "mean_slope_m_per_km": 4.23,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.00502,
+      "lon": -8.91602,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.00604,
+      "lon": -8.91863,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.00808,
+      "lon": -8.92386,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.01216,
+      "lon": -8.93432,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.01624,
+      "lon": -8.94479,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.0244,
+      "lon": -8.96572,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.03663,
+      "lon": -8.99713,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.05293,
+      "lon": -9.03902,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.07734,
+      "lon": -9.1019,
+      "depth_m": 77.0
+    }
+  ]
+}

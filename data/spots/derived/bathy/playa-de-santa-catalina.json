@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-santa-catalina",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    28.2025,
+    -17.3104
+  ],
+  "bearing_seaward_deg": 6.0,
+  "nearshore_depth_m": 11.0,
+  "offshore_depth_m": 1632.0,
+  "mean_slope_m_per_km": 91.32,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 28.20474,
+      "lon": -17.31013,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 28.20697,
+      "lon": -17.30987,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 28.21144,
+      "lon": -17.30933,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 28.22039,
+      "lon": -17.30827,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 28.22933,
+      "lon": -17.3072,
+      "depth_m": 83.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 28.24722,
+      "lon": -17.30506,
+      "depth_m": 110.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 28.27405,
+      "lon": -17.30186,
+      "depth_m": 130.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 28.30983,
+      "lon": -17.29759,
+      "depth_m": 506.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 28.36349,
+      "lon": -17.29117,
+      "depth_m": 1632.0
+    }
+  ]
+}

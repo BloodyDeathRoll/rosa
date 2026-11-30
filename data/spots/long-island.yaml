@@ -44,3 +44,21 @@ spots:
   - { id: lido-beach, name: "Lido Beach", town: "Lido Beach", lat: 40.5843, lon: -73.6166, offshore_direction: 2, swell_window: [117, 247], offshore_km: 5.0, <<: *li }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: rockaway-90th-street, name: "Rockaway 90th Street", town: "Queens", lat: 40.5822, lon: -73.8096, offshore_direction: 360, swell_window: [115, 245], offshore_km: 5.0, <<: *li }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: long-beach-ny, name: "Long Beach", town: "Long Beach", lat: 40.5816, lon: -73.6658, offshore_direction: 1, swell_window: [116, 246], offshore_km: 5.0, <<: *li }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - long-island, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: tiana-beach, name: "Tiana Beach", town: "Rampasture", lat: 40.8307, lon: -72.5145, offshore_direction: 334, swell_window: [89, 219], offshore_km: 5.0, break_type: beach, <<: *li }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: east-atlantic-beach, name: "East Atlantic Beach", town: "East Atlantic Beach", lat: 40.5837, lon: -73.7035, offshore_direction: 12, swell_window: [127, 257], offshore_km: 5.0, break_type: beach, <<: *li }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - long-island, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: lighthouse-beach-long-island, name: "Lighthouse Beach", town: "Kismet", lat: 40.6319, lon: -73.2083, offshore_direction: 344, swell_window: [99, 229], offshore_km: 5.0, break_type: beach, <<: *li }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: fort-tilden-beach, name: "Fort Tilden Beach", town: "New York", lat: 40.5587, lon: -73.8930, offshore_direction: 337, swell_window: [92, 222], offshore_km: 5.0, break_type: beach, <<: *li }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

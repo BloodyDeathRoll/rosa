@@ -1,0 +1,72 @@
+{
+  "spot": "playa-amarilla-chile-central",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -31.8725,
+    -71.5024
+  ],
+  "bearing_seaward_deg": 247.0,
+  "nearshore_depth_m": 13.0,
+  "offshore_depth_m": 282.0,
+  "mean_slope_m_per_km": 15.15,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -31.87338,
+      "lon": -71.50484,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -31.87426,
+      "lon": -71.50727,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -31.87601,
+      "lon": -71.51215,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -31.87953,
+      "lon": -71.5219,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -31.88304,
+      "lon": -71.53165,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -31.89006,
+      "lon": -71.55115,
+      "depth_m": 74.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -31.90059,
+      "lon": -71.58041,
+      "depth_m": 112.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -31.91461,
+      "lon": -71.61943,
+      "depth_m": 146.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -31.93563,
+      "lon": -71.67799,
+      "depth_m": 282.0
+    }
+  ]
+}

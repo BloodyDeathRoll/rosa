@@ -1,0 +1,72 @@
+{
+  "spot": "balneario-las-palmas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    0.9892,
+    -79.6636
+  ],
+  "bearing_seaward_deg": 326.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 181.0,
+  "mean_slope_m_per_km": 10.65,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 0.99106,
+      "lon": -79.66486,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 0.99293,
+      "lon": -79.66611,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 0.99666,
+      "lon": -79.66863,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 1.00411,
+      "lon": -79.67366,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 1.01157,
+      "lon": -79.67869,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 1.02648,
+      "lon": -79.68875,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 1.04885,
+      "lon": -79.70384,
+      "depth_m": 88.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 1.07867,
+      "lon": -79.72396,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 1.1234,
+      "lon": -79.75414,
+      "depth_m": 181.0
+    }
+  ]
+}

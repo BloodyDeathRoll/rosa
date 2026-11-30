@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-baixa-grande",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -4.9344,
+    -37.0751
+  ],
+  "bearing_seaward_deg": 36.0,
+  "nearshore_depth_m": 68.0,
+  "offshore_depth_m": 15.0,
+  "mean_slope_m_per_km": -2.99,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 7,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -4.93258,
+      "lon": -37.07377,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -4.93076,
+      "lon": -37.07245,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -4.92712,
+      "lon": -37.06979,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -4.91985,
+      "lon": -37.06449,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -4.91257,
+      "lon": -37.05918,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -4.89802,
+      "lon": -37.04857,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -4.87619,
+      "lon": -37.03266,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -4.84709,
+      "lon": -37.01144,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -4.80343,
+      "lon": -36.97962,
+      "depth_m": 15.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-escondida-mexico",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    16.1015,
+    -95.2964
+  ],
+  "bearing_seaward_deg": 157.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 66.0,
+  "mean_slope_m_per_km": 4.17,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 16.09943,
+      "lon": -95.29549,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 16.09736,
+      "lon": -95.29457,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 16.09322,
+      "lon": -95.29274,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 16.08494,
+      "lon": -95.28909,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 16.07666,
+      "lon": -95.28543,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 16.06011,
+      "lon": -95.27812,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 16.03527,
+      "lon": -95.26715,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 16.00216,
+      "lon": -95.25253,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 15.95248,
+      "lon": -95.23062,
+      "depth_m": 66.0
+    }
+  ]
+}

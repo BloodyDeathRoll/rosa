@@ -1,0 +1,72 @@
+{
+  "spot": "steels-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -41.4804,
+    148.2667
+  ],
+  "bearing_seaward_deg": 88.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 108.0,
+  "mean_slope_m_per_km": 5.92,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -41.48032,
+      "lon": 148.2697,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -41.48024,
+      "lon": 148.2727,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -41.48009,
+      "lon": 148.2787,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -41.47977,
+      "lon": 148.29069,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -41.47945,
+      "lon": 148.30269,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -41.47882,
+      "lon": 148.32668,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -41.47785,
+      "lon": 148.36267,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -41.47654,
+      "lon": 148.41065,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -41.47455,
+      "lon": 148.48262,
+      "depth_m": 108.0
+    }
+  ]
+}

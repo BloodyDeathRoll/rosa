@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-quiaios",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.2198,
+    -8.8923
+  ],
+  "bearing_seaward_deg": 290.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 80.0,
+  "mean_slope_m_per_km": 4.39,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.22057,
+      "lon": -8.89507,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.22134,
+      "lon": -8.89783,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.22288,
+      "lon": -8.90337,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.22595,
+      "lon": -8.91444,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.22902,
+      "lon": -8.92551,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.23517,
+      "lon": -8.94765,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.24437,
+      "lon": -8.98087,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.25663,
+      "lon": -9.02518,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.27499,
+      "lon": -9.09168,
+      "depth_m": 80.0
+    }
+  ]
+}

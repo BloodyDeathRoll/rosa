@@ -1,0 +1,72 @@
+{
+  "spot": "playa-baru",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.2607,
+    -83.8779
+  ],
+  "bearing_seaward_deg": 219.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 98.0,
+  "mean_slope_m_per_km": 6.2,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.25895,
+      "lon": -83.87933,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.25721,
+      "lon": -83.88077,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.25371,
+      "lon": -83.88363,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.24672,
+      "lon": -83.88937,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.23973,
+      "lon": -83.8951,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.22575,
+      "lon": -83.90657,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.20478,
+      "lon": -83.92377,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.17683,
+      "lon": -83.9467,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.13488,
+      "lon": -83.98108,
+      "depth_m": 98.0
+    }
+  ]
+}
