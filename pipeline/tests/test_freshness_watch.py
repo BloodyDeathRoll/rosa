@@ -113,3 +113,20 @@ def test_a_whole_fleet_rotting_is_reported_as_no_cycle_not_a_partial_one() -> No
     some = _index({"a": 2.0, "b": 31.0})
     msg = watch.rot_message(watch.rotting_spots(some, NOW), 2)
     assert msg is not None and "partial cycle" in msg
+
+
+def test_age_is_measured_from_the_deploy_not_the_cycle_start() -> None:
+    """2026-11-13 .. 12-01: fetched_at is stamped at cycle START, so served age was 6 h + the
+    compute time, which grows with every seeded spot - past ~2 h of compute, every cycle paged.
+    The CDN's Last-Modified is the deploy time and does not move with the fleet size."""
+    stamp = watch.deployed_at("Tue, 01 Dec 2026 05:48:54 GMT", "2026-12-01T02:32:15+00:00")
+    assert stamp == datetime(2026, 12, 1, 5, 48, 54, tzinfo=UTC)
+    just_before_next_deploy = datetime(2026, 12, 1, 11, 30, tzinfo=UTC)
+    assert watch.stale_message(stamp, just_before_next_deploy) is None
+
+
+def test_a_missing_header_falls_back_to_fetched_at() -> None:
+    """No or garbled Last-Modified: use the older cycle-start stamp, which errs toward paging."""
+    for header in (None, "", "not a date"):
+        got = watch.deployed_at(header, "2026-12-01T02:32:15+00:00")
+        assert got == datetime(2026, 12, 1, 2, 32, 15, tzinfo=UTC)

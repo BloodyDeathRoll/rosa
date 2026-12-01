@@ -244,10 +244,11 @@ quiet, and healthchecks.io catches both boxes going quiet together:
   `$PUSH_SUBS_URL` still counts devices that opted into push; Vercel Analytics counts visitors.
 - **Stale-data watchdog (rosa-backup, 10.0.0.11):** hourly cron runs
   `~/rosa-watch/freshness-watch.py` (source: `deploy/backup/freshness-watch.py`) -
-  alerts when rosa-data's `fetched_at` is > 8 h old or unreadable, so a dead VM or
-  dead cron still pages. Re-alerts at most every 12 h. (8 h, not 7: `fetched_at` is
-  stamped at cycle START and publishing takes 60-90 min, so served age legitimately
-  peaks near 6.9 h - 7 h left ~6 min of headroom and a slow cycle paged falsely.)
+  alerts when rosa-data's last deploy (the payload's `Last-Modified` header) is > 8 h old
+  or unreadable, so a dead VM or dead cron still pages. Re-alerts at most every 12 h.
+  (Since 2026-12-01 it measures from the deploy, not `fetched_at`: `fetched_at` is stamped
+  at cycle START, and the start-to-deploy time grows with the spot count - past ~2 h
+  (4750 spots, 2026-11-13) every cycle paged falsely. The deploy time does not grow.)
 - **Third eye - healthchecks.io (LIVE since 2026-08-04):** `HEALTHCHECK_URL` is set in
   `~/rosa/.env`; publish.sh pings it on success and `$HEALTHCHECK_URL/fail` (with the
   failed step in the body, so the email names the command that died) on failure. This is
