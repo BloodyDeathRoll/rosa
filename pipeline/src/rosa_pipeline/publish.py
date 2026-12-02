@@ -475,6 +475,12 @@ def build_payload(
             # search-only: the town a break is often known by. Key omitted when unset.
             **({"town": spot.town} if spot.town else {}),
             "tide_best": spot.tide_best,
+            # break geometry for the spot page's "About the break" card and the
+            # prerendered spot text (web/src/spotFacts.ts): which way the break faces,
+            # the swell window, where offshore wind blows from. Display only.
+            "shore_normal": spot.shore_normal,
+            "swell_window": list(spot.swell_window),
+            "offshore_direction": spot.offshore_direction,
             # swim mode's shore type; key omitted when unset, so today's output is unchanged
             **({"shore": spot.shore} if spot.shore else {}),
             "lat": spot.lat,

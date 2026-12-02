@@ -51,8 +51,12 @@ def test_extract_merges_models_to_full_horizon(raw):
     assert all(h.sst_c is not None for h in hours)
 
 
-def test_payload_shape(payload):
+def test_payload_shape(payload, spot):
     assert payload["spot"]["id"] == "beit-yanai"
+    # break geometry, straight from the spot DB (the web's "About the break" card)
+    assert payload["spot"]["shore_normal"] == spot.shore_normal
+    assert payload["spot"]["swell_window"] == list(spot.swell_window)
+    assert payload["spot"]["offshore_direction"] == spot.offshore_direction
     # no `model` key: retired 2026-08-14, see the comment in publish.build_payload
     assert "model" not in payload
     assert payload["fetched_at"]
