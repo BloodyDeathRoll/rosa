@@ -2591,6 +2591,263 @@ a.rank-card:hover {
   border-top: 1px solid var(--border);
 }
 
+/* About the break, today, the week's best day, the water (SpotFacts): four
+   sections of one anatomy - a title, then a card with a drawing of the data
+   beside its label/value rows. Separated by space and card ground only, no rules. */
+.facts-sec {
+  /* small labels: the page's muted grey is ~3.3:1 at this size, this is 4.5:1 or better in both themes */
+  --ink-2: color-mix(in srgb, var(--foreground) 68%, transparent);
+  /* the drawings' blue and green: a step deeper than the page's on the light
+     card, so the band reads on the sea and the arrow on the sand */
+  --blue: #0985d1;
+  --green: color-mix(in srgb, var(--wind-good) 40%, var(--rating-firing));
+  --track: color-mix(in srgb, var(--foreground) 9%, transparent);
+  --rest: 42%; /* how much of its colour a bar keeps when it is not the best day's */
+  padding: 14px 0 6px;
+}
+/* A phone shows one card at a time: the Map tab's snap strip, a card a view,
+   each under its own title. A stand-in of the last card sits before the first
+   and one of the first after the last, so a swipe past either end carries on
+   round (SpotFacts steps off a stand-in once the strip is at rest). */
+.facts-strip {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.facts-strip::-webkit-scrollbar {
+  display: none;
+}
+.fact-block {
+  flex: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 8px; /* the bottom keeps the card's shadow inside the strip */
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+/* which card is showing; a dot also takes a key or a tap to its card */
+.facts-dots {
+  display: flex;
+  justify-content: center;
+}
+.facts-dots button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 24px;
+}
+.facts-dots button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--foreground) 24%, transparent);
+  transition: background 0.2s;
+}
+.facts-dots .on::before {
+  background: var(--foreground);
+}
+.facts-dots button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+:root[data-theme="dark"] .facts-sec {
+  --blue: var(--accent);
+  --green: color-mix(in srgb, var(--wind-good) 76%, #fff);
+  --track: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --rest: 24%; /* the bright tiers glow on the dark card: held further back, or a fair day outshines an epic one */
+}
+.facts-sec .eyebrow {
+  display: block;
+  margin: 0 0 10px;
+  font-size: 12.1px;
+  color: var(--ink-2);
+}
+.facts-sec .nw {
+  white-space: nowrap;
+}
+.fact-card {
+  flex: 1; /* every card as tall as the tallest, so the page holds still as the strip turns */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 12px 6px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+}
+/* every drawing: one box, the compass's - a 92 disc in the middle, a margin for the rim letters */
+.fg {
+  --sea: color-mix(in srgb, var(--accent) 20%, transparent);
+  --sand: #ecd3a1;
+  --coast: #cfa868;
+  flex: none;
+  width: 124px;
+  height: 124px;
+}
+:root[data-theme="dark"] .fg {
+  --sea: color-mix(in srgb, var(--accent) 24%, transparent);
+  --sand: #6c573c;
+  --coast: #b3925f;
+}
+.bc-sea {
+  fill: var(--sea);
+}
+.bc-land {
+  fill: var(--sand);
+}
+.bc-coast {
+  stroke: var(--coast);
+  stroke-width: 1.5;
+}
+.bc-band {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.bc-face,
+.bc-spot {
+  fill: var(--foreground);
+}
+.bc-face {
+  stroke: var(--foreground);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+/* in units of the 138 box: 11px on screen at this width; the desktop sizes set their own */
+.bc-pt {
+  font-size: 12.2px;
+  font-weight: 600;
+  fill: var(--ink-2);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.bc-wind {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* today: a ring, the rating's share of it in the rating's colour, the score inside */
+.fg-ring {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 9;
+}
+.fg-arc {
+  stroke-linecap: round;
+}
+.fg-num {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  fill: var(--foreground);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+/* the week: every day's bar in its rating's colour, held back so the best day's is the strongest */
+.fg-bar {
+  fill: color-mix(in srgb, var(--c) var(--rest), var(--track));
+}
+.fg .on .fg-bar {
+  fill: var(--c);
+}
+.fg .on .bc-pt {
+  font-weight: 700;
+  fill: var(--foreground);
+}
+/* the water: glass, mercury, a scale */
+.fg-glass {
+  fill: var(--track);
+}
+.fg-merc {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.fg-bulb {
+  fill: var(--blue);
+}
+.fg-tick {
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.fg .fg-scale {
+  text-anchor: start;
+  font-weight: 500;
+}
+.facts {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+  color: var(--foreground);
+}
+/* row keys, the house wetsuit icon among them: one size, one weight */
+.facts svg {
+  grid-row: 1 / span 2;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.facts .fi-face {
+  fill: currentColor;
+}
+.facts .fi-band,
+.facts .fi-tide,
+.facts .fi-thermo {
+  stroke: var(--blue);
+  stroke-width: 3.2;
+}
+.facts .fi-tide {
+  stroke-width: 2.2;
+}
+.facts .fi-thermo circle {
+  fill: var(--blue);
+}
+.facts .fi-wind {
+  stroke: var(--green);
+  stroke-width: 2.4;
+}
+.facts .fi-dot {
+  stroke: none;
+}
+.facts dt {
+  font-size: 11.1px;
+  color: var(--ink-2);
+}
+.facts dd {
+  margin: 1px 0 0;
+  font-size: 14.3px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
 /* Other nearby spots - the Map tab's cards, scrolling under the sun row. */
 .nearby-sec {
   padding: 16px 0 22px;
@@ -4744,6 +5001,71 @@ a.rank-card:hover {
     background: var(--emphasis-bg);
   }
 
+  /* No strip here: the four cards in one row across the page's width while each
+     still fits its drawing beside its rows, two by two below that. Each card's
+     pair sits centred. */
+  .facts-sec {
+    padding: 8px 0 12px;
+  }
+  .facts-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    overflow: visible;
+  }
+  .fact-clone,
+  .facts-dots {
+    display: none;
+  }
+  /* section titles as "Other nearby spots" wears them */
+  .facts-sec .eyebrow {
+    margin-bottom: 14px;
+    font-size: 14.3px;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  .fact-block {
+    width: auto;
+    padding: 0;
+  }
+  .fact-card {
+    justify-content: center;
+    gap: 20px;
+    padding: 14px 20px;
+    border-radius: 18px;
+  }
+  .fg {
+    width: 164px;
+    height: 164px;
+  }
+  .bc-pt {
+    font-size: 9.3px; /* 11px on screen at this width */
+  }
+  .facts {
+    flex: 0 1 216px;
+  }
+  @media (min-width: 1360px) {
+    .facts-strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .fact-card {
+      gap: 6px;
+      padding: 12px 12px 12px 6px;
+    }
+    .fg {
+      width: 116px;
+      height: 116px;
+    }
+    .bc-pt {
+      font-size: 13.1px; /* 11px on screen at this width */
+    }
+    .facts {
+      flex: 0 1 auto;
+    }
+  }
   .nearby-sec {
     padding: 28px 0 40px;
     margin-top: 0;
@@ -5162,6 +5484,20 @@ a.rank-card:hover {
 }
 .seo-static ul {
   padding-left: 18px;
+}
+.seo-static table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.seo-static th,
+.seo-static td {
+  text-align: left;
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.seo-static th {
+  color: var(--muted-foreground);
+  font-weight: 500;
 }
 .seo-static a {
   color: var(--accent);

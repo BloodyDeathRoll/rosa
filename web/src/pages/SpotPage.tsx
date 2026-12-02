@@ -1,7 +1,7 @@
 import type { VNode } from "preact";
 import { navigate, onRouteChange } from "../router";
 import { setHead, spotHead } from "../head";
-import { useCallback, useEffect, useMemo, useState } from "preact/hooks";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import { fetchIndex, fetchSpot } from "../api";
 import { gaEvent } from "../ga";
 import {
@@ -19,7 +19,7 @@ import {
 import { DayScrubber } from "../components/CoastChart";
 import { ReportSheet } from "../components/ReportSheet";
 import { Pill, ShareButton, StarButton, SwimPill } from "../components/parts";
-import { ratingVar } from "../conditions";
+import { ratingVar, ratingWord } from "../conditions";
 import {
   bestSwim,
   breakWord,
@@ -73,8 +73,9 @@ import { currentIds } from "../cams";
 import { TideSection } from "../components/TideSection";
 import { MapCard, setPendingPin } from "./MapPage";
 import { fmtClock, sunTimes } from "../sun";
-import { fmtH, fmtTemp, fmtWind, heightUnit, useUnits, windUnit, type Units } from "../units";
+import { fmtH, fmtRange, fmtTemp, fmtWind, heightUnit, useUnits, windUnit, type Units } from "../units";
 import { regionSlug } from "../regions";
+import { breakFacts, dayName, sessionChips, spotQA } from "../spotFacts";
 import type { DayEntry, HourEntry, IndexEntry, SpotPayload } from "../types";
 
 const NEARBY_KM = 50; // the app's nearby radius, same as the cam picker's
@@ -199,30 +200,6 @@ function dayNote(days: DayEntry[], i: number, hours: HourEntry[]): string {
   if (d.bucket === "POOR") return "Barely waves";
   return "Workable windows";
 }
-
-/** Minutes-of-day (spot-local) of an hourly slot's start, e.g. "…T03:00" → 180. */
-const slotStartMin = (h: HourEntry) =>
-  Number(h.t.slice(11, 13)) * 60 + Number(h.t.slice(14, 16));
-
-/** Top three GOOD-or-better slots of the selected day, chronological - restricted
-    to slots that begin in daylight (first light → last light), so we never call a
-    pre-dawn or post-dusk hour a "best session". Bounds are minutes-of-day, spot-local. */
-function sessionChips(
-  dayHours: HourEntry[],
-  firstLightMin: number,
-  lastLightMin: number
-): HourEntry[] {
-  return dayHours
-    .filter((h) => h.rating >= 50)
-    .filter((h) => {
-      const m = slotStartMin(h);
-      return m >= firstLightMin && m < lastLightMin;
-    })
-    .sort((a, b) => b.rating - a.rating || b.h_mid - a.h_mid)
-    .slice(0, 3)
-    .sort((a, b) => (a.t < b.t ? -1 : 1));
-}
-
 
 /** Live cam block, first thing on the page when a spot has one.
  *
@@ -870,6 +847,321 @@ function SwimHourRow({
 // arriving fresh from Home/Map/Favorites still opens on today.
 let stickyDate: string | null = null;
 
+/** Compass point at bearing `deg` (0 = N, clockwise), `r` out from the centre (60, 60). */
+const xy = (deg: number, r: number): [number, number] => {
+  const a = (deg * Math.PI) / 180;
+  return [+(60 + r * Math.sin(a)).toFixed(2), +(60 - r * Math.cos(a)).toFixed(2)];
+};
+const at = (deg: number, r: number) => xy(deg, r).join(" ");
+
+/** The drawing box every card shares: centre (60, 60), a 46 disc, a margin for the rim letters. */
+const BOX = "-9 -9 138 138";
+
+/** The break drawn from its own degrees: sand on the side the offshore wind
+    comes from, sea on the side the beach faces with a pointer on the rim there,
+    the swell window as a band along the horizon, the offshore wind as an arrow
+    off the land. */
+function BreakCompass({ faces, win, off }: { faces: number; win: [number, number]; off: number }) {
+  const R = 46;
+  const B = 42.5; // the window band's radius: a 6-wide stroke ending just inside the rim
+  const sweep = (win[1] - win[0] + 360) % 360 || 360; // the window may wrap through north
+  const big = sweep > 180 ? 1 : 0;
+  const band =
+    sweep >= 360
+      ? `M ${at(0, B)} A ${B} ${B} 0 1 1 ${at(180, B)} A ${B} ${B} 0 1 1 ${at(0, B)}`
+      : `M ${at(win[0], B)} A ${B} ${B} 0 ${big} 1 ${at(win[1], B)}`;
+  return (
+    <svg class="fg" viewBox={BOX} aria-hidden="true">
+      <circle class="bc-sea" cx="60" cy="60" r={R} />
+      <path class="bc-land" d={`M ${at(faces + 90, R)} A ${R} ${R} 0 0 1 ${at(faces + 270, R)} Z`} />
+      <path class="bc-coast" d={`M ${at(faces + 90, R)} L ${at(faces + 270, R)}`} />
+      <path class="bc-band" d={band} />
+      <path class="bc-face" d={`M ${at(faces, 55)} L ${at(faces + 7, 48.5)} L ${at(faces - 7, 48.5)} Z`} />
+      {(["N", "E", "S", "W"] as const).map((c, i) => {
+        // a break facing a cardinal point: the pointer stands where the letter would
+        if (Math.abs(((faces - i * 90 + 540) % 360) - 180) < 15) return null;
+        const [x, y] = xy(i * 90, 62);
+        return (
+          <text key={c} class="bc-pt" x={x} y={y}>
+            {c}
+          </text>
+        );
+      })}
+      <circle class="bc-spot" cx="60" cy="60" r="3" />
+      <path class="bc-wind" d={`M ${at(off, 38)} L ${at(off, 13)} M ${at(off + 13, 20)} L ${at(off, 12)} L ${at(off - 13, 20)}`} />
+    </svg>
+  );
+}
+
+/** Today drawn: the day's rating as its share of a ring, in the rating's colour, the score inside. */
+function RatingDial({ day }: { day: DayEntry }) {
+  return (
+    <svg class="fg" viewBox={BOX} aria-hidden="true">
+      <circle class="fg-ring" cx="60" cy="60" r="40" />
+      {day.rating_max > 0 && (
+        <circle
+          class="fg-ring fg-arc"
+          cx="60"
+          cy="60"
+          r="40"
+          pathLength="100"
+          stroke-dasharray={`${Math.min(100, day.rating_max)} 100`}
+          transform="rotate(-90 60 60)"
+          style={`stroke:${ratingVar(day.bucket)}`}
+        />
+      )}
+      <text class="fg-num" x="60" y="60">
+        {day.rating_max}
+      </text>
+    </svg>
+  );
+}
+
+/** The week drawn: one bar a day, as tall as the day is rated (a flat day still
+    stands), the best day at full colour under the compass's pointer. */
+function WeekBars({ days, best }: { days: DayEntry[]; best: DayEntry }) {
+  const P = 108 / 7; // a day's share of the width, wide enough to tell its letter from its neighbours'
+  const x0 = 60 - (days.length * P) / 2;
+  return (
+    <svg class="fg" viewBox={BOX} aria-hidden="true">
+      {days.map((d, i) => {
+        const x = +(x0 + (i + 0.5) * P).toFixed(2);
+        const top = +(78 - (Math.min(100, Math.max(0, d.rating_max)) / 100) * 58).toFixed(2);
+        return (
+          <g key={d.date} class={d === best ? "on" : undefined}>
+            <rect class="fg-bar" x={x - 5} y={top} width="10" height={92 - top} rx="3" style={`--c:${ratingVar(d.bucket)}`} />
+            {d === best && <path class="bc-face" d={`M ${x} ${top - 4.5} L ${x + 5} ${top - 11} L ${x - 5} ${top - 11} Z`} />}
+            <text class="bc-pt" x={x} y="104">
+              {dayName(d.date)[0]}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** The water drawn: a thermometer over the sea's range, 0 to 32°C, with a mark every twenty of the shown unit. */
+function Thermometer({ sst, units }: { sst: number; units: Units }) {
+  const y = (c: number) => +(70 - (Math.min(32, Math.max(0, c)) / 32) * 48).toFixed(2);
+  const marks: [number, number][] = units.temp === "f" ? [40, 60, 80].map((f) => [f, (f - 32) / 1.8]) : [10, 20, 30].map((c) => [c, c]);
+  return (
+    <svg class="fg" viewBox={BOX} aria-hidden="true">
+      <path class="fg-glass" d="M32 73.03V22a10 10 0 0 1 20 0v51.03a18 18 0 1 1-20 0Z" />
+      <path class="fg-merc" d={`M42 ${y(sst)}V88`} />
+      <circle class="fg-bulb" cx="42" cy="88" r="11.5" />
+      {marks.map(([label, c]) => (
+        <g key={label}>
+          <path class="fg-tick" d={`M58 ${y(c)}h7`} />
+          <text class="bc-pt fg-scale" x="70" y={y(c)}>
+            {label}°
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Row key drawn as its card's drawing draws it: the pointer and the offshore
+    arrow turned to their bearings, the window's band, a dot of the rating's
+    colour, a wave for surf and tide, a clock, the thermometer, the wetsuit. */
+function FactIcon({ kind, deg, color }: { kind: string; deg?: number; color?: string }) {
+  const turn = { transform: `rotate(${deg ?? 0}deg)` };
+  if (kind === "Faces" || kind === "Day")
+    return (
+      <svg class="fi fi-face" viewBox="0 0 20 20" aria-hidden="true" style={turn}>
+        <path d="M10 4 15.5 14.5h-11Z" />
+      </svg>
+    );
+  if (kind === "Swell window")
+    return (
+      <svg class="fi fi-band" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M3.5 13A8 8 0 0 1 16.5 13" />
+      </svg>
+    );
+  if (kind === "Offshore wind")
+    return (
+      <svg class="fi fi-wind" viewBox="0 0 20 20" aria-hidden="true" style={turn}>
+        <path d="M10 17V4M5 8.5 10 3.5l5 5" />
+      </svg>
+    );
+  if (kind === "Rating")
+    return (
+      <svg class="fi fi-dot" viewBox="0 0 20 20" aria-hidden="true" style={`fill:${color}`}>
+        <circle cx="10" cy="10" r="5.5" />
+      </svg>
+    );
+  if (kind === "Best sessions")
+    return (
+      <svg class="fi" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" />
+        <path d="M10 6v4l2.6 1.6" />
+      </svg>
+    );
+  if (kind === "Water")
+    return (
+      <svg class="fi fi-thermo" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 3.5V13" />
+        <circle cx="10" cy="14.2" r="2.4" />
+      </svg>
+    );
+  if (kind === "Wear") return <ShirtIcon size={18} />;
+  return (
+    <svg class="fi fi-tide" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M2 11c2.5-3 5-3 8 0s5.5 3 8 0" />
+    </svg>
+  );
+}
+
+/** Every height in `text` kept whole when the line wraps, with a non-breaking
+    space before its unit: "0.4-0.6 m" never ends a line on "0.4-0.6". */
+const whole = (text: string) =>
+  text
+    .split(/(\d[\d.]*(?:-\d[\d.]*)? (?:m|ft)\b)/)
+    .map((part, i) => (i % 2 ? <span class="nw">{part.replace(" ", "\u00a0")}</span> : part));
+
+type FactRow = [label: string, value: string, icon?: { deg?: number; color?: string }];
+type Fact = { title: string; q?: string; a?: string; graphic: () => VNode; rows: FactRow[] };
+
+/** One section of the block: a short title, then a card - the drawing beside
+    its label/value rows. A question's card also carries the full question and
+    its answer sentence (the words the prerendered shell holds for crawlers) for
+    screen readers, in place of the drawn rows. A `clone` is the picture only:
+    the stand-in the phone strip loops through, out of reach of readers and keys. */
+function FactCard({ title, q, a, graphic, rows, clone }: Fact & { clone?: boolean }) {
+  const Title = clone ? "div" : "h2";
+  return (
+    <div class={clone ? "fact-block fact-clone" : "fact-block"} aria-hidden={clone ? "true" : undefined} inert={clone}>
+      <Title class="eyebrow">
+        {q && !clone ? <span aria-hidden="true">{title}</span> : title}
+        {q && !clone && " "}
+        {q && !clone && <span class="sr-only">{q}</span>}
+      </Title>
+      <div class="fact-card">
+        {graphic()}
+        <dl class="facts" aria-hidden={a ? "true" : undefined}>
+          {rows.map(([k, v, icon]) => (
+            <div key={k}>
+              <FactIcon kind={k} {...icon} />
+              <dt>{k}</dt>
+              <dd>{whole(v)}</dd>
+            </div>
+          ))}
+        </dl>
+        {a && !clone && <p class="sr-only">{a}</p>}
+      </div>
+    </div>
+  );
+}
+
+const ratedRow = (d: DayEntry): FactRow => ["Rating", `${ratingWord(d.bucket)} (${d.rating_max}/100)`, { color: ratingVar(d.bucket) }];
+
+/** The break's facts and its questions (src/spotFacts.ts), each as one card of
+    the same anatomy, drawn from the data its sentence is written from. Wide
+    screens lay the cards side by side; a phone shows one at a time in a strip
+    that is swiped sideways and loops. */
+function SpotFacts({ data, today, units, mode }: { data: SpotPayload; today: string; units: Units; mode: Mode }) {
+  const strip = useRef<HTMLDivElement>(null);
+  const settle = useRef<number | undefined>(undefined);
+  const [at, setAt] = useState(0);
+  const facts = breakFacts(data.spot);
+  const { shore_normal: faces, swell_window: win, offshore_direction: off } = data.spot;
+  // each key points where its thing goes: the beach looks out to `faces`, offshore wind blows toward off + 180
+  const turn: Record<string, number | undefined> = { Faces: faces, "Offshore wind": off == null ? undefined : off + 180 };
+  const cards: Fact[] = [];
+  if (facts && faces != null && win != null && off != null)
+    cards.push({
+      title: "About the break",
+      graphic: () => <BreakCompass faces={faces} win={win} off={off} />,
+      rows: facts.map(([k, v]): FactRow => [k, v, { deg: turn[k] }]),
+    });
+  for (const [q, a, x] of spotQA(data, today, units)) {
+    // the two rating cards are surf ratings: swim mode keeps the break and the water only
+    if (mode === "swim" && (x?.kind === "today" || x?.kind === "week")) continue;
+    if (x?.kind === "today")
+      cards.push({
+        title: "Today",
+        q,
+        a,
+        graphic: () => <RatingDial day={x.day} />,
+        rows: [
+          ratedRow(x.day),
+          ["Surf", fmtRange(x.day.h_max, units)],
+          ...(x.sessions.length ? [["Best sessions", x.sessions.map((h) => h.t.slice(11, 16)).join(", ")] as FactRow] : []),
+        ],
+      });
+    if (x?.kind === "week")
+      cards.push({
+        title: "Best day this week",
+        q,
+        a,
+        graphic: () => <WeekBars days={x.days} best={x.best} />,
+        rows: [["Day", dayName(x.best.date), { deg: 180 }], ratedRow(x.best), ["Surf", fmtRange(x.best.h_max, units)]],
+      });
+    if (x?.kind === "water")
+      cards.push({
+        title: "Water temperature",
+        q,
+        a,
+        graphic: () => <Thermometer sst={x.sst} units={units} />,
+        rows: [["Water", fmtTemp(x.sst, units)], ...(x.wetsuit ? [["Wear", x.wetsuit] as FactRow] : [])],
+      });
+    // "What swell and wind work here?" is the break card word for word: the app shows the card only
+  }
+  const n = cards.length;
+  const [first, last] = [cards[0], cards[n - 1]];
+  const loops = n > 1;
+  // The phone strip is [last card's stand-in, the cards, first card's stand-in], a card a view: it opens on the first card.
+  useLayoutEffect(() => {
+    const el = strip.current;
+    if (!el || !loops) return;
+    const home = () => el.scrollTo({ left: el.clientWidth, behavior: "instant" });
+    home();
+    // a wide screen has no strip: when a turned tablet makes it one, it too opens on the first card, not on the stand-in before it
+    const onResize = () => el.scrollLeft < 1 && home();
+    addEventListener("resize", onResize);
+    return () => {
+      removeEventListener("resize", onResize);
+      clearTimeout(settle.current);
+    };
+  }, [loops, data.spot.id]);
+  if (!n) return null;
+  const onScroll = () => {
+    const el = strip.current;
+    const w = el?.clientWidth;
+    if (!el || !w || !loops) return;
+    const i = Math.round(el.scrollLeft / w); // 0 is the last card's stand-in, n + 1 the first's
+    setAt((i + n - 1) % n);
+    clearTimeout(settle.current);
+    // At rest on a stand-in: step a whole lap, onto the card it stands in for. The same pixels, so nothing is seen to move.
+    settle.current = window.setTimeout(() => {
+      if (i === 0 || i === n + 1) el.scrollTo({ left: el.scrollLeft + (i === 0 ? n : -n) * w, behavior: "instant" });
+    }, 120);
+  };
+  const go = (k: number) => {
+    const el = strip.current;
+    el?.scrollTo({ left: (k + 1) * el.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  return (
+    <section class="facts-sec">
+      <div class="facts-strip" ref={strip} onScroll={onScroll}>
+        {loops && last && <FactCard key="before" {...last} clone />}
+        {cards.map((c) => (
+          <FactCard key={c.title} {...c} />
+        ))}
+        {loops && first && <FactCard key="after" {...first} clone />}
+      </div>
+      {loops && (
+        <div class="facts-dots">
+          {cards.map((c, k) => (
+            <button key={c.title} type="button" class={k === at ? "on" : undefined} aria-label={c.title} aria-current={k === at ? "true" : undefined} onClick={() => go(k)} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function SpotPage({ id }: { id: string }) {
   const [data, setData] = useState<SpotPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -1111,6 +1403,7 @@ export function SpotPage({ id }: { id: string }) {
           mode={mode}
         />
       )}
+      <SpotFacts data={data} today={today} units={units} mode={mode} />
       {nearby.length > 0 && (
         <section class="nearby-sec">
           <span class="eyebrow">Other nearby spots:</span>

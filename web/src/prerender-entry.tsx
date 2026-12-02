@@ -11,5 +11,11 @@ export function renderAbout(doc: AboutDoc): string {
 // the shells and the app slug regions the same way
 export { regionSlug } from "./regions";
 
+// the spot shells' forecast text speaks the app's words and units
+export { WORD } from "./conditions";
+export { cardinal } from "./format";
+export { fmtRange, fmtTemp, fmtWind } from "./units";
+export { bestSessions, breakFacts, dayName, spotQA } from "./spotFacts";
+
 // the per-spot share card template, run by scripts/og-cards.mjs at build time
 export { OG_CARD_VERSION, OG_H, OG_W, cardWhere, ogCardSvg, satBbox } from "./ogCard";

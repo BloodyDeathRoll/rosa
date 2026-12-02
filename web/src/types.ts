@@ -120,6 +120,12 @@ export interface SpotPayload {
     /** Nearest settlement - search matches it, nothing renders it as part of the name. */
     town?: string;
     tide_best?: "low" | "mid" | "high" | null;
+    /** Break geometry from the spot DB (degrees): the seaward-facing azimuth, the
+        swell window (lo, hi; may wrap through 360) and the direction offshore wind
+        blows FROM. Absent from payloads published before they were added. */
+    shore_normal?: number;
+    swell_window?: [number, number];
+    offshore_direction?: number;
     /** Shore type from the spot DB; absent for almost every spot. rock / reef = not
         a swimming beach, and swim mode says so instead of rating the water. */
     shore?: "sand" | "rock" | "reef" | "mixed";
