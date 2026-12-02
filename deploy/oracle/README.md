@@ -88,12 +88,17 @@ the *published* data over HTTPS and never talks to the pipeline.
 4. `vercel deploy --prebuilt` of `data/out` → the **rosa-data** project
    (https://rosa-data-opal.vercel.app, `/data/*` with permissive CORS; the app fetches it via
    `VITE_DATA_BASE`). Logs to `~/rosa/publish.log`.
-4b. **Web spot pages (since 2026-10-08, OPEN-ITEMS 35e)** - when the published spot list
-   changed (signature of every spot's id/name/region/town/coordinates vs
-   `~/.rosa-web-spots.sha`), `npm ci && npm run deploy` in `web/` redeploys rosa.surf so new,
-   renamed or moved spots get their prerendered `/spot/<id>` page and share card (~11 s build
-   on this box with `web/.og-cache` warm; ~115 ms per new card, so a cold cache is ~6 min).
-   `web/.vercel/project.json` is written if missing. Non-fatal; a failed build alerts.
+4b. **Web spot pages - every cycle since 2026-12-02** (was: only when the spot list changed,
+   2026-10-08, OPEN-ITEMS 35e). `npm ci && PRERENDER_FORECAST=~/rosa/data/out/spots npm run
+   deploy` in `web/` rebuilds and redeploys rosa.surf, so each prerendered `/spot/<id>` page
+   carries this cycle's forecast as text for search engines and AI answers (today, the week,
+   the break's facts, a short Q&A - `web/scripts/prerender.mjs`, `docs/UI.md`), and new,
+   renamed or moved spots get their page and share card in the same cycle. The app on main
+   therefore ships with every cycle. Measured on the workstation 2026-12-02: the whole `npm run build`
+   took 18 s for 6817 spots with the share cards warm in `~/.cache/rosa-og-cards`, and the
+   spot pages came to 81 MB (not timed on this box yet).
+   `web/.vercel/project.json` is written if missing. Non-fatal; a failed build keeps the
+   live site and alerts. `~/.rosa-web-spots.sha` is no longer read.
 5. `rosa-pipeline notify` - grouped swell-alert Web Pushes (one swell = one notification)
    to every subscription stored by https://rosa-push.vercel.app. Skipped silently unless the
    push secrets are in `~/rosa/.env`; sent-state lives in `data/verify/push-state.json`.
