@@ -2626,6 +2626,10 @@ a.rank-card:hover {
   display: flex;
   flex-direction: column;
   padding: 0 16px 8px; /* the bottom keeps the card's shadow inside the strip */
+  /* holds the card's .sr-only text: with no positioned box inside the strip that text
+     escapes the strip's clip, sits a card or two right of the screen and widens the
+     page, so a phone could pinch out to 3.4 screens (2026-12-03) */
+  position: relative;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
