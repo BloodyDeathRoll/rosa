@@ -239,12 +239,14 @@ def spot_list() -> list[dict]:
     return out
 
 
-def research(limit: int, budget: float) -> None:
+def research(limit: int, budget: float, region: str | None = None) -> None:
     DONE.mkdir(parents=True, exist_ok=True)
     spent = sum(json.loads(p.read_text()).get("cost", 0.0) for p in DONE.glob("*.json"))
     provider = "gemini"
     n = fails = 0
     for s in spot_list():
+        if region and s["region"] != region:
+            continue
         if n >= limit:
             break
         out = DONE / f"{s['id']}.json"
@@ -471,6 +473,7 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=["research", "verify", "apply"])
     ap.add_argument("--limit", type=int, default=10**6, help="spots to research this run")
     ap.add_argument("--budget", type=float, default=20.0, help="dollars Claude may spend in total")
+    ap.add_argument("--region", help="only this region (its display name, e.g. \"Sri Lanka\")")
     a = ap.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    {"research": lambda: research(a.limit, a.budget), "verify": verify, "apply": apply}[a.cmd]()
+    {"research": lambda: research(a.limit, a.budget, a.region), "verify": verify, "apply": apply}[a.cmd]()
