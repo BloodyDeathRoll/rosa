@@ -340,6 +340,16 @@ def _blend_attribution(has_spectral: bool, has_peak_periods: bool) -> str:
     return " · ".join(parts)
 
 
+# the break type as the "Surfer level" card names it
+_BREAK_LABEL = {
+    "beach": "Beach break",
+    "reef": "Reef break",
+    "point": "Point break",
+    "rivermouth": "Rivermouth",
+    "jetty": "Jetty break",
+}
+
+
 def build_payload(
     spot: Spot,
     scored: list[ScoredHour],
@@ -481,6 +491,26 @@ def build_payload(
             "shore_normal": spot.shore_normal,
             "swell_window": list(spot.swell_window),
             "offshore_direction": spot.offshore_direction,
+            # the surfer level (web/src/spotFacts.ts): the break type sets the floor of the
+            # daily level; `level` is the break's own, with its reasons, where the spot DB
+            # holds one. Display only.
+            "break_type": spot.break_type,
+            **(
+                {
+                    "level": {
+                        "range": list(spot.level),
+                        "why": [
+                            [
+                                "Break",
+                                _BREAK_LABEL.get(spot.break_type, spot.break_type.capitalize()),
+                            ],
+                            *([["Hazards", spot.hazards]] if spot.hazards else []),
+                        ],
+                    }
+                }
+                if spot.level
+                else {}
+            ),
             # swim mode's shore type; key omitted when unset, so today's output is unchanged
             **({"shore": spot.shore} if spot.shore else {}),
             "lat": spot.lat,

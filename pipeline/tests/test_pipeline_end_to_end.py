@@ -5,6 +5,7 @@ tests never touch the network.
 """
 
 import json
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
@@ -39,6 +40,20 @@ def payload(spot, raw):
     return build_payload(spot, scored, fetched_at=raw.fetched_at, now=now)
 
 
+def test_payload_carries_the_break_level_with_its_reasons(spot, raw):
+    """A spot whose file sets `level` publishes it as the web's Surfer level card reads it:
+    the range, then label/value reasons - the break type, and the hazards when set."""
+    rippy = replace(spot, level=(1, 2), hazards="Dangerous rip currents")
+    scored = [score_hour(rippy, h) for h in extract_hours(raw)]
+    out = build_payload(
+        rippy, scored, fetched_at=raw.fetched_at, now=datetime.fromisoformat(raw.fetched_at)
+    )
+    assert out["spot"]["level"] == {
+        "range": [1, 2],
+        "why": [["Break", "Beach break"], ["Hazards", "Dangerous rip currents"]],
+    }
+
+
 def test_extract_merges_models_to_full_horizon(raw):
     # best_match (~9 d) + GFS-Wave (16 d) merged per hour → a full, gap-free 16-day series,
     # never a fabricated flat tail.
@@ -57,6 +72,9 @@ def test_payload_shape(payload, spot):
     assert payload["spot"]["shore_normal"] == spot.shore_normal
     assert payload["spot"]["swell_window"] == list(spot.swell_window)
     assert payload["spot"]["offshore_direction"] == spot.offshore_direction
+    # the break type floors the web's daily surfer level; no `level` key until the spot DB holds one
+    assert payload["spot"]["break_type"] == spot.break_type
+    assert "level" not in payload["spot"]
     # no `model` key: retired 2026-08-14, see the comment in publish.build_payload
     assert "model" not in payload
     assert payload["fetched_at"]
