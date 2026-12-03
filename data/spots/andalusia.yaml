@@ -53,10 +53,10 @@ spots:
   - { id: marbella-playa-del-cable, name: "Playa del Cable", town: "Marbella", lat: 36.5071, lon: -4.8691, offshore_direction: 352, swell_window: [107, 237], offshore_km: 5.0, <<: *and }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: faro-de-calaburra, name: "Faro de Calaburra", town: "Mijas", lat: 36.5070, lon: -4.6404, offshore_direction: 341, swell_window: [96, 226], offshore_km: 5.0, <<: *and }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: los-monteros, name: "Los Monteros", town: "Marbella", lat: 36.4999, lon: -4.8226, offshore_direction: 16, swell_window: [131, 261], offshore_km: 5.0, <<: *and }  # sat-verified 2026-10-29 (websearch-seeded)
-  - { id: playa-el-bombo, name: "Playa El Bombo", town: "Mijas", lat: 36.4948, lon: -4.6891, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, <<: *and }  # sat-verified 2026-10-29 (websearch-seeded)
+  - { id: playa-el-bombo, name: "Playa El Bombo", town: "Mijas", lat: 36.4948, lon: -4.6891, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks", <<: *and }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: calahonda, name: "Calahonda", town: "Marbella", lat: 36.4859, lon: -4.7358, offshore_direction: 353, swell_window: [108, 238], offshore_km: 5.0, <<: *and }  # sat-verified 2026-10-29 (websearch-seeded)
-  - { id: puerto-cabopino, name: "Puerto Cabopino", town: "Marbella", lat: 36.4844, lon: -4.7422, offshore_direction: 0, swell_window: [115, 245], offshore_km: 5.0, <<: *and }  # sat-verified 2026-10-29 (websearch-seeded); seaward re-aimed to 180 (3c gate)
-  - { id: largos, name: "Largos", town: "San Pedro Alcántara", lat: 36.4783, lon: -4.9727, offshore_direction: 350, swell_window: [105, 235], offshore_km: 5.0, <<: *and }  # sat-verified 2026-10-29 (websearch-seeded)
+  - { id: puerto-cabopino, name: "Puerto Cabopino", town: "Marbella", lat: 36.4844, lon: -4.7422, offshore_direction: 0, swell_window: [115, 245], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks, strong currents", <<: *and }  # sat-verified 2026-10-29 (websearch-seeded); seaward re-aimed to 180 (3c gate)
+  - { id: largos, name: "Largos", town: "San Pedro Alcántara", lat: 36.4783, lon: -4.9727, offshore_direction: 350, swell_window: [105, 235], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks", <<: *and }  # sat-verified 2026-10-29 (websearch-seeded)
 
   # ==== SEEDED 2026-11-30 - andalusia, 18 spots (bulk pass: OSM named beaches,
   # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
@@ -80,7 +80,7 @@ spots:
   - { id: playa-de-levante, name: "Playa de Levante", town: "Almerimar", lat: 36.6915, lon: -2.7834, offshore_direction: 50, swell_window: [165, 295], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: playa-de-los-boliches, name: "Playa de los Boliches", town: "Fuengirola", lat: 36.5526, lon: -4.6125, offshore_direction: 309, swell_window: [64, 194], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: guadalmansa-beach, name: "Guadalmansa beach", town: "Resinera-Voladilla", lat: 36.4524, lon: -5.0548, offshore_direction: 20, swell_window: [135, 265], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
-  - { id: playa-del-padron, name: "Playa del Padron", town: "Estepona", lat: 36.4372, lon: -5.1041, offshore_direction: 319, swell_window: [74, 204], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-del-padron, name: "Playa del Padron", town: "Estepona", lat: 36.4372, lon: -5.1041, offshore_direction: 319, swell_window: [74, 204], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Strong currents", <<: *and }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
   - { id: playa-de-la-chullera, name: "Playa de la Chullera", town: "Castillo de la Duquesa", lat: 36.3354, lon: -5.2378, offshore_direction: 289, swell_window: [44, 174], offshore_km: 5.0, break_type: beach, <<: *and }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
 
   # ==== SEEDED 2026-12-01 - andalusia, 6 spots (bulk pass: OSM named beaches,

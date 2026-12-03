@@ -22,7 +22,7 @@ spots:
   # tools/spot-seed/work/algeria/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: ain-barbar, name: "Ain Barbar", town: "Ain Barbar", lat: 36.9921, lon: 7.5586, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, break_type: reef, <<: *dz }  # sat-verified 2026-09-11 (websearch-seeded)
+  - { id: ain-barbar, name: "Ain Barbar", town: "Ain Barbar", lat: 36.9921, lon: 7.5586, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, break_type: reef, level: [intermediate, pro], hazards: "Rocks", <<: *dz }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: ain-achir, name: "Ain Achir", town: "Annaba", lat: 36.9571, lon: 7.7802, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, <<: *dz }  # sat-verified 2026-09-11 (websearch-seeded) normal re-aimed to seaward 90 (GEBCO arc middle)
   - { id: dellys, name: "Dellys", town: "Dellys", lat: 36.8991, lon: 3.9443, offshore_direction: 192, swell_window: [307, 77], offshore_km: 5.0, <<: *dz }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: plage-mordjane, name: "Plage Mordjane", town: "El Kala", lat: 36.8959, lon: 8.4276, offshore_direction: 193, swell_window: [308, 78], offshore_km: 5.0, <<: *dz }  # sat-verified 2026-09-11 (websearch-seeded)
