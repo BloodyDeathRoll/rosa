@@ -1,57 +1,41 @@
-# Session Handoff — 2026-11-30
+# Session Handoff — 2026-12-03
 
 ## Goal
-Diagnose Google Search Console's "soft 404" warning on rosa.surf, then raise how many sitemap pages get indexed (637 indexed of 5,232 at session start) on Google and Bing.
+Desktop spot page: show a map of the spot's location in the cam's place when the spot has no webcam; clicking it opens the Map tab on that spot. Also: the desktop Today page must show only as many spot cards as fit in one row.
 
 ## Current State
-- Soft 404: 4 spot pages (melnrage, torre-bank, butterfish-rock, shipwreck; crawled 2026-11-20..23). All answer 200 and render fully. Google's live test on melnrage passes ("URL is available to Google"). Fix deployed; "Validate fix" started in GSC 2026-11-30 (status "Started"). Result not known yet.
-- Root cause found, not proven: `web/src/main.tsx` clears the prerendered shell text, so Google's rendered spot page had no heading and ~1.2 KB of mostly numbers; a failed forecast fetch leaves the top bar + one line. GSC does not show the crawled copy of a non-indexed page, so the exact crawl-time state was not seen.
-- GSC index facts (2026-11-30): 4,246 "Discovered - currently not indexed" (never crawled), 188 "Crawled - currently not indexed", 4 soft 404, 2 redirect, 1 robots. Crawl stats: ~3.2K requests in 90 days, 137 ms avg, 96% 200, no host problems. Sitemap read 2026-11-28, success.
-- Region pages LIVE on rosa.surf: `/regions` (287 regions by country), `/region/{slug}` (spots N->S). `/region/nope` answers 404. Sitemap now 5,520 URLs. Checked Firefox then Chromium at 390/1280 px (local preview) and live with curl.
-- IndexNow LIVE: key file `https://rosa.surf/1491830e291c2f9c1bd32763776ae9d0.txt`; all 5,520 URLs submitted, answer 200 (first try 403 SiteVerificationNotCompleted). Sent list in `~/.cache/rosa-indexnow-sent.txt` on this workstation only.
-- Bing Webmaster Tools already had the site and sitemap (5.2K discovered, sitemap read 2026-11-28).
-- GSC Request indexing done 2026-11-30: `/regions` + 12 region pages (japan, california, hawaii, peru, south-africa-west, mexico, nsw-mid-north-coast, northland, portugal, taranaki, victoria, canary-islands). Then "Quota Exceeded".
-- Pending queue: 53 URLs (top 25 spots by GA spot_view over 90 days, then 28 more region pages from galicia on) in the session scratchpad `queue.txt`, run by `run-queue.sh` via session-only cron job `477bf089` (daily 11:07, next 2026-12-01 11:37 local). THE CRON DIES WITH THIS SESSION. After /clear, the queue is not being worked.
-- VM: `publish.sh` step 3b runs `npm run deploy`, which now ends with `scripts/indexnow.mjs`. Not yet observed on the VM; its first run there re-sends all URLs once (no cache on the VM).
+- LIVE on rosa.surf since 2026-12-03 (commit `e3d9e30e` on main, Vercel project `rosa`, "Aliased https://rosa.surf"). Live bundle checked with curl: JS and CSS hold the new `spot-map` code; `https://rosa.surf/spot/acadia` answers 200.
+- `LocationMap` (desktop only): OpenFreeMap basemap (same style URLs as the Map tab, positron light / dark), still (`interactive: false`), z13, the app's pin SVG at the centre, attribution as plain text. A click runs `setPendingPin(id)` + `navigate("/map")`, the same as the rating card's "Map" link. A spot with a cam is unchanged. Hidden below `DESK_MQ` (900 px), and maplibre is loaded only when `isDesk()` is true.
+- Today page on desktop: `.home-cards` shows only one row of cards, using container queries (320 px columns, 20 px gap). Verified: 4 cards at 1440 px, 3 at 1100 px, in Firefox and Chromium.
+- Verified locally: the map card renders light and dark in Firefox (Playwright headed, `webgl.force-enabled`) and Chromium. Clicking it lands on `/map` in both. In Chromium the Map tab opened focused on the spot (screenshot). Phone (390 px): no map card.
+- NOT verified: the Map tab in Firefox. In headless/forced-WebGL Playwright Firefox, `/map` stays blank even when opened directly and via the old Map link, so this is an environment limit and not caused by this change. The user has not checked it in their own Firefox either.
+- 63 web tests pass; `tsc` is clean. The surf-mode snapshot is untouched because `SpotPanel` draws the map only when the `locMap` prop is set (`SpotPage` passes it; the test does not).
+- Deploy note: the forecast text in the spot shells was kept by deploying with `PRERENDER_FORECAST` pointed at payloads rsynced from the VM (`ubuntu@82.70.253.255:rosa/data/out/spots/`, 6817 files, cycle 11:28Z). The prerender reported "forecast text on 6817 of 6817".
+- `handoff.md` itself is not committed.
 
 ## Active Files
-- `web/src/pages/SpotPage.tsx` - spot name is `<h1 class="spot-top-name">`; `.spot-about` line (name, town, region link, how-it-works link) in loaded, loading and error states.
-- `web/src/pages/RegionsPage.tsx` - new: `RegionsPage` (/regions) and `RegionPage` (/region/{slug}).
-- `web/src/regions.ts` - `regionSlug()` (shared with prerender).
-- `web/src/router.ts`, `web/src/app.tsx`, `web/src/seo.ts` - `regions` / `region` routes and heads.
-- `web/src/components/DesktopBar.tsx` - footer "All regions" link (in DOM on phones too).
-- `web/src/pages/SearchPage.tsx` - empty state links /regions.
-- `web/src/styles.css` - `.spot-about`, h1 margin reset, `.region-page .spot-top` reading column.
-- `web/src/prerender-entry.tsx` - exports `regionSlug`.
-- `web/scripts/prerender.mjs` - region shells, regions.html, spot shell "More spots in {region}", sitemap adds /regions + /region/*.
-- `web/vercel-output.json` - `/region/x` -> `/region/x.html` (check), `regions` in the screens list.
-- `web/index.html` - root static block links /regions.
-- `web/scripts/indexnow.mjs` - new: post unsent sitemap URLs to api.indexnow.org after deploy; never fails the deploy.
-- `web/public/1491830e291c2f9c1bd32763776ae9d0.txt` - IndexNow key file.
-- `web/package.json` - `deploy` ends with `node scripts/indexnow.mjs`.
-- `web/src/test/regions.test.ts` - slug + route tests (57 tests pass).
-- `docs/UI.md`, `docs/SESSIONS.md` - documented all of the above.
+- `web/src/pages/SpotPage.tsx` - new `LocationMap` component; `SpotPanel` takes a `locMap?: boolean` prop and renders the map after `CamSection` when the spot has no `cam`/`cams`.
+- `web/src/pages/MapPage.tsx` - `STYLE_URLS` and `ATTRIBUTION` are now exported (reused by `LocationMap`).
+- `web/src/styles.css` - `.spot-map` hidden by default; the DESKTOP block places it in grid column 2 row 1 (16:9, radius 18) and adds `.spot-map .spot-map-gl` absolute inset 0. `.home-cards` gets `container-type: inline-size` + `@container` rules hiding `.hc-slide:nth-child(n+k)`.
+- `docs/UI.md` - the Desktop paragraph documents both changes.
+- `docs/SESSIONS.md` - session entry "2026-12-03, location map".
 
 ## Changes Made This Session
-1. `4d2f124b` fix(web): h1 + description line on spot pages (soft 404). Wording "16-day" follows `head.ts` spotHead.
-2. GSC: Validate fix on the Soft 404 group.
-3. `a25ef1be` feat(web): region pages. Why: home linked 0 spot pages; spots were reachable only via sitemap and 8-nearest-neighbour chains. Spots are now root -> /regions -> /region/x -> spot (3 clicks, not 2 as first proposed).
-4. `292a69fd` feat(web): IndexNow after every deploy, only unsent URLs.
-5. `f43d229a` docs: IndexNow + GSC requests logged.
-6. All pushed to main and deployed to the Vercel project "rosa" (web/.vercel/project.json copied from ~/Projects/rosa/web/.vercel). "Aliased https://rosa.surf" confirmed each time.
+1. Cost question answered: per spot it costs nothing in the pipeline. The map renders in the browser from the payload's lat/lon; it is a one-time web change.
+2. First build: a satellite "Location" card (the `SatMap` from `components/MiniMap.tsx`, Esri tiles) as an extra card in the facts row (`SpotFacts`). The user rejected it: they wanted a main item in the cam's slot, clickable, using the drawn map instead of satellite. It was reverted with `git checkout`.
+3. Second build: `LocationMap` in the cam's slot, using the vector basemap via `loadMaplibre()`. A `<button>` wraps it, so maplibre's attribution control is off (a link inside a button would be a second click target), and the credit is plain text.
+4. Today cards: CSS-only one-row limit (container queries). JS column counting was not needed.
+5. Committed and pushed straight to main (Rosa rule), then deployed from the workstation with the VM's payloads.
 
 ## Failed Attempts
-- GSC "View crawled page" is disabled for non-indexed URLs; used "Test live URL" + "View tested page" (HTML tab) instead.
-- Opening `/search-console/inspect?...&id=<url>` directly returns Google 404; the id is opaque. Inspect by typing into the "Inspect any URL" box.
-- In a narrow pane the inspect box collapses behind `button[aria-label="Search"]`; click it first. Ctrl+A on the page selected the whole page.
-- Clicking REQUEST INDEXING right after it renders often does nothing; wait ~3 s and re-click until "Testing if live URL" appears. Pane screenshots can be stale; read DOM text instead.
-- A transient "Something went wrong" on a request succeeds on retry.
-- `pkill -f "vite preview --port 4789"` kills the calling shell too (pattern matches its own command line); use `kill $(lsof -t -i :4789)`.
-- git pre-push hook needs `uv` on PATH: `export PATH=$HOME/.local/bin:$PATH`.
-- IndexNow 403 SiteVerificationNotCompleted right after the key went live; 200 a few minutes later.
+- Satellite card in the facts row: built and shown, but the wrong placement and imagery for the user. Reverted.
+- Inside that card, a 320 px `SatMap` in a `height:0; flex:1` card still forced the row to 320 px, because a column-flex item's content sets the grid row's intrinsic height. Taking the map out of flow (absolute) fixed it. Moot now that the card is reverted.
+- `LocationMap` first rendered as one grey quadrant: maplibre's own `.maplibregl-map { position: relative }` overrode `.spot-map-gl { position: absolute }`, so the container was 0x0 and the canvas fell back to 400x300. Fixed with the two-class selector `.spot-map .spot-map-gl`.
+- Headless Playwright Firefox has no WebGL ("AllowWebgl2:false"). Use `firefox.launch({ headless: false, firefoxUserPrefs: { "webgl.force-enabled": true } })` with `DISPLAY` set. Even then, `/map` renders blank in Firefox (pre-existing, any entry path).
+- `git push` from the worktree first failed: the pre-push hook needs `uv`, which is not on PATH in this shell. Fixed with `PATH=$HOME/.local/bin:$PATH git push ...`.
+- Playwright is not installed in `web/`. It was borrowed by symlinking `/home/shahar/Projects/oneshot-old-2026-10-02/node_modules` into a scratchpad folder.
 
 ## Next Step
-1. Re-create the indexing queue job, since the session cron is gone: the scratchpad (`/tmp/claude-1000/-home-shahar--paradev-worktrees-rosa-google-search-console-says-7cd8af5f/47710c03-b4b9-4ce5-98e3-257fd68fbd1f/scratchpad/`) holds `queue.txt`, `run-queue.sh`, `reqidx.mjs`. If /tmp was cleared, rebuild: top spots from `GA_SA_KEY=~/.config/rosa/ga-sa.json uv run --project pipeline python tools/ga-report/report.py --days 90 --json` (`spots`), then region pages by spot count from galicia on. Request in GSC one URL at a time until "Quota Exceeded". Ask the user before re-scheduling.
-2. Check GSC Soft 404 validation result (Pages > Soft 404).
-3. After the next VM cycle that changes the spot list, check the VM log for an `indexnow:` line (`deploy/oracle/publish.sh` step 3b).
-4. Watch GSC Pages: indexed count vs 637 and "Discovered - currently not indexed" vs 4,246 over the coming weeks.
+1. Have the user open https://rosa.surf/spot/acadia on desktop in their own Firefox: confirm the map draws and the click lands on the Map tab focused on The Marina.
+2. Check that the VM's next cycle (14:20Z, web redeploy at step 3b near the end) pulls `e3d9e30e` cleanly. The VM checkout had cam-patch edits to `data/spots/{costa-rica,israel,japan,portugal}.yaml` at 13:15Z, which `publish.sh` resets before its pull. Check with `ssh ubuntu@82.70.253.255 'cd ~/rosa && git log --oneline -1 && tail -5 publish.log'`.
+3. Not done, not asked: on desktop Today, cam cards (160 px image) and satellite cards (~141 px) differ in height, so cards in one row are uneven. Report it to the user; don't fix it.
