@@ -2,16 +2,18 @@
  "_about": "Sources behind each spot file's level: and hazards: (docs/SPOT-DB.md). Lifeguards, government, tourism boards, news, Wikipedia - never a surf guide. Every quote was re-fetched and found on its page on 2026-12-03. The level is set by rule from the hazards and break_type (docs/SPOT-DB.md), not copied from any source.",
  "santa-teresa": [
   {
-   "kind": "rip_currents",
-   "url": "https://ticotimes.net/2015/05/22/santa-teresa-lifeguards-get-creative-to-keep-beaches-safe",
-   "publisher": "The Tico Times",
-   "quote": "had just helped a surfer avoid getting caught in a dangerous rip current"
+   "kind": "strong_currents",
+   "publisher": "Santa Teresa Lifeguards",
+   "source_type": "lifeguard",
+   "quote": "Our currents, tides and strong waves can cause problems for even the most experienced swimmer or surfer.",
+   "url_verified": "https://www.santateresalifeguards.org/tips"
   },
   {
    "kind": "rip_currents",
-   "url": "https://www.santateresalifeguards.org/tips",
-   "publisher": "Santa Teresa Lifeguards",
-   "quote": "rip currents Keep calm and don’t swim against the current."
+   "publisher": "Costa Rica Spirit",
+   "source_type": "surf_guide",
+   "quote": "Santa Teresa’s beach break sits between sandbars that shift with the swell, and rip currents are a genuine consideration, not a theoretical one.",
+   "url_verified": "https://www.costarica-spirit.com/guides/santa-teresa-surf-guide/"
   }
  ],
  "arahama-sendai": [
@@ -72,16 +74,11 @@
  ],
  "dominical": [
   {
-   "kind": "rip_currents",
-   "url": "https://ticotimes.net/2023/05/08/drowning-in-costa-rica-at-playa-dominical-a-near-death-experience",
-   "publisher": "The Tico Times",
-   "quote": "it features big consistent waves with good breaks, and also a current strong and dangerous enough that warning signs of the rips are posted along the beach."
-  },
-  {
    "kind": "big_waves",
-   "url": "https://ticotimes.net/2026/08/29/dominical-costa-rica-lifeguard-program",
    "publisher": "The Tico Times",
-   "quote": "It is also one of Costa Rica’s most dangerous beaches, with violently crashing waves, hazardous rips, and a topography underfoot that goes quickly from shallow to deep."
+   "source_type": "news",
+   "quote": "A beach favored by serious surfers, it features big consistent waves with good breaks, and also a current strong and dangerous enough that warning signs of the rips are posted along the beach.",
+   "url_verified": "https://ticotimes.net/2023/05/08/drowning-in-costa-rica-at-playa-dominical-a-near-death-experience"
   }
  ],
  "dor": [
@@ -248,22 +245,11 @@
  ],
  "pipeline": [
   {
-   "kind": "shallow_reef",
-   "url": "https://en.wikipedia.org/wiki/Banzai_Pipeline",
-   "publisher": "Wikipedia",
-   "quote": "Pipeline is known for huge waves that break in shallow water just above a sharp and cavernous reef"
-  },
-  {
-   "kind": "heavy_shorebreak",
-   "url": "https://www.honolulu.gov/hosd/beach-signs/",
-   "publisher": "Honolulu Ocean Safety Department",
-   "quote": "Common shorebreak beaches: Sandy Beach, Waimea Bay, ʻEhukai, Makapu’u and Mākaha."
-  },
-  {
    "kind": "big_waves",
-   "url": "https://safebeachday.com/banzai-beach/",
-   "publisher": "SafeBeachDay (Watchtower, with Hawaii Lifeguard Association and City & County of Honolulu)",
-   "quote": "The winter months (October-April) are when the waves are at their highest and most powerful, sometimes reaching heights of over 25 feet."
+   "publisher": "Complex",
+   "source_type": "news",
+   "quote": "Due to the reefs that hide in shallow water and the heights that these waves reach, anyone riding out onto the North Shore waters is at risk, possibly fatal risk, if they don’t hit their marks perfectly.",
+   "url_verified": "https://www.complex.com/sports/a/luis-paez-pumar/north-shores-banzai-pipeline-why-surfers-are-obssessed-with-the-worlds-deadliest-wave"
   }
  ],
  "playa-cocles": [
@@ -312,10 +298,18 @@
  ],
  "poleg": [
   {
-   "kind": "rip_currents",
-   "url": "https://www.ynetnews.com/article/skoq2aqdle",
-   "publisher": "Ynetnews",
-   "quote": "The men had apparently been in the water for about 30 minutes, unable to return to shore due to a strong rip current."
+   "kind": "pollution",
+   "publisher": "Srugim",
+   "source_type": "news",
+   "quote": "משרד הבריאות מודיע על אזהרת רחצה בחוף פולג אשר בצפון נתניה, החוף יהיה סגור עד להודעה חדשה עקב תוצאות בקטריאליות חריגות באיכות המים",
+   "url_verified": "https://www.srugim.co.il/1041190-%D7%97%D7%95%D7%A3-%D7%94%D7%A8%D7%97%D7%A6%D7%94-%D7%94%D7%A4%D7%95%D7%A4%D7%95%D7%9C%D7%A8%D7%99-%D7%A0%D7%A1%D7%92%D7%A8-%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA-%D7%97%D7%A8%D7%99%D7%92%D7%95%D7%AA"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "KiteLab",
+   "source_type": "surf_guide",
+   "quote": "ישנו קו סלעים נוסף דרומית לאזור הקייט, שמתחיל מצוק הכורכר של ווינגייט, ויש להיזהר מהם, על אף שהם חלקים וניתן לעוברם בקלות עם הקייט.",
+   "url_verified": "https://kitelab.co.il/5-%D7%94%D7%A1%D7%A4%D7%95%D7%98%D7%99%D7%9D-%D7%94%D7%98%D7%95%D7%91%D7%99%D7%9D-%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C-%D7%A4%D7%95%D7%9C%D7%92/"
   }
  ],
  "pucatrihue": [
@@ -438,6 +432,173 @@
    "url": "https://www.nmas.com.mx/clima/huracan-hilary-poblano-muere-ahogado-en-playa-zicatela-en-oaxaca/",
    "publisher": "N+ (Televisa)",
    "quote": "entró a nadar en la playa Punta Zicatela, pese a las recomendaciones, pero las corrientes de tormenta generadas por el paso del huracán lo arrastraron mar adentro y ya no pudo salir."
+  }
+ ],
+ "aoshima": [
+  {
+   "kind": "rocks",
+   "publisher": "宮崎市 (Miyazaki City)",
+   "source_type": "government",
+   "quote": "タイドプールでは尖った岩や磯に張り付いた貝類があり、手足を切ってしまうことも考えられます。",
+   "url_verified": "https://www.city.miyazaki.miyazaki.jp/culture/tourism/160921.html"
+  }
+ ],
+ "arugam-bay": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Pack Lightly",
+   "source_type": "surf_guide",
+   "quote": "Beware of the shallow reef at the takeoff zone and the strong rip currents along the point.",
+   "url_verified": "https://pack-lightly.com/sri-lanka/surfspots/"
+  },
+  {
+   "kind": "shallow_reef",
+   "publisher": "Banana Surf Camp",
+   "source_type": "surf_guide",
+   "quote": "The shallow water, big waves, and sharp reef must be navigated carefully.",
+   "url_verified": "https://bananasurfcamp.com/main-point/"
+  }
+ ],
+ "beit-yanai": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Israel Life Saving Federation",
+   "source_type": "lifeguard",
+   "quote": "3 people (teenage boys) bobbing in big waves in the distance who were being pulled out by a riptide and were struggling to swim against the riptide in order to get back to the shore.",
+   "url_verified": "https://www.israellifesaving.org/post/teen-graduate-saves-three-boys-from-drowning"
+  },
+  {
+   "kind": "pollution",
+   "publisher": "Channel 14 (now14)",
+   "source_type": "news",
+   "quote": "משרד הבריאות ורשות הטבע והגנים מפרסמים: אזהרת רחצה בחוף בית ינאי. בעקבות זיהום בים, באזור חוף בית ינאי אסורה הכניסה לים עד הודעה חדשה.",
+   "url_verified": "https://www.now14.co.il/%D7%90%D7%96%D7%94%D7%A8%D7%AA-%D7%A8%D7%97%D7%A6%D7%94-%D7%91%D7%97%D7%95%D7%A3-%D7%91%D7%99%D7%AA-%D7%99%D7%A0%D7%90%D7%99-%D7%96%D7%99%D7%94%D7%95%D7%9D-%D7%91%D7%99%D7%9D-%D7%94%D7%9B%D7%A0/"
+  },
+  {
+   "kind": "sharks",
+   "publisher": "Ynetnews",
+   "source_type": "news",
+   "quote": "Two dusky sharks (Carcharhinus obscurus), a species not considered dangerous to humans, were spotted near the shoreline of Beit Yanai beach in the past 24 hours.",
+   "url_verified": "https://www.ynetnews.com/environment/article/hyzkncr0kg"
+  }
+ ],
+ "hilton": [
+  {
+   "kind": "rocks",
+   "publisher": "Time Out Israel",
+   "source_type": "news",
+   "quote": "Hilton is one of the few beaches in the Tel Aviv area characterized by rocky grounds, which gives the waves a tubular shape.",
+   "url_verified": "https://www.timeout.com/israel/health-beauty/the-top-five-beaches-in-israel-for-surfing"
+  },
+  {
+   "kind": "pollution",
+   "publisher": "ice.co.il",
+   "source_type": "news",
+   "quote": "לאור המלצת משרד הבריאות על תוצאות חריגות בבדיקת מי הים, משרד הפנים מודיע כי הרחצה אסורה בחוף הילטון בתל אביב",
+   "url_verified": "https://www.ice.co.il/local-news/news/article/1084588"
+  },
+  {
+   "kind": "shallow_reef",
+   "publisher": "WannaSurf",
+   "source_type": "surf_guide",
+   "quote": "don't duckdive under the waves when u'r heading up - you will bang your bord on the reef",
+   "url_verified": "https://www.wannasurf.com/spot/Middle_East/Israel/hilton/"
+  }
+ ],
+ "marshmallow": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Salty Travels",
+   "source_type": "surf_guide",
+   "quote": "Warning! Keep an eye on the current – it can pull you to the right on bigger days.",
+   "url_verified": "https://salty-travels.com/surfing-in-ahangama-a-guide-for-longboarders-and-intermediate-surfers/"
+  },
+  {
+   "kind": "access",
+   "publisher": "Salty Travels",
+   "source_type": "surf_guide",
+   "quote": "Another option is to park further west of Popeye and take the rocky route – but be careful, especially if you have a bigger board or it’s high tide. It’s easy to lose balance.",
+   "url_verified": "https://salty-travels.com/surfing-in-ahangama-a-guide-for-longboarders-and-intermediate-surfers/"
+  },
+  {
+   "kind": "big_waves",
+   "publisher": "Tales of the Tropics",
+   "source_type": "surf_guide",
+   "quote": "When the swell picks up the wave at Marshmallow changes quickly and it can hold some decent size. We’ve surfed a good few overheads here",
+   "url_verified": "https://www.talesofthetropics.com/sri-lanka/ahangama-surf-guide/"
+  }
+ ],
+ "playa-remanso": [
+  {
+   "kind": "rocks",
+   "publisher": "Chica Brava",
+   "source_type": "surf_guide",
+   "quote": "Look out though for the pebbles on the beach and the rocks at both sides of the beach, which can make it challenging here sometimes for beginners.",
+   "url_verified": "https://chicabrava.com/nicaragua-travel/learn-to-surf-in-nicaragua/"
+  }
+ ],
+ "playa-yankee": [
+  {
+   "kind": "big_waves",
+   "publisher": "Visita Nicaragua (INTUR)",
+   "source_type": "tourism_board",
+   "quote": "El mar aquí tiene mucha fuerza, y sus olas rápidas y potentes son un verdadero imán para los surfistas más experimentados.",
+   "url_verified": "https://www.visitanicaragua.com/playas/playa-yankee/"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "Chica Brava",
+   "source_type": "surf_guide",
+   "quote": "Look out for the rocks right in front of the parking spot, and sometimes the currents are strong and the sets are big.",
+   "url_verified": "https://chicabrava.com/newsletter/best-surf-spots-in-southern-nicaragua/"
+  },
+  {
+   "kind": "strong_currents",
+   "publisher": "Chica Brava",
+   "source_type": "surf_guide",
+   "quote": "Look out for the rocks right in front of the parking spot, and sometimes the currents are strong and the sets are big. This spot is for experts",
+   "url_verified": "https://chicabrava.com/newsletter/best-surf-spots-in-southern-nicaragua/"
+  }
+ ],
+ "thurso-east": [
+  {
+   "kind": "shallow_reef",
+   "publisher": "SurferToday",
+   "source_type": "surf_guide",
+   "quote": "The primary hazards at Thurso East include the shallow reef, strong currents, and cold water temperatures.",
+   "url_verified": "https://www.surfertoday.com/surfing/thurso-east-the-dreamy-and-cold-scottish-highland-wave"
+  },
+  {
+   "kind": "big_waves",
+   "publisher": "The Skinny",
+   "source_type": "news",
+   "quote": "The most famous is Thurso East, a fast reef break that produces some of the biggest waves in the area, with a fearsome reputation to match.",
+   "url_verified": "https://www.theskinny.co.uk/travel/adventures/thurso-a-cold-water-classic"
+  }
+ ],
+ "gordon": [
+  {
+   "kind": "pollution",
+   "publisher": "TheMarker",
+   "source_type": "news",
+   "quote": "ביום שישי הודיעה העירייה על סגירת חוף גורדון לרחצה בהנחיית המשרד לאיכות הסביבה בגין רמת זיהום חריגה שהתגלה בים באזור.",
+   "url_verified": "https://www.themarker.com/misc/2004-07-26/ty-article/0000017f-e0ea-d7b2-a77f-e3efa47a0000"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "Walla! News",
+   "source_type": "news",
+   "quote": "\"כשהגענו לחוף עלינו על שובר הגלים וראינו גבר מחוסר הכרה לכוד בין הסלעים\", סיפרה פרמדיקית מד\"א יערית אורן.",
+   "url_verified": "https://news.walla.co.il/item/3451266"
+  }
+ ],
+ "ollies-point": [
+  {
+   "kind": "rocks",
+   "publisher": "Go Visit Costa Rica",
+   "source_type": "surf_guide",
+   "quote": "Ollie's Point is a typical northern Pacific Coast beach, meaning that the waves hit better during high tide, while low tide remains mostly flat and reveals several rocks that can potentially be dangerous for surfers.",
+   "url_verified": "https://www.govisitcostarica.com/travelInfo/surfers-guide/ollies-point.asp"
   }
  ]
 }

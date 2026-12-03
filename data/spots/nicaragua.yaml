@@ -39,9 +39,9 @@ spots:
   - { id: playa-gigante,      name: "Playa Gigante", town: "El Gigante",            lat: 11.39, lon: -86.0329, offshore_direction: 60,  swell_window: [195, 320], <<: *nic }  # sat-verified 2026-08-15
   # ---- San Juan del Sur zone ----
   - { id: playa-maderas,      name: "Playa Maderas", town: "San Lorenzo",            lat: 11.3061, lon: -85.9245, offshore_direction: 80,  swell_window: [170, 280], level: [intermediate, expert], hazards: "Strong surf", <<: *nic }  # sat-verified 2026-08-15 (SJDS's everyday peak)
-  - { id: playa-remanso,      name: "Playa Remanso", town: "Playa Remanso",            lat: 11.2212, lon: -85.8485, offshore_direction: 60,  swell_window: [185, 290], <<: *nic }  # sat-verified 2026-08-15 (beginner-friendly)
+  - { id: playa-remanso,      name: "Playa Remanso", town: "Playa Remanso",            lat: 11.2212, lon: -85.8485, offshore_direction: 60,  swell_window: [185, 290], level: [intermediate, expert], hazards: "Rocks", <<: *nic }  # sat-verified 2026-08-15 (beginner-friendly)
   - { id: playa-hermosa-sjds, name: "Playa Hermosa (SJDS)", town: "Escamequita",     lat: 11.2025, lon: -85.836, offshore_direction: 50,  swell_window: [165, 310], <<: *nic }  # sat-verified 2026-07-23
-  - { id: playa-yankee,       name: "Playa Yankee", town: "El Coco",             lat: 11.179, lon: -85.818, offshore_direction: 55,  swell_window: [160, 295], <<: *nic }  # sat-verified 2026-07-23 (punchy, uncrowded)
+  - { id: playa-yankee,       name: "Playa Yankee", town: "El Coco",             lat: 11.179, lon: -85.818, offshore_direction: 55,  swell_window: [160, 295], level: [expert, pro], hazards: "Big waves, rocks, strong currents", <<: *nic }  # sat-verified 2026-07-23 (punchy, uncrowded)
 
   # ==== WEB-SEARCH-SEEDED (2026-07-24) - surf-guide discovery, Google/Nominatim/Photon
   # geocode cross-checked + ESRI sat-verified. Locations verified; params TODO-tune. ====
