@@ -71,7 +71,10 @@ import {
 import { distanceKm } from "../geo";
 import { currentIds } from "../cams";
 import { TideSection } from "../components/TideSection";
-import { MapCard, setPendingPin } from "./MapPage";
+import { ATTRIBUTION, MapCard, STYLE_URLS, setPendingPin } from "./MapPage";
+import { loadMaplibre } from "../maplibre";
+import { isDesk } from "../desk";
+import type { Theme } from "../theme";
 import { fmtClock, sunTimes } from "../sun";
 import { fmtH, fmtRange, fmtTemp, fmtWind, heightUnit, useUnits, windUnit, type Units } from "../units";
 import { regionSlug } from "../regions";
@@ -404,6 +407,44 @@ function HourRow({
   );
 }
 
+/** Desktop only, in the cam's place for a spot without one: the spot on the Map
+    tab's basemap, drawn still. A click is the rating card's Map link. Phones never
+    show it (styles.css), so maplibre is only loaded on a wide screen. */
+function LocationMap({ lat, lon, onOpen }: { lat: number; lon: number; onOpen: () => void }) {
+  const box = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!isDesk()) return;
+    let live = true;
+    let map: { remove(): void } | null = null;
+    void Promise.all([loadMaplibre(), import("maplibre-gl/dist/maplibre-gl.css")]).then(([ml]) => {
+      if (!live || !box.current) return;
+      const theme: Theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      map = new ml.Map({
+        container: box.current,
+        style: STYLE_URLS[theme],
+        center: [lon, lat],
+        zoom: 13,
+        interactive: false,
+        attributionControl: false, // credited in plain text below: a link inside the button would be a second target
+      });
+    });
+    return () => {
+      live = false;
+      map?.remove();
+    };
+  }, [lat, lon]);
+  return (
+    <button type="button" class="spot-map" onClick={onOpen} aria-label="Show on the map">
+      <span class="spot-map-gl" ref={box} />
+      <svg class="sm-pin" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="var(--accent)" stroke="#fff" stroke-width="1.5" />
+        <circle cx="12" cy="9" r="2.4" fill="#fff" />
+      </svg>
+      <span class="sm-attr">{ATTRIBUTION}</span>
+    </button>
+  );
+}
+
 /** The forecast for one day of one spot: cam, rating card, hourly table, tide, sun.
     Pure - everything it shows comes in through props, so the surf-mode output can be
     rendered to a string and compared byte for byte (src/test). */
@@ -416,6 +457,7 @@ export function SpotPanel({
   id,
   onReport,
   mode = "surf",
+  locMap = false,
 }: {
   data: SpotPayload;
   dayIndex: number;
@@ -427,6 +469,8 @@ export function SpotPanel({
   onReport: () => void;
   /** surf (default) renders exactly what it always has; swim re-reads the same data */
   mode?: Mode;
+  /** a spot without a cam shows its LocationMap in the cam's place (desktop only) */
+  locMap?: boolean;
 }) {
     // swim mode only: kJ / hPa shown under the rip column (the header's expand)
     const [power, setPower] = useState(false);
@@ -487,6 +531,16 @@ export function SpotPanel({
       return (
         <div class="spot-main">
           <CamSection data={data} all={spots} />
+          {locMap && !(data.spot.cams?.length || data.spot.cam) && (
+            <LocationMap
+              lat={data.spot.lat}
+              lon={data.spot.lon}
+              onOpen={() => {
+                setPendingPin(id);
+                navigate("/map");
+              }}
+            />
+          )}
           {rocky && (
             <p class="swim-banner" role="note">
               Rocky entry - not a swimming beach
@@ -1348,6 +1402,7 @@ export function SpotPage({ id }: { id: string }) {
         id={id}
         onReport={() => setReporting(true)}
         mode={mode}
+        locMap
       />
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps

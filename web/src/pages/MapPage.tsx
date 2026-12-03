@@ -33,11 +33,11 @@ type Entry = [string, IndexEntry];
 // OpenFreeMap vector basemaps - keyless, no registration, no request limits
 // (CARTO's free raster tiles started stamping "API KEY REQUIRED" over every tile).
 // Attribution is required and passed to the AttributionControl below.
-const STYLE_URLS: Record<Theme, string> = {
+export const STYLE_URLS: Record<Theme, string> = {
   dark: "https://tiles.openfreemap.org/styles/dark",
   light: "https://tiles.openfreemap.org/styles/positron",
 };
-const ATTRIBUTION = "OpenFreeMap © OpenMapTiles Data from OpenStreetMap";
+export const ATTRIBUTION = "OpenFreeMap © OpenMapTiles Data from OpenStreetMap";
 
 // Overlapping pins within this many screen pixels collapse into one count bubble.
 const CLUSTER_PX = 46;

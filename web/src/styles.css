@@ -2028,6 +2028,10 @@ a.rank-card:hover {
 .cam {
   margin: 0 0 14px;
 }
+/* LocationMap: desktop only, the DESKTOP block shows it in the cam's place */
+.spot-map {
+  display: none;
+}
 
 .cam-frame {
   position: relative;
@@ -4834,6 +4838,35 @@ a.rank-card:hover {
     flex: none;
     width: auto;
   }
+  /* one row only: as many cards as the 320 px columns fit (n columns need 340n - 20 px), the rest hidden */
+  .home-cards {
+    container-type: inline-size;
+  }
+  @container (width < 660px) {
+    .hc-slide:nth-child(n + 2) {
+      display: none;
+    }
+  }
+  @container (660px <= width < 1000px) {
+    .hc-slide:nth-child(n + 3) {
+      display: none;
+    }
+  }
+  @container (1000px <= width < 1340px) {
+    .hc-slide:nth-child(n + 4) {
+      display: none;
+    }
+  }
+  @container (1340px <= width < 1680px) {
+    .hc-slide:nth-child(n + 5) {
+      display: none;
+    }
+  }
+  @container (1680px <= width < 2020px) {
+    .hc-slide:nth-child(n + 6) {
+      display: none;
+    }
+  }
   .detail-card {
     border-radius: 18px;
   }
@@ -4976,6 +5009,41 @@ a.rank-card:hover {
   }
   .cam-frame {
     border-radius: 18px;
+  }
+  .spot-map {
+    grid-column: 2;
+    grid-row: 1;
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--secondary);
+    cursor: pointer;
+  }
+  /* two classes: maplibre's own .maplibregl-map sets position: relative, which left the box 0 x 0 */
+  .spot-map .spot-map-gl {
+    position: absolute;
+    inset: 0;
+  }
+  .spot-map .sm-pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -100%);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+  }
+  .spot-map .sm-attr {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    font-size: 9.7px;
+    color: var(--muted-foreground);
+  }
+  .spot-map:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .cam-credit {
     padding: 8px 4px 0;
