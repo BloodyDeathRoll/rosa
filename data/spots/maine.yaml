@@ -22,7 +22,7 @@ spots:
   # tools/spot-seed/work/maine/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: reid-state-park, name: "Reid State Park", town: "Georgetown", lat: 43.7773, lon: -69.7292, offshore_direction: 313, swell_window: [68, 198], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: reid-state-park, name: "Reid State Park", town: "Georgetown", lat: 43.7773, lon: -69.7292, offshore_direction: 313, swell_window: [68, 198], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: popham-beach, name: "Popham Beach", town: "Phippsburg", lat: 43.7313, lon: -69.7988, offshore_direction: 347, swell_window: [102, 232], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: crescent-beach, name: "Crescent Beach", town: "Cape Elizabeth", lat: 43.5625, lon: -70.2293, offshore_direction: 328, swell_window: [83, 213], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: higgins-beach, name: "Higgins Beach", town: "Scarborough", lat: 43.5591, lon: -70.2769, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)

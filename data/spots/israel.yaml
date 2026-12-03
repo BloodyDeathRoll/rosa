@@ -36,7 +36,7 @@ spots:
   - { id: neve-yam,          name: Neve Yam, town: "Neve Yam",               lat: 32.679, lon: 34.9256, offshore_direction: 82, swell_window: [185, 352], <<: *il }  # sat-verified 2026-08-15 (kept)
   - { id: habonim,           name: HaBonim, town: "HaBonim",                lat: 32.6566, lon: 34.9262, offshore_direction: 96, swell_window: [195, 6], <<: *il }  # sat-verified 2026-08-15 (kept)
   - { id: nahsholim,         name: Nahsholim, town: "Nahsholim",              lat: 32.6137, lon: 34.9165, offshore_direction: 95, swell_window: [195, 5], <<: *il }  # sat-verified 2026-08-15
-  - { id: dor,               name: Dor, town: "Dor",                    lat: 32.6072, lon: 34.9160, offshore_direction: 86, swell_window: [185, 356], <<: *il }  # sat-verified 2026-08-15
+  - { id: dor,               name: Dor, town: "Dor",                    lat: 32.6072, lon: 34.9160, offshore_direction: 86, swell_window: [185, 356], level: [intermediate, expert], hazards: "Strong currents", <<: *il }  # sat-verified 2026-08-15
   # ---- central ----
   - { id: caesarea-aqueduct, name: Caesarea Aqueduct, town: "Caesarea",      lat: 32.5139, lon: 34.8936, offshore_direction: 106, swell_window: [196, 10], <<: *il }  # sat-verified 2026-08-15 (kept)
   - { id: sdot-yam,          name: Sdot Yam / Caesarea, town: "S'dot Yam",    lat: 32.4926, lon: 34.8867, offshore_direction: 90, swell_window: [195, 0], <<: *il }  # sat-verified 2026-08-15 (kept)
@@ -46,7 +46,7 @@ spots:
   - { id: manao-neurim,      name: Manao Neurim, town: "Tzukei Yam",           lat: 32.36589, lon: 34.85736, offshore_direction: 102, swell_window: [200, 5], <<: *il }  # user-verified 2026-07-25 -- offshore_direction from neighbours
   - { id: netanya-sironit,   name: Sironit (Netanya), town: "Netanya",      lat: 32.3266, lon: 34.8456, offshore_direction: 102, swell_window: [200, 10], <<: *il }  # sat-verified 2026-08-15 (kept)
   - { id: kontiki,           name: Kontiki (Netanya), town: "Netanya",      lat: 32.3024, lon: 34.8438, offshore_direction: 103, swell_window: [200, 5], <<: *il }  # sat-verified 2026-08-15 (Argaman beach)
-  - { id: poleg,             name: Poleg Beach, town: "Udim",            lat: 32.2737, lon: 34.83, offshore_direction: 102, swell_window: [200, 10], <<: *il }  # sat-verified 2026-08-15 (kept)
+  - { id: poleg,             name: Poleg Beach, town: "Udim",            lat: 32.2737, lon: 34.83, offshore_direction: 102, swell_window: [200, 10], level: [intermediate, expert], hazards: "Rip currents", <<: *il }  # sat-verified 2026-08-15 (kept)
   - { id: gaash,             name: Ga'ash, town: "Gaash",                 lat: 32.23, lon: 34.8205, offshore_direction: 106, swell_window: [200, 10], <<: *il }  # sat-verified 2026-08-15
   - { id: sidna-ali,         name: Sidna Ali, town: "Kfar Shmaryahu",              lat: 32.1960, lon: 34.8035, offshore_direction: 107, swell_window: [197, 10], <<: *il }  # user-verified 2026-07-19
   - { id: kshatot,           name: Kshatot, town: "Kfar Shmaryahu",                lat: 32.18111, lon: 34.80228, offshore_direction: 107, swell_window: [197, 5], <<: *il }  # user-verified 2026-07-25 -- offshore_direction from neighbours
@@ -66,7 +66,7 @@ spots:
   # ---- south ----
   - { id: palmachim,         name: Palmachim, town: "Palmahim",              lat: 31.9261, lon: 34.6963, offshore_direction: 120, swell_window: [210, 15], <<: *il }  # sat-verified 2026-08-15 (kept)
   - { id: ashdod-lido,       name: Ashdod Lido, town: "Ashdod",            lat: 31.8081, lon: 34.6347, offshore_direction: 112, swell_window: [215, 20], <<: *il }  # sat-verified 2026-08-15 (kept)
-  - { id: ashkelon,          name: Ashkelon (Delilah), town: "Ashkelon",     lat: 31.6645, lon: 34.5441, offshore_direction: 123, swell_window: [220, 20], <<: *il }  # sat-verified 2026-08-15 (kept)
+  - { id: ashkelon,          name: Ashkelon (Delilah), town: "Ashkelon",     lat: 31.6645, lon: 34.5441, offshore_direction: 123, swell_window: [220, 20], level: [intermediate, expert], hazards: "Strong currents", <<: *il }  # sat-verified 2026-08-15 (kept)
   - { id: zikim,             name: Zikim, town: "Zikim",                  lat: 31.6135, lon: 34.5025, offshore_direction: 123, swell_window: [225, 25], <<: *il }  # sat-verified 2026-08-15 (kept)
 
   # ==== SEEDED 2026-11-30 - israel, 4 spots (bulk pass: OSM named beaches,

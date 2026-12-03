@@ -33,7 +33,7 @@ spots:
   - { id: vineta, name: "Vineta", town: "Swakopmund", lat: -22.6590, lon: 14.5261, offshore_direction: 111, swell_window: [226, 356], offshore_km: 5.0, <<: *na }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: the-mole, name: "The Mole", town: "Swakopmund", lat: -22.6704, lon: 14.5238, offshore_direction: 88, swell_window: [203, 333], offshore_km: 5.0, <<: *na }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: tiger-reef, name: "Tiger Reef", town: "Swakopmund", lat: -22.6872, lon: 14.5230, offshore_direction: 53, swell_window: [168, 298], offshore_km: 5.0, <<: *na }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: skeleton-bay, name: "Skeleton Bay", town: "Walvis Bay", lat: -22.9284, lon: 14.4297, offshore_direction: 148, swell_window: [263, 33], offshore_km: 5.0, <<: *na }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: skeleton-bay, name: "Skeleton Bay", town: "Walvis Bay", lat: -22.9284, lon: 14.4297, offshore_direction: 148, swell_window: [263, 33], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *na }  # sat-verified 2026-09-29 (websearch-seeded)
 
   # ==== SEEDED 2026-09-29 - namibia, 1 spots (primary coastline flow: 0 OSM surf beacons,
   # © OpenStreetMap contributors, ODbL; secondary web-search flow: 1 named breaks, multi-geocoded

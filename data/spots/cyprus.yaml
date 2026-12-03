@@ -27,7 +27,7 @@ spots:
   - { id: pachyammos, name: "Pachyammos", town: "Pachyammos", lat: 35.1750, lon: 32.5868, offshore_direction: 144, swell_window: [259, 29], offshore_km: 5.0, <<: *cy }  # sat-verified 2026-09-10 (websearch-seeded)
   - { id: pomos, name: "Pomos", town: "Pomos", lat: 35.1501, lon: 32.5366, offshore_direction: 104, swell_window: [219, 349], offshore_km: 5.0, <<: *cy }  # sat-verified 2026-09-10 (websearch-seeded)
   - { id: polis, name: "Polis", town: "Polis", lat: 35.0397, lon: 32.3994, offshore_direction: 212, swell_window: [327, 97], offshore_km: 5.0, <<: *cy }  # sat-verified 2026-09-10 (websearch-seeded)
-  - { id: fig-tree-bay, name: "Fig Tree Bay", town: "Protaras", lat: 35.0128, lon: 34.0586, offshore_direction: 214, swell_window: [329, 99], offshore_km: 5.0, <<: *cy }  # sat-verified 2026-09-10 (websearch-seeded)
+  - { id: fig-tree-bay, name: "Fig Tree Bay", town: "Protaras", lat: 35.0128, lon: 34.0586, offshore_direction: 214, swell_window: [329, 99], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks", <<: *cy }  # sat-verified 2026-09-10 (websearch-seeded)
   - { id: landa-beach, name: "Landa Beach", town: "Ayia Napa", lat: 34.9872, lon: 33.9592, offshore_direction: 346, swell_window: [101, 231], offshore_km: 5.0, <<: *cy }  # sat-verified 2026-09-10 (websearch-seeded)
   - { id: konnos-bay, name: "Konnos Bay", town: "Protaras", lat: 34.9840, lon: 34.0699, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, <<: *cy }  # sat-verified 2026-09-10 (websearch-seeded)
   - { id: toxeftra, name: "Toxeftra", town: "Agios Georgios Peyeias", lat: 34.9216, lon: 32.3262, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, <<: *cy }  # sat-verified 2026-09-10 (websearch-seeded)

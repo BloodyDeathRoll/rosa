@@ -58,7 +58,7 @@ spots:
   - { id: curinanco, name: "Curiñanco", town: "Curiñanco", lat: -39.7411, lon: -73.3947, offshore_direction: 72, swell_window: [187, 317], offshore_km: 5.0, <<: *cls }  # sat-verified 2026-09-16 (websearch-seeded)
   - { id: calfuco, name: "Calfuco", town: "Calfuco", lat: -39.7886, lon: -73.3906, offshore_direction: 94, swell_window: [209, 339], offshore_km: 5.0, <<: *cls }  # sat-verified 2026-09-16 (websearch-seeded)
   - { id: chaihuin, name: "Chaihuín", town: "Chaihuín", lat: -39.9498, lon: -73.588, offshore_direction: 107, swell_window: [222, 352], offshore_km: 5.0, <<: *cls }  # sat-verified 2026-09-16 (websearch-seeded)
-  - { id: pucatrihue, name: "Pucatrihue", town: "Pucatrihue", lat: -40.5416, lon: -73.7168, offshore_direction: 116, swell_window: [231, 1], offshore_km: 5.0, <<: *cls }  # sat-verified 2026-09-16 (websearch-seeded)
+  - { id: pucatrihue, name: "Pucatrihue", town: "Pucatrihue", lat: -40.5416, lon: -73.7168, offshore_direction: 116, swell_window: [231, 1], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *cls }  # sat-verified 2026-09-16 (websearch-seeded)
   - { id: maicolpue, name: "Maicolpué", town: "Maicolpué", lat: -40.5954, lon: -73.736, offshore_direction: 94, swell_window: [209, 339], offshore_km: 5.0, <<: *cls }  # sat-verified 2026-09-16 (websearch-seeded)
   - { id: tril-tril, name: "Tril Tril", town: "Maicolpué", lat: -40.6162, lon: -73.754, offshore_direction: 114, swell_window: [229, 359], offshore_km: 5.0, <<: *cls }  # sat-verified 2026-09-16 (websearch-seeded)
 
