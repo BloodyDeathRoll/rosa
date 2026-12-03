@@ -43,7 +43,7 @@ spots:
   - { id: wurtulla, name: "Wurtulla", town: "Wurtulla", lat: -26.7482, lon: 153.1362, offshore_direction: 273, swell_window: [28, 158], offshore_km: 5.0, <<: *sc }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: currimundi, name: "Currimundi", town: "Currimundi", lat: -26.7653, lon: 153.1362, offshore_direction: 269, swell_window: [24, 154], offshore_km: 5.0, <<: *sc }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: dicky-beach, name: "Dicky Beach", town: "Caloundra", lat: -26.7724, lon: 153.1371, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, <<: *sc }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: moffat-beach, name: "Moffat Beach", town: "Caloundra", lat: -26.7895, lon: 153.1443, offshore_direction: 205, swell_window: [320, 90], offshore_km: 5.0, <<: *sc }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: moffat-beach, name: "Moffat Beach", town: "Caloundra", lat: -26.7895, lon: 153.1443, offshore_direction: 205, swell_window: [320, 90], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks, rip currents", <<: *sc }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: kings-beach, name: "Kings Beach", town: "Caloundra", lat: -26.8042, lon: 153.1414, offshore_direction: 318, swell_window: [73, 203], offshore_km: 5.0, <<: *sc }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: caloundra-bar, name: "Caloundra Bar", town: "Caloundra", lat: -26.8074, lon: 153.1364, offshore_direction: 316, swell_window: [71, 201], offshore_km: 5.0, <<: *sc }  # sat-verified 2026-09-02 (websearch-seeded)
 

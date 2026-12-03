@@ -24,7 +24,7 @@ spots:
   # tools/spot-seed/work/victoria/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: ocean-grove, name: "Ocean Grove", town: "Ocean Grove", lat: -38.2729, lon: 144.5151, offshore_direction: 341, swell_window: [96, 226], offshore_km: 5.0, <<: *vic }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: ocean-grove, name: "Ocean Grove", town: "Ocean Grove", lat: -38.2729, lon: 144.5151, offshore_direction: 341, swell_window: [96, 226], offshore_km: 5.0, level: [intermediate, pro], hazards: "Rip currents", <<: *vic }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: thirteenth-beach, name: "Thirteenth Beach", town: "Barwon Heads", lat: -38.2860, lon: 144.4643, offshore_direction: 358, swell_window: [113, 243], offshore_km: 5.0, <<: *vic }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: point-lonsdale, name: "Point Lonsdale", town: "Point Lonsdale", lat: -38.2903, lon: 144.6079, offshore_direction: 36, swell_window: [151, 281], offshore_km: 5.0, <<: *vic }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: portsea, name: "Portsea", town: "Portsea", lat: -38.3347, lon: 144.7032, offshore_direction: 37, swell_window: [152, 282], offshore_km: 5.0, <<: *vic }  # sat-verified 2026-09-02 (websearch-seeded)

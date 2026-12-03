@@ -34,7 +34,7 @@ spots:
   - { id: los-vilos, name: "Los Vilos", town: "Los Vilos", lat: -31.9012, lon: -71.4987, offshore_direction: 113, swell_window: [228, 358], offshore_km: 5.0, <<: *clc }  # sat-verified 2026-09-16 (osm-seeded)
   - { id: pichidangui, name: "Pichidangui", town: "Pichidangui", lat: -32.1239, lon: -71.5142, offshore_direction: 97, swell_window: [212, 342], offshore_km: 5.0, <<: *clc }  # sat-verified 2026-09-16 (osm-seeded)
   - { id: los-molles, name: "Los Molles", town: "Los Molles", lat: -32.2378, lon: -71.5058, offshore_direction: 2, swell_window: [117, 247], offshore_km: 5.0, <<: *clc }  # sat-verified 2026-09-16 (osm-seeded)
-  - { id: pichicuy, name: "Pichicuy", town: "Pichicuy", lat: -32.3472, lon: -71.4490, offshore_direction: 43, swell_window: [158, 288], offshore_km: 5.0, <<: *clc }  # sat-verified 2026-09-16 (osm-seeded)
+  - { id: pichicuy, name: "Pichicuy", town: "Pichicuy", lat: -32.3472, lon: -71.4490, offshore_direction: 43, swell_window: [158, 288], offshore_km: 5.0, level: [expert, pro], hazards: "Big waves, strong currents", <<: *clc }  # sat-verified 2026-09-16 (osm-seeded)
   - { id: salinas-de-pullally, name: "Salinas de Pullally", town: "Papudo", lat: -32.4104, lon: -71.4128, offshore_direction: 133, swell_window: [248, 18], offshore_km: 5.0, <<: *clc }  # sat-verified 2026-09-16 (osm-seeded)
   - { id: papudo, name: "Papudo", town: "Papudo", lat: -32.4947, lon: -71.4338, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, <<: *clc }  # sat-verified 2026-09-16 (osm-seeded)
   - { id: cachagua, name: "Cachagua", town: "Cachagua", lat: -32.5915, lon: -71.4441, offshore_direction: 60, swell_window: [175, 305], offshore_km: 5.0, <<: *clc }  # sat-verified 2026-09-16 (osm-seeded)

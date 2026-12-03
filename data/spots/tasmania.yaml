@@ -21,7 +21,7 @@ spots:
   # tools/spot-seed/work/tasmania/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: beerbarrel, name: "Beerbarrel", town: "St Helens", lat: -41.2834, lon: 148.3550, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, <<: *tas }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: beerbarrel, name: "Beerbarrel", town: "St Helens", lat: -41.2834, lon: 148.3550, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks, rip currents", <<: *tas }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: scamander, name: "Scamander", town: "Scamander", lat: -41.4621, lon: 148.2668, offshore_direction: 273, swell_window: [28, 158], offshore_km: 5.0, <<: *tas }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: four-mile-creek, name: "Four Mile Creek", town: "Four Mile Creek", lat: -41.5500, lon: 148.2852, offshore_direction: 251, swell_window: [6, 136], offshore_km: 5.0, <<: *tas }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: redbill, name: "Redbill", town: "Bicheno", lat: -41.8631, lon: 148.2867, offshore_direction: 222, swell_window: [337, 107], offshore_km: 5.0, <<: *tas }  # sat-verified 2026-09-03 (websearch-seeded)
