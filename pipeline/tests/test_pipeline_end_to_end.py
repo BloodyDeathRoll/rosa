@@ -72,9 +72,13 @@ def test_payload_shape(payload, spot):
     assert payload["spot"]["shore_normal"] == spot.shore_normal
     assert payload["spot"]["swell_window"] == list(spot.swell_window)
     assert payload["spot"]["offshore_direction"] == spot.offshore_direction
-    # the break type floors the web's daily surfer level; no `level` key until the spot DB holds one
+    # the break type floors the web's daily surfer level;
+    # the break's own level is published as the spot DB holds it
     assert payload["spot"]["break_type"] == spot.break_type
-    assert "level" not in payload["spot"]
+    if spot.level:
+        assert payload["spot"]["level"]["range"] == list(spot.level)
+    else:
+        assert "level" not in payload["spot"]
     # no `model` key: retired 2026-08-14, see the comment in publish.build_payload
     assert "model" not in payload
     assert payload["fetched_at"]
