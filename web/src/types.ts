@@ -129,6 +129,11 @@ export interface SpotPayload {
     /** Shore type from the spot DB; absent for almost every spot. rock / reef = not
         a swimming beach, and swim mode says so instead of rating the water. */
     shore?: "sand" | "rock" | "reef" | "mixed";
+    /** Break type from the spot DB. Anything but a beach break is never a beginner's wave. */
+    break_type?: "beach" | "reef" | "point" | "rivermouth" | "jetty";
+    /** The surfer the break asks for on its usual day, lowest to highest (0 Beginner,
+        1 Intermediate, 2 Expert, 3 Pro), and the label/value reasons behind it. */
+    level?: { range: [number, number]; why: [string, string][] };
     lat: number;
     lon: number;
     timezone: string;

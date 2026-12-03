@@ -1648,6 +1648,22 @@ a.rank-card:hover {
   text-overflow: ellipsis;
 }
 
+/* The selected day's surfer level: a small line of its own under the name, starting where the name starts. */
+.spot-top {
+  flex-wrap: wrap;
+}
+.spot-top .spot-top-level {
+  flex: 0 0 100%;
+  margin: -12px 0 6px;
+  padding-left: 44px; /* the back arrow and its gap */
+  font-size: 12.1px;
+  color: var(--muted-foreground);
+}
+.spot-top .spot-top-level b {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
 /* Spot screen sticky head: top bar + date bar move as one block, pinned to the
    very top - this screen has no app header above it. */
 .spot-sticky {
@@ -2768,6 +2784,14 @@ a.rank-card:hover {
   font-weight: 700;
   fill: var(--foreground);
 }
+/* the level: a scale of four named levels, the break's own stretch filled and its names standing out */
+.fg-fill {
+  fill: var(--blue);
+}
+.fg .fg-scale.on {
+  font-weight: 700;
+  fill: var(--foreground);
+}
 /* the water: glass, mercury, a scale */
 .fg-glass {
   fill: var(--track);
@@ -2831,6 +2855,13 @@ a.rank-card:hover {
 }
 .facts .fi-thermo circle {
   fill: var(--blue);
+}
+.facts .fi-level {
+  stroke: var(--blue);
+  stroke-width: 4;
+}
+.facts .fi-level .fi-rail {
+  stroke: var(--track);
 }
 .facts .fi-wind {
   stroke: var(--green);
@@ -4887,6 +4918,10 @@ a.rank-card:hover {
   .spot-top .spot-top-share {
     display: none;
   }
+  .spot-top .spot-top-level {
+    padding-left: 0;
+    font-size: 14.3px;
+  }
   .spot-top .spot-top-name {
     font-size: 37.4px;
     letter-spacing: -0.02em;
@@ -5052,7 +5087,7 @@ a.rank-card:hover {
   }
   @media (min-width: 1360px) {
     .facts-strip {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
       gap: 20px;
     }
     .fact-card {

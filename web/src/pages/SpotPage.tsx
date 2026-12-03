@@ -75,7 +75,7 @@ import { MapCard, setPendingPin } from "./MapPage";
 import { fmtClock, sunTimes } from "../sun";
 import { fmtH, fmtRange, fmtTemp, fmtWind, heightUnit, useUnits, windUnit, type Units } from "../units";
 import { regionSlug } from "../regions";
-import { breakFacts, dayName, sessionChips, spotQA } from "../spotFacts";
+import { LEVELS, breakFacts, dayLevel, dayName, levelText, sessionChips, spotQA, type LevelRange } from "../spotFacts";
 import type { DayEntry, HourEntry, IndexEntry, SpotPayload } from "../types";
 
 const NEARBY_KM = 50; // the app's nearby radius, same as the cam picker's
@@ -941,6 +941,24 @@ function WeekBars({ days, best }: { days: DayEntry[]; best: DayEntry }) {
   );
 }
 
+/** The level drawn: a scale read bottom to top, Beginner up to Pro, each level
+    named in full; the stretch the break asks for is filled and its names stand out. */
+function LevelScale({ range: [lo, hi] }: { range: LevelRange }) {
+  const STEP = 24; // a level's share of the scale, top of Pro at y 12
+  const top = (i: number) => 12 + (3 - i) * STEP;
+  return (
+    <svg class="fg" viewBox={BOX} aria-hidden="true">
+      <rect class="fg-glass" x="2" y="12" width="12" height={4 * STEP} rx="6" />
+      <rect class="fg-fill" x="2" y={top(hi)} width="12" height={(hi - lo + 1) * STEP} rx="6" />
+      {LEVELS.map((name, i) => (
+        <text key={name} class={i >= lo && i <= hi ? "bc-pt fg-scale on" : "bc-pt fg-scale"} x="24" y={top(i) + STEP / 2}>
+          {name}
+        </text>
+      ))}
+    </svg>
+  );
+}
+
 /** The water drawn: a thermometer over the sea's range, 0 to 32°C, with a mark every twenty of the shown unit. */
 function Thermometer({ sst, units }: { sst: number; units: Units }) {
   const y = (c: number) => +(70 - (Math.min(32, Math.max(0, c)) / 32) * 48).toFixed(2);
@@ -1006,6 +1024,19 @@ function FactIcon({ kind, deg, color }: { kind: string; deg?: number; color?: st
       </svg>
     );
   if (kind === "Wear") return <ShirtIcon size={18} />;
+  if (kind === "Level")
+    return (
+      <svg class="fi fi-level" viewBox="0 0 20 20" aria-hidden="true">
+        <path class="fi-rail" d="M10 3v14" />
+        <path d="M10 6.5v6" />
+      </svg>
+    );
+  if (kind === "Hazards")
+    return (
+      <svg class="fi" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 3.5 17.5 16h-15ZM10 8.5v3.5M10 14.2v.1" />
+      </svg>
+    );
   return (
     <svg class="fi fi-tide" viewBox="0 0 20 20" aria-hidden="true">
       <path d="M2 11c2.5-3 5-3 8 0s5.5 3 8 0" />
@@ -1098,6 +1129,15 @@ function SpotFacts({ data, today, units, mode }: { data: SpotPayload; today: str
         graphic: () => <WeekBars days={x.days} best={x.best} />,
         rows: [["Day", dayName(x.best.date), { deg: 180 }], ratedRow(x.best), ["Surf", fmtRange(x.best.h_max, units)]],
       });
+    // the break's own level sits beside the break card; swim mode has no use for it
+    if (x?.kind === "level" && mode !== "swim")
+      cards.splice(facts ? 1 : 0, 0, {
+        title: "Surfer level",
+        q,
+        a,
+        graphic: () => <LevelScale range={x.range} />,
+        rows: [["Level", levelText(x.range)], ...x.why],
+      });
     if (x?.kind === "water")
       cards.push({
         title: "Water temperature",
@@ -1144,7 +1184,7 @@ function SpotFacts({ data, today, units, mode }: { data: SpotPayload; today: str
   };
   return (
     <section class="facts-sec">
-      <div class="facts-strip" ref={strip} onScroll={onScroll}>
+      <div class="facts-strip" ref={strip} onScroll={onScroll} style={`--n:${Math.max(4, n)}`}>
         {loops && last && <FactCard key="before" {...last} clone />}
         {cards.map((c) => (
           <FactCard key={c.title} {...c} />
@@ -1335,8 +1375,13 @@ export function SpotPage({ id }: { id: string }) {
     </p>
   );
 
+  // the surfer the selected day asks for, under the name; a surf reading, so swim mode drops it
+  const selDate = allDays[daySelClamped]?.date;
+  const level = data && selDate && mode !== "swim" ? dayLevel(data, selDate) : null;
+
   // Header, one row: back arrow, spot name with its star right beside it, and
   // share and search pinned right - switching spots happens through search now.
+  // The day's surfer level takes a line of its own under the name.
   const topBar = (
     <div class="spot-top">
       <button class="spot-back" onClick={goBack} aria-label="Back">
@@ -1358,6 +1403,11 @@ export function SpotPage({ id }: { id: string }) {
       <a class="icon-btn spot-top-search" href="/search" aria-label="Search spots">
         <SearchIcon />
       </a>
+      {level && selDate && (
+        <p class="spot-top-level">
+          Surfer level {selDate === todayIn(data!.spot.timezone) ? "today" : dayName(selDate)}: <b>{levelText(level)}</b>
+        </p>
+      )}
     </div>
   );
 

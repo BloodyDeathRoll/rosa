@@ -43,15 +43,46 @@ export function sessionChips(dayHours: HourEntry[], firstLightMin: number, lastL
     .sort((a, b) => (a.t < b.t ? -1 : 1));
 }
 
-/** sessionChips for one date, daylight from the spot's own sun times. */
-export function bestSessions(data: SpotPayload, date: string): HourEntry[] {
+/** One date's hours and its daylight bounds (minutes-of-day, spot-local) from the spot's own sun times. */
+function daylight(data: SpotPayload, date: string): [HourEntry[], number, number] {
   const sun = sunTimes(new Date(`${date}T12:00:00Z`), data.spot.lat, data.spot.lon);
   const toMin = (d: Date) => {
     const [hh, mm] = fmtClock(d, data.spot.timezone).split(":");
     return Number(hh) * 60 + Number(mm);
   };
-  const dayHours = data.hours.filter((h) => h.t.startsWith(date));
-  return sessionChips(dayHours, toMin(sun.firstLight), toMin(sun.lastLight));
+  return [data.hours.filter((h) => h.t.startsWith(date)), toMin(sun.firstLight), toMin(sun.lastLight)];
+}
+
+/** sessionChips for one date, daylight from the spot's own sun times. */
+export function bestSessions(data: SpotPayload, date: string): HourEntry[] {
+  return sessionChips(...daylight(data, date));
+}
+
+export const LEVELS = ["Beginner", "Intermediate", "Expert", "Pro"] as const;
+export type LevelRange = [lo: number, hi: number];
+export const levelText = ([lo, hi]: LevelRange) => (lo === hi ? LEVELS[lo]! : `${LEVELS[lo]} to ${LEVELS[hi]}`);
+
+// surf height (m) where Intermediate, Expert and Pro start: first values (2026-12-03), the owner's to tune; period is not read
+const LEVEL_FROM_M = [1.0, 1.8, 3.0];
+
+/** The surfer one day asks for: each daylight hour's surf height against the
+    cut-offs, from the day's smallest hour to its biggest. The break sets the
+    floor - its own level where the spot DB holds one, else Intermediate for
+    anything but a beach break. Null when the day has no daylight hour, and for a
+    payload published before it named the break type. */
+export function dayLevel(data: SpotPayload, date: string): LevelRange | null {
+  if (!data.spot.break_type) return null;
+  const [hours, first, last] = daylight(data, date);
+  const lit = hours.filter((h) => {
+    const m = slotStartMin(h);
+    return m >= first && m < last;
+  });
+  if (!lit.length) return null;
+  const bt = data.spot.break_type;
+  const floor = data.spot.level?.range[0] ?? (bt === "beach" ? 0 : 1);
+  const of = (h: HourEntry) => Math.max(floor, LEVEL_FROM_M.filter((m) => h.h_mid >= m).length);
+  const all = lit.map(of);
+  return [Math.min(...all), Math.max(...all)];
 }
 
 /** Label/value rows: which way the break faces, its swell window, its offshore
@@ -85,6 +116,7 @@ export type QAExtra =
   | { kind: "today"; day: DayEntry; sessions: HourEntry[] }
   | { kind: "week"; days: DayEntry[]; best: DayEntry }
   | { kind: "break" }
+  | { kind: "level"; range: LevelRange; why: [string, string][] }
   | { kind: "water"; sst: number; wetsuit: string | null };
 export type QA = [q: string, a: string, extra?: QAExtra];
 
@@ -117,6 +149,14 @@ export function spotQA(data: SpotPayload, today: string, units: Units | null): Q
   }
   const facts = factsSentence(data.spot);
   if (facts) qa.push([`What swell and wind work at ${name}?`, facts, { kind: "break" }]);
+  const level = data.spot.level;
+  if (level) {
+    qa.push([
+      `What level of surfer is ${name} for?`,
+      `${name} is for ${levelText(level.range)} surfers. ${level.why.map(([k, v]) => `${k}: ${v}.`).join(" ")}`,
+      { kind: "level", ...level },
+    ]);
+  }
   const cur = data.current;
   if (cur.sst != null) {
     qa.push([
