@@ -52,7 +52,7 @@ spots:
   # ---- Visayas / Mindanao Pacific ----
   - { id: calicoan-abcd,      name: "ABCD (Calicoan, Guiuan)", town: "Ngolos",  lat: 10.979, lon: 125.778, offshore_direction: 310, swell_window: [40, 160], offshore_bearing: 112.3, offshore_km: 8.5, <<: *phe }  # sat-verified 2026-07-23
   - { id: pacifico,           name: "Pacifico (Siargao)", town: "Pacifico",       lat: 9.9448, lon: 126.1039, offshore_direction: 250, swell_window: [20, 160],  offshore_bearing: 70.7, offshore_km: 6.21, <<: *phe }  # sat-verified 2026-07-23 (quieter N-Siargao reef)  [moved 2026-11-12: 8 km north onto the OSM surf node at Pacifico village, breaking reef on the tile]
-  - { id: cloud-9,            name: "Cloud 9 (Siargao)", town: "Catangnan",        lat: 9.815, lon: 126.169, offshore_direction: 270, swell_window: [0, 180], offshore_bearing: 94.1, offshore_km: 7.8, <<: *phe }  # sat-verified 2026-07-23 (the PH wave; boardwalk tower)
+  - { id: cloud-9,            name: "Cloud 9 (Siargao)", town: "Catangnan",        lat: 9.815, lon: 126.169, offshore_direction: 270, swell_window: [0, 180], offshore_bearing: 94.1, offshore_km: 7.8, level: [intermediate, pro], hazards: "Rip currents", <<: *phe }  # sat-verified 2026-07-23 (the PH wave; boardwalk tower)
   - { id: lanuza,             name: "Lanuza (Doot Poktoy)", town: "Lanuza",     lat: 9.2355, lon: 126.06, offshore_direction: 190, swell_window: [350, 120], offshore_bearing: 10.3, offshore_km: 6.16, break_type: point, <<: *phe }  # sat-verified 2026-07-23 (Surigao del Sur left point)
 
   # ==== OSM-SEEDED (2026-07-24, © OpenStreetMap contributors, ODbL) ====

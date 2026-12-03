@@ -21,7 +21,7 @@ spots:
   # tools/spot-seed/work/kenya/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: diani, name: "Diani", town: "Diani Beach", lat: -4.2798, lon: 39.6010, offshore_direction: 298, swell_window: [53, 183], offshore_km: 5.0, <<: *ken }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: diani, name: "Diani", town: "Diani Beach", lat: -4.2798, lon: 39.6010, offshore_direction: 298, swell_window: [53, 183], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *ken }  # sat-verified 2026-09-03 (websearch-seeded)
 
   # ==== SEEDED 2026-11-12 - gap batch, 2 spots (web flow: names from tourism boards, councils,
   # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap

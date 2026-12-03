@@ -35,9 +35,10 @@
  "asilomar": [
   {
    "kind": "rip_currents",
-   "url": "https://en.wikipedia.org/wiki/Asilomar_State_Beach",
    "publisher": "Wikipedia",
-   "quote": "The water in the vicinity of Asilomar State Beach is known for rip tides and unpredictable surf."
+   "source_type": "wikipedia",
+   "quote": "The water in the vicinity of Asilomar State Beach is known for rip tides and unpredictable surf.",
+   "url_verified": "https://en.wikipedia.org/wiki/Asilomar_State_Beach"
   }
  ],
  "camel-rock": [
@@ -51,9 +52,10 @@
  "carmel-beach": [
   {
    "kind": "strong_currents",
-   "url": "https://en.wikipedia.org/wiki/Carmel_River_State_Beach",
    "publisher": "Wikipedia",
-   "quote": "on this section of the coast can be extremely dangerous because of the strong currents. Carmel River State Beach is considered especially dangerous for swimming"
+   "source_type": "wikipedia",
+   "quote": "Swimming on this section of the coast can be extremely dangerous because of the strong currents.",
+   "url_verified": "https://en.wikipedia.org/wiki/Carmel_River_State_Beach"
   }
  ],
  "cayton-bay": [
@@ -122,9 +124,10 @@
  "grande-plage": [
   {
    "kind": "rip_currents",
-   "url": "https://www.connexionfrance.com/news/warning-over-riptides-on-french-atlantic-coast-as-18-people-rescued/229535",
-   "publisher": "The Connexion",
-   "quote": "The riptide alert was triggered on Saturday (August 20), as several people were airlifted out of the sea and carried to shore off the Grande Plage."
+   "publisher": "Le Bonbon",
+   "source_type": "news",
+   "quote": "Malgré l'alerte de la Préfecture, 18 personnes ont été emportées par la puissance des courants à Biarritz avant d'être sauvées devant la grande plage de Biarritz noire de monde.",
+   "url_verified": "https://www.lebonbon.fr/bordeaux/news/baigneurs-baine-plage-biarritz/"
   }
  ],
  "haleiwa": [
@@ -153,10 +156,11 @@
  ],
  "jaco": [
   {
-   "kind": "rip_currents",
-   "url": "https://ticotimes.net/2026/04/04/dangerous-ocean-conditions-persist-across-costa-rica",
-   "publisher": "The Tico Times",
-   "quote": "New rip-current warning signs were installed in Jacó ahead of Holy Week, and officials said similar preventive signage is already in place at dozens of beaches around the country."
+   "kind": "strong_currents",
+   "publisher": "Teletica",
+   "source_type": "news",
+   "quote": "El fuerte oleaje que se ha presentado durante los últimos días en el Pacífico costarricense ha provocado hendiduras, huecos y muchas corrientes en Playa Jacó",
+   "url_verified": "https://www.teletica.com/sucesos/video-fuerte-oleaje-en-jaco-deja-hendiduras-en-la-playa-huecos-y-fuertes-corrientes_335896"
   }
  ],
  "kabalana": [
@@ -248,15 +252,10 @@
  "nazare-norte": [
   {
    "kind": "big_waves",
-   "url": "https://pt.wikipedia.org/wiki/Praia_do_Norte_(Nazar%C3%A9)",
    "publisher": "Wikipedia",
-   "quote": "As ondas de Nazaré atingem frequentemente alturas superiores a 15 metros nos meses de inverno devido a um desfiladeiro submarino a menos de um quilómetro da costa que canaliza a energia das ondas."
-  },
-  {
-   "kind": "strong_currents",
-   "url": "https://pt.wikipedia.org/wiki/Praia_do_Norte_(Nazar%C3%A9)",
-   "publisher": "Wikipedia",
-   "quote": "Estas ondas são caracterizadas pelas suas rampas, triângulos e força. As correntes são muito fortes e perigosas."
+   "source_type": "wikipedia",
+   "quote": "Praia do Norte's very high breaking waves form due to the presence of the underwater Nazaré Canyon.",
+   "url_verified": "https://en.wikipedia.org/wiki/Praia_do_Norte_(Nazar%C3%A9)"
   }
  ],
  "pipeline": [
@@ -389,15 +388,10 @@
  "sunset-beach": [
   {
    "kind": "shallow_reef",
-   "url": "https://en.wikipedia.org/wiki/Sunset_Beach_(Oahu)",
    "publisher": "Wikipedia",
-   "quote": "Sunset Beach is considered dangerous for inexperienced surfers, due to extensive coral formations near the surface that present the risk of serious injury."
-  },
-  {
-   "kind": "big_waves",
-   "url": "https://en.wikipedia.org/wiki/Sunset_Beach_(Oahu)",
-   "publisher": "Wikipedia",
-   "quote": "During December in 2017 following several long lasting episodes with at least 30' to 40' waves for several days, severe sand erosion, which formed a more than 20' cliff along the edge of bicycle trail, closed the beach the week before Christmas."
+   "source_type": "wikipedia",
+   "quote": "Like many beaches on Oahu's North Shore, Sunset Beach is considered dangerous for inexperienced surfers, due to extensive coral formations near the surface that present the risk of serious injury.",
+   "url_verified": "https://en.wikipedia.org/wiki/Sunset_Beach_(Oahu)"
   }
  ],
  "supertubos": [
@@ -410,44 +404,57 @@
  ],
  "uluwatu": [
   {
-   "kind": "big_waves",
-   "url": "https://coconuts.co/bali/news/surfer-killed-uluwatu-jae-haydon-remembered-free-spirit-brought-incredible-joy-loads-people",
-   "publisher": "Coconuts Bali",
-   "quote": "His friends have said that the board snapped after a wipeout with waves reaching 4.5 meters."
+   "kind": "shallow_reef",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "During low tide, large barrels form at the end of the ride, and the water is extremely shallow here.",
+   "url_verified": "https://en.wikipedia.org/wiki/Uluwatu,_Bali"
   },
   {
-   "kind": "shallow_reef",
-   "url": "https://en.wikipedia.org/wiki/Uluwatu,_Bali",
+   "kind": "big_waves",
    "publisher": "Wikipedia",
-   "quote": "During low tide, large barrels form at the end of the ride, and the water is extremely shallow here."
+   "source_type": "wikipedia",
+   "quote": "On bigger swell events, the wave can reach up to 20 feet.",
+   "url_verified": "https://en.wikipedia.org/wiki/Uluwatu,_Bali"
   }
  ],
  "waimea-bay": [
   {
-   "kind": "heavy_shorebreak",
-   "url": "https://www.honolulu.gov/hosd/beach-signs/",
-   "publisher": "Honolulu Ocean Safety Department",
-   "quote": "Common shorebreak beaches: Sandy Beach, Waimea Bay, ʻEhukai, Makapu’u and Mākaha."
+   "kind": "big_waves",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "Open-ocean swells of this height generally translate to wave faces in the bay of 30 feet (9.1 m) to 40 feet (12 m).",
+   "url_verified": "https://en.wikipedia.org/wiki/Waimea_Bay"
   },
   {
-   "kind": "big_waves",
-   "url": "https://safebeachday.com/waimea-bay-beach-park",
-   "publisher": "SafeBeachDay (Watchtower, with Hawaii Lifeguard Association and City & County of Honolulu)",
-   "quote": "During the winter months, advisories are put in place for inexperienced swimmers as the enormous winter waves at Waimea Bay signal the start of big-wave surf season."
+   "kind": "heavy_shorebreak",
+   "publisher": "Honolulu Ocean Safety Department",
+   "source_type": "lifeguard",
+   "quote": "Common shorebreak beaches: Sandy Beach, Waimea Bay, ʻEhukai, Makapu’u and Mākaha.",
+   "url_verified": "https://www.honolulu.gov/hosd/beach-signs/"
+  },
+  {
+   "kind": "strong_currents",
+   "publisher": "Hawaii DLNR Division of Aquatic Resources",
+   "source_type": "government",
+   "quote": "During winter months current and wave conditions become extremely dangerous in all areas of the MLCD, as well as the tidepool area.",
+   "url_verified": "https://dlnr.hawaii.gov/dar/?p=243"
   }
  ],
  "zicatela": [
   {
-   "kind": "rip_currents",
-   "url": "https://en.wikipedia.org/wiki/Puerto_Escondido,_Oaxaca",
-   "publisher": "Wikipedia (English)",
-   "quote": "Zicatela is still a surfers' beach, with the strong rip current making the area unsuitable for swimming."
+   "kind": "big_waves",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "The beach is 50 to 100 metres wide and four kilometres long with large waves that reach up to sixteen metres high.",
+   "url_verified": "https://en.wikipedia.org/wiki/Puerto_Escondido,_Oaxaca"
   },
   {
-   "kind": "strong_currents",
-   "url": "https://www.nmas.com.mx/clima/huracan-hilary-poblano-muere-ahogado-en-playa-zicatela-en-oaxaca/",
-   "publisher": "N+ (Televisa)",
-   "quote": "entró a nadar en la playa Punta Zicatela, pese a las recomendaciones, pero las corrientes de tormenta generadas por el paso del huracán lo arrastraron mar adentro y ya no pudo salir."
+   "kind": "rip_currents",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "Zicatela is still a surfers' beach, with the strong rip current making the area unsuitable for swimming.",
+   "url_verified": "https://en.wikipedia.org/wiki/Puerto_Escondido,_Oaxaca"
   }
  ],
  "aoshima": [
@@ -910,6 +917,131 @@
    "source_type": "government",
    "quote": "The 38 years old local male has visited Unawatuna beach to have a sea bath. When he was bathing, suddenly started drowning due to sea currents.",
    "url_verified": "https://news.coastguard.gov.lk/news/2023/08/05/202308082031/"
+  }
+ ],
+ "cloud-9": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Surf-Forecast",
+   "source_type": "surf_guide",
+   "quote": "Surfing here means negotiating dangerous rips.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Cloud-Nine"
+  }
+ ],
+ "diani": [
+  {
+   "kind": "shallow_reef",
+   "publisher": "IKSURFMAG",
+   "source_type": "surf_guide",
+   "quote": "It can get shallow on the reef to the right (i.e. North), so be careful at low spring tides.",
+   "url_verified": "https://www.iksurfmag.com/travel-guides/africa/kenya/diani-beach/"
+  },
+  {
+   "kind": "boat_traffic",
+   "publisher": "IKSURFMAG",
+   "source_type": "surf_guide",
+   "quote": "Be careful of tourists wading around and boats moored.",
+   "url_verified": "https://www.iksurfmag.com/travel-guides/africa/kenya/diani-beach/"
+  }
+ ],
+ "esterillos": [
+  {
+   "kind": "rip_currents",
+   "publisher": "The Tico Times",
+   "source_type": "news",
+   "quote": "All three feature strong waves and rip tides, which make swimming a risky endeavor.",
+   "url_verified": "https://ticotimes.net/2009/08/21/the-three-esterilloses-run-the-beach-town-gamut"
+  },
+  {
+   "kind": "big_waves",
+   "publisher": "The Tico Times",
+   "source_type": "news",
+   "quote": "warning the unobservant that the massive waves crashing in are, in fact, as dangerous as they look.",
+   "url_verified": "https://ticotimes.net/2009/08/21/the-three-esterilloses-run-the-beach-town-gamut"
+  }
+ ],
+ "isla-uvita": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Revista de Biología Tropical (Cortés et al. 2010)",
+   "source_type": "academic",
+   "quote": "Isla Uvita is off the Port of Limón (Fig. 1), but a strong current separates it from the port and its pollution.",
+   "url_verified": "https://www.redalyc.org/pdf/449/44918840004.pdf"
+  }
+ ],
+ "lacanau": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Sud Radio",
+   "source_type": "news",
+   "quote": "À Lacanau, le danger permanent des baïnes emportant les nageurs au large",
+   "url_verified": "https://www.sudradio.fr/societe/a-lacanau-le-danger-permanent-des-baines-emportant-les-nageurs-au-large"
+  }
+ ],
+ "manuel-antonio": [
+  {
+   "kind": "rocks",
+   "publisher": "Wannasurf",
+   "source_type": "surf_guide",
+   "quote": "Med-high to high tide is best. At this tide however some nasty rocks that are exposed at lower tides are hidden.",
+   "url_verified": "https://fr.wannasurf.com/spot/Central_America/Costa_Rica/Pacific_South/playitas"
+  },
+  {
+   "kind": "strong_currents",
+   "publisher": "The Tico Times",
+   "source_type": "news",
+   "quote": "where changing ocean conditions and strong currents can quickly overwhelm swimmers",
+   "url_verified": "https://ticotimes.net/2026/04/04/costa-rica-rescue-teams-continue-search-for-missing-swimmer"
+  }
+ ],
+ "okuragahama": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "When the surf is up, crowds are likely Take care of the strong rips here.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Okuragahama"
+  }
+ ],
+ "reading": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Ynetnews",
+   "source_type": "news",
+   "quote": "the force of the pumps from the power plant held the two under water",
+   "url_verified": "https://www.ynetnews.com/articles/0,7340,L-4532865,00.html"
+  },
+  {
+   "kind": "pollution",
+   "publisher": "Israel National News",
+   "source_type": "news",
+   "quote": "contaminated water was discharged from the emergency exit of the Reading station in Tel Aviv to the sea.",
+   "url_verified": "https://www.israelnationalnews.com/News/Flash.aspx/564356"
+  }
+ ],
+ "samoa": [
+  {
+   "kind": "big_waves",
+   "publisher": "Bureau of Land Management",
+   "source_type": "government",
+   "quote": "At any time, the beach and jetty can be hit by large waves that wash away anything in their path.",
+   "url_verified": "https://www.blm.gov/visit/samoa-dunes"
+  }
+ ],
+ "weisse-duene": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Staatsbad Norderney GmbH (Strand- und Badeordnung)",
+   "source_type": "government",
+   "quote": "Das Baden außerhalb der bewachten Badefelder ist durch den Gezeitenstrom, durch Unterwasserströmungen, Buhnen u.ä. mit besonderer Gefahr verbunden.",
+   "url_verified": "https://www.norderney.de/strand-meer/qualitaet.html"
+  },
+  {
+   "kind": "access",
+   "publisher": "Volksstimme (dpa)",
+   "source_type": "news",
+   "quote": "An der Weißen Düne gebe es keine Abgänge mehr zum Strand, sagte der Staatsbad-Sprecher.",
+   "url_verified": "https://www.volksstimme.de/panorama/gewaltiges-loch-sturmfluten-spulen-an-inseln-sand-weg-4347449"
   }
  ]
 }

@@ -6,6 +6,7 @@ queries, in English and in the local language), and returns each hazard with the
 page it came from and a verbatim sentence. The spot is then DONE - with findings
 or with none - and is never researched again.
 
+    rank      refresh the order from Google Analytics (spot_view events, last 90 days).
     research  run spots in order (most-visited first, then region by region).
               Gemini's free search first; when its daily quota runs out, Claude,
               until --budget dollars are spent. Resumable: done spots are skipped.
@@ -468,12 +469,40 @@ def apply() -> None:
     print(f"level set on {set_n} spots")
 
 
+def rank(days: int = 90) -> None:
+    """Refresh the research order from Google Analytics: spots by spot_view events, most first."""
+    sys.path.insert(0, str(ROOT / "tools" / "ga-report"))
+    import report
+
+    tok = report.access_token(Path.home() / ".config" / "rosa" / "ga-sa.json")
+    rows = report.query(
+        tok,
+        ["customEvent:spot_id"],
+        ["eventCount"],
+        days,
+        10000,
+        "eventCount",
+        report.event_filter("spot_view"),
+    )
+    ids = [r[0][0] for r in rows]
+    WORK.mkdir(parents=True, exist_ok=True)
+    (WORK / "visited.txt").write_text("\n".join(ids) + "\n")
+    print(
+        f"{len(ids)} spots with a view in {days} days; {sum((DONE / f'{i}.json').exists() for i in ids)} already done"
+    )
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["research", "verify", "apply"])
+    ap.add_argument("cmd", choices=["rank", "research", "verify", "apply"])
     ap.add_argument("--limit", type=int, default=10**6, help="spots to research this run")
     ap.add_argument("--budget", type=float, default=20.0, help="dollars Claude may spend in total")
-    ap.add_argument("--region", help="only this region (its display name, e.g. \"Sri Lanka\")")
+    ap.add_argument("--region", help='only this region (its display name, e.g. "Sri Lanka")')
     a = ap.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    {"research": lambda: research(a.limit, a.budget, a.region), "verify": verify, "apply": apply}[a.cmd]()
+    {
+        "rank": rank,
+        "research": lambda: research(a.limit, a.budget, a.region),
+        "verify": verify,
+        "apply": apply,
+    }[a.cmd]()

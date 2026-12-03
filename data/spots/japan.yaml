@@ -72,7 +72,7 @@ spots:
   - { id: shishikui,          name: "Shishikui", town: "Kaiyo",                lat: 33.567, lon: 134.3095, offshore_direction: 300, swell_window: [90, 200],  offshore_bearing: 138.5, offshore_km: 8.46, <<: *jp }  # sat-verified 2026-07-23
   - { id: ikumi,              name: "Ikumi", town: "Toyo",                    lat: 33.5264, lon: 134.2837, offshore_direction: 300, swell_window: [75, 190],  offshore_bearing: 135.9, offshore_km: 7.79, <<: *jp }  # sat-verified 2026-08-15 (Kochi's consistent beachbreak); moved 2026-11-26 1.8 km SW off Shirahama onto Ikumi surf beach (OSM)
   # ---- Kyushu (Miyazaki - E-facing, most consistent in Japan) ----
-  - { id: okuragahama,        name: "Okuragahama (Hyuga)", town: "Hyuga",      lat: 32.4045, lon: 131.6455, offshore_direction: 290, swell_window: [70, 190],   offshore_bearing: 104.9, offshore_km: 6.27, <<: *jp }  # sat-verified 2026-08-15 (kept) (NE-opening bay)
+  - { id: okuragahama,        name: "Okuragahama (Hyuga)", town: "Hyuga",      lat: 32.4045, lon: 131.6455, offshore_direction: 290, swell_window: [70, 190],   offshore_bearing: 104.9, offshore_km: 6.27, level: [intermediate, expert], hazards: "Rip currents", <<: *jp }  # sat-verified 2026-08-15 (kept) (NE-opening bay)
   # Miyazaki city cluster, user-verified 2026-07-25 (N->S). Kisakihama's earlier pin sat
   # S of Aoshima; it is in fact N of it, so the coordinate is corrected rather than added.
   - { id: kisakihama,         name: "Kisakihama (Miyazaki)", town: "Miyazaki",    lat: 31.828, lon: 131.45306, offshore_direction: 280, swell_window: [20, 140], offshore_bearing: 90.0, offshore_km: 4.72, <<: *jp }  # user-verified 2026-07-25 (pro-tour beachbreak, N of Aoshima)
