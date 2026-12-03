@@ -32,7 +32,7 @@ spots:
   - { id: sunabe-seawall, name: "Sunabe Seawall", town: "Chatan", lat: 26.3306, lon: 127.7421, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, <<: *oki }  # sat-verified 2026-09-03 (websearch-seeded) normal re-aimed 2026-09-17 to seaward 290 (far end of the old ray sat on a reef/another coast - OPEN-ITEMS 15)
   - { id: bowls, name: "Bowls", town: "Chatan", lat: 26.3227, lon: 127.7455, offshore_direction: 61, swell_window: [176, 306], offshore_km: 5.0, <<: *oki }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: kudaka-island, name: "Kudaka Island", town: "Nanjo", lat: 26.1585, lon: 127.8981, offshore_direction: 306, swell_window: [61, 191], offshore_km: 5.0, <<: *oki }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: suicide-cliffs, name: "Suicide Cliffs", town: "Itoman", lat: 26.0778, lon: 127.6706, offshore_direction: 26, swell_window: [141, 271], offshore_km: 5.0, <<: *oki }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: suicide-cliffs, name: "Suicide Cliffs", town: "Itoman", lat: 26.0778, lon: 127.6706, offshore_direction: 26, swell_window: [141, 271], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, rip currents", <<: *oki }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: irabu, name: "Irabu", town: "Miyakojima", lat: 24.8091, lon: 125.1871, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, <<: *oki }  # sat-verified 2026-09-03 (websearch-seeded)
 
   # ==== SEEDED 2026-12-01 - okinawa, 1 spots (bulk pass: OSM named beaches,

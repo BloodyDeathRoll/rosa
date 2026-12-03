@@ -25,7 +25,7 @@ spots:
   # place nodes (tools/spot-seed/towns.py). North to south.
   - { id: new-smyrna-inlet, name: "New Smyrna Inlet", town: "New Smyrna Beach", lat: 29.0726, lon: -80.9092, offshore_direction: 233, swell_window: [348, 118], offshore_km: 5.0, <<: *fsc }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: flagler-avenue, name: "Flagler Avenue", town: "New Smyrna Beach", lat: 29.0289, lon: -80.8880, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, <<: *fsc }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: playalinda, name: "Playalinda", town: "Titusville", lat: 28.6555, lon: -80.6304, offshore_direction: 238, swell_window: [353, 123], offshore_km: 5.0, <<: *fsc }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: playalinda, name: "Playalinda", town: "Titusville", lat: 28.6555, lon: -80.6304, offshore_direction: 238, swell_window: [353, 123], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *fsc }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: jetty-park, name: "Jetty Park", town: "Cape Canaveral", lat: 28.4076, lon: -80.5891, offshore_direction: 293, swell_window: [48, 178], offshore_km: 5.0, <<: *fsc }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: cocoa-beach-pier, name: "Cocoa Beach Pier", town: "Cocoa Beach", lat: 28.3674, lon: -80.6011, offshore_direction: 278, swell_window: [33, 163], offshore_km: 5.0, <<: *fsc }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: lori-wilson-park, name: "Lori Wilson Park", town: "Cocoa Beach", lat: 28.3371, lon: -80.6044, offshore_direction: 273, swell_window: [28, 158], offshore_km: 5.0, <<: *fsc }  # sat-verified 2026-09-03 (websearch-seeded)

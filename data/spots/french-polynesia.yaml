@@ -28,7 +28,7 @@ spots:
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
   - { id: avatoru-pass, name: "Avatoru Pass", town: "Rangiroa", lat: -14.9361, lon: -147.7101, offshore_direction: 202, swell_window: [317, 87], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
-  - { id: tuheiava-pass, name: "Tuheiava Pass", town: "Tikehau", lat: -15.0090, lon: -148.2800, offshore_direction: 85, swell_window: [200, 330], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
+  - { id: tuheiava-pass, name: "Tuheiava Pass", town: "Tikehau", lat: -15.0090, lon: -148.2800, offshore_direction: 85, swell_window: [200, 330], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: fare-pass, name: "Fare Pass", town: "Fare", lat: -16.7073, lon: -151.0438, offshore_direction: 99, swell_window: [214, 344], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: miri-miri, name: "Miri Miri", town: "Raiatea", lat: -16.7570, lon: -151.5050, offshore_direction: 92, swell_window: [207, 337], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: paopao-pass, name: "Paopao Pass", town: "Paopao", lat: -17.4764, lon: -149.8238, offshore_direction: 172, swell_window: [287, 57], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)

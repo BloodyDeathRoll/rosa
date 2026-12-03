@@ -21,14 +21,14 @@ spots:
   # tools/spot-seed/work/denmark/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: hirtshals, name: "Hirtshals", town: "Hirtshals", lat: 57.5906, lon: 9.9495, offshore_direction: 145, swell_window: [260, 30], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: hirtshals, name: "Hirtshals", town: "Hirtshals", lat: 57.5906, lon: 9.9495, offshore_direction: 145, swell_window: [260, 30], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: lokken, name: "Løkken", town: "Løkken", lat: 57.3629, lon: 9.6957, offshore_direction: 115, swell_window: [230, 0], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: hanstholm-middles, name: "Middles", town: "Hanstholm", lat: 57.1220, lon: 8.6359, offshore_direction: 187, swell_window: [302, 72], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: vigso-bay, name: "Vigsø Bay", town: "Vigsø", lat: 57.1018, lon: 8.7284, offshore_direction: 224, swell_window: [339, 109], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: tolderstien, name: "Tolderstien", town: "Klitmøller", lat: 57.0443, lon: 8.4936, offshore_direction: 147, swell_window: [262, 32], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: klitmoller-reef, name: "Klitmøller Reef", town: "Klitmøller", lat: 57.0442, lon: 8.4818, offshore_direction: 179, swell_window: [294, 64], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: bunkers, name: "Bunkers", town: "Klitmøller", lat: 57.0331, lon: 8.4638, offshore_direction: 116, swell_window: [231, 1], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: bogsted-rende, name: "Bøgsted Rende", town: "Nørre Vorupør", lat: 56.9800, lon: 8.4038, offshore_direction: 119, swell_window: [234, 4], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: bunkers, name: "Bunkers", town: "Klitmøller", lat: 57.0331, lon: 8.4638, offshore_direction: 116, swell_window: [231, 1], offshore_km: 5.0, level: [intermediate, expert], hazards: "Heavy shorebreak", <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: bogsted-rende, name: "Bøgsted Rende", town: "Nørre Vorupør", lat: 56.9800, lon: 8.4038, offshore_direction: 119, swell_window: [234, 4], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: vorupor, name: "Vorupør", town: "Nørre Vorupør", lat: 56.9598, lon: 8.3687, offshore_direction: 160, swell_window: [275, 45], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: vorupor-south-side, name: "Vorupør South Side", town: "Nørre Vorupør", lat: 56.9591, lon: 8.3598, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: stenbjerg, name: "Stenbjerg", town: "Stenbjerg", lat: 56.9298, lon: 8.3361, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)

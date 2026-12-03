@@ -27,9 +27,10 @@
  "ashkelon": [
   {
    "kind": "strong_currents",
-   "url": "https://www.ynet.co.il/vacation/israeltrips/article/s1jz134qlg",
    "publisher": "Ynet",
-   "quote": "למרות הקירבה הגיאוגרפית לחוף דלילה, חוף הגולשים הצפוני הוא אתר טביעה מסוכן וידוע – עם זרמים חזקים, מערבולות וללא שירותי הצלה."
+   "source_type": "news",
+   "quote": "חוף הגולשים הצפוני הוא אתר טביעה מסוכן וידוע – עם זרמים חזקים, מערבולות וללא שירותי הצלה.",
+   "url_verified": "https://www.ynet.co.il/vacation/israeltrips/article/s1jz134qlg"
   }
  ],
  "asilomar": [
@@ -61,17 +62,33 @@
  "cayton-bay": [
   {
    "kind": "rip_currents",
-   "url": "https://www.thisisthecoast.co.uk/news/local-news/five-rescued-from-rip-current-by-cayton-bay-rnli-lifeguards",
    "publisher": "This is the Coast",
-   "quote": "The Cayton Bay lifeguards rescued three people from a rip current and assisted two more to shore at around 2pm on Sunday."
+   "source_type": "news",
+   "quote": "The Cayton Bay lifeguards rescued three people from a rip current and assisted two more to shore at around 2pm on Sunday.",
+   "url_verified": "https://www.thisisthecoast.co.uk/news/local-news/five-rescued-from-rip-current-by-cayton-bay-rnli-lifeguards"
   }
  ],
  "clarkes-beach": [
   {
+   "kind": "strong_currents",
+   "publisher": "Surf Life Saving Australia (Beachsafe)",
+   "source_type": "lifeguard",
+   "quote": "However for the unwary swimmer these waves produce strong longshore drift along the beach.",
+   "url_verified": "https://beachsafe.org.au/api/v4/beach/clarks"
+  },
+  {
    "kind": "heavy_shorebreak",
-   "url": "https://www.surflifesaving.com.au/news/triple-cpr-byron-bay/",
-   "publisher": "Surf Life Saving NSW",
-   "quote": "The shape and movement of sand and water at Clarkes Beach has changed with a large shore break and steep drop off and unexpectedly shallow sandbanks in places."
+   "publisher": "Surf Life Saving Australia",
+   "source_type": "lifeguard",
+   "quote": "The shape and movement of sand and water at Clarkes Beach has changed with a large shore break and steep drop off and unexpectedly shallow sandbanks in places.",
+   "url_verified": "https://www.surflifesaving.com.au/news/triple-cpr-byron-bay/"
+  },
+  {
+   "kind": "rip_currents",
+   "publisher": "Surf Life Saving Australia",
+   "source_type": "lifeguard",
+   "quote": "Lifeguards commented that conditions at Clarke Beach on Monday were choppy with a strong northerly wind creating a dumping shore break also making it more prone to rips than normal.",
+   "url_verified": "https://www.surflifesaving.com.au/news/triple-cpr-byron-bay/"
   }
  ],
  "dominical": [
@@ -94,23 +111,19 @@
  "fig-tree-bay": [
   {
    "kind": "rocks",
-   "url": "https://cyprus-mail.com/fig-tree-bay-protaras-what-to-know-before-you-go",
    "publisher": "Cyprus Mail",
-   "quote": "Towards the edges of the bay, particularly around the rocky sections and the offshore islet, swimmers will encounter more stones and submerged rocks."
+   "source_type": "news",
+   "quote": "Towards the edges of the bay, particularly around the rocky sections and the offshore islet, swimmers will encounter more stones and submerged rocks.",
+   "url_verified": "https://cyprus-mail.com/fig-tree-bay-protaras-what-to-know-before-you-go"
   }
  ],
  "flying-fish-cove": [
   {
    "kind": "shallow_reef",
-   "url": "https://parksaustralia.gov.au/christmas/do/beaches/flying-fish-cove",
-   "publisher": "Parks Australia (Christmas Island National Park)",
-   "quote": "If you decide to go in the water, we recommend wearing reef shoes to protect your feet from sharp coral and stonefish."
-  },
-  {
-   "kind": "big_waves",
-   "url": "https://parksaustralia.gov.au/christmas/plan/staying-safe",
-   "publisher": "Parks Australia (Christmas Island National Park)",
-   "quote": "they can be subject to large waves and swell, strong rips and undertows. None of the beaches on the island are patrolled by lifesavers. Swimming at beaches is only recommended at Flying Fish Cove under calm sea conditions."
+   "publisher": "Christmas Island National Park (Parks Australia)",
+   "source_type": "government",
+   "quote": "If you decide to go in the water, we recommend wearing reef shoes to protect your feet from sharp coral and stonefish.",
+   "url_verified": "https://christmasislandnationalpark.gov.au/things-do/activities/beaches/flying-fish-cove/"
   }
  ],
  "fukanuma": [
@@ -141,17 +154,26 @@
  "huanchaco": [
   {
    "kind": "strong_currents",
-   "url": "https://diariocorreo.pe/edicion/la-libertad/salvavidas-rescatan-a-un-joven-en-playa-de-huanchaco-trujillo-la-libertad-peru-noticia/",
-   "publisher": "Diario Correo",
-   "quote": "fue sorprendido por la corriente marina, en el sector conocido como Punta Uka, que lo arrastró poco a poco, alejándose por completo de la orilla"
+   "publisher": "The Surf Atlas",
+   "source_type": "surf_guide",
+   "quote": "The main issue is the current, which is pretty relentless and has a habit of dragging you into the rocks or back under the pier.",
+   "url_verified": "https://thesurfatlas.com/peru-surf/huanchaco-surf/"
   }
  ],
  "impossibles": [
   {
    "kind": "shallow_reef",
-   "url": "https://www.thenewdaily.com.au/news/state/nsw/2018/04/24/surfers-body-washes-up-bali",
-   "publisher": "The New Daily",
-   "quote": "However, it is a shallow reef break and is considered extremely dangerous when big swells hit."
+   "publisher": "Surf Indonesia",
+   "source_type": "surf_guide",
+   "quote": "It is very common for surfers to get injured when coming in over the reef here",
+   "url_verified": "https://surfindonesia.com/?p=3739"
+  },
+  {
+   "kind": "strong_currents",
+   "publisher": "Surf Indonesia",
+   "source_type": "surf_guide",
+   "quote": "you’ll have to paddle across a shallow section of reef under the influence of strong currents.",
+   "url_verified": "https://surfindonesia.com/?p=3739"
   }
  ],
  "jaco": [
@@ -182,9 +204,10 @@
  "la-tejita": [
   {
    "kind": "heavy_shorebreak",
-   "url": "https://rtvc.es/hombre-estado-grave-despues-rescate-playa-tejita/",
    "publisher": "RTVC (Radio Televisión Canaria)",
-   "quote": "playa La Tejita rescatan a un hombre con parada cardiorrespiratoria tras revolcarlo una ola"
+   "source_type": "news",
+   "quote": "Los socorristas de la playa La Tejita rescatan a un hombre con parada cardiorrespiratoria tras revolcarlo una ola.",
+   "url_verified": "https://rtvc.es/hombre-estado-grave-despues-rescate-playa-tejita/"
   }
  ],
  "las-delicias": [
@@ -214,15 +237,10 @@
  "mavericks": [
   {
    "kind": "big_waves",
-   "url": "https://en.wikipedia.org/wiki/Mavericks,_California",
    "publisher": "Wikipedia",
-   "quote": "Sion Milosky, an accomplished big-wave surfer, died at Mavericks on March 16, 2011."
-  },
-  {
-   "kind": "rocks",
-   "url": "https://en.wikipedia.org/wiki/Mavericks,_California",
-   "publisher": "Wikipedia",
-   "quote": "Butler was held underwater for several waves and dragged through rocks"
+   "source_type": "wikipedia",
+   "quote": "After a strong winter storm in the northern Pacific Ocean, waves can routinely crest at over 25 ft (8 m) and top out at over 60 ft (18 m).",
+   "url_verified": "https://en.wikipedia.org/wiki/Mavericks,_California"
   }
  ],
  "melnrage": [
@@ -236,17 +254,26 @@
  "moss-landing": [
   {
    "kind": "rip_currents",
-   "url": "https://www.parks.ca.gov/?page_id=574",
    "publisher": "California State Parks",
-   "quote": "dangerous rip currents, frigid water, and deep offshore drop-offs make surfing and swimming hazardous for all but the most experienced surfers."
+   "source_type": "government",
+   "quote": "Water recreation is dangerous because of strong rip currents.",
+   "url_verified": "https://www.parks.ca.gov/?page_id=574"
   }
  ],
  "muizenberg": [
   {
+   "kind": "sharks",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "False Bay, known for its population of White Sharks, also has a shark watch service that operates from Muizenberg",
+   "url_verified": "https://en.wikipedia.org/wiki/Muizenberg"
+  },
+  {
    "kind": "rip_currents",
-   "url": "https://ewn.co.za/2025/12/28/national-sea-rescue-institute-concerned-over-rise-in-drowning-and-distress-incidents-involving-children",
-   "publisher": "Eyewitness News (EWN)",
-   "quote": "Earlier this week at Muizenberg Beach, two 18-year-old boys got into difficulty, one was rescued and taken to hospital, while the other remains missing after being swept away by a rip current."
+   "publisher": "People's Post",
+   "source_type": "news",
+   "quote": "at about 13:30 at the Muizenberg beach, where three males (8, 12, and 18) were reported to be caught in rip currents",
+   "url_verified": "https://novanews.co.za/peoplespost/?p=47457"
   }
  ],
  "nazare-norte": [
@@ -270,15 +297,10 @@
  "playa-cocles": [
   {
    "kind": "rip_currents",
-   "url": "https://observador.cr/corrientes-peligrosas-para-banistas-seguiran-este-fin-de-semana-en-playas-del-caribe-y-el-pacifico/",
-   "publisher": "El Observador CR",
-   "quote": "los primeros incidentes ocurrieron en playa Cocles, Limón, donde una mujer extranjera de 40 años fue salvada al quedar atrapada en una corriente de resaca."
-  },
-  {
-   "kind": "strong_currents",
-   "url": "https://observador.cr/playas-peligrosas-por-corrientes-de-resaca-cruz-roja-reporta-4-rescates-este-fin-de-semana/",
-   "publisher": "El Observador CR",
-   "quote": "Playa Cocles en Limón, dos mujeres de 37 y 16 años fueron arrastradas por la corriente; una fue llevada en condición crítica y la otra urgente."
+   "publisher": "The Tico Times",
+   "source_type": "news",
+   "quote": "Cocles Beach, while scenic, is known locally for its strong rip currents",
+   "url_verified": "https://ticotimes.net/?p=186903"
   }
  ],
  "playa-estero": [
@@ -305,10 +327,18 @@
  ],
  "playa-maderas": [
   {
-   "kind": "big_waves",
-   "url": "https://www.laprensani.com/2016/05/04/departamentales/2029569-envian-a-medicina-legal-cuerpo-de-canadiense-ahogado-en-playa-madera-san-juan-del-sur",
-   "publisher": "La Prensa (Nicaragua)",
-   "quote": "Es una playa con fuerte oleaje y bastante profunda"
+   "kind": "rocks",
+   "publisher": "Chica Brava Surf Camp",
+   "source_type": "surf_guide",
+   "quote": "There are rocks on the sides and at the waterline to look out for",
+   "url_verified": "https://www.chicabrava.com/?p=14593"
+  },
+  {
+   "kind": "strong_currents",
+   "publisher": "Chica Brava Surf Camp",
+   "source_type": "surf_guide",
+   "quote": "sometimes there’s a heavy current that pulls you toward them",
+   "url_verified": "https://www.chicabrava.com/?p=14593"
   }
  ],
  "poleg": [
@@ -330,51 +360,72 @@
  "pucatrihue": [
   {
    "kind": "strong_currents",
-   "url": "https://es.wikipedia.org/wiki/Pucatrihue",
-   "publisher": "Wikipedia",
-   "quote": "La playa presenta sectores autorizados para bañarse, mientras que en otros sectores la marea y la resaca son peligrosas; por lo que el visitante debe tener cuidado y bañarse sólo en los sitios autorizados."
+   "publisher": "Municipalidad de San Juan de la Costa",
+   "source_type": "government",
+   "quote": "Pucatrihue también es una playa súper extensa, pero también hay puntos que son bastante riesgoso, justamente por el tema de las corrientes",
+   "url_verified": "https://sanjuandelacosta.cl/archivostransparencia/seg_publica/sesion_14-02-2025.pdf"
+  },
+  {
+   "kind": "stingers",
+   "publisher": "Diario Oficial de la República de Chile (Seremi de Salud Los Lagos)",
+   "source_type": "government",
+   "quote": "la presencia de ejemplares de Fragata o Carabela Portuguesa (Physalia Physalis), en los sectores de playa de Pucatrihue y Maicolpué Río Sur",
+   "url_verified": "https://www.diariooficial.interior.gob.cl/publicaciones/2017/02/25/41694/01/1187139.pdf"
   }
  ],
  "reid-state-park": [
   {
    "kind": "strong_currents",
-   "url": "https://www.maine.gov/dacf/parks/water_activities/reid_beach_conditions.shtml",
-   "publisher": "Maine Bureau of Parks and Lands",
-   "quote": "Remember that shallow water can still be of danger and have strong currents too."
+   "publisher": "Maine Department of Agriculture, Conservation and Forestry, Bureau of Parks and Lands",
+   "source_type": "government",
+   "quote": "Remember that shallow water can still be of danger and have strong currents too.",
+   "url_verified": "https://www11.maine.gov/dacf/parks/water_activities/reid_beach_conditions.shtml"
+  },
+  {
+   "kind": "sharks",
+   "publisher": "Maine Department of Agriculture, Conservation and Forestry, Bureau of Parks and Lands",
+   "source_type": "government",
+   "quote": "Be aware that sharks hunt for seals in shallow water.",
+   "url_verified": "https://www11.maine.gov/dacf/parks/water_activities/reid_beach_conditions.shtml"
   }
  ],
  "revolcadero": [
   {
-   "kind": "strong_currents",
-   "url": "https://es.wikipedia.org/wiki/Playa_Revolcadero",
-   "publisher": "Wikipedia (español)",
-   "quote": "ya que representa un gran peligro debido a las intensas corrientes y marejadas directas provenientes del Océano."
+   "kind": "rip_currents",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Relatively few surfers here, even on good days. Beware of rips and rocks.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Revolcadero"
   },
   {
-   "kind": "big_waves",
-   "url": "https://es.wikipedia.org/wiki/Playa_Revolcadero",
-   "publisher": "Wikipedia (español)",
-   "quote": "Dicha playa caracterizada por su intenso y alto oleaje, es ideal para la práctica de diversos deportes acuáticos"
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Relatively few surfers here, even on good days. Beware of rips and rocks.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Revolcadero"
   }
  ],
  "sandy-beach": [
   {
    "kind": "heavy_shorebreak",
-   "url": "https://www.honolulu.gov/hosd/beach-signs/",
    "publisher": "Honolulu Ocean Safety Department",
-   "quote": "Common shorebreak beaches: Sandy Beach, Waimea Bay, ʻEhukai, Makapu’u and Mākaha."
-  },
-  {
-   "kind": "rocks",
-   "url": "https://en.wikipedia.org/wiki/Sandy_Beach,_Hawaii",
-   "publisher": "Wikipedia",
-   "quote": "The water is especially dangerous during high surf, when powerful waves break over shallow sand and slabs of underwater lava rock."
+   "source_type": "lifeguard",
+   "quote": "Common shorebreak beaches: Sandy Beach, Waimea Bay, ʻEhukai, Makapu’u and Mākaha.",
+   "url_verified": "https://www.honolulu.gov/hosd/beach-signs/"
   },
   {
    "kind": "rip_currents",
-   "url": "https://en.wikipedia.org/wiki/Sandy_Beach,_Hawaii",
    "publisher": "Wikipedia",
-   "quote": "In certain conditions, strong rip currents are also present."
+   "source_type": "wikipedia",
+   "quote": "In certain conditions, strong rip currents are also present.",
+   "url_verified": "https://en.wikipedia.org/wiki/Sandy_Beach_(Oahu)"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "Honolulu Civil Beat",
+   "source_type": "news",
+   "quote": "There’s a rocky area known as Sashimi because it leaves the scraped-up human body looking like raw seafood.",
+   "url_verified": "https://www.civilbeat.org/2023/12/from-treacherous-to-serene-all-of-oahus-beaches-can-be-deadly/"
   }
  ],
  "skeleton-bay": [
@@ -396,10 +447,11 @@
  ],
  "supertubos": [
   {
-   "kind": "rip_currents",
-   "url": "https://www.noticiasaominuto.com/pais/3006260/crianca-e-adolescente-resgatados-na-praia-de-supertubos-em-peniche",
-   "publisher": "Notícias ao Minuto / Lusa",
-   "quote": "resgatados após terem entrado em dificuldades na água, depois de terem sido arrastados por um agueiro, na praia de Supertubos, no concelho de Peniche"
+   "kind": "big_waves",
+   "publisher": "SurferToday",
+   "source_type": "surf_guide",
+   "quote": "Remember that Supertubos is one of the heaviest waves in the Old Continent.",
+   "url_verified": "https://www.surfertoday.com/surfing/supertubos-the-greatest-barreling-wave-of-the-old-continent"
   }
  ],
  "uluwatu": [
@@ -984,7 +1036,7 @@
    "publisher": "Wannasurf",
    "source_type": "surf_guide",
    "quote": "Med-high to high tide is best. At this tide however some nasty rocks that are exposed at lower tides are hidden.",
-   "url_verified": "https://fr.wannasurf.com/spot/Central_America/Costa_Rica/Pacific_South/playitas"
+   "url_verified": "https://en.wannasurf.com/spot/Central_America/Costa_Rica/Pacific_South/playitas"
   },
   {
    "kind": "strong_currents",
@@ -1042,6 +1094,964 @@
    "source_type": "news",
    "quote": "An der Weißen Düne gebe es keine Abgänge mehr zum Strand, sagte der Staatsbad-Sprecher.",
    "url_verified": "https://www.volksstimme.de/panorama/gewaltiges-loch-sturmfluten-spulen-an-inseln-sand-weg-4347449"
+  }
+ ],
+ "anchor": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Surf Maroc",
+   "source_type": "surf_guide",
+   "quote": "Anchor Point can have a strong backwash and there are also powerful currents that can create an almost whirlpool effect.",
+   "url_verified": "https://surfmaroc.com/en/anchor-point-the-definitive-guide-to-moroccos-most-beloved-wave/"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "Surf Maroc",
+   "source_type": "surf_guide",
+   "quote": "Also, keep in mind that the paddle-in is worse when it’s large, as the whitewash makes climbing back up those same rocks super tricky, so be wary!",
+   "url_verified": "https://surfmaroc.com/en/anchor-point-the-definitive-guide-to-moroccos-most-beloved-wave/"
+  }
+ ],
+ "backdoor-haifa": [
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "When the surf is up, it can get quite busy in the water. Beware of rocks and pollution.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Back-Door-Haifa"
+  },
+  {
+   "kind": "pollution",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "When the surf is up, it can get quite busy in the water. Beware of rocks and pollution.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Back-Door-Haifa"
+  }
+ ],
+ "balangan": [
+  {
+   "kind": "shallow_reef",
+   "publisher": "Bali.live",
+   "source_type": "surf_guide",
+   "quote": "Watch the end section at low tide: it shuts down hard on the reef and can block your way out.",
+   "url_verified": "https://bali.live/places/surf-spot-balangan"
+  },
+  {
+   "kind": "heavy_shorebreak",
+   "publisher": "Bali.live",
+   "source_type": "surf_guide",
+   "quote": "On big days the current itself pushes you toward that zone, and over the nearly dry reef a heavy shorebreak hits.",
+   "url_verified": "https://bali.live/places/surf-spot-balangan"
+  }
+ ],
+ "bingin": [
+  {
+   "kind": "shallow_reef",
+   "publisher": "Bali Surfing Camp",
+   "source_type": "surf_guide",
+   "quote": "Taking off too deep puts you in knee-high water over sharp reef.",
+   "url_verified": "https://www.balisurfingcamp.com/blog/surfing-bingin-ultimate-guide"
+  },
+  {
+   "kind": "strong_currents",
+   "publisher": "Bali Surfing Camp",
+   "source_type": "surf_guide",
+   "quote": "Getting to the lineup is dangerous, particularly on bigger days with a strong current.",
+   "url_verified": "https://www.balisurfingcamp.com/blog/surfing-bingin-ultimate-guide"
+  },
+  {
+   "kind": "rip_currents",
+   "publisher": "Bali Surfing Camp",
+   "source_type": "surf_guide",
+   "quote": "The wave breaks good at high tide but there is a strong rip.",
+   "url_verified": "https://www.balisurfingcamp.com/blog/surfing-bingin-ultimate-guide"
+  }
+ ],
+ "bogsted-rende": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Thisted Kommune",
+   "source_type": "government",
+   "quote": "Dog bliver der hurtigt dybt, og strømmen kan til tider være stærk.",
+   "url_verified": "https://admin.thisted.dk/Media/638563723817472083/B%C3%B8gsted%20Rende%20Strand%20-%20web.pdf"
+  }
+ ],
+ "borkum-nordstrand": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Kite and Windsurfing Guide",
+   "source_type": "surf_guide",
+   "quote": "Bigger fins are recommended to combat strong flood tide currents too.",
+   "url_verified": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/nordstrand-borkum-ostfriesische-inseln-germany.html"
+  }
+ ],
+ "bouznika": [
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast",
+   "source_type": "surf_guide",
+   "quote": "It's sometimes crowded here. Watch out for urchins, rocks and rips.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Bouznika-Plage"
+  },
+  {
+   "kind": "boat_traffic",
+   "publisher": "Le360",
+   "source_type": "news",
+   "quote": "Malgré un arrêté préfectoral interdisant formellement l’usage et la location des véhicules nautiques à moteur pour protéger les baigneurs, le ballet incessant des jet-skis se poursuit quotidiennement dans une impunité totale.",
+   "url_verified": "https://fr.le360.ma/societe/bouznika-des-jet-skis-defient-une-interdiction-par-arrete-prefectoral_33VCPCUKABCQBDIGHBONFR75AY/"
+  }
+ ],
+ "bronte-beach": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "There is a very dangerous rip at Bronte Beach known as the Bronte Express.",
+   "url_verified": "https://en.wikipedia.org/wiki/Bronte_Beach"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "Destination NSW (sydney.com)",
+   "source_type": "tourism_board",
+   "quote": "The south headland shapes Bronte's premium wave, but it breaks across rocks so it's for confident board-riders only.",
+   "url_verified": "https://www.sydney.com/node/23256"
+  }
+ ],
+ "bunkers": [
+  {
+   "kind": "heavy_shorebreak",
+   "publisher": "surf-magazin.de",
+   "source_type": "surf_guide",
+   "quote": "In der Mitte typische Nordsee-Bedingungen mit teils kernigem Shorebreak, etwas nördlich dann an einer kleinen Landzunge ein Pointbreak.",
+   "url_verified": "https://www.surf-magazin.de/spots-und-reviere/international/daenemark/revier-info-cold-hawaii-daenemark-alle-surfspots-in-klitmoller-im-ueberblick/"
+  }
+ ],
+ "camana-la-punta": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Diario Correo",
+   "source_type": "news",
+   "quote": "El primer caso ocurrió a la playa La Punta, C. P. Y. Q., de 15 años, era arrastrado por una corriente de resaca",
+   "url_verified": "https://diariocorreo.pe/edicion/arequipa/arequipa-salvavidas-rescatan-a-6-de-morir-ahogados-en-playas-de-camana-noticia/"
+  }
+ ],
+ "carrizalillo": [
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Good surf at all stages of the tide. Often Crowded. Watch out for rocks, rips.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Carrizalillo"
+  }
+ ],
+ "coxos": [
+  {
+   "kind": "shallow_reef",
+   "publisher": "The Surf Atlas",
+   "source_type": "surf_guide",
+   "quote": "Sets push over a super-deep trench and then whack into a very shallow reef shelf that’s infested with urchins",
+   "url_verified": "https://thesurfatlas.com/surfing-portugal/ericeira-surf/"
+  },
+  {
+   "kind": "strong_currents",
+   "publisher": "Nomad Surfers",
+   "source_type": "surf_guide",
+   "quote": "the currents are very strong and the rocks are plagued with sea urchins.",
+   "url_verified": "https://nomadsurfers.com/coxos"
+  }
+ ],
+ "cronkhite": [
+  {
+   "kind": "strong_currents",
+   "publisher": "National Park Service (Golden Gate National Recreation Area)",
+   "source_type": "government",
+   "quote": "Currents can be intense. Enter the water at your own discretion. If in doubt, do not swim.",
+   "url_verified": "https://www.nps.gov/goga/planyourvisit/rodeo-beach-and-lagoon.htm"
+  },
+  {
+   "kind": "sharks",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "Surfing is possible throughout the year and at all tidal stages, but is best in summer—although there is a risk of shark attacks.",
+   "url_verified": "https://en.wikipedia.org/wiki/Rodeo_Beach"
+  },
+  {
+   "kind": "big_waves",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "Due to the North bar offshore of this beach it results in big waves in the winter months with the big swells that come in.",
+   "url_verified": "https://en.wikipedia.org/wiki/Rodeo_Beach"
+  }
+ ],
+ "cyrils": [
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "A choice of left and right reefs. Sometimes crowded. Beware of rocks and sharks.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Cyrils-and-Big-Left"
+  },
+  {
+   "kind": "sharks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "A choice of left and right reefs. Sometimes crowded. Beware of rocks and sharks.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Cyrils-and-Big-Left"
+  }
+ ],
+ "dahomey": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Surf-Report",
+   "source_type": "surf_guide",
+   "quote": "Rochers Fort courant Haute fréquentation en saison",
+   "url_verified": "https://www.surf-report.com/surf-info/dahomey-s2700.html"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Report",
+   "source_type": "surf_guide",
+   "quote": "Rochers Fort courant Haute fréquentation en saison",
+   "url_verified": "https://www.surf-report.com/surf-info/dahomey-s2700.html"
+  }
+ ],
+ "dar-bouazza": [
+  {
+   "kind": "big_waves",
+   "publisher": "Aujourd'hui le Maroc",
+   "source_type": "news",
+   "quote": "Les vagues, souvent fortes, ont favorisé le développement de certains sports comme le surf ou la planche à voile.",
+   "url_verified": "https://aujourdhui.ma/archives/un-surf-sur-les-vagues-de-dar-bouazza-88161"
+  }
+ ],
+ "doran-beach": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Sonoma County Regional Parks",
+   "source_type": "government",
+   "quote": "it’s always advisable to be aware of conditions and the possibility for rip currents and sleeper waves.",
+   "url_verified": "https://parks.sonomacounty.gov/learn/blog/doran-beach-in-winter-an-insiders-guide"
+  }
+ ],
+ "ehukai": [
+  {
+   "kind": "heavy_shorebreak",
+   "publisher": "Honolulu Ocean Safety Department",
+   "source_type": "lifeguard",
+   "quote": "Common shorebreak beaches: Sandy Beach, Waimea Bay, ʻEhukai, Makapu’u and Mākaha.",
+   "url_verified": "https://www.honolulu.gov/hosd/beach-signs/"
+  }
+ ],
+ "el-astillero": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Best around low tide. Rarely crowded here. Watch out for rips and rocks.",
+   "url_verified": "https://www.surf-forecast.com/breaks/El-Astillero"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Best around low tide. Rarely crowded here. Watch out for rips and rocks.",
+   "url_verified": "https://www.surf-forecast.com/breaks/El-Astillero"
+  }
+ ],
+ "el-medano": [
+  {
+   "kind": "pollution",
+   "publisher": "elDiario.es (Canarias Ahora)",
+   "source_type": "news",
+   "quote": "Por eso tenemos El Médano contaminado casi a diario. Los residuos van directamente al mar, sin depurar",
+   "url_verified": "https://www.eldiario.es/canariasahora/sociedad/medano-pueblo-sur-tenerife-harto-nadar-aguas-contaminadas_1_10043559.html"
+  },
+  {
+   "kind": "strong_currents",
+   "publisher": "Wannakitesurf",
+   "source_type": "surf_guide",
+   "quote": "Sailing outside of the bay is not advisable due to strong currents and swells.",
+   "url_verified": "https://wannakitesurf.com/spot/Europe/Canary/Tenerife/El_Medano_-_South_Beach"
+  }
+ ],
+ "emerald-isle": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Public Radio East",
+   "source_type": "news",
+   "quote": "Rip currents definitely are probably the primary reason of us getting into the water and people overestimating their abilities",
+   "url_verified": "https://www.publicradioeast.org/pre-news/2023-08-02/beach-officials-warn-of-rip-currents-ahead-of-busy-august-season"
+  }
+ ],
+ "fernandina-beach-pier": [
+  {
+   "kind": "rip_currents",
+   "publisher": "First Coast News",
+   "source_type": "news",
+   "quote": "Water is closed to the public in Fernandina Beach due to dangerous rip currents, according to the Fernandina Beach Fire Department.",
+   "url_verified": "https://firstcoastnews.com/article/news/local/water-closed-to-public-in-fernandina-beach-due-to-dangerous-rip-currents/77-3c7f17ff-48d3-4a8e-9f9e-69484e17f7bb"
+  }
+ ],
+ "gerupuk-inside": [
+  {
+   "kind": "shallow_reef",
+   "publisher": "Indonesian Surf Guide",
+   "source_type": "surf_guide",
+   "quote": "Surfers should be cautious of the reef, especially during lower tides, and be aware of other surfers, as the spot can become crowded.",
+   "url_verified": "https://indonesiansurfguide.com/surf-spot/inside-gerupuk/"
+  },
+  {
+   "kind": "boat_traffic",
+   "publisher": "Indonesian Surf Guide",
+   "source_type": "surf_guide",
+   "quote": "Boat traffic: Be mindful of boats transporting surfers to and from the break.",
+   "url_verified": "https://indonesiansurfguide.com/surf-spot/inside-gerupuk/"
+  },
+  {
+   "kind": "access",
+   "publisher": "Indonesian Surf Guide",
+   "source_type": "surf_guide",
+   "quote": "Access to Inside Gerupuk is exclusively by boat, typically arranged from the village of Gerupuk.",
+   "url_verified": "https://indonesiansurfguide.com/surf-spot/inside-gerupuk/"
+  }
+ ],
+ "glass-beach": [
+  {
+   "kind": "strong_currents",
+   "publisher": "The Surf Atlas",
+   "source_type": "surf_guide",
+   "quote": "Swimmers should watch for currents, but the views alone make it worth the stop.",
+   "url_verified": "https://thesurfatlas.com/surfing-in-canary-islands/corralejo-beaches/"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "Wannasurf",
+   "source_type": "surf_guide",
+   "quote": "The wave breaks at the end of the beach over rocks, plus there's a point break on the left side of the bay.",
+   "url_verified": "http://en.wannasurf.com/spot/Europe/Canary/Fuerte_Ventura/el_burro/"
+  }
+ ],
+ "guincho": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "Due to strong currents, powerful shore break, and rapidly changing wind conditions, local authorities and surf instructors generally advise inexperienced swimmers to exercise caution.",
+   "url_verified": "https://en.wikipedia.org/wiki/Praia_do_Guincho"
+  },
+  {
+   "kind": "heavy_shorebreak",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "Due to strong currents, powerful shore break, and rapidly changing wind conditions",
+   "url_verified": "https://en.wikipedia.org/wiki/Praia_do_Guincho"
+  },
+  {
+   "kind": "rip_currents",
+   "publisher": "Science of the Surf (Rob Brander)",
+   "source_type": "academic",
+   "quote": "You can clearly see a few rips exposed at low tide. One is in the middle of the beach and is very narrow, heading out at an angle. The other is at the bottom of the picture adjacent to the rocks.",
+   "url_verified": "https://scienceofthesurf.com/rip-of-the-month-2011/august-2011-rotm32-guincho-beach-portugal"
+  }
+ ],
+ "hargen": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Kiteforum",
+   "source_type": "surf_guide",
+   "quote": "The water generally is choppy and small waves with a strong current so this is not a spot for beginners!",
+   "url_verified": "https://se.kiteforum.com/kitesurf/spot/hargen_aan_zee"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "Kite and Windsurfing Guide",
+   "source_type": "surf_guide",
+   "quote": "Conditions are much the same, again with rocky 'strekdammen' breakwaters reinforcing the beach every few-hundred meters.",
+   "url_verified": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/hargen-aan-zee-noord-holland-netherlands.html"
+  }
+ ],
+ "henties-bay": [
+  {
+   "kind": "rip_currents",
+   "publisher": "The Namibian",
+   "source_type": "news",
+   "quote": "Henties Bay is well known for its sun, sea and sand, but the ocean is notorious for rip currents in the area",
+   "url_verified": "https://www.namibian.com.na/two-girls-feared-drowned-at-henties/"
+  }
+ ],
+ "hirtshals": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Wannasurf",
+   "source_type": "surf_guide",
+   "quote": "watch out for rip current near the pier/boulders.",
+   "url_verified": "http://fr.wannasurf.com/spot/Europe/Denmark/hirtshals/"
+  }
+ ],
+ "hobe-sound": [
+  {
+   "kind": "rip_currents",
+   "publisher": "CBS12",
+   "source_type": "news",
+   "quote": "Two people were rescued from a rip current at Hobe Sound Beach Sunday morning as dangerous surf and strong currents continue.",
+   "url_verified": "https://cbs12.com/news/local/two-rescued-from-rip-current-at-hobe-sound-beach-amid-dangerous-surf-warning-hobe-sound-beach-hobe-sound-martin-county-rip-current-rip-current-rescue-beach-rescue-ocean-rescue-water-rescue-florida-beaches-south-florida-beaches-dangerous-surf"
+  }
+ ],
+ "isla-grande-portobelo": [
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Best around mid tide when the tide is rising. Rarely crowded here. Submerged rocks are a hazard.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Isla-Grande"
+  }
+ ],
+ "japanese-rock": [
+  {
+   "kind": "rocks",
+   "publisher": "Florida Atlantic University, Department of Geosciences",
+   "source_type": "academic",
+   "quote": "The outcrop extends discontinuously in the surf zone for 1.7 miles (2.7 km) to the north.",
+   "url_verified": "https://www.fau.edu/science/departments/geosciences/events/virtual-field-trips/anastasia/jap-rock.php"
+  }
+ ],
+ "jensen-beach": [
+  {
+   "kind": "rip_currents",
+   "publisher": "WPTV",
+   "source_type": "news",
+   "quote": "Before heading into the water be aware of the risk of rip currents.",
+   "url_verified": "https://www.wptv.com/news/region-martin-county/jensen-beach/beware-of-rip-currents-at-the-beach"
+  }
+ ],
+ "k38": [
+  {
+   "kind": "rocks",
+   "publisher": "Surfnerd",
+   "source_type": "surf_guide",
+   "quote": "The bottom is cobblestone with larger rocks near the takeoff, and a few lower-quality lefts run down the inside, where they turn shallow.",
+   "url_verified": "https://surfnerd.com/surf-forecast/k-38-baja-california"
+  }
+ ],
+ "kailua": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Honolulu Civil Beat",
+   "source_type": "news",
+   "quote": "That type of rip current exists in Hawaii, too, at places like Kailua Beach, he said, but there are also rip currents in the islands flowing through channels in the reef.",
+   "url_verified": "https://civilbeat.org/2016/01/bigger-and-stronger-waves-are-perilous-for-visitors/"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "When the surf is up, it can get quite busy in the water. Beware of jellyfsih and rocks.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Kailua-Beach"
+  },
+  {
+   "kind": "stingers",
+   "publisher": "Honolulu Star-Advertiser",
+   "source_type": "news",
+   "quote": "Honolulu Ocean Safety officials on Tuesday issued a warning of a large influx of Portuguese men-of-war at windward side beaches, including Makapuu, Waimanalo and Kailua beaches.",
+   "url_verified": "https://www.staradvertiser.com/2019/08/13/hawaii-news/newswatch/portuguese-man-of-war-influx-hits-kailua-waimanalo-beaches/"
+  }
+ ],
+ "killer-point": [
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Report",
+   "source_type": "surf_guide",
+   "quote": "Dangereux à marée haute à cause des falaises en face du spot",
+   "url_verified": "https://www.surf-report.com/surf-info/killer-point-s2718.html"
+  },
+  {
+   "kind": "shallow_reef",
+   "publisher": "Surf-Report",
+   "source_type": "surf_guide",
+   "quote": "Attention néanmoins au reef au take-off.",
+   "url_verified": "https://www.surf-report.com/surf-info/killer-point-s2718.html"
+  }
+ ],
+ "la-barre": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Plages.tv",
+   "source_type": "surf_guide",
+   "quote": "Mais il y a beaucoup de courant et le niveau d’engagement dans la vague n’est pas à la portée des débutants.",
+   "url_verified": "https://www.plages.tv/surf/spot/plage-de-la-barre-anglet-64600"
+  },
+  {
+   "kind": "pollution",
+   "publisher": "Plages.tv",
+   "source_type": "surf_guide",
+   "quote": "Dans tous les cas l’embouchure de l’Adour draine une pollution industrielle ; la douche est de rigueur en fin de session.",
+   "url_verified": "https://www.plages.tv/surf/spot/plage-de-la-barre-anglet-64600"
+  }
+ ],
+ "la-fonda": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Best around high tide. It's sometimes crowded here. Watch out for dangerous rips.",
+   "url_verified": "https://www.surf-forecast.com/breaks/La-Fonda"
+  }
+ ],
+ "la-santa": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Wavelength Magazine",
+   "source_type": "news",
+   "quote": "I had to keep making my way to the harbour as the current was trying to sweep me out to sea",
+   "url_verified": "https://wavelengthmag.com/?p=18434"
+  }
+ ],
+ "la-source": [
+  {
+   "kind": "rocks",
+   "publisher": "Société de Développement Régional Du Tourisme - Souss Massa",
+   "source_type": "tourism_board",
+   "quote": "Watch out for the rocky slab at low tide, the spot is reserved for experienced surfers.",
+   "url_verified": "https://explore-agadirsoussmassa.com/en/?p=35000"
+  }
+ ],
+ "lennox-head": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Surf Life Saving Australia (Beachsafe)",
+   "source_type": "lifeguard",
+   "quote": "Because of the numerous rips always swim in the patrolled area and between the flags.",
+   "url_verified": "https://beachsafe.org.au/api/v4/beach/seven-mile-lennox-head"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Best around mid tide when the tide is rising. Often Crowded. Watch out for rocks, rips and sharks.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Lennox-Head"
+  },
+  {
+   "kind": "sharks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Often Crowded. Watch out for rocks, rips and sharks.",
+   "url_verified": "https://surf-forecast.com/breaks/Lennox-Head"
+  }
+ ],
+ "les-culs-nus": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Surf Report",
+   "source_type": "news",
+   "quote": "c'est bien de pouvoir sortir et faire le tour car le courant t'emmène vite. Surtout quand il y a une entrée de houle",
+   "url_verified": "https://www.surf-report.com/news/contest/culs-nus-landes-hossegor-capbreton-spot-banc-conditions-report-maud-car-1021213149.html"
+  }
+ ],
+ "los-palos": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Diario Correo",
+   "source_type": "news",
+   "quote": "Posteriormente en la tarde, aproximadamente a las 16 horas, un oleaje anómalo habría propiciado que grupos de bañistas fueran arrastrados mar afuera en la playa Los Palos.",
+   "url_verified": "https://diariocorreo.pe/edicion/tacna/cuatro-personas-se-ahogan-en-un-solo-dia-en-playas-de-tacna-noticia/"
+  }
+ ],
+ "mal-pais": [
+  {
+   "kind": "rocks",
+   "publisher": "Howler Magazine",
+   "source_type": "surf_guide",
+   "quote": "The surf in Mal Pais can be a bit more hazardous than conditions further north in Santa Teresa. This is due to the rocks and reefs that line the ocean floor here.",
+   "url_verified": "https://howlermag.com/visiting-the-surf-spot-of-mal-pais/"
+  },
+  {
+   "kind": "strong_currents",
+   "publisher": "Howler Magazine",
+   "source_type": "surf_guide",
+   "quote": "Also, because of their position, the breaks here are very susceptible to strong currents.",
+   "url_verified": "https://howlermag.com/visiting-the-surf-spot-of-mal-pais/"
+  }
+ ],
+ "manresa": [
+  {
+   "kind": "rip_currents",
+   "publisher": "California State Parks",
+   "source_type": "government",
+   "quote": "dangerous rip currents, frigid water and deep offshore dropoffs make surfing and swimming hazardous for any but the most experienced surfers.",
+   "url_verified": "https://www.parks.ca.gov/?page_id=545"
+  }
+ ],
+ "matanzas-inlet": [
+  {
+   "kind": "strong_currents",
+   "publisher": "National Park Service - Fort Matanzas National Monument",
+   "source_type": "government",
+   "quote": "Because the inlets are relatively narrow, the currents can clip along at four knots during a spring tide when water is being forced in or out of the constricted openings.",
+   "url_verified": "https://www.nps.gov/foma/learn/nature/rivers.htm"
+  }
+ ],
+ "norderney-nordstrand": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Staatsbad Norderney GmbH (Strand- und Badeordnung)",
+   "source_type": "government",
+   "quote": "Das Baden außerhalb der bewachten Badefelder ist durch den Gezeitenstrom, durch Unterwasserströmungen, Buhnen u.ä. mit besonderer Gefahr verbunden.",
+   "url_verified": "https://www.norderney.de/strand-meer/qualitaet.html"
+  }
+ ],
+ "nusa-island": [
+  {
+   "kind": "shallow_reef",
+   "publisher": "Perfect Wave Travel",
+   "source_type": "surf_guide",
+   "quote": "Nusa Left is a fast breaking, very reliable barrelling left-hander that jacks up out of deep water, with a very shallow end section.",
+   "url_verified": "https://www.perfectwavetravel.com/surf-trips/png/nusa-island-retreat/"
+  }
+ ],
+ "off-the-wall": [
+  {
+   "kind": "shallow_reef",
+   "publisher": "Hawaiian South Shore",
+   "source_type": "surf_guide",
+   "quote": "It breaks on a shallow lava reef, not dissimilar to the one at Pipe",
+   "url_verified": "https://www.hawaiiansouthshore.com/blogs/waves-of-the-north-shore-series/waves-of-the-north-shore-series-8-off-the-wall"
+  },
+  {
+   "kind": "big_waves",
+   "publisher": "Hawaiian South Shore",
+   "source_type": "surf_guide",
+   "quote": "It is important to note that Off-the-Wall is an expert-only wave and poses a high risk of injury for just about anyone who paddles out",
+   "url_verified": "https://www.hawaiiansouthshore.com/blogs/waves-of-the-north-shore-series/waves-of-the-north-shore-series-8-off-the-wall"
+  },
+  {
+   "kind": "sharks",
+   "publisher": "Hawaii News Now",
+   "source_type": "news",
+   "quote": "Officials said two aggressive sharks, each about 7 feet long, were spotted near shore.",
+   "url_verified": "https://www.hawaiinewsnow.com/2026/06/21/shark-warning-issued-waters-near-pipeline/?outputType=amp"
+  }
+ ],
+ "pacifico": [
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "It very rarely gets crowded here. Submerged rocks are a hazard.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Pacifico"
+  }
+ ],
+ "pavones": [
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "When it's working here, it can get crowded. Take care of rocks in the line up.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Pavones"
+  }
+ ],
+ "playa-bonita": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Instituto Costarricense de Turismo (ICT)",
+   "source_type": "tourism_board",
+   "quote": "Take precautions when swimming due to strong currents, especially in the western sector.",
+   "url_verified": "https://ict.go.cr/flipbook/guias/flip-en/GUIA_CARIBE/files/basic-html/page103.html"
+  },
+  {
+   "kind": "rip_currents",
+   "publisher": "The Tico Times",
+   "source_type": "news",
+   "quote": "Playa Bonita on the Caribbean side shows them regularly because of its curved shape.",
+   "url_verified": "https://ticotimes.net/2026/03/13/young-swimmer-swept-away-by-rip-currents-at-costa-rica-beach"
+  }
+ ],
+ "playa-malibu-gorgona": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Panamá América",
+   "source_type": "news",
+   "quote": "Las cuatro personas fueron sorprendidas por una resaca, logrando ser rescatadas tres de ellas por los equipos de guardavidas apostados en playa Malibú.",
+   "url_verified": "https://panamaamerica.com.pa/provincias/se-salvan-3-de-ahogarse-hay-un-desaparecido-en-playa-malibu-1230885"
+  }
+ ],
+ "playalinda": [
+  {
+   "kind": "rip_currents",
+   "publisher": "National Park Service - Canaveral National Seashore",
+   "source_type": "government",
+   "quote": "Rip currents, rough surf, and hazardous marine life (sharks, stingrays, and jellyfish) are regularly present.",
+   "url_verified": "https://www.nps.gov/cana/planyourvisit/safety.htm"
+  },
+  {
+   "kind": "stingers",
+   "publisher": "National Park Service - Canaveral National Seashore",
+   "source_type": "government",
+   "quote": "During summer months the warm waters cause creatures such as jellyfish and man-o-war to multiply.",
+   "url_verified": "https://www.nps.gov/cana/planyourvisit/safety.htm"
+  },
+  {
+   "kind": "access",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "Access to the beach may be closed periodically in preparation for rocket launches from Cape Canaveral Space Force Station or the Kennedy Space Center",
+   "url_verified": "https://en.wikipedia.org/wiki/Playalinda_Beach"
+  }
+ ],
+ "playas-de-tijuana": [
+  {
+   "kind": "rip_currents",
+   "publisher": "El Imparcial",
+   "source_type": "news",
+   "quote": "Detalló que estas corrientes se forman principalmente en zonas donde el oleaje genera hoyos profundos, que pueden ser confundidos con áreas seguras, pero que representan un alto riesgo para los bañistas.",
+   "url_verified": "https://www.elimparcial.com/tij/tijuana/2026/01/23/alertan-por-corrientes-peligrosas-en-playas-de-tijuana/"
+  },
+  {
+   "kind": "strong_currents",
+   "publisher": "El Imparcial",
+   "source_type": "news",
+   "quote": "En el agua, donde está la línea internacional, hay una corriente muy fuerte que nos va a arrastrar y nos va a jalar de los tubos",
+   "url_verified": "https://www.elimparcial.com/tij/tijuana/2026/07/17/bomberos-refuerzan-vigilancia-en-playas-de-tijuana-ante-aumento-de-visitantes-en-verano/"
+  },
+  {
+   "kind": "pollution",
+   "publisher": "El Imparcial",
+   "source_type": "news",
+   "quote": "los niveles de contaminación en las aguas del mar permanecen presentes, por lo que no es recomendable el uso recreativo en toda la costa de la localidad",
+   "url_verified": "https://www.elimparcial.com/tij/tijuana/2025/04/18/reitera-gobierno-municipal-que-playas-de-tijuana-no-son-aptas-para-uso-recreativo/"
+  }
+ ],
+ "pyramid-rock": [
+  {
+   "kind": "sharks",
+   "publisher": "DVIDS (Marine Corps Base Hawaii)",
+   "source_type": "government",
+   "quote": "With the increase of hammerhead pups in the bay from May to possibly early July, lifeguards at Marine Corps Base Hawaii are warning beach users of the potential dangers.",
+   "url_verified": "https://www.dvidshub.net/news/printable/167410"
+  },
+  {
+   "kind": "rocks",
+   "publisher": "MidWeek",
+   "source_type": "news",
+   "quote": "The beach is named for the pyramid-shaped rock that nearly sits in the ocean, and like many other breaks on base, this one is home to lava shelves and strong, open-ocean wave action.",
+   "url_verified": "https://archives.midweek.com/content/columns/currents_article/a_bodysurfers_dream_break/"
+  }
+ ],
+ "rubio-plantation": [
+  {
+   "kind": "shallow_reef",
+   "publisher": "Perfect Wave Travel",
+   "source_type": "surf_guide",
+   "quote": "Fast walls and occasional barrel race in to a channel at the base of a cliff. Occasional Lefts are shorter and end on shallow reef.",
+   "url_verified": "https://www.perfectwavetravel.com/surf-trips/png/rubio-plantation-retreat/"
+  }
+ ],
+ "sandside-bay": [
+  {
+   "kind": "shallow_reef",
+   "publisher": "The Beach Guide",
+   "source_type": "surf_guide",
+   "quote": "surfers should note that the bay is rocky, shallow and quite dangerous because of the irregular form of the reef.",
+   "url_verified": "https://www.thebeachguide.co.uk/north-scotland/highland/sandside-bay.htm"
+  },
+  {
+   "kind": "pollution",
+   "publisher": "Caithness Broch Project",
+   "source_type": "tourism_board",
+   "quote": "Please note that radioactive particles have been found on this beach, though it is now deemed safe to visit.",
+   "url_verified": "https://www.thebrochproject.co.uk/location/sandside-bay-beach"
+  }
+ ],
+ "santa-catalina": [
+  {
+   "kind": "rocks",
+   "publisher": "Tourism Panama",
+   "source_type": "tourism_board",
+   "quote": "This spot has a coral and rock bottom, so some experience is needed to master it",
+   "url_verified": "https://www.tourismpanama.com/blog/post/surfing-beaches-on-the-pacific-coast-of-veraguas/"
+  },
+  {
+   "kind": "big_waves",
+   "publisher": "Tourism Panama",
+   "source_type": "tourism_board",
+   "quote": "you will see the waves in all their glory with swells that can reach up to 15 feet (4.6 meters).",
+   "url_verified": "https://www.tourismpanama.com/blog/post/surfing-beaches-on-the-pacific-coast-of-veraguas/"
+  }
+ ],
+ "santa-monica": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Santa Monica Daily Press",
+   "source_type": "news",
+   "quote": "Almost every day on the beach out here unless it is very calm conditions, but even in calm conditions we will see rip currents.",
+   "url_verified": "https://www.smdp.com/lifeguards-credo-is-to-go-with-flow.md"
+  }
+ ],
+ "sendai-shinko": [
+  {
+   "kind": "big_waves",
+   "publisher": "OCEANS",
+   "source_type": "news",
+   "quote": "台風スウェルなどで、ダブルと呼ばれる身長の2倍以上のサイズになるとサーフィンができなくなるビーチが多いのですが、仙台新港は3m近いサイズになってもきれいにブレイクするクオリティがあります。",
+   "url_verified": "https://oceans.tokyo.jp/leisure/2021-0702-1/"
+  }
+ ],
+ "st-peter-ording": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Tourismus-Zentrale St. Peter-Ording",
+   "source_type": "tourism_board",
+   "quote": "Das Baden in Wattprielen und von Sandbänken aus ist wegen der starken Strömung gefährlich.",
+   "url_verified": "https://www.st-peter-ording.de/fileadmin/userdaten/pdf-dokumente/prospekte-und-flyer/2026-gezeitenkalender-spo.pdf"
+  }
+ ],
+ "steamer-lane": [
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "When the surf is up, crowds are likely Submerged rocks are a hazard.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Steamer-Lane-Middle-Peak"
+  }
+ ],
+ "suicide-cliffs": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Likely to be crowded if working. Hazards include coral, urchins, rips and sharks.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Suicide-Cliffs"
+  },
+  {
+   "kind": "sharks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Likely to be crowded if working. Hazards include coral, urchins, rips and sharks.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Suicide-Cliffs"
+  },
+  {
+   "kind": "shallow_reef",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "Reef breaks provide lefts and rights. Likely to be crowded if working. Hazards include coral, urchins, rips and sharks.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Suicide-Cliffs"
+  }
+ ],
+ "sultans": [
+  {
+   "kind": "rocks",
+   "publisher": "Surf-Forecast.com",
+   "source_type": "surf_guide",
+   "quote": "There is a right breaking reef. Good surf at all stages of the tide. A popular wave that can get growded. Rocks are a hazard.",
+   "url_verified": "https://www.surf-forecast.com/breaks/Sultans"
+  }
+ ],
+ "sunset-state-beach": [
+  {
+   "kind": "rip_currents",
+   "publisher": "California Department of Parks and Recreation",
+   "source_type": "government",
+   "quote": "dangerous rip currents, frigid water and deep offshore dropoffs make surfing and swimming hazardous for any but the most experienced surfers.",
+   "url_verified": "https://www.parks.ca.gov/?page_id=544"
+  }
+ ],
+ "tallow-beach": [
+  {
+   "kind": "rip_currents",
+   "publisher": "NSW National Parks and Wildlife Service",
+   "source_type": "government",
+   "quote": "Beaches in this park are not patrolled by lifeguards and can have strong rip currents.",
+   "url_verified": "https://www.nationalparks.nsw.gov.au/things-to-do/surfing-spots/tallow-beach-activity/visitor-info"
+  }
+ ],
+ "the-wedge": [
+  {
+   "kind": "heavy_shorebreak",
+   "publisher": "Wikipedia",
+   "source_type": "wikipedia",
+   "quote": "The shape of the steep beach adds to the danger by creating a violent shore break and a strong backwash that pulls surfers and swimmers back into the surf, sometimes colliding with new incoming waves.",
+   "url_verified": "https://en.wikipedia.org/wiki/The_Wedge_(surfing)"
+  },
+  {
+   "kind": "rip_currents",
+   "publisher": "FOX 11 Los Angeles",
+   "source_type": "news",
+   "quote": "Local lifeguards are present on the beach to monitor the dangerous conditions, which feature powerful shore breaks and strong rip currents.",
+   "url_verified": "https://www.foxla.com/news/newport-beach-the-wedge-massive-waves-summer-swell"
+  }
+ ],
+ "thomas-beach": [
+  {
+   "kind": "strong_currents",
+   "publisher": "Bali Surfing Camp",
+   "source_type": "surf_guide",
+   "quote": "On larger swells a strong current develops from big set waves breaking around the corner to the south at Uluwatu",
+   "url_verified": "https://www.balisurfingcamp.com/surf-spots/uluwatu-area/thomas-beach"
+  },
+  {
+   "kind": "shallow_reef",
+   "publisher": "Bali Surfing Camp",
+   "source_type": "surf_guide",
+   "quote": "At low tide the reef becomes exposed and the waves break in water too shallow for safe surfing.",
+   "url_verified": "https://www.balisurfingcamp.com/surf-spots/uluwatu-area/thomas-beach"
+  }
+ ],
+ "tortuga-bay": [
+  {
+   "kind": "rip_currents",
+   "publisher": "El Universo",
+   "source_type": "news",
+   "quote": "En este escenario, la presencia de corrientes de resaca representa un riesgo particular para quienes ingresan al mar.",
+   "url_verified": "https://eluniverso.com/noticias/ecuador/tortuga-bay-cerrara-por-oleaje-y-corrientes-de-resaca-nota/"
+  }
+ ],
+ "tuheiava-pass": [
+  {
+   "kind": "shallow_reef",
+   "publisher": "Tahiti Tourisme",
+   "source_type": "tourism_board",
+   "quote": "This surf spot is only accessible by boat and requires concentration as the wave breaks along a sharp reef with little water.",
+   "url_verified": "https://tahititourisme.pf/en-pf/activities/points-of-interest/tuheiava-passe-de-tuheiava-tikehau-en-en-pf-4677618"
+  },
+  {
+   "kind": "access",
+   "publisher": "Tahiti Tourisme",
+   "source_type": "tourism_board",
+   "quote": "This surf spot is only accessible by boat and requires concentration as the wave breaks along a sharp reef with little water.",
+   "url_verified": "https://tahititourisme.pf/en-pf/activities/points-of-interest/tuheiava-passe-de-tuheiava-tikehau-en-en-pf-4677618"
+  }
+ ],
+ "venus-beach": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Cyprus Mail",
+   "source_type": "news",
+   "quote": "It is deemed highly dangerous due to its rip currents and high waves",
+   "url_verified": "https://archive.cyprus-mail.com/?p=25728"
+  },
+  {
+   "kind": "big_waves",
+   "publisher": "Cyprus Mail",
+   "source_type": "news",
+   "quote": "It is deemed highly dangerous due to its rip currents and high waves",
+   "url_verified": "https://archive.cyprus-mail.com/?p=25728"
+  }
+ ],
+ "vieux-boucau": [
+  {
+   "kind": "rip_currents",
+   "publisher": "Quiksilver",
+   "source_type": "surf_guide",
+   "quote": "As with most spots along the Côte d’Argent, the \"baïne\" rip currents evolve with every storm, making the spot as technical as it is exciting.",
+   "url_verified": "https://www.quiksilver.co.uk/surf-webcams/vieux-boucau-plage.html"
+  }
+ ],
+ "wustrow": [
+  {
+   "kind": "heavy_shorebreak",
+   "publisher": "The Kite and Windsurfing Guide",
+   "source_type": "surf_guide",
+   "quote": "Be careful as the groynes are tightly packed and a hefty shorebreak crashes between them.",
+   "url_verified": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/wustrow-nordvorpommern-germany.html"
   }
  ]
 }

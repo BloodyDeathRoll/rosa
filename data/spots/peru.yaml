@@ -69,11 +69,11 @@ spots:
   - { id: sarapampa-asia, name: "Sarapampa (Asia)", town: "Sarapampa", lat: -12.8313, lon: -76.5402, offshore_direction: 34, swell_window: [149, 279], offshore_km: 5.0, <<: *pe }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: puerto-fiel, name: "Puerto Fiel", town: "Puerto Fiel", lat: -12.9464, lon: -76.5070, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, <<: *pe }  # sat-verified 2026-08-27 (websearch-seeded; shore normal re-aimed by hand off the GEBCO grid - the nearest coastline candidate handed it an inner shore)
   - { id: cerro-azul, name: "Cerro Azul", town: "Cerro Azul", lat: -13.0233, lon: -76.4822, offshore_direction: 84, swell_window: [199, 329], offshore_km: 5.0, <<: *pe }  # sat-verified 2026-08-27 (websearch-seeded)
-  - { id: camana-la-punta, name: "Camaná (La Punta)", town: "La Punta", lat: -16.6552, lon: -72.6848, offshore_direction: 18, swell_window: [133, 263], offshore_km: 5.0, <<: *pe }  # sat-verified 2026-08-27 (websearch-seeded)
+  - { id: camana-la-punta, name: "Camaná (La Punta)", town: "La Punta", lat: -16.6552, lon: -72.6848, offshore_direction: 18, swell_window: [133, 263], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *pe }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: mollendo, name: "Mollendo", town: "Mollendo", lat: -17.0357, lon: -72.0052, offshore_direction: 27, swell_window: [142, 272], offshore_km: 5.0, <<: *pe }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: pozo-de-lisas, name: "Pozo de Lisas", town: "Gentillares", lat: -17.6931, lon: -71.3554, offshore_direction: 353, swell_window: [108, 238], offshore_km: 5.0, <<: *pe }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: boca-del-rio, name: "Boca del Río", town: "Boca del Río", lat: -18.1588, lon: -70.6818, offshore_direction: 34, swell_window: [149, 279], offshore_km: 5.0, <<: *pe }  # sat-verified 2026-08-27 (websearch-seeded)
-  - { id: los-palos, name: "Los Palos", town: "Culauta", lat: -18.2985, lon: -70.4470, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, <<: *pe }  # sat-verified 2026-08-27 (websearch-seeded)
+  - { id: los-palos, name: "Los Palos", town: "Culauta", lat: -18.2985, lon: -70.4470, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *pe }  # sat-verified 2026-08-27 (websearch-seeded)
 
   # ==== SEEDED 2026-11-12 - gap batch 4, 25 spots (web flow: names from tourism boards, councils,
   # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
