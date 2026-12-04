@@ -760,7 +760,33 @@ def _build_parser() -> argparse.ArgumentParser:
     layer.add_argument(
         "--world-only", action="store_true", help="global PNG layer only - skip the basins"
     )
+    best = sub.add_parser(
+        "best", help="rank the best spots this week per surfer level (home page, once a day)"
+    )
+    best.add_argument("--spots-dir", type=Path, default=Path("data/spots"))
+    best.add_argument("--out", type=Path, default=Path("data/out"))
     return parser
+
+
+def _cmd_best(args: argparse.Namespace) -> int:
+    from .best import rank
+    from .publish import write_json_atomic
+    from .spots import beginner_checked
+
+    files = sorted((args.out / "spots").glob("*.json"))
+    if not files:
+        print(f"best: no payloads under {args.out / 'spots'}", file=sys.stderr)
+        return 1
+    payloads = (json.loads(f.read_text(encoding="utf-8")) for f in files)
+    result = rank(payloads, beginner_checked(args.spots_dir), datetime.now(UTC))
+    write_json_atomic(args.out / "best.json", result)
+    print(
+        "best: "
+        + ", ".join(
+            f"{k} {len(v['spots'])} (ties {v['ties']})" for k, v in result["levels"].items()
+        )
+    )
+    return 0
 
 
 def group_by_point(spots: list[Spot]) -> dict[tuple[float, float], list[Spot]]:
@@ -3065,6 +3091,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_experiment(args)
     if args.command == "swellmap":
         return _cmd_swellmap(args)
+    if args.command == "best":
+        return _cmd_best(args)
     return _cmd_run(args)
 
 

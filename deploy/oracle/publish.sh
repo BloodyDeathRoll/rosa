@@ -203,6 +203,13 @@ trap 'trap - ERR; set +e; run_evidence >> "$LOG" 2>&1' EXIT
   #     NOMADS outage the previous cycle's frames keep serving.
   uv run --project pipeline rosa-pipeline swellmap || echo "warn: swellmap failed"
 
+  # 2c) Best spots this week (home page top section), ONCE A DAY: rebuilt by the first cycle
+  #     that finds best.json missing or older than 20 h (normally 02:20Z, 04:20 Israel); the
+  #     other cycles ship the previous file as it is. Non-fatal: a failure keeps yesterday's.
+  if [ -z "$(find data/out/best.json -mmin -1200 2>/dev/null)" ]; then
+    uv run --project pipeline rosa-pipeline best || echo "warn: best failed"
+  fi
+
   # 3) publish: Vercel Build Output API v3 payload, served at /data/*
   rm -rf "$STAGE/.vercel/output"
   mkdir -p "$STAGE/.vercel/output/static/data"

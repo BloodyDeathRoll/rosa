@@ -18,6 +18,35 @@ export async function fetchIndex(): Promise<SpotIndex> {
   return (await res.json()) as SpotIndex;
 }
 
+/* ---- Best spots this week (pipeline best.py, rebuilt once a day) ---- */
+
+export type BestLevel = "beginner" | "intermediate" | "expert" | "pro";
+
+export interface BestSpot {
+  id: string;
+  name: string;
+  region: string;
+  lat: number;
+  lon: number;
+  tz: string;
+  date: string; // spot-local day of its best slot at this level
+  h: [number, number];
+  rating: number;
+  bucket: string;
+}
+
+export interface BestWeek {
+  generated_at: string;
+  days: number;
+  levels: Record<BestLevel, { ties: number; spots: BestSpot[] }>;
+}
+
+export async function fetchBest(): Promise<BestWeek> {
+  const res = await fetch(`${DATA_BASE}/data/best.json`);
+  if (!res.ok) throw new Error(`Best spots aren't published yet. (${res.status})`);
+  return (await res.json()) as BestWeek;
+}
+
 /* ---- SwellMap basin layer (animated wave fields, precomputed by the pipeline) ---- */
 
 export interface SwellFrame {

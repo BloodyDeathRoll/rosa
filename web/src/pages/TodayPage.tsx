@@ -10,6 +10,7 @@ import {
   saveGroup,
   savedGroup,
 } from "../components/GroupChips";
+import { BestWeek } from "../components/BestWeek";
 import { SatMap } from "../components/MiniMap";
 import { CamIcon, SearchIcon, ShirtIcon, ThermometerIcon, WavesIcon } from "../components/icons";
 import { AppHeader, Pill, ShareButton, SpotTitle, SwimPill } from "../components/parts";
@@ -523,6 +524,8 @@ export function TodayPage() {
   return (
     <main class="page">
       <AppHeader lead={hello} right={search} />
+      {/* surf ratings: no place in swim mode */}
+      {mode === "surf" && <BestWeek />}
       <div class="home">
         {/* "Surfed it yesterday?" grades a surf call - not asked in swim mode */}
         {prompt && mode === "surf" && <FeedbackRow p={prompt} onDone={() => setPrompt(null)} />}

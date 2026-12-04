@@ -184,6 +184,23 @@ def load_spots_file(path: Path) -> list[Spot]:
     return spots
 
 
+def beginner_checked(spots_dir: Path) -> set[str]:
+    """Spots the Best-this-week Beginner list may show: the spot's OWN row says
+    ``break_type: beach`` and carries no ``level``/``hazards``. A break type merged in
+    from the region's ``<<: *anchor`` default does not count - nobody checked it spot by
+    spot (OPEN-ITEMS 46c). Read from the YAML node tree, where the merge is still visible."""
+    ok: set[str] = set()
+    for path in sorted(spots_dir.glob("*.yaml")):
+        root = yaml.compose(path.read_text(encoding="utf-8"))
+        rows = next((v for k, v in root.value if k.value == "spots"), None)
+        for row in rows.value if rows is not None else []:
+            own = {k.value: v for k, v in row.value}
+            bt = own.get("break_type")
+            if bt is not None and bt.value == "beach" and not {"level", "hazards"} & own.keys():
+                ok.add(own["id"].value)
+    return ok
+
+
 def load_spots(spots_dir: Path) -> dict[str, Spot]:
     spots: dict[str, Spot] = {}
     for path in sorted(spots_dir.glob("*.yaml")):
