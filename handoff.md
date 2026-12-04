@@ -1,41 +1,45 @@
-# Session Handoff — 2026-12-03
+# Session Handoff — 2026-12-04
 
 ## Goal
-Desktop spot page: show a map of the spot's location in the cam's place when the spot has no webcam; clicking it opens the Map tab on that spot. Also: the desktop Today page must show only as many spot cards as fit in one row.
+Home page top section "Best spots this week": the five best spots worldwide for each surfer level (Beginner, Intermediate, Expert, Pro) over the next 7 days, computed once a day by the pipeline and shown above the existing Today content.
 
 ## Current State
-- LIVE on rosa.surf since 2026-12-03 (commit `e3d9e30e` on main, Vercel project `rosa`, "Aliased https://rosa.surf"). Live bundle checked with curl: JS and CSS hold the new `spot-map` code; `https://rosa.surf/spot/acadia` answers 200.
-- `LocationMap` (desktop only): OpenFreeMap basemap (same style URLs as the Map tab, positron light / dark), still (`interactive: false`), z13, the app's pin SVG at the centre, attribution as plain text. A click runs `setPendingPin(id)` + `navigate("/map")`, the same as the rating card's "Map" link. A spot with a cam is unchanged. Hidden below `DESK_MQ` (900 px), and maplibre is loaded only when `isDesk()` is true.
-- Today page on desktop: `.home-cards` shows only one row of cards, using container queries (320 px columns, 20 px gap). Verified: 4 cards at 1440 px, 3 at 1100 px, in Firefox and Chromium.
-- Verified locally: the map card renders light and dark in Firefox (Playwright headed, `webgl.force-enabled`) and Chromium. Clicking it lands on `/map` in both. In Chromium the Map tab opened focused on the spot (screenshot). Phone (390 px): no map card.
-- NOT verified: the Map tab in Firefox. In headless/forced-WebGL Playwright Firefox, `/map` stays blank even when opened directly and via the old Map link, so this is an environment limit and not caused by this change. The user has not checked it in their own Firefox either.
-- 63 web tests pass; `tsc` is clean. The surf-mode snapshot is untouched because `SpotPanel` draws the map only when the `locMap` prop is set (`SpotPage` passes it; the test does not).
-- Deploy note: the forecast text in the spot shells was kept by deploying with `PRERENDER_FORECAST` pointed at payloads rsynced from the VM (`ubuntu@82.70.253.255:rosa/data/out/spots/`, 6817 files, cycle 11:28Z). The prerender reported "forecast text on 6817 of 6817".
-- `handoff.md` itself is not committed.
+- Committed and pushed to main as `cff1d670` (feat(home): "Best spots this week" ...). Web deployed to Vercel project `rosa`; output said "Aliased https://rosa.surf". The live chunk `/assets/index-By-H-ikZ.js` contains "spots ranked the same" (checked with curl).
+- The first web deploy (about 10:55 Israel time) ran without `PRERENDER_FORECAST`, so the spot pages lost their forecast text. At 13:55Z I rsynced the VM's `data/out/spots` (6,817 payloads) and redeployed with `PRERENDER_FORECAST` set. Checked: the live `/spot/1080-beach` is byte-identical to the local build and has its "surf forecast, next 7 days" section.
+- `https://rosa-data-opal.vercel.app/data/best.json` returned 404 at about 10:55 Israel time. The section renders nothing until this file exists.
+- The VM cycle that started 2026-12-04 08:20Z had pulled main before the push, so it did not build `best.json`. The 14:20Z cycle (16:20 Israel) should build it in `publish.sh` step 2c. The last three cycles took 4 h 15 to 4 h 30, so it should go live around 18:40Z (20:40 Israel). Not yet verified.
+- Tests at the commit: 729 pipeline tests passed (lint included), 63 web tests passed, `tsc --noEmit` clean, `vite build` clean.
+- Checked locally in Firefox, then Chromium, at 1440 and 390 px, against a local copy of the 2026-12-03 payloads. Not yet seen on the live site with real `best.json`.
 
 ## Active Files
-- `web/src/pages/SpotPage.tsx` - new `LocationMap` component; `SpotPanel` takes a `locMap?: boolean` prop and renders the map after `CamSection` when the spot has no `cam`/`cams`.
-- `web/src/pages/MapPage.tsx` - `STYLE_URLS` and `ATTRIBUTION` are now exported (reused by `LocationMap`).
-- `web/src/styles.css` - `.spot-map` hidden by default; the DESKTOP block places it in grid column 2 row 1 (16:9, radius 18) and adds `.spot-map .spot-map-gl` absolute inset 0. `.home-cards` gets `container-type: inline-size` + `@container` rules hiding `.hc-slide:nth-child(n+k)`.
-- `docs/UI.md` - the Desktop paragraph documents both changes.
-- `docs/SESSIONS.md` - session entry "2026-12-03, location map".
+- `pipeline/src/rosa_pipeline/best.py`: ranks the published payloads into `data/out/best.json` (about 4 KB, 14 s over 6,817 payloads).
+- `pipeline/src/rosa_pipeline/cli.py`: `rosa-pipeline best` command.
+- `pipeline/src/rosa_pipeline/spots.py`: `beginner_checked()` reads the YAML node tree, so a spot's own `break_type` is told apart from a `<<:` region default.
+- `pipeline/tests/test_best.py`: 7 tests, one of which pins the level cut-offs to `web/src/spotFacts.ts`.
+- `deploy/oracle/publish.sh`: step 2c runs `best` only when `best.json` is missing or older than 20 h (`find -mmin -1200`).
+- `web/src/components/BestWeek.tsx`: the section (tabs, Esri World Imagery z2 map with numbered blue pins, ranked list, tie line).
+- `web/src/api.ts`: fetches `${DATA_BASE}/data/best.json`.
+- `web/src/pages/TodayPage.tsx`: mounts BestWeek under the greeting.
+- `web/src/styles.css`: styles under "BEST SPOTS THIS WEEK" at the end of the file.
+- `docs/rosa-best-week-plan.md`: plan and ranking rule. `docs/UI.md` and `docs/SESSIONS.md` have 2026-12-04 entries.
 
 ## Changes Made This Session
-1. Cost question answered: per spot it costs nothing in the pipeline. The map renders in the browser from the payload's lat/lon; it is a one-time web change.
-2. First build: a satellite "Location" card (the `SatMap` from `components/MiniMap.tsx`, Esri tiles) as an extra card in the facts row (`SpotFacts`). The user rejected it: they wanted a main item in the cam's slot, clickable, using the drawn map instead of satellite. It was reverted with `git checkout`.
-3. Second build: `LocationMap` in the cam's slot, using the vector basemap via `loadMaplibre()`. A `<button>` wraps it, so maplibre's attribution control is off (a link inside a button would be a second click target), and the credit is plain text.
-4. Today cards: CSS-only one-row limit (container queries). JS column counting was not needed.
-5. Committed and pushed straight to main (Rosa rule), then deployed from the workstation with the VM's payloads.
+1. Round 1 mockups (3 layouts: level list, week cards, ladder). The owner rejected all three: keep today's home page exactly and add one distinct top section.
+2. Round 2 mockups (satellite band, world map, name board), shown on a frozen copy of live rosa.surf. The owner chose the world map; the desktop version was approved as is.
+3. Mobile revisions requested by the owner: the map runs full width (100vw); the title and tabs sit over the map in white; all four tabs fit without swiping; then the tabs moved closer to the title and became pills on a dark see-through background, the selected one white.
+4. Owner decisions (2026-12-03/04): worldwide only; Beginner uses checked spots only (the spot's own row sets `break_type: beach` and lists no hazards; 2,732 spots); show a small "N spots ranked the same" line, because ratings stop at 100 and many spots tie.
+5. Built: pipeline module, CLI command, publish.sh step, web component. One spot per region in each list. A spot drops off once its best day has passed at the spot. The section is hidden in swim mode. The level is in the URL as `?level=`.
+6. Level cut-offs (1.0 / 1.8 / 3.0 m) are copied in Python, and a test checks they still match `spotFacts.ts`. Moving the rule fully into the pipeline would have meant rewriting the spot page's tests.
+7. Phone map fix: z2 is wider than a phone, so New Zealand's pins were cut off. The map now centres on the selected level's spots and wraps across the date line.
+8. Rebased onto main (5 new data commits). `docs/SESSIONS.md` had a conflict: both entries were kept, and main's version of the 2026-12-03 location-map entry was used.
 
 ## Failed Attempts
-- Satellite card in the facts row: built and shown, but the wrong placement and imagery for the user. Reverted.
-- Inside that card, a 320 px `SatMap` in a `height:0; flex:1` card still forced the row to 320 px, because a column-flex item's content sets the grid row's intrinsic height. Taking the map out of flow (absolute) fixed it. Moot now that the card is reverted.
-- `LocationMap` first rendered as one grey quadrant: maplibre's own `.maplibregl-map { position: relative }` overrode `.spot-map-gl { position: absolute }`, so the container was 0x0 and the canvas fell back to 400x300. Fixed with the two-class selector `.spot-map .spot-map-gl`.
-- Headless Playwright Firefox has no WebGL ("AllowWebgl2:false"). Use `firefox.launch({ headless: false, firefoxUserPrefs: { "webgl.force-enabled": true } })` with `DISPLAY` set. Even then, `/map` renders blank in Firefox (pre-existing, any entry path).
-- `git push` from the worktree first failed: the pre-push hook needs `uv`, which is not on PATH in this shell. Fixed with `PATH=$HOME/.local/bin:$PATH git push ...`.
-- Playwright is not installed in `web/`. It was borrowed by symlinking `/home/shahar/Projects/oneshot-old-2026-10-02/node_modules` into a scratchpad folder.
+- Headless Firefox sat on the splash screen: Today waits for a location answer that headless never gives. It needs a location set in the test browser. This was not a code bug.
+- The first phone map cut off pins 1 to 4 (New Zealand). Fixed by centring on the pins and wrapping (item 7).
+- `uv` is not on PATH in non-login shells. Use `~/.local/bin/uv`.
+- The worktree had no `web/.vercel/project.json`. It was copied from `~/Projects/rosa/web/.vercel/project.json` (projectName "rosa") before the deploy.
 
 ## Next Step
-1. Have the user open https://rosa.surf/spot/acadia on desktop in their own Firefox: confirm the map draws and the click lands on the Map tab focused on The Marina.
-2. Check that the VM's next cycle (14:20Z, web redeploy at step 3b near the end) pulls `e3d9e30e` cleanly. The VM checkout had cam-patch edits to `data/spots/{costa-rica,israel,japan,portugal}.yaml` at 13:15Z, which `publish.sh` resets before its pull. Check with `ssh ubuntu@82.70.253.255 'cd ~/rosa && git log --oneline -1 && tail -5 publish.log'`.
-3. Not done, not asked: on desktop Today, cam cards (160 px image) and satellite cards (~141 px) differ in height, so cards in one row are uneven. Report it to the user; don't fix it.
+1. After about 18:40Z on 2026-12-04, run `curl -s https://rosa-data-opal.vercel.app/data/best.json | head -c 500` and expect 200 with four levels. Then open https://rosa.surf in Firefox, then Chrome, at phone and desktop widths.
+2. If it is still 404: `ssh ubuntu@82.70.253.255 'grep -n "best\|warn" ~/rosa/publish.log | tail'` and check that step 2c ran in the 14:20Z cycle.
+3. Ideas noted but not done: a finer ranking to break the ties at 100; a `/best/<level>` path instead of `?level=`.
