@@ -19,31 +19,31 @@ spots:
 
   # ==== SEEDED 2026-11-12 - queensland-central, 7 spots (web-search flow; coordinates from OSM /
   # Nominatim / Photon, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
-  - { id: farnborough, name: "Farnborough (Big Dune)", town: "Yeppoon", lat: -23.0749, lon: 150.7662, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: farnborough, name: "Farnborough (Big Dune)", town: "Yeppoon", lat: -23.0749, lon: 150.7662, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Rip currents", <<: *qc }  # sat-verified 2026-11-12 (websearch-seeded)
   - { id: kemp-beach, name: "Kemp Beach", town: "Yeppoon", lat: -23.1718, lon: 150.7921, offshore_direction: 265, shore_normal: 55, swell_window: [350, 120], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: emu-park, name: "Emu Park (Fishermans Beach)", town: "Emu Park", lat: -23.2612, lon: 150.8291, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: agnes-water, name: "Agnes Water", town: "Agnes Water", lat: -24.2085, lon: 151.9084, offshore_direction: 210, swell_window: [325, 95], offshore_km: 5.0, break_type: point, <<: *qc }  # sat-verified 2026-11-12 (websearch-seeded)
   - { id: springs-beach, name: "Springs Beach", town: "Agnes Water", lat: -24.2306, lon: 151.9312, offshore_direction: 225, swell_window: [340, 110], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
-  - { id: nielson-park, name: "Nielson Park", town: "Bargara", lat: -24.8058, lon: 152.4576, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, break_type: point, <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: nielson-park, name: "Nielson Park", town: "Bargara", lat: -24.8058, lon: 152.4576, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, break_type: point, level: [intermediate, pro], hazards: "Rocks, rip currents", <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: double-island-point, name: "Double Island Point", town: "Rainbow Beach", lat: -25.9291, lon: 153.1825, offshore_direction: 135, shore_normal: 10, swell_window: [305, 75], offshore_km: 5.0, break_type: point, <<: *qc }  # sat-verified 2026-11-12 (websearch-seeded)
 
   # ==== SEEDED 2026-11-12 - 1 more, leftover pass (web-search flow; OSM coordinate, rendered and judged at z16)
-  - { id: moore-park-beach, name: "Moore Park Beach", town: "Moore Park", lat: -24.7145, lon: 152.2790, offshore_direction: 220, swell_window: [335, 105], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: moore-park-beach, name: "Moore Park Beach", town: "Moore Park", lat: -24.7145, lon: 152.2790, offshore_direction: 220, swell_window: [335, 105], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Rip currents, strong currents", <<: *qc }  # sat-verified 2026-11-12 (websearch-seeded)
 
   # ==== SEEDED 2026-11-12 - queensland-central coastline pass, 6 more (primary flow: named OSM beaches
   # more than 400 m from a DB pin, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
-  - { id: farnborough-beach, name: "Farnborough Beach", town: "Yeppoon", lat: -23.1131, lon: 150.7512, offshore_direction: 277, swell_window: [32, 162], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: farnborough-beach, name: "Farnborough Beach", town: "Yeppoon", lat: -23.1131, lon: 150.7512, offshore_direction: 277, swell_window: [32, 162], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Rip currents", <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: wreck-beach, name: "Wreck Beach", town: "Yeppoon", lat: -23.1622, lon: 150.9722, offshore_direction: 269, swell_window: [24, 154], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
-  - { id: oaks-beach, name: "Oaks Beach", town: "Burnett Heads", lat: -24.7711, lon: 152.4186, offshore_direction: 235, swell_window: [350, 120], offshore_km: 5.0, break_type: reef, <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
-  - { id: elliot-heads-beach, name: "Elliot Heads Beach", town: "Elliott Heads", lat: -24.9225, lon: 152.4916, offshore_direction: 347, shore_normal: 100, swell_window: [35, 165], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: oaks-beach, name: "Oaks Beach", town: "Burnett Heads", lat: -24.7711, lon: 152.4186, offshore_direction: 235, swell_window: [350, 120], offshore_km: 5.0, break_type: reef, level: [intermediate, pro], hazards: "Rocks, rip currents", <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: elliot-heads-beach, name: "Elliot Heads Beach", town: "Elliott Heads", lat: -24.9225, lon: 152.4916, offshore_direction: 347, shore_normal: 100, swell_window: [35, 165], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Strong currents", <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: coonarr-beach, name: "Coonarr Beach", town: "Coonarr", lat: -24.9517, lon: 152.4857, offshore_direction: 263, swell_window: [18, 148], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
-  - { id: south-waddy-beach, name: "South Waddy Beach", town: "Orchid Beach", lat: -24.9757, lon: 153.3505, offshore_direction: 273, swell_window: [28, 158], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: south-waddy-beach, name: "South Waddy Beach", town: "Orchid Beach", lat: -24.9757, lon: 153.3505, offshore_direction: 273, swell_window: [28, 158], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Rip currents", <<: *qc }  # sat-verified 2026-11-12 (osm-seeded)
 
   # ==== SEEDED 2026-11-12 - gap batch 3, 1 spots (web flow: names from tourism boards, councils,
   # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
   # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
   # coordinator on contact sheets; tools/spot-seed/work/gap3-beaches/). North to south.
-  - { id: freshwater-teewah, name: "Teewah Beach (Freshwater)", town: "Rainbow Beach", lat: -26.0058, lon: 153.1539, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+  - { id: freshwater-teewah, name: "Teewah Beach (Freshwater)", town: "Rainbow Beach", lat: -26.0058, lon: 153.1539, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Rip currents", <<: *qc }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
 
   # ==== SEEDED 2026-12-01 - queensland-central, 2 spots (bulk pass: OSM named beaches,
   # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
@@ -51,5 +51,5 @@ spots:
   # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
   # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
   # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
-  - { id: mon-repos-beach, name: "Mon Repos Beach", town: "Mon Repos", lat: -24.7957, lon: 152.4420, offshore_direction: 235, swell_window: [350, 120], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
-  - { id: kellys-beach, name: "Kellys Beach", town: "Bargara", lat: -24.8219, lon: 152.4663, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, break_type: beach, <<: *qc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: mon-repos-beach, name: "Mon Repos Beach", town: "Mon Repos", lat: -24.7957, lon: 152.4420, offshore_direction: 235, swell_window: [350, 120], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Rip currents", <<: *qc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: kellys-beach, name: "Kellys Beach", town: "Bargara", lat: -24.8219, lon: 152.4663, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Rocks, rip currents", <<: *qc }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
