@@ -26,9 +26,9 @@ spots:
   - { id: west-beach, name: "West Beach", town: "Esperance", lat: -33.8777, lon: 121.8785, offshore_direction: 10, swell_window: [125, 255], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: fourth-beach, name: "Fourth Beach", town: "Esperance", lat: -33.8874, lon: 121.8418, offshore_direction: 4, swell_window: [119, 249], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: twilight-beach, name: "Twilight Beach", town: "Esperance", lat: -33.8881, lon: 121.8352, offshore_direction: 349, swell_window: [104, 234], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: nine-mile-beach, name: "Nine Mile Beach", town: "Esperance", lat: -33.9025, lon: 121.7796, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: nine-mile-beach, name: "Nine Mile Beach", town: "Esperance", lat: -33.9025, lon: 121.7796, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, rip currents", <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: observatory-beach, name: "Observatory Beach", town: "Esperance", lat: -33.9027, lon: 121.7805, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: lucky-bay, name: "Lucky Bay", town: "Cape Le Grand", lat: -33.9882, lon: 122.2316, offshore_direction: 18, swell_window: [133, 263], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: lucky-bay, name: "Lucky Bay", town: "Cape Le Grand", lat: -33.9882, lon: 122.2316, offshore_direction: 18, swell_window: [133, 263], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks, rip currents", <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
 
   # ==== SEEDED 2026-11-30 - esperance, 2 spots (bulk pass: OSM named beaches,
   # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
