@@ -24,8 +24,8 @@ const toPx = (lat: number, lon: number): [number, number] => {
 };
 const Y_N = toPx(68, 0)[1];
 const Y_S = toPx(-58, 0)[1];
-// three copies side by side, so a map zoomed past the world's width wraps across the date line
-const TILES = Array.from({ length: 48 }, (_, i) => [(i % 12) - 4, Math.floor(i / 12)] as const);
+const MAX_ZOOM = 8; // phone +/-: 1x to 8x over the fitted world, z2 to z5 tiles
+const mod = (n: number, m: number) => ((n % m) + m) % m;
 
 /** Circular mean longitude: the middle of a list that may straddle the date line. */
 const midLon = (lons: number[]) => {
@@ -58,6 +58,11 @@ export function BestWeek() {
   const mapRef = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
   const [desk, setDesk] = useState(isDesk);
+  const [zoom, setZoom] = useState(1);
+  // view centre in z2 world px while zoomed (null = fitted to the level's spots)
+  const [centre, setCentre] = useState<[number, number] | null>(null);
+  const drag = useRef<{ x: number; y: number; c: [number, number]; moved: boolean } | null>(null);
+  const dragged = useRef(false); // the click that ends a drag must not open the pin it started on
 
   useEffect(() => {
     let disposed = false;
@@ -92,12 +97,62 @@ export function BestWeek() {
   const live = (l: BestLevel) => (best.levels[l]?.spots ?? []).filter((s) => s.date >= todayIn(s.tz));
   const shown = live(level);
   const others = LEVELS.filter((l) => l !== level).flatMap(live);
-  const K = Math.max(w / WORLD, (H - PAD) / (Y_S - Y_N));
+  const z = desk ? 1 : zoom;
+  const K = Math.max(w / WORLD, (H - PAD) / (Y_S - Y_N)) * z;
   const span = WORLD * K; // the world's width on screen
   // zoomed past the world's width (a phone), the map centres on this level's spots
   const wraps = span > w + 1;
-  const ox = wraps ? w / 2 - toPx(0, midLon(shown.map((s) => s.lon)))[0] * K : (w - span) / 2;
-  const oy = PAD - Y_N * K - ((Y_S - Y_N) * K - (H - PAD)) / 2;
+  const [cx, cy] =
+    z > 1 && centre
+      ? centre
+      : [wraps ? toPx(0, midLon(shown.map((s) => s.lon)))[0] : WORLD / 2, (Y_N + Y_S) / 2];
+  const ox = w / 2 - cx * K;
+  // the view centre sits at the drawn band's middle at every zoom
+  const oy = (H + PAD) / 2 - cy * K;
+  // only the tiles in view: z2 always (no blank flash while sharper ones load), plus the
+  // zoom's own level on top
+  const tiles = (tz: number) => {
+    const n = 2 ** tz;
+    const ts = WORLD / n; // tile size in z2 world px
+    const out: { key: string; src: string; style: string }[] = [];
+    for (let i = Math.floor(-ox / K / ts); i * ts < (w - ox) / K; i++)
+      for (let j = Math.max(0, Math.floor(-oy / K / ts)); j < n && j * ts < (H - oy) / K; j++)
+        out.push({
+          key: `${tz}-${i}-${j}`,
+          src: `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${tz}/${j}/${mod(i, n)}`,
+          style: `left:${i * ts}px;top:${j * ts}px;width:${ts}px;height:${ts}px`,
+        });
+    return out;
+  };
+  const layers = z > 1 ? [...tiles(2), ...tiles(2 + Math.log2(z))] : tiles(2);
+
+  const zoomTo = (next: number) => {
+    // leaving 1x, the view centres on pin 1 so the first + lands on a spot
+    if (zoom === 1 && shown[0]) setCentre(toPx(shown[0].lat, shown[0].lon));
+    if (next === 1) setCentre(null);
+    setZoom(next);
+  };
+  const onDown = (e: PointerEvent) => {
+    if (!e.isPrimary) return; // a second finger must not move the view
+    dragged.current = false;
+    if (z > 1) drag.current = { x: e.clientX, y: e.clientY, c: [cx, cy], moved: false };
+  };
+  const onMove = (e: PointerEvent) => {
+    const d = drag.current;
+    if (!d || !e.isPrimary) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!d.moved && Math.hypot(dx, dy) < 6) return; // a tap stays a tap, so a pin still opens
+    d.moved = true;
+    // the centre stays inside the surfable band; x is not wrapped here (tiles and pins
+    // wrap themselves), so no tile remounts mid-drag at the date line
+    setCentre([d.c[0] - dx / K, Math.min(Y_S, Math.max(Y_N, d.c[1] - dy / K))]);
+  };
+  const onUp = (e: PointerEvent) => {
+    if (!e.isPrimary) return;
+    dragged.current = drag.current?.moved ?? false;
+    drag.current = null;
+  };
   const at = (lat: number, lon: number) => {
     const [x, y] = toPx(lat, lon);
     let left = x * K + ox;
@@ -108,8 +163,11 @@ export function BestWeek() {
 
   const pick = (l: BestLevel) => {
     setLevel(l);
+    setZoom(1);
+    setCentre(null);
     history.replaceState(null, "", l === "beginner" ? location.pathname : `${location.pathname}?level=${l}`);
   };
+  const none = `No ${NAME[level].toLowerCase()}-size surf anywhere this week.`;
   const day = (date: string, tz: string) => {
     const label = dayLabel(date, todayIn(tz));
     return label === "Today" ? label : `${label} ${dayNum(date)}`;
@@ -136,7 +194,16 @@ export function BestWeek() {
         </div>
       </div>
       <div class="bw-body">
-        <div class="bw-map" ref={mapRef} style={`height:${H}px`}>
+        <div
+          class="bw-map"
+          ref={mapRef}
+          style={`height:${H}px${z > 1 ? ";touch-action:none" : ""}`}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={() => (drag.current = null)}
+          onClickCapture={(e) => dragged.current && e.preventDefault()}
+        >
           {w > 0 && (
             <>
               <div
@@ -144,32 +211,44 @@ export function BestWeek() {
                 style={`transform:translate(${ox}px,${oy}px) scale(${K})`}
                 aria-hidden="true"
               >
-                {TILES.map(([x, y]) => (
-                  <img
-                    key={`${x}-${y}`}
-                    src={`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/2/${y}/${(x + 4) % 4}`}
-                    style={`left:${x * 256}px;top:${y * 256}px`}
-                    width={256}
-                    height={256}
-                    alt=""
-                  />
+                {layers.map((t) => (
+                  <img key={t.key} src={t.src} style={t.style} draggable={false} alt="" />
                 ))}
               </div>
               {others.map((s) => (
                 <span key={`${s.id}-dot`} class="bw-dot" style={at(s.lat, s.lon)} aria-hidden="true" />
               ))}
               {shown.map((s, i) => (
-                <a key={s.id} class="bw-pin" href={`/spot/${s.id}`} style={at(s.lat, s.lon)} aria-label={`${i + 1}. ${s.name}`}>
+                <a
+                  key={s.id}
+                  class="bw-pin"
+                  href={`/spot/${s.id}`}
+                  style={at(s.lat, s.lon)}
+                  draggable={false}
+                  aria-label={`${i + 1}. ${s.name}`}>
                   {i + 1}
                 </a>
               ))}
             </>
           )}
+          <div class="bw-zoom">
+            <button type="button" aria-label="Zoom in" disabled={zoom >= MAX_ZOOM} onClick={() => zoomTo(zoom * 2)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" />
+              </svg>
+            </button>
+            <button type="button" aria-label="Zoom out" disabled={zoom <= 1} onClick={() => zoomTo(zoom / 2)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8h10" />
+              </svg>
+            </button>
+          </div>
+          {shown.length === 0 && <p class="bw-none bw-none-map">{none}</p>}
           <span class="bw-attr">Imagery © Esri</span>
         </div>
         <div class="bw-list">
           {shown.length === 0 && (
-            <p class="bw-none">No {NAME[level].toLowerCase()}-size surf anywhere this week.</p>
+            <p class="bw-none">{none}</p>
           )}
           {shown.map((s, i) => (
             <a key={s.id} href={`/spot/${s.id}`}>

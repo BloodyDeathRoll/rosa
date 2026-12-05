@@ -5613,9 +5613,9 @@ a.rank-card:hover {
 /* ==========================================================================
    BEST SPOTS THIS WEEK (components/BestWeek.tsx, docs/UI.md)
    The home page's top section: level tabs over a world map with the five
-   spots pinned, the ranked list beside it on desktop, under it on a phone.
-   Phone: the map runs edge to edge with the title and pill tabs in white
-   over its top (the component starts the drawn band below them).
+   spots pinned, the ranked list beside it on desktop. Phone: the map alone,
+   edge to edge, with the title and pill tabs in white over its top (the
+   component starts the drawn band below them) and +/- zoom buttons.
    ========================================================================== */
 
 .best-week {
@@ -5739,6 +5739,40 @@ a.rank-card:hover {
   text-decoration: none;
   box-shadow: 0 0 0 3px #fff, 0 4px 12px #0008;
 }
+.bw-zoom {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bw-zoom button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #0000008c;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+}
+.bw-zoom button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.bw-zoom svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
 .bw-attr {
   position: absolute;
   right: 10px;
@@ -5747,8 +5781,7 @@ a.rank-card:hover {
   color: #fffa;
 }
 .bw-list {
-  margin-top: 10px;
-  padding: 0 6vw;
+  display: none;
 }
 .bw-list a {
   display: grid;
@@ -5791,6 +5824,15 @@ a.rank-card:hover {
   margin: 0;
   padding: 12px 2px;
   color: var(--muted-foreground);
+}
+/* phone: the list is hidden, so an empty level says so over the map */
+.bw-none-map {
+  position: absolute;
+  z-index: 2;
+  left: 6vw;
+  right: 58px; /* clear of the zoom buttons */
+  bottom: 26px;
+  color: #fff;
 }
 
 @media (min-width: 900px) {
@@ -5844,7 +5886,10 @@ a.rank-card:hover {
     display: none;
   }
   .bw-list {
-    margin: 0;
-    padding: 0;
+    display: block;
+  }
+  .bw-zoom,
+  .bw-none-map {
+    display: none;
   }
 }
