@@ -1,45 +1,54 @@
-# Session Handoff — 2026-12-04
+# Session Handoff — 2026-12-05 (search / SEO / AI-SEO check)
 
 ## Goal
-Home page top section "Best spots this week": the five best spots worldwide for each surfer level (Beginner, Intermediate, Expert, Pro) over the next 7 days, computed once a day by the pipeline and shown above the existing Today content.
+Check Google Analytics, then check and fix how rosa.surf is set up for search engines (Google, Bing) and AI crawlers.
 
 ## Current State
-- Committed and pushed to main as `cff1d670` (feat(home): "Best spots this week" ...). Web deployed to Vercel project `rosa`; output said "Aliased https://rosa.surf". The live chunk `/assets/index-By-H-ikZ.js` contains "spots ranked the same" (checked with curl).
-- The first web deploy (about 10:55 Israel time) ran without `PRERENDER_FORECAST`, so the spot pages lost their forecast text. At 13:55Z I rsynced the VM's `data/out/spots` (6,817 payloads) and redeployed with `PRERENDER_FORECAST` set. Checked: the live `/spot/1080-beach` is byte-identical to the local build and has its "surf forecast, next 7 days" section.
-- `https://rosa-data-opal.vercel.app/data/best.json` returned 404 at about 10:55 Israel time. The section renders nothing until this file exists.
-- The VM cycle that started 2026-12-04 08:20Z had pulled main before the push, so it did not build `best.json`. The 14:20Z cycle (16:20 Israel) should build it in `publish.sh` step 2c. The last three cycles took 4 h 15 to 4 h 30, so it should go live around 18:40Z (20:40 Israel). Not yet verified.
-- Tests at the commit: 729 pipeline tests passed (lint included), 63 web tests passed, `tsc --noEmit` clean, `vite build` clean.
-- Checked locally in Firefox, then Chromium, at 1440 and 390 px, against a local copy of the 2026-12-03 payloads. Not yet seen on the live site with real `best.json`.
+- Two commits pushed to main, **not yet live** (verified pushed: `git rev-list --count origin/main..HEAD` = 0):
+  - `12791a5a` fix(seo): llms.txt, sitemap lastmod, 16-day copy everywhere; drop two dead Black Sea spots
+  - `c5e8090b` fix(seo): longer spot meta description
+- They go live when a VM cycle pulls main and runs `deploy/oracle/publish.sh` step 3b (web redeploy every cycle). Expected: the 14:20 UTC (16:20 local) cycle. Not verified live.
+- The previous session's `2c69718b` (best spots map on a phone) was also still undeployed at the start of this session; it rides the same cycle. Not verified live.
+- Checked locally: full pipeline suite 730 passed; web `tsc --noEmit` clean, 63 vitest pass; `npm run build` with `PRERENDER_FORECAST` pointing at 2 live payloads gave 2 `<lastmod>` rows, 0 "15-day" in shells, `dist/llms.txt` present; spot description 150 chars (Poleg) / 164 (Pipeline).
+- GA4 (`tools/ga-report/report.py`, key `~/.config/rosa/ga-sa.json`): last 28 days ~660 users, 846 sessions; baseline 5-10 users/day; spike 295 users on 2026-12-02 (291 new, 259 Santa Teresa views, all Tel Aviv) - cause unknown, user was asked, no answer. 0 favourites, 1 install (Play, 2026-11-30).
+- Bing Webmaster Tools (user logged in, in a Paradev browser pane): sitemap read 2026-12-02, 7.1K URLs, 0 errors; 1692 indexed, 50 excluded, 2 warnings (not inspected); 29 clicks / 1.7K impressions since late Oct; 97 Copilot citations in 3 months. SEO report flagged 405 spot pages "meta description too short" (asks 150-160 chars) - fixed in `c5e8090b`. Other recommendation: not enough inbound links (62 backlinks) - not a code change.
+- Google: ownership verified by DNS TXT. Index count NOT read: the GA service account gets 403 from the Search Console API.
 
 ## Active Files
-- `pipeline/src/rosa_pipeline/best.py`: ranks the published payloads into `data/out/best.json` (about 4 KB, 14 s over 6,817 payloads).
-- `pipeline/src/rosa_pipeline/cli.py`: `rosa-pipeline best` command.
-- `pipeline/src/rosa_pipeline/spots.py`: `beginner_checked()` reads the YAML node tree, so a spot's own `break_type` is told apart from a `<<:` region default.
-- `pipeline/tests/test_best.py`: 7 tests, one of which pins the level cut-offs to `web/src/spotFacts.ts`.
-- `deploy/oracle/publish.sh`: step 2c runs `best` only when `best.json` is missing or older than 20 h (`find -mmin -1200`).
-- `web/src/components/BestWeek.tsx`: the section (tabs, Esri World Imagery z2 map with numbered blue pins, ranked list, tie line).
-- `web/src/api.ts`: fetches `${DATA_BASE}/data/best.json`.
-- `web/src/pages/TodayPage.tsx`: mounts BestWeek under the greeting.
-- `web/src/styles.css`: styles under "BEST SPOTS THIS WEEK" at the end of the file.
-- `docs/rosa-best-week-plan.md`: plan and ranking rule. `docs/UI.md` and `docs/SESSIONS.md` have 2026-12-04 entries.
+- `web/public/llms.txt` - new; plain-text site guide for AI crawlers.
+- `web/scripts/prerender.mjs` - "15-day" -> "16-day" (7 places); sitemap `<lastmod>` per spot = baked-in payload `generated_at`; longer spot description.
+- `web/src/head.ts` - `spotHead` description, same wording as the prerender.
+- `data/spots/bulgaria.yaml` - deleted (its only spot was `harmani`).
+- `data/spots/turkey-black-sea.yaml` - `aglayankaya` removed; header comment Sile -> Ciftalan.
+- `data/spots/derived/{bathy,tide}/{harmani,aglayankaya}.json` - deleted.
+- `CLAUDE.md`, `docs/SPOT-DB.md` - 6819 -> 6817, bulgaria dropped, turkey-black-sea 3 -> 2.
+- `pipeline/tests/test_geo_seam.py` - count assertion 6817 (data fixture count, per spot-db hygiene rule).
+- `docs/UI.md` - SEO paragraph: lastmod, llms.txt, 16-day.
+- `docs/OPEN-ITEMS.md` - item 45: the two dead spots dropped; Black Sea source and `kilyos` sea still open.
+- `docs/SESSIONS.md` - entry "2026-12-05, search check" (a-e).
 
 ## Changes Made This Session
-1. Round 1 mockups (3 layouts: level list, week cards, ladder). The owner rejected all three: keep today's home page exactly and add one distinct top section.
-2. Round 2 mockups (satellite band, world map, name board), shown on a frozen copy of live rosa.surf. The owner chose the world map; the desktop version was approved as is.
-3. Mobile revisions requested by the owner: the map runs full width (100vw); the title and tabs sit over the map in white; all four tabs fit without swiping; then the tabs moved closer to the title and became pills on a dark see-through background, the selected one white.
-4. Owner decisions (2026-12-03/04): worldwide only; Beginner uses checked spots only (the spot's own row sets `break_type: beach` and lists no hazards; 2,732 spots); show a small "N spots ranked the same" line, because ratings stop at 100 and many spots tie.
-5. Built: pipeline module, CLI command, publish.sh step, web component. One spot per region in each list. A spot drops off once its best day has passed at the spot. The section is hidden in swim mode. The level is in the URL as `?level=`.
-6. Level cut-offs (1.0 / 1.8 / 3.0 m) are copied in Python, and a test checks they still match `spotFacts.ts`. Moving the rule fully into the pipeline would have meant rewriting the spot page's tests.
-7. Phone map fix: z2 is wider than a phone, so New Zealand's pins were cut off. The map now centres on the selected level's spots and wraps across the date line.
-8. Rebased onto main (5 new data commits). `docs/SESSIONS.md` had a conflict: both entries were kept, and main's version of the 2026-12-03 location-map entry was used.
+1. Live audit by curl: robots.txt allows all AI crawlers (GPTBot, ClaudeBot, PerplexityBot, CCBot, Googlebot all 200); spot shells have title, description, canonical, h1, Place JSON-LD, forecast text. Gaps found: no llms.txt, mixed 15/16-day copy, no sitemap lastmod, 2 spots 404.
+2. Removed `harmani` and `aglayankaya`: they never published (no GFS-Wave wet node in the Black Sea, OPEN-ITEMS 45), so their pages 404'd. User asked for removal.
+3. 16-day everywhere: user's explicit call ("EVERYTHING should say 16"). Note: the live payload for Poleg runs 15 calendar dates (12-05..12-19 local); Pipeline and Santa Teresa run 16 (12-04..12-19). `fetch.FORECAST_DAYS = 16`. Copy follows the user's decision.
+4. Sitemap lastmod only on spot URLs with a baked-in forecast; other pages get none (nothing on them changes per cycle).
+5. Spot meta description: "Free 16-day surf forecast for {name}, {town, region}: surf height, swell, wind, tide and water temperature, hour by hour, updated four times a day." 134-200 chars across the fleet, median 158. No 0-100 rating in meta text (2026-09-13 decision in SESSIONS.md).
 
 ## Failed Attempts
-- Headless Firefox sat on the splash screen: Today waits for a location answer that headless never gives. It needs a location set in the test browser. This was not a code bug.
-- The first phone map cut off pins 1 to 4 (New Zealand). Fixed by centring on the pins and wrapping (item 7).
-- `uv` is not on PATH in non-login shells. Use `~/.local/bin/uv`.
-- The worktree had no `web/.vercel/project.json`. It was copied from `~/Projects/rosa/web/.vercel/project.json` (projectName "rosa") before the deploy.
+- Bing `site:rosa.surf` by curl on bing.com returns a JS shell with no results; DuckDuckGo html (`html.duckduckgo.com/html/?q=site%3Arosa.surf`) worked once, then returned nothing (likely rate limit - not verified).
+- Search Console API with the GA service account (`webmasters.readonly` scope): HTTP 403.
+- `pytest -n auto`: no xdist installed; run plain `uv run pytest -q -x` (~107 s).
+- `npm run prerender` alone fails if `dist/spot` exists ("run after a fresh `vite build`"); run `npx vite build` first.
+- Data CDN path is `https://rosa-data-opal.vercel.app/data/spots/{id}.json`, not `/spots/{id}.json`.
+- `uv` needs `export PATH=$HOME/.local/bin:$PATH` in this shell (pre-push hook too).
 
 ## Next Step
-1. After about 18:40Z on 2026-12-04, run `curl -s https://rosa-data-opal.vercel.app/data/best.json | head -c 500` and expect 200 with four levels. Then open https://rosa.surf in Firefox, then Chrome, at phone and desktop widths.
-2. If it is still 404: `ssh ubuntu@82.70.253.255 'grep -n "best\|warn" ~/rosa/publish.log | tail'` and check that step 2c ran in the 14:20Z cycle.
-3. Ideas noted but not done: a finer ranking to break the ties at 100; a `/best/<level>` path instead of `?level=`.
+1. After the 14:20 UTC cycle ends, check live:
+   `curl -s https://rosa.surf/llms.txt | head -3` (200, plain text);
+   `curl -s https://rosa.surf/sitemap.xml | grep -c lastmod` (> 0);
+   `curl -s https://rosa.surf/spot/poleg | grep -o '<meta name="description"[^>]*>'` (new wording);
+   `curl -s https://rosa.surf/spot/poleg | grep -c 15-day` (0);
+   and the best-spots map: grep the live JS chunk for `bw-zoom`.
+   Cycle state: `ssh ubuntu@82.70.253.255 'ps -eo etime,args | grep "[p]ublish.sh"; tail -3 ~/rosa/publish.log'`.
+2. Bing: inspect the 2 warnings and 50 excluded URLs (Site Explorer, `https://www.bing.com/webmasters/siteexplorer?siteUrl=https://rosa.surf/`); after deploy, request a re-scan of the meta-description rule.
+3. Open questions for the user: cause of the 2026-12-02 Santa Teresa spike; whether to give the service account Search Console access so the Google index count can be read.
