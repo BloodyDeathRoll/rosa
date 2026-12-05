@@ -18,9 +18,9 @@ spots:
 
   # ==== SEEDED 2026-11-12 - papua, 3 spots (web-search flow; coordinates from OSM /
   # Nominatim / Photon, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
-  - { id: amban, name: "Amban", town: "Manokwari", lat: -0.8145, lon: 134.0785, offshore_direction: 195, swell_window: [310, 80], offshore_km: 5.0, break_type: beach, <<: *ppa }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: amban, name: "Amban", town: "Manokwari", lat: -0.8145, lon: 134.0785, offshore_direction: 195, swell_window: [310, 80], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Strong currents", <<: *ppa }  # sat-verified 2026-11-12 (osm-seeded)
   - { id: cape-bakaro, name: "Cape Bakaro", town: "Manokwari", lat: -0.8613, lon: 134.1336, offshore_direction: 195, swell_window: [310, 80], offshore_km: 5.0, break_type: point, <<: *ppa }  # sat-verified 2026-11-12 (websearch-seeded)
-  - { id: holtekamp, name: "Holtekamp", town: "Jayapura", lat: -2.6244, lon: 140.7492, offshore_direction: 205, swell_window: [320, 90], offshore_km: 5.0, break_type: beach, <<: *ppa }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: holtekamp, name: "Holtekamp", town: "Jayapura", lat: -2.6244, lon: 140.7492, offshore_direction: 205, swell_window: [320, 90], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Strong currents", <<: *ppa }  # sat-verified 2026-11-12 (osm-seeded)
 
   # ==== SEEDED 2026-12-01 - papua, 1 spots (bulk pass: OSM named beaches,
   # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
@@ -28,4 +28,4 @@ spots:
   # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
   # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
   # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
-  - { id: base-g-beach, name: "Base-G Beach", town: "Jayapura", lat: -2.5176, lon: 140.7394, offshore_direction: 256, swell_window: [11, 141], offshore_km: 5.0, break_type: beach, <<: *ppa }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: base-g-beach, name: "Base-G Beach", town: "Jayapura", lat: -2.5176, lon: 140.7394, offshore_direction: 256, swell_window: [11, 141], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Strong currents", <<: *ppa }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
