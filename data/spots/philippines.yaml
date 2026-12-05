@@ -87,7 +87,7 @@ spots:
   - { id: quicksilver, name: "Quicksilver", town: "General Luna", lat: 9.8145, lon: 126.1655, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: jacking-horse, name: "Jacking Horse", town: "General Luna", lat: 9.8133, lon: 126.1623, offshore_direction: 213, swell_window: [328, 98], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: tuason-point, name: "Tuason Point", town: "General Luna", lat: 9.8094, lon: 126.1694, offshore_direction: 269, swell_window: [24, 154], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: cemetery, name: "Cemetery", town: "General Luna", lat: 9.7842, lon: 126.1731, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: cemetery, name: "Cemetery", town: "General Luna", lat: 9.7842, lon: 126.1731, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: daku, name: "Daku", town: "General Luna", lat: 9.7412, lon: 126.1726, offshore_direction: 267, swell_window: [22, 152], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: dahican, name: "Dahican", town: "Mati", lat: 6.9243, lon: 126.2811, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
 

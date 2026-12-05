@@ -23,29 +23,29 @@ spots:
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
   - { id: reid-state-park, name: "Reid State Park", town: "Georgetown", lat: 43.7773, lon: -69.7292, offshore_direction: 313, swell_window: [68, 198], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: popham-beach, name: "Popham Beach", town: "Phippsburg", lat: 43.7313, lon: -69.7988, offshore_direction: 347, swell_window: [102, 232], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: crescent-beach, name: "Crescent Beach", town: "Cape Elizabeth", lat: 43.5625, lon: -70.2293, offshore_direction: 328, swell_window: [83, 213], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: popham-beach, name: "Popham Beach", town: "Phippsburg", lat: 43.7313, lon: -69.7988, offshore_direction: 347, swell_window: [102, 232], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents, strong currents", <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: crescent-beach, name: "Crescent Beach", town: "Cape Elizabeth", lat: 43.5625, lon: -70.2293, offshore_direction: 328, swell_window: [83, 213], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: higgins-beach, name: "Higgins Beach", town: "Scarborough", lat: 43.5591, lon: -70.2769, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: two-lights, name: "Two Lights", town: "Cape Elizabeth", lat: 43.5589, lon: -70.2034, offshore_direction: 308, swell_window: [63, 193], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: scarborough-beach, name: "Scarborough Beach", town: "Scarborough", lat: 43.5437, lon: -70.3067, offshore_direction: 310, swell_window: [65, 195], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: two-lights, name: "Two Lights", town: "Cape Elizabeth", lat: 43.5589, lon: -70.2034, offshore_direction: 308, swell_window: [63, 193], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks", <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: scarborough-beach, name: "Scarborough Beach", town: "Scarborough", lat: 43.5437, lon: -70.3067, offshore_direction: 310, swell_window: [65, 195], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: pine-point, name: "Pine Point", town: "Scarborough", lat: 43.5403, lon: -70.3303, offshore_direction: 355, swell_window: [110, 240], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: old-orchard-beach, name: "Old Orchard Beach", town: "Old Orchard Beach", lat: 43.5147, lon: -70.3723, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: fortunes-rocks, name: "Fortunes Rocks", town: "Biddeford", lat: 43.4332, lon: -70.3699, offshore_direction: 306, swell_window: [61, 191], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: old-orchard-beach, name: "Old Orchard Beach", town: "Old Orchard Beach", lat: 43.5147, lon: -70.3723, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks, rip currents", <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: fortunes-rocks, name: "Fortunes Rocks", town: "Biddeford", lat: 43.4332, lon: -70.3699, offshore_direction: 306, swell_window: [61, 191], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: gooch-s-beach, name: "Gooch's Beach", town: "Kennebunk", lat: 43.3459, lon: -70.4847, offshore_direction: 22, swell_window: [137, 267], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: wells-jetties, name: "Wells Jetties", town: "Wells", lat: 43.3191, lon: -70.5537, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: wells-beach, name: "Wells Beach", town: "Wells", lat: 43.3026, lon: -70.5650, offshore_direction: 272, swell_window: [27, 157], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: moody-point, name: "Moody Point", town: "Wells", lat: 43.2862, lon: -70.5697, offshore_direction: 284, swell_window: [39, 169], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: moody-beach, name: "Moody Beach", town: "Wells", lat: 43.2768, lon: -70.5793, offshore_direction: 289, swell_window: [44, 174], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: ogunquit-beach, name: "Ogunquit Beach", town: "Ogunquit", lat: 43.2559, lon: -70.5898, offshore_direction: 282, swell_window: [37, 167], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: ogunquit-rivermouth, name: "Ogunquit Rivermouth", town: "Ogunquit", lat: 43.2467, lon: -70.5913, offshore_direction: 280, swell_window: [35, 165], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: ogunquit-beach, name: "Ogunquit Beach", town: "Ogunquit", lat: 43.2559, lon: -70.5898, offshore_direction: 282, swell_window: [37, 167], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: ogunquit-rivermouth, name: "Ogunquit Rivermouth", town: "Ogunquit", lat: 43.2467, lon: -70.5913, offshore_direction: 280, swell_window: [35, 165], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: short-sands-me, name: "Short Sands", town: "York", lat: 43.1749, lon: -70.6067, offshore_direction: 304, swell_window: [59, 189], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: long-sands, name: "Long Sands", town: "York", lat: 43.1638, lon: -70.6159, offshore_direction: 317, swell_window: [72, 202], offshore_km: 5.0, <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: long-sands, name: "Long Sands", town: "York", lat: 43.1638, lon: -70.6159, offshore_direction: 317, swell_window: [72, 202], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *me }  # sat-verified 2026-10-09 (websearch-seeded)
 
   # ==== ADDED 2026-10-09 - operator-supplied coordinates (authority: user-verified), each rendered
   # on ESRI imagery at z16 (z13 where the open sea was unclear) and seen on surf before entering.
   # offshore_direction = nearest coastline candidate's shore normal unless noted, checked by the 3c
   # gate on the cut profile. North to south.
-  - { id: doc-browns, name: "Doc Browns", town: "Cape Elizabeth", lat: 43.5619, lon: -70.2312, offshore_direction: 328, swell_window: [83, 213], offshore_km: 5.0, break_type: reef, <<: *me }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
+  - { id: doc-browns, name: "Doc Browns", town: "Cape Elizabeth", lat: 43.5619, lon: -70.2312, offshore_direction: 328, swell_window: [83, 213], offshore_km: 5.0, break_type: reef, level: [intermediate, pro], hazards: "Rocks, rip currents", <<: *me }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
 
   # ==== SEEDED 2026-12-01 - maine, 5 spots (bulk pass: OSM named beaches,
   # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
@@ -53,8 +53,8 @@ spots:
   # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
   # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
   # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
-  - { id: sand-beach-maine, name: "Sand Beach", town: "Bar Harbor", lat: 44.3292, lon: -68.1819, offshore_direction: 350, swell_window: [105, 235], offshore_km: 5.0, break_type: beach, <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: sand-beach-maine, name: "Sand Beach", town: "Bar Harbor", lat: 44.3292, lon: -68.1819, offshore_direction: 350, swell_window: [105, 235], offshore_km: 5.0, break_type: beach, level: [expert, pro], hazards: "Big waves", <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
   - { id: seawall-beach, name: "Seawall Beach", town: "Sebasco", lat: 43.7267, lon: -69.8218, offshore_direction: 331, swell_window: [86, 216], offshore_km: 5.0, break_type: beach, <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
   - { id: surfside-beach-maine, name: "Surfside Beach", town: "Old Orchard Beach", lat: 43.5299, lon: -70.3594, offshore_direction: 307, swell_window: [62, 192], offshore_km: 5.0, <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
-  - { id: ferry-beach, name: "Ferry Beach", town: "Old Orchard Beach", lat: 43.4747, lon: -70.3838, offshore_direction: 267, swell_window: [22, 152], offshore_km: 5.0, break_type: beach, <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: ferry-beach, name: "Ferry Beach", town: "Old Orchard Beach", lat: 43.4747, lon: -70.3838, offshore_direction: 267, swell_window: [22, 152], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Strong currents", <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
   - { id: seapoint-beach, name: "Seapoint Beach", town: "York", lat: 43.0888, lon: -70.6622, offshore_direction: 274, swell_window: [29, 159], offshore_km: 5.0, break_type: beach, <<: *me }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
