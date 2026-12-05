@@ -149,7 +149,7 @@ function forecastText(sp, fc) {
 function spotPage(id, sp, nearby, fc = null) {
   const where = [sp.town, sp.region].filter((s) => s && s !== sp.name).join(", ");
   const title = `${sp.name} surf forecast${where ? ` - ${where}` : ""} | Rosa`;
-  const description = `Free 16-day surf forecast for ${sp.name}: waves, wind and tide, updated four times a day.`;
+  const description = `Free 16-day surf forecast for ${sp.name}${where ? `, ${where}` : ""}: surf height, swell, wind, tide and water temperature, hour by hour, updated four times a day.`;
   const jsonLd = {
     "@type": "Place",
     name: sp.name,
