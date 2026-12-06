@@ -144,7 +144,8 @@ Add via a `websearch-seeded` block (provenance + `TODO verify`).
   `user-verified` > `sat-verified` > OSM > google-geocoded > approximation.
 - **Derived data is part of the add, not a follow-up.** Every new spot needs a committed
   bathy profile AND committed EOT20 tide constants (§3b step 4); both are test-enforced,
-  one file per spot, no gaps and no orphans.
+  one file per spot, no gaps and no orphans. It also gets its surfer-level research in the
+  same batch (§3b step 5).
 - **Every new spot needs a `town`** - the nearest OSM `place=city|town|village|hamlet` within
   12 km, which is what makes it findable by the name people actually search ("Puerto
   Escondido" holds three breaks, none of them named that). Test-enforced
@@ -176,6 +177,13 @@ Four things, in this order:
    enforced by tests (`test_committed_bathy_profiles_match_their_spots`,
    `test_committed_constants_match_the_spot_db`) - a region seeded without the tide step
    fails the suite. Then re-check the three angles with `rosa-pipeline horizon --spot <id>`.
+5. **Surfer level per new spot** (owner's call, 2026-12-06: part of every add, not a backlog
+   sweep) - research each new spot's hazards with the fixed spot-level procedure and set its
+   `level`/`hazards`: `tools/spot-level/level.py research --region "<Region>"` (Claude API,
+   about $0.50 a spot) or research agents that write `tools/spot-level/work/done/<id>.json`
+   in the same shape, then `level.py verify` (re-fetches every quote) and `level.py apply`.
+   A spot with no usable source is still done (`"findings": []`) and keeps the break-type
+   level. Rules and sources: `docs/SPOT-DB.md` (`level`), never Surfline or Magicseaweed.
 
 ## 3c. Check the shore normal after every emit (added 2026-09-03)
 
