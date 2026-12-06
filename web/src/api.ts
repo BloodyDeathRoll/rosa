@@ -12,10 +12,19 @@ export async function fetchSpot(id: string): Promise<SpotPayload> {
   return (await res.json()) as SpotPayload;
 }
 
-export async function fetchIndex(): Promise<SpotIndex> {
-  const res = await fetch(`${DATA_BASE}/data/index.json`);
-  if (!res.ok) throw new Error("The spot list isn't published yet.");
-  return (await res.json()) as SpotIndex;
+// callers that ask at the same moment (Today and the feedback loop on launch) share
+// one download; a later call fetches again, so a long-open app picks up a new cycle
+let indexInFlight: Promise<SpotIndex> | null = null;
+
+export function fetchIndex(): Promise<SpotIndex> {
+  indexInFlight ??= (async () => {
+    const res = await fetch(`${DATA_BASE}/data/index.json`);
+    if (!res.ok) throw new Error("The spot list isn't published yet.");
+    return (await res.json()) as SpotIndex;
+  })().finally(() => {
+    indexInFlight = null;
+  });
+  return indexInFlight;
 }
 
 /* ---- Best spots this week (pipeline best.py, rebuilt once a day) ---- */
