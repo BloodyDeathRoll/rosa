@@ -35,8 +35,17 @@ const midLon = (lons: number[]) => {
   return lons.length ? (Math.atan2(s, c) * 180) / Math.PI : 0;
 };
 
+// a shared ?level= link wins; otherwise the level this device last picked
+const LEVEL_KEY = "rosa.bestLevel";
+const stored = (): string | null => {
+  try {
+    return localStorage.getItem(LEVEL_KEY);
+  } catch {
+    return null;
+  }
+};
 const fromUrl = (): BestLevel => {
-  const l = new URLSearchParams(location.search).get("level") as BestLevel | null;
+  const l = (new URLSearchParams(location.search).get("level") ?? stored()) as BestLevel | null;
   return l && LEVELS.includes(l) ? l : "beginner";
 };
 
@@ -57,6 +66,8 @@ export function BestWeek() {
   const [level, setLevel] = useState<BestLevel>(fromUrl);
   const mapRef = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
+  // the initial containing block: the small viewport, steady while a phone's URL bar slides
+  const [vh, setVh] = useState(() => document.documentElement.clientHeight);
   const [desk, setDesk] = useState(isDesk);
   const [zoom, setZoom] = useState(1);
   // view centre in z2 world px while zoomed (null = fitted to the level's spots)
@@ -78,6 +89,7 @@ export function BestWeek() {
   useEffect(() => {
     const measure = () => {
       setDesk(isDesk());
+      setVh(document.documentElement.clientHeight);
       if (mapRef.current) setW(mapRef.current.clientWidth);
     };
     measure();
@@ -90,8 +102,8 @@ export function BestWeek() {
   if (!list) return null;
 
   // phone: the map runs edge to edge with the title and tabs over its top, so the
-  // drawn band starts below them
-  const H = desk ? 380 : 340;
+  // drawn band starts below them; the map is a third of the screen's height
+  const H = desk ? 380 : Math.round(vh / 3);
   const PAD = desk ? 0 : 96;
   // the file is a day old by evening: a spot whose best day has passed drops off
   const live = (l: BestLevel) => (best.levels[l]?.spots ?? []).filter((s) => s.date >= todayIn(s.tz));
@@ -163,6 +175,11 @@ export function BestWeek() {
 
   const pick = (l: BestLevel) => {
     setLevel(l);
+    try {
+      localStorage.setItem(LEVEL_KEY, l);
+    } catch {
+      // private window or blocked storage: the pick still holds for this visit
+    }
     setZoom(1);
     setCentre(null);
     history.replaceState(null, "", l === "beginner" ? location.pathname : `${location.pathname}?level=${l}`);
