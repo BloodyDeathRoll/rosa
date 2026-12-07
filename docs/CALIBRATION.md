@@ -3932,3 +3932,13 @@ Not run through `verify --archive`: the archive holds no ECMWF bands.
 table above and the gulf / strait caveat; chose 1.0. Published heights move from the first cycle
 after the push.
 
+
+## 2026-12-07 (night) - size points: half at the bottom of the band, full from mid-band
+
+The Lazy Left report (flat reef, app "Epic") had two faults. The height one is the swell check above. The rating one: `size_score` gave the full 40 points the moment the breaker reached the bottom of the spot's `ideal.size_m`, so 0.6 m with light offshore wind and a 12 s period read 93 "Epic" on a 0.6-2.0 m reef.
+
+Changed (owner's call, "strong"): 0 -> 20 points up to the bottom of the band, 20 -> 40 from the bottom to mid-band, 40 from mid-band to the top; the taper above is unchanged. Lazy Left at 06:30 on 8 Dec (Sri Lanka) goes from 93 to about 60, GOOD.
+
+Fleet footprint, measured before shipping on every spot's published current hour (6,817 spots, cycle 2026-12-07T14:32Z, the published size/period/wind components recombined under the new curve): median rating -12, 90th percentile -24, max -34, 364 unchanged. FIRING 1,095 -> 245 spots; GOOD -> FAIR 1,307; FAIR -> POOR 996; FIRING -> GOOD 672; FIRING -> FAIR 178. Not graded against truth: no frame set grades ratings, so this is a product call on one report, not a calibration result.
+
+Same night, measured the incoming swell before the change: CFOSAT SWIM (CMEMS WAVE_GLO_PHY_SPC_L3_NRT_014_009, ~2 h latency) partitions at 1-2N 81-82E, 7 Dec 12Z: 0.3-0.6 m at 10-13 s, total Hs 2.0-2.25 m. ECMWF at 1.5N 81.5E: Hs 2.08, 10-21 s bands combined about 0.72 m. GFS-Wave: one 1.50 m 12.3 s partition from 157. So the satellite sides with ECMWF; the checked forecast (0.61 m at the Lazy Left sea point) matches the measurement, GFS-Wave alone was about twice it. Directions carry SWIM's 180 deg ambiguity and were not used.
