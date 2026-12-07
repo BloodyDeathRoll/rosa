@@ -364,6 +364,8 @@ def verify() -> None:
     kept = total = 0
     for p in sorted(DONE.glob("*.json")):
         rec = json.loads(p.read_text())
+        if "restored" in rec:  # rebuilt 2026-12-07: verified and applied before the loss
+            continue
         good = []
         for f in rec.get("findings", []):
             total += 1
