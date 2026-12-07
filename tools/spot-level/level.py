@@ -12,7 +12,9 @@ or with none - and is never researched again.
               until --budget dollars are spent. Resumable: done spots are skipped.
     verify    re-fetch every cited page; keep a finding only if its sentence is there.
     apply     set level: + hazards: in data/spots/*.yaml by the rule below, and
-              write every kept source to data/levels/sources.json.
+              write every kept source to data/levels/sources.json. Ends with ledger.
+    ledger    note every spot as "researched" or "not researched" in
+              data/levels/research.json and queue the rest in data/levels/queue.json.
 
 Keys: ~/.config/rosa/gemini-key and ~/.config/rosa/anthropic-key (the key alone).
 Run: uv run --project pipeline --with anthropic python tools/spot-level/level.py <cmd>
@@ -39,6 +41,11 @@ ROOT = Path(__file__).resolve().parents[2]
 WORK = Path(__file__).resolve().parent / "work"
 DONE = WORK / "done"  # one JSON per researched spot: the spot's record, never redone
 PAGES = WORK / "pages"
+# every spot, "researched" or "not researched". Tracked, because work/ is not: the record
+# went with its worktree on 2026-12-07 and had to be rebuilt from session transcripts.
+LEDGER = ROOT / "data" / "levels" / "research.json"
+QUEUE = ROOT / "data" / "levels" / "queue.json"
+FIRST = ["Spain"]  # owner's order 2026-12-07; after it, the country with the most spots first
 KEYS = Path.home() / ".config" / "rosa"
 
 GEMINI_MODEL = "gemini-3.5-flash"  # search is free only up to the account's quota (ai.google.dev/gemini-api/docs/pricing); a free-tier key has none
@@ -240,8 +247,17 @@ def spot_list() -> list[dict]:
     return out
 
 
+def researched() -> set[str]:
+    """Spots with a record in work/done, or noted as researched in the tracked ledger."""
+    noted = json.loads(LEDGER.read_text()) if LEDGER.exists() else {}
+    return {p.stem for p in DONE.glob("*.json")} | {
+        i for i, v in noted.items() if v == "researched"
+    }
+
+
 def research(limit: int, budget: float, region: str | None = None) -> None:
     DONE.mkdir(parents=True, exist_ok=True)
+    noted = researched()
     spent = sum(json.loads(p.read_text()).get("cost", 0.0) for p in DONE.glob("*.json"))
     provider = "gemini"
     n = fails = 0
@@ -251,7 +267,7 @@ def research(limit: int, budget: float, region: str | None = None) -> None:
         if n >= limit:
             break
         out = DONE / f"{s['id']}.json"
-        if out.exists():
+        if s["id"] in noted:
             continue
         prompt = PROMPT.format(
             queries="\n".join(f"{i + 1}. {q}" for i, q in enumerate(queries(s))), **s
@@ -467,6 +483,47 @@ def apply() -> None:
         Path(f).write_text("\n".join(ls))
     src_path.write_text(json.dumps(sources, ensure_ascii=False, indent=1) + "\n")
     print(f"level set on {set_n} spots")
+    ledger()
+
+
+def ledger() -> None:
+    """Note every spot as researched or not, and queue the ones that are not.
+
+    A spot is researched once it has a record - with findings or with none - and stays so.
+    The queue runs FIRST, then the other countries by how many spots each has, most first;
+    inside a country, region by region, north to south."""
+    sys.path.insert(0, str(ROOT / "pipeline" / "src"))
+    from rosa_pipeline.spots import load_spots
+
+    spots = load_spots(ROOT / "data" / "spots")
+    done = researched()
+    unnoted = sorted(i for i, s in spots.items() if s.level and i not in done)
+    assert not unnoted, f"a level without a research record: {unnoted[:5]}"
+    LEDGER.write_text(
+        json.dumps(
+            {i: "researched" if i in done else "not researched" for i in sorted(spots)}, indent=1
+        )
+        + "\n"
+    )
+    total: dict[str, int] = {}
+    left: dict[str, list] = {}
+    for s in spots.values():
+        total[s.country] = total.get(s.country, 0) + 1
+        if s.id not in done:
+            left.setdefault(s.country, []).append(s)
+    order = sorted(left, key=lambda c: (c not in FIRST, -total[c], c))
+    queue = [
+        {
+            "country": c,
+            "spots": total[c],
+            "not_researched": len(left[c]),
+            "ids": [s.id for s in sorted(left[c], key=lambda s: (s.region, -s.lat))],
+        }
+        for c in order
+    ]
+    QUEUE.write_text(json.dumps(queue, ensure_ascii=False, indent=1) + "\n")
+    n = sum(len(v) for v in left.values())
+    print(f"{len(spots) - n} researched, {n} not researched, in {len(queue)} countries")
 
 
 def rank(days: int = 90) -> None:
@@ -494,7 +551,7 @@ def rank(days: int = 90) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["rank", "research", "verify", "apply"])
+    ap.add_argument("cmd", choices=["rank", "research", "verify", "apply", "ledger"])
     ap.add_argument("--limit", type=int, default=10**6, help="spots to research this run")
     ap.add_argument("--budget", type=float, default=20.0, help="dollars Claude may spend in total")
     ap.add_argument("--region", help='only this region (its display name, e.g. "Sri Lanka")')
@@ -505,4 +562,5 @@ if __name__ == "__main__":
         "research": lambda: research(a.limit, a.budget, a.region),
         "verify": verify,
         "apply": apply,
+        "ledger": ledger,
     }[a.cmd]()

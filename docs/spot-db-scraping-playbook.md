@@ -181,7 +181,9 @@ Four things, in this order:
    sweep) - research each new spot's hazards with the fixed spot-level procedure and set its
    `level`/`hazards`: `tools/spot-level/level.py research --region "<Region>"` (Claude API,
    about $0.50 a spot) or research agents that write `tools/spot-level/work/done/<id>.json`
-   in the same shape, then `level.py verify` (re-fetches every quote) and `level.py apply`.
+   in the same shape, then `level.py verify` (re-fetches every quote) and `level.py apply`,
+   which also notes each spot as researched in `data/levels/research.json` - commit that
+   file with the batch (`level.py ledger` alone after a spot is only removed or renamed).
    A spot with no usable source is still done (`"findings": []`) and keeps the break-type
    level. Rules and sources: `docs/SPOT-DB.md` (`level`), never Surfline or Magicseaweed.
 
