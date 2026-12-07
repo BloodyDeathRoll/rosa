@@ -3771,3 +3771,43 @@ unchanged. Days 0-9: 18,653 capped entries may rise by at most +0.02 (their agre
 old cap is unknown, so the new value is bounded, not exact); 8,997 agreement-bound entries are
 unchanged. Provenance: `skill.json` carries `"source": "blend"` and `ceiling_source` reads
 "..., blend card, buoys: ...".
+
+## 2026-12-07 - Lazy Left "Epic" on a flat morning; satellite altimeters as the sea's truth where no buoy floats
+
+**Frame (owner-relayed user report, photo, 08:46 local):** Lazy Left (Sri Lanka) showed 0.5-0.7 m
+and rating 84 = "Epic"; the reef had a knee-high dribble. Rating parts: size 40 of 40 (the surf
+touched the bottom of the spot's 0.6-2.0 m band, the regional beach default on a reef), wind 34,
+period 10. The swell behind the height came from GFS-Wave alone: 0.72 m at 10 s from SSE;
+MeteoFrance's model had the same swell at 0.42 m in the next cell. One frame - no knob moves on it.
+
+**What the satellites say.** CMEMS along-track altimeter Hs (WAVE_GLO_PHY_SWH_L3_NRT_014_001)
+against the GFS-Wave forecast on screen for that hour (12-18 h old), passes within 150 km of a Sri
+Lanka spot, from `rosa-pipeline altimeter` (the recorder this session built):
+
+| Day | Passes | Measured | Forecast | Forecast - measured |
+|---|---|---|---|---|
+| 12-03 to 12-05 | 13 | 1.52 m | 1.40 m | -0.11 m (per pass -0.38 to +0.03) |
+| 12-06 10:28-12:19Z | 4 | 0.90-1.20 m | 1.47-1.74 m | +0.54 to +0.58 m on every pass |
+| 12-06 22:43Z | 2 | 1.61, 1.72 m | 1.85, 1.78 m | +0.23, +0.06 m |
+| 12-07 00:16, 04:34Z | 2 | 1.49, 1.69 m | 1.75, 1.70 m | +0.26, +0.01 m |
+
+So GFS-Wave's sea was about 0.55 m (50%) too high off the south-east coast on 12-06 and the error
+faded through the morning of the report. The three days before it read slightly LOW. **This was an
+error of the day, not a standing regional bias: a fixed per-region height factor would not have
+caught it** (it would have been learned as ~0.92 and made the miss worse). A first hand read the
+same morning, on Open-Meteo's copy of four models at the 12-06/12-07 passes only, had GFS-Wave
+1.94 m against 1.36 m measured and the other three models about 1.7 m; it was read as "the model
+runs high near Sri Lanka", which the three earlier days refute.
+
+**Limits.** Altimeters measure total Hs, not the swell partition the surf height is built from. The
+passes ran 68-109 km (median) from the nearest Sri Lanka spot; none crossed Lazy Left. Whether the headland blocks SSE swell at the
+reef is not measured.
+
+**Fleet, three days (12-03 00Z to 12-06 09Z, 3216 pass rows, 102,992 readings, 287 regions):**
+forecast 1.67 m against 1.82 m measured, within 150 km of the spots. Largest region means:
+Kamchatka -0.68, South Australia -0.60, Kiribati -0.49; Turkey Black Sea +0.28 (2 passes),
+Faroe Islands +0.19. Three days is a weather sample, not a bias - read it again on a month.
+
+**Cost per cycle:** one cycle's satellite files are 27 files / 4.3 MB (16 s to fetch, under 1 s to
+read); pairing 143,687 readings with a real GFS-Wave field took 3 ms; each model hour is one 0.4 MB
+byte-range request. Measured on the workstation, not the VM.

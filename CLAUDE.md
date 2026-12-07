@@ -9,6 +9,7 @@ Rosa is a **worldwide, mobile-first PWA surf forecast app**: free, lean, fast, s
 | `pipeline/` — transform, score, physics, spectral, extract | `docs/ALGORITHM.md` |
 | `data/spots/`, `tools/spot-verify/`, `bathy` / `horizon` commands | `docs/SPOT-DB.md` |
 | `data/stations/`, `stations.py`, `verify --stations --wind-model` (coastal wind truth, GFS vs the gfs_grib candidate) | `docs/CALIBRATION.md` 2026-08-29 + 2026-08-30 + 2026-09-16, `docs/OPEN-ITEMS.md` 25 |
+| `altimeter.py`, `data/verify/altimeter/` (satellite wave heights vs the forecast, per region; records only) | `docs/CALIBRATION.md` 2026-12-07, `docs/OPEN-ITEMS.md` 47 |
 | `web/` | `docs/UI.md` |
 | Water clarity / pollution (`clarity.py`, `bathing.py`, `data/water/`) | `docs/WATER-SOURCES.md` |
 | Tuning a constant, running a sweep, grading a frame | `docs/CALIBRATION.md` (method rules at top) |

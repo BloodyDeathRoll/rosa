@@ -72,6 +72,16 @@ run_evidence() {
   uv run --project pipeline rosa-pipeline verify --stations --archive \
     || echo "warn: station wind measurement failed"
 
+  # 4h) satellite wave heights (2026-12-07, `altimeter.py`): every altimeter pass within
+  #     150 km of a spot, paired with the GFS-Wave forecast that was on screen for that
+  #     hour, one row per region and pass in data/verify/altimeter/<region>.jsonl. The
+  #     sea measured where no buoy floats (most of the fleet). RECORDS ONLY, nothing
+  #     published reads it (OPEN-ITEMS 47). Public files, no credentials; it reads the
+  #     windows that settled a day ago, two per cycle, about a minute. Before 4e so SWAN's
+  #     80 min never costs it; the timeout keeps a hung download from costing SWAN.
+  timeout 900 uv run --project pipeline rosa-pipeline altimeter \
+    || echo "warn: satellite wave record failed"
+
   # 4e) Stage-4 pilot (docs/rosa-stage4-plan.md): for every region with committed SWAN
   #     grids, rebuild the boundary from this cycle's GFS-Wave partitions, run the SWAN
   #     chain (outer + nests, ~56 min for days 0-7 on this box, 2026-10-05) and append

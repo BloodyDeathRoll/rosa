@@ -167,6 +167,7 @@ ARCHIVE_DIR = Path("data/verify/archive")
 # the model's wind at each station is VM-local like the buoy archive, one file per station
 STATIONS_DIR = Path("data/stations")
 STATIONS_ARCHIVE_DIR = Path("data/verify/stations")
+ALTIMETER_DIR = Path("data/verify/altimeter")
 ISRAMAR_DIR = Path("data/verify/isramar")  # local-only, gitignored (all-rights-reserved)
 FEEDBACK_DIR = Path("data/verify/feedback")
 BATHY_DIR = Path("data/spots/derived/bathy")  # committed per-spot depth profiles (Stage 2A)
@@ -765,7 +766,51 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     best.add_argument("--spots-dir", type=Path, default=Path("data/spots"))
     best.add_argument("--out", type=Path, default=Path("data/out"))
+    alt = sub.add_parser(
+        "altimeter",
+        help="record satellite wave heights against the forecast, per region (evidence only)",
+    )
+    alt.add_argument("--spots-dir", type=Path, default=Path("data/spots"))
+    alt.add_argument("--dir", type=Path, default=ALTIMETER_DIR, help="where the record lives")
+    alt.add_argument(
+        "--since",
+        type=lambda s: datetime.fromisoformat(s).replace(tzinfo=UTC),
+        help="also extend the record back to this day (YYYY-MM-DD), from the public archives",
+    )
+    alt.add_argument(
+        "--report", action="store_true", help="print the record by region; fetches nothing"
+    )
+    alt.add_argument("--days", type=int, default=30, help="--report: the last N days")
     return parser
+
+
+def _cmd_altimeter(args: argparse.Namespace) -> int:
+    from datetime import timedelta
+
+    from .altimeter import Coast, LiveSource, region_key, summarize, track
+
+    coast = Coast(load_spots(args.spots_dir).values())
+    store = FileArchiveStore(args.dir)
+    now = datetime.now(UTC)
+    if args.report:
+        since = now - timedelta(days=args.days)
+        table = []
+        for region in coast.regions:
+            s = summarize(store.read(region_key(region)), since)
+            if s:
+                table.append((s["bias"], region, s))
+        print(f"forecast vs satellite wave height, last {args.days} days (m)")
+        print(f"{'region':28} passes  measured  forecast   bias  ratio")
+        for _, region, s in sorted(table, reverse=True):
+            print(
+                f"{region[:28]:28} {s['passes']:6d} {s['obs']:9.2f} {s['model']:9.2f} "
+                f"{s['bias']:+6.2f} {s['ratio']:6.2f}"
+            )
+        return 0
+    with httpx.Client(timeout=120.0, follow_redirects=True) as client:
+        rows = track(coast, LiveSource(client), store, args.dir, now, args.since)
+    print(f"altimeter: {rows} pass rows recorded")
+    return 0
 
 
 def _cmd_best(args: argparse.Namespace) -> int:
@@ -3093,6 +3138,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_swellmap(args)
     if args.command == "best":
         return _cmd_best(args)
+    if args.command == "altimeter":
+        return _cmd_altimeter(args)
     return _cmd_run(args)
 
 
