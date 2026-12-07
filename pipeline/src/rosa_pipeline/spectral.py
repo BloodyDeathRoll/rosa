@@ -147,8 +147,9 @@ def parametric_spread_deg(p: SwellPartition) -> float:
 # the blend rule, applied where ECMWF can be heard.
 #
 # ECMWF's weight in that blend. 0.0 = off, the partitions pass through untouched. Set
-# only from the buoy A/B (tools/swell-band-ab, docs/CALIBRATION.md 2026-12-07).
-SWELL_BAND_WEIGHT = 0.0
+# only from the buoy A/B (tools/swell-band-ab, docs/CALIBRATION.md 2026-12-07): 1.0,
+# the owner's call that day - the buoy sided with ECMWF more the wider the gap.
+SWELL_BAND_WEIGHT = 1.0
 # True: a partition is only ever lowered. False: ECMWF holding MORE than GFS-Wave in a
 # band raises the partition too (capped at BAND_RATIO_MAX in energy).
 SWELL_BAND_DOWN_ONLY = True

@@ -3868,8 +3868,8 @@ partition's energy is spread over ECMWF's six period bands (10-12 ... 25-30 s) b
 at the partition's period, and where ECMWF holds less in a band than the partitions put there the
 partition is scaled toward `(1 - w) * GFS-Wave + w * ECMWF` in energy, whole, weighted over the
 bands it occupies. Periods and directions are untouched; a partition with under a quarter of its
-energy at 10 s and longer is left alone (ECMWF has no band there). `SWELL_BAND_WEIGHT` = 0.0, so
-nothing published has moved.
+energy at 10 s and longer is left alone (ECMWF has no band there). It shipped at `SWELL_BAND_WEIGHT` = 0.0
+for the A/B below; the owner then set 1.0 (end of this entry).
 
 **Test** (`tools/swell-band-ab`). Both models' 12 h forecast at the 36 registered buoys, four
 valid times a day, 2026-10-24 to 2026-12-06, through the shipped parsers; truth is the measured
@@ -3928,5 +3928,7 @@ narrower, so the implied long-band energy is on the low side and part of the "sh
 bias in the bands is that assumption. The total-Hs row is free of it and says the same thing.
 Not run through `verify --archive`: the archive holds no ECMWF bands.
 
-**Decision pending (owner):** `SWELL_BAND_WEIGHT` 0.5 or 1.0, down only.
+**Decided (owner, 2026-12-07): `SWELL_BAND_WEIGHT` = 1.0, down only.** Offered 0.5 or 1.0 with the
+table above and the gulf / strait caveat; chose 1.0. Published heights move from the first cycle
+after the push.
 

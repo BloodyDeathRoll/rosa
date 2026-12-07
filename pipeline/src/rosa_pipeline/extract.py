@@ -220,8 +220,8 @@ def extract_hours(
         total_hs = marine["wave_height"][i]
         time = datetime.fromisoformat(t).replace(tzinfo=UTC)
         sp = _nearest_spectral(time, sp_series, sp_times)
-        # the second model's word on the SPLIT (spectral.reconcile_partitions): inert
-        # while SWELL_BAND_WEIGHT is 0, and where ECMWF is silent (past 240 h)
+        # the second model's word on the SPLIT (spectral.reconcile_partitions): only
+        # ever lowers a partition, and is inert where ECMWF is silent (past 240 h)
         partitions = reconcile_partitions(partitions, sp)
         # the ECMWF member joins the OM ensemble as one more independent voice in the
         # per-hour agreement (Stage 1 confidence axis - the plan's "two birds")
