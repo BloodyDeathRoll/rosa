@@ -14,6 +14,7 @@ from pathlib import Path
 from rosa_pipeline.buoys import Buoy
 from rosa_pipeline.spectra import (
     SpectrumObs,
+    band_height,
     build_report,
     mean_direction,
     measure,
@@ -71,6 +72,14 @@ def test_moment_trapezoid() -> None:
     # constant E=2 over 0.1..0.3: m0 = 2*0.2 = 0.4
     spec = _synthetic({0.1: 2.0, 0.2: 2.0, 0.3: 2.0})
     assert abs(moment(spec.freqs, spec.energy, 0) - 0.4) < 1e-12
+
+
+def test_band_height_integrates_only_the_period_band() -> None:
+    # constant E=2 m^2/Hz: the 10-12 s band is 1/12..1/10 Hz wide
+    spec = _synthetic({0.05: 2.0, 0.09: 2.0, 0.2: 2.0, 0.4: 2.0})
+    assert abs(band_height(spec, 10.0, 12.0) - 4.0 * math.sqrt(2.0 * (0.1 - 1 / 12))) < 1e-12
+    # a band outside the reported bins holds nothing
+    assert band_height(spec, 25.0, 30.0) == 0.0
 
 
 def test_measure_narrow_beats_broad_on_qp_and_consistency() -> None:

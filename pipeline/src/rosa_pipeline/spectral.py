@@ -18,7 +18,8 @@ WW3/SWAN ourselves):
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from functools import lru_cache
 
 from .models import SpectralSea, SwellPartition
 
@@ -132,3 +133,113 @@ def parametric_spread_deg(p: SwellPartition) -> float:
     if t < 14.0:
         return SPREAD_MID_SWELL_DEG
     return SPREAD_LONG_SWELL_DEG
+
+
+# --- the partition split checked against ECMWF's period bands (2026-12-07) ---
+#
+# The surf is built from GFS-Wave's partitions alone - ECMWF open data has none, so the
+# blend only ever averaged the two models' TOTALS. A sea both models agree on in total can
+# still be split differently: Lazy Left, 2026-12-07, GFS-Wave carried a 0.75 m swell
+# at 10.3 s where ECMWF held 0.24 m in the whole 10-12 s band, the app published
+# 0.5-0.8 m and the reef was flat (docs/CALIBRATION.md 2026-12-07). ECMWF's six banded
+# heights are the one place the second model speaks about the split, so each long
+# partition is scaled toward what the two models hold together in the bands it occupies -
+# the blend rule, applied where ECMWF can be heard.
+#
+# ECMWF's weight in that blend. 0.0 = off, the partitions pass through untouched. Set
+# only from the buoy A/B (tools/swell-band-ab, docs/CALIBRATION.md 2026-12-07).
+SWELL_BAND_WEIGHT = 0.0
+# True: a partition is only ever lowered. False: ECMWF holding MORE than GFS-Wave in a
+# band raises the partition too (capped at BAND_RATIO_MAX in energy).
+SWELL_BAND_DOWN_ONLY = True
+BAND_RATIO_MAX = 4.0
+# The assumed shape of one partition's spectrum: JONSWAP at the mean peak enhancement.
+JONSWAP_GAMMA = 3.3
+# A partition is judged only when at least this share of its energy lies in the bands
+# (10-30 s) - below it ECMWF says too little about that partition to move it. A swell
+# peaking at 10 s has ~0.4 of its energy there, one at 9 s ~0.1.
+BAND_MIN_COVER = 0.25
+_BAND_ENERGY_FLOOR = 1e-4  # m^2 (Hs 0.01 m): below it a band has no GFS energy to scale
+
+
+def _jonswap(f: float, fp: float) -> float:
+    sigma = 0.07 if f <= fp else 0.09
+    peak = JONSWAP_GAMMA ** math.exp(-((f - fp) ** 2) / (2.0 * sigma**2 * fp**2))
+    return f**-5.0 * math.exp(-1.25 * (fp / f) ** 4) * peak
+
+
+@lru_cache(maxsize=1024)
+def _band_shares(period_ds: int) -> tuple[float, ...]:
+    """``band_shares`` for a peak period in tenths of a second (the cache key)."""
+    fp = 10.0 / period_ds
+    lo, hi, n = 0.5 * fp, 6.0 * fp, 1200  # the spectrum is ~0 outside this span
+    step = (hi - lo) / n
+    total = 0.0
+    sums = [0.0] * len(BANDS)
+    for i in range(n):
+        f = lo + (i + 0.5) * step
+        e = _jonswap(f, fp)
+        total += e
+        period = 1.0 / f
+        for b, (_, p_lo, p_hi) in enumerate(BANDS):
+            if p_lo <= period < p_hi:
+                sums[b] += e
+                break
+    return tuple(x / total for x in sums)
+
+
+def band_shares(peak_period_s: float) -> tuple[float, ...]:
+    """The share of a partition's energy that falls in each of ``BANDS``, for a partition
+    peaking at this period (JONSWAP shape). The shares sum to less than 1: the rest of the
+    energy is shorter than 10 s, where ECMWF publishes no band."""
+    return _band_shares(max(20, min(400, round(peak_period_s * 10.0))))
+
+
+def implied_band_energy(partitions: tuple[SwellPartition, ...]) -> tuple[float, ...]:
+    """Hs^2 (m^2) the partition set puts in each of ``BANDS``."""
+    out = [0.0] * len(BANDS)
+    for p in partitions:
+        for b, share in enumerate(band_shares(_partition_period(p))):
+            out[b] += p.height_m**2 * share
+    return tuple(out)
+
+
+def reconcile_partitions(
+    partitions: tuple[SwellPartition, ...],
+    sea: SpectralSea | None,
+    weight: float | None = None,
+    down_only: bool | None = None,
+) -> tuple[SwellPartition, ...]:
+    """Scale each long partition toward the two-model sea in the bands it occupies.
+
+    Per band, the blended energy is ``(1 - weight) * GFS-Wave's + weight * ECMWF's`` and
+    its ratio to GFS-Wave's is what that band asks of the partitions in it. A partition
+    takes the energy-weighted mean of the ratios over its own bands and is scaled WHOLE -
+    one swell is one system, and the bands it peaks in are the witness to its size.
+    Periods and directions are never touched; a partition mostly shorter than 10 s
+    (``BAND_MIN_COVER``), a missing band and ``weight`` 0 all leave the input as it came."""
+    weight = SWELL_BAND_WEIGHT if weight is None else weight
+    down_only = SWELL_BAND_DOWN_ONLY if down_only is None else down_only
+    if weight <= 0.0 or sea is None or not sea.bands or not partitions:
+        return partitions
+    ecmwf = dict(sea.bands)
+    gfs = implied_band_energy(partitions)
+    ratios: list[float | None] = []
+    for b, (param, _, _) in enumerate(BANDS):
+        h = ecmwf.get(param)
+        if h is None or gfs[b] < _BAND_ENERGY_FLOOR:
+            ratios.append(None)
+            continue
+        ratio = ((1.0 - weight) * gfs[b] + weight * h * h) / gfs[b]
+        ratios.append(min(ratio, 1.0 if down_only else BAND_RATIO_MAX))
+    out: list[SwellPartition] = []
+    for p in partitions:
+        shares = band_shares(_partition_period(p))
+        judged = [(s, r) for s, r in zip(shares, ratios, strict=True) if r is not None]
+        cover = sum(s for s, _ in judged)
+        if cover < BAND_MIN_COVER:
+            out.append(p)
+            continue
+        factor = math.sqrt(sum(s * r for s, r in judged) / cover)
+        out.append(p if factor == 1.0 else replace(p, height_m=round(p.height_m * factor, 3)))
+    return tuple(out)

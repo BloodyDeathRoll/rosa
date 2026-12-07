@@ -3860,3 +3860,73 @@ Faroe Islands +0.19. Three days is a weather sample, not a bias - read it again 
 **Cost per cycle:** one cycle's satellite files are 27 files / 4.3 MB (16 s to fetch, under 1 s to
 read); pairing 143,687 readings with a real GFS-Wave field took 3 ms; each model hour is one 0.4 MB
 byte-range request. Measured on the workstation, not the VM.
+
+### 2026-12-07, later - the partition check (OPEN-ITEMS 47f) built and A/B'd at the buoys; shipped OFF
+
+**Built.** `spectral.reconcile_partitions`, called per hour in `extract_hours`: each GFS-Wave
+partition's energy is spread over ECMWF's six period bands (10-12 ... 25-30 s) by a JONSWAP shape
+at the partition's period, and where ECMWF holds less in a band than the partitions put there the
+partition is scaled toward `(1 - w) * GFS-Wave + w * ECMWF` in energy, whole, weighted over the
+bands it occupies. Periods and directions are untouched; a partition with under a quarter of its
+energy at 10 s and longer is left alone (ECMWF has no band there). `SWELL_BAND_WEIGHT` = 0.0, so
+nothing published has moved.
+
+**Test** (`tools/swell-band-ab`). Both models' 12 h forecast at the 36 registered buoys, four
+valid times a day, 2026-10-24 to 2026-12-06, through the shipped parsers; truth is the measured
+height in each period band from the NDBC spectrum (`spectra.band_height`). 32 buoys publish
+spectra; 5,361 buoy-hours paired. 24 of the 32 are in the Southern California Bight.
+
+**1. When GFS-Wave holds more than ECMWF in a band, the buoy sides with ECMWF, and more so the
+wider the gap** (bands where GFS-Wave is at least 0.3 m):
+
+| GFS-Wave / ECMWF | band-hours | ECMWF nearer the buoy | GFS-Wave bias | ECMWF bias |
+|---|---|---|---|---|
+| 1.0-1.1 | 821 | 52% | +0.00 m | -0.05 m |
+| 1.1-1.25 | 640 | 66% | +0.16 | -0.02 |
+| 1.25-1.5 | 284 | 79% | +0.33 | -0.01 |
+| 1.5-2.0 | 86 | 93% | +0.52 | +0.00 |
+| 2.0+ | 8 | 100% | +0.84 | +0.04 |
+
+Lazy Left that morning was a 1.9 ratio (0.46 m against 0.24 m at 10-12 s).
+
+**2. The candidates** (model minus buoy, m: bias / MAE):
+
+| | ships today | w=0.5 down only | w=1 down only | w=0.5 both ways | w=1 both ways |
+|---|---|---|---|---|---|
+| waves 10 s and longer, all 5,361 hours | -0.28 / 0.353 | -0.29 / 0.351 | -0.31 / 0.354 | -0.09 / 0.220 | +0.01 / 0.214 |
+| 8-10 s (no ECMWF band; whole-partition scaling reaches it) | -0.14 / 0.201 | -0.15 / 0.205 | -0.16 / 0.210 | -0.08 / 0.169 | -0.05 / 0.165 |
+| bands where GFS-Wave >= 1.5x ECMWF (94, 75 buoy-hours, 14 buoys) | +0.54 / 0.564 | +0.37 / 0.415 | +0.16 / 0.274 | +0.40 / 0.439 | +0.21 / 0.321 |
+| total Hs, partition RMS | -0.34 / 0.391 | -0.36 / 0.399 | -0.38 / 0.414 | -0.16 / 0.257 | -0.07 / 0.238 |
+
+Down only is neutral over all hours and halves the error in the class it was built for (w=1).
+Raising as well cuts the all-hours error by 38%, but that is a different finding: GFS-Wave's own
+total reads 0.33 m low at these buoys (ECMWF +0.14 m, the 50/50 total -0.09 m), nearly all of it
+in the Bight (ships today -0.33 / 0.369 there, -0.14 / 0.359 at the 6 open Pacific and Hawaii
+buoys, -0.02 / 0.123 at the 2 East Coast ones), and where ECMWF is the higher model the buoy sits
+between the two (ECMWF nearer in 49% of 9,761 band-hours). Raising the partitions is a fleet-wide
+height increase resting on one sheltered basin; it is not part of this fix.
+
+**3. Tried and dropped:** rescaling ECMWF's bands to the partitions' own total first, so only the
+split is compared. Worse at the buoys (10 s and longer: MAE 0.373 at w=0.5 down, 0.405 at w=1
+down, against 0.353 as shipped), because GFS-Wave's total is the low one here.
+
+**4. Fleet footprint** (`footprint`, 12 h forecast valid 2026-12-07 00Z and 12Z, 6817 spots, each
+spot's biggest partition): w=0.5 down lowers it by more than 5% at 7.9-8.7% of spots and by more
+than 20% at 0.9-1.4%; the rule cannot cut more than 29%. w=1 down: more than 5% at 13.4%, more
+than 20% at 4.5-4.7%, more than 40% at 1.3-2.0%, and it can cut to nothing - boca-barranca 0.73 ->
+0.02 m, pontaillac 0.93 -> 0.17 m, tarkwa-bay 0.87 -> 0.19 m, china-beach / jordan-river 2.60 ->
+0.63 m. Those are a gulf, an estuary, a harbour mouth and a strait: the two models read different
+water there, and no buoy in the test sits in such a place.
+
+**5. Lazy Left under each setting** (that morning's partitions and bands, the spot's real profile,
+tide 0): ships today 0.4-0.6 m rating 78; w=0.5 down 0.4-0.6 m rating 75; w=1 down 0.3-0.5 m
+rating 66, one bucket lower. Neither reaches flat: ECMWF itself held 0.4 m at 10 s and longer.
+
+**Limits.** 44 days, US coasts and Hawaii only, 12 h lead only. The band heights the partitions
+"imply" assume a JONSWAP shape (gamma 3.3) at GFS-Wave's MEAN partition period; a real swell is
+narrower, so the implied long-band energy is on the low side and part of the "ships today" low
+bias in the bands is that assumption. The total-Hs row is free of it and says the same thing.
+Not run through `verify --archive`: the archive holds no ECMWF bands.
+
+**Decision pending (owner):** `SWELL_BAND_WEIGHT` 0.5 or 1.0, down only.
+
