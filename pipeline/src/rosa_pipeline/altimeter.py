@@ -8,11 +8,15 @@ an error of the day, not a standing bias (docs/CALIBRATION.md 2026-12-07).
 
 Satellite altimeters measure significant wave height along their ground track, worldwide,
 several passes a day near any coast. Each run pairs every reading within ``NEAR_KM`` of a
-spot with the GFS-Wave forecast a surfer was shown for that hour, and appends one row per
-(region, satellite pass) to ``data/verify/altimeter/<region>.jsonl``:
+spot with the GFS-Wave forecast a surfer was shown for that hour (``model``) and with
+ECMWF's (``ecmwf``, the blend's other member; null where its file is missing), and appends
+one row per (region, satellite pass) to ``data/verify/altimeter/<region>.jsonl``:
 
-    {"valid": "<iso>", "sat": "s6a", "n": 35, "obs": 1.43, "model": 1.92,
+    {"valid": "<iso>", "sat": "s6a", "n": 35, "obs": 1.43, "model": 1.92, "ecmwf": 1.71,
      "km": 84, "lat": 5.36, "lon": 82.42, "run": "<iso>"}
+
+Both members are kept so the record can say, region by region, which model is nearer the
+sea - the blend weighs them 50/50 everywhere (docs/CALIBRATION.md 2026-12-07).
 
 RECORDS ONLY. Nothing published reads it. A height correction learned from this record
 moves published numbers, so it needs its own same-input A/B first (CLAUDE.md, "Tune knobs
@@ -28,6 +32,9 @@ Both sources are public and need no credentials:
 * **NOAA GFS-Wave** on the AWS open-data mirror - the same files NOMADS serves, kept for
   years, so the record can be extended backwards (``--since``). Only the HTSGW message is
   fetched, by its ``.idx`` byte range (~0.4 MB a step).
+* **ECMWF open data** on its Google Cloud mirror - data.ecmwf.int keeps only days, the
+  mirror held every 00/12Z wave cycle of the year before 2026-12-07 (80 random cycles
+  probed, none missing). Only ``swh`` is fetched (~0.8 MB a step, ~1.2 s on the VM).
 """
 
 from __future__ import annotations
@@ -48,10 +55,14 @@ import httpx
 import numpy as np
 
 from .archive import ArchiveStore
+from .ecmwf import parse_index, pick_cycle
 from .models import Spot
 
 STAC = "https://stac.marine.copernicus.eu/metadata/WAVE_GLO_PHY_SWH_L3_NRT_014_001"
 GFS_BUCKET = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
+ECMWF_BUCKET = "https://storage.googleapis.com/ecmwf-open-data"
+GFS_READY_H = 4  # a cycle fires this long after its GFS-Wave run (LEAD_H below)
+ECMWF_STEP_H = 3  # ECMWF's native wave output step, to 144 h
 
 NEAR_KM = 150.0  # a reading counts for a region within this of one of its spots
 # The run a surfer was looking at: a cycle fires ~4 h after its GFS-Wave run and deploys
@@ -93,6 +104,15 @@ def forecast_run(valid: datetime) -> tuple[datetime, int]:
     newest = valid - timedelta(hours=LEAD_H)
     cycle = newest.replace(hour=newest.hour // 6 * 6, minute=0, second=0, microsecond=0)
     return cycle, int((valid - cycle).total_seconds() // 3600)
+
+
+def ecmwf_run(gfs_cycle: datetime, valid: datetime) -> tuple[datetime, int]:
+    """The ECMWF cycle the same publish cycle showed beside ``gfs_cycle``, and its step
+    nearest ``valid``. shortcut: the nearest 3-hourly step, up to 1.5 h off the pass; fine
+    for a bias read over weeks, interpolate if the record is ever read hour by hour."""
+    cycle = pick_cycle(gfs_cycle + timedelta(hours=GFS_READY_H))
+    hours = (valid - cycle).total_seconds() / 3600.0
+    return cycle, round(hours / ECMWF_STEP_H) * ECMWF_STEP_H
 
 
 def hs_byte_range(idx: str) -> tuple[int, int | None]:
@@ -238,10 +258,11 @@ def pass_rows(
     obs: np.ndarray,
     model: np.ndarray,
     run: np.ndarray,
+    ecmwf: np.ndarray | None = None,
 ) -> dict[str, list[dict]]:
-    """One satellite's readings -> record rows by region. ``model`` is the forecast Hs at
+    """One satellite's readings -> record rows by region. ``model`` is the GFS-Wave Hs at
     each reading (NaN where the model has land), ``run`` the unix time of the cycle it
-    came from."""
+    came from, ``ecmwf`` ECMWF's Hs (NaN where it has land or no file)."""
     wet = np.isfinite(model) & np.isfinite(obs)
     reading, region, km = coast.near(lat, lon)
     keep = wet[reading]
@@ -265,6 +286,7 @@ def pass_rows(
                     "n": len(seg),
                     "obs": round(float(np.mean(obs[seg])), 3),
                     "model": round(float(np.mean(model[seg])), 3),
+                    "ecmwf": _mean_or_none(ecmwf, seg),
                     "km": round(float(np.median(seg_km))),
                     "lat": round(float(np.mean(lat[seg])), 2),
                     "lon": round((mean_lon + 180.0) % 360.0 - 180.0, 2),
@@ -272,6 +294,13 @@ def pass_rows(
                 }
             )
     return out
+
+
+def _mean_or_none(values: np.ndarray | None, seg: np.ndarray) -> float | None:
+    if values is None:
+        return None
+    wet = values[seg][np.isfinite(values[seg])]
+    return round(float(np.mean(wet)), 3) if len(wet) else None
 
 
 def _iso(unix: float) -> str:
@@ -283,6 +312,9 @@ class Source(Protocol):
         """Satellite name -> the NetCDF of the window starting at ``start``."""
 
     def grid(self, cycle: datetime, step: int) -> Grid: ...
+
+    def ecmwf_grid(self, cycle: datetime, step: int) -> Grid | None:
+        """ECMWF's Hs field; None where the archive has no such file."""
 
 
 class LiveSource:
@@ -362,24 +394,49 @@ class LiveSource:
         span = f"bytes={first}-{'' if last is None else last}"
         return decode_hs(self._get(url, headers={"Range": span}).content)
 
+    def ecmwf_grid(self, cycle: datetime, step: int) -> Grid | None:
+        stem = (
+            f"{ECMWF_BUCKET}/{cycle:%Y%m%d}/{cycle:%H}z/ifs/0p25/wave/"
+            f"{cycle:%Y%m%d%H%M%S}-{step}h-wave-fc"
+        )
+        try:
+            spans = parse_index(self._get(stem + ".index").text, ("swh",))
+        except httpx.HTTPStatusError as e:
+            if e.response is not None and e.response.status_code == 404:
+                return None  # a hole in the archive costs the column, never the window
+            raise
+        if not spans:
+            return None
+        first, length = spans[0]
+        span = f"bytes={first}-{first + length - 1}"
+        return decode_hs(self._get(stem + ".grib2", headers={"Range": span}).content)
+
 
 def track_window(coast: Coast, source: Source, start: datetime) -> dict[str, list[dict]]:
     """Every satellite's passes of one 3 h window, paired with the forecast, by region."""
     grids: dict[tuple[datetime, int], Grid] = {}
+    ecmwf_grids: dict[tuple[datetime, int], Grid | None] = {}
     out: dict[str, list[dict]] = {}
     for sat, body in sorted(source.satellite_files(start).items()):
         t, lat, lon, obs = parse_l3(body)
         hour = np.rint(t / 3600.0) * 3600.0
         model = np.full(t.shape, np.nan, dtype=np.float32)
+        ecmwf = np.full(t.shape, np.nan, dtype=np.float32)
         run = np.zeros(t.shape)
         for h in np.unique(hour):
-            cycle, step = forecast_run(datetime.fromtimestamp(float(h), UTC))
+            valid = datetime.fromtimestamp(float(h), UTC)
+            cycle, step = forecast_run(valid)
             if (cycle, step) not in grids:
                 grids[cycle, step] = source.grid(cycle, step)
             at = hour == h
             model[at] = grids[cycle, step].at(lat[at], lon[at])
             run[at] = cycle.timestamp()
-        for key, rows in pass_rows(coast, sat, t, lat, lon, obs, model, run).items():
+            ekey = ecmwf_run(cycle, valid)
+            if ekey not in ecmwf_grids:
+                ecmwf_grids[ekey] = source.ecmwf_grid(*ekey)
+            if ecmwf_grids[ekey] is not None:
+                ecmwf[at] = ecmwf_grids[ekey].at(lat[at], lon[at])
+        for key, rows in pass_rows(coast, sat, t, lat, lon, obs, model, run, ecmwf).items():
             out.setdefault(key, []).extend(rows)
     return out
 
@@ -439,7 +496,8 @@ def track(
 
 def summarize(rows: list[dict], since: datetime | None = None) -> dict | None:
     """One region's record as numbers: passes, mean measured and forecast Hs (weighted by
-    readings), and the forecast's bias."""
+    readings), and the forecast's bias. ``ecmwf`` / ``ecmwf_bias`` (and GFS-Wave's
+    ``model_bias`` on the same passes) are added when some passes carry ECMWF."""
     if since is not None:
         rows = [r for r in rows if datetime.fromisoformat(r["valid"]) >= since]
     n = sum(r["n"] for r in rows)
@@ -447,10 +505,18 @@ def summarize(rows: list[dict], since: datetime | None = None) -> dict | None:
         return None
     obs = sum(r["obs"] * r["n"] for r in rows) / n
     model = sum(r["model"] * r["n"] for r in rows) / n
-    return {
+    out: dict = {
         "passes": len(rows),
         "obs": round(obs, 2),
         "model": round(model, 2),
         "bias": round(model - obs, 2),
         "ratio": round(model / obs, 2) if obs else None,
     }
+    both = [r for r in rows if r.get("ecmwf") is not None]
+    m = sum(r["n"] for r in both)
+    if m:
+        e_obs = sum(r["obs"] * r["n"] for r in both) / m
+        out["ecmwf"] = round(sum(r["ecmwf"] * r["n"] for r in both) / m, 2)
+        out["ecmwf_bias"] = round(out["ecmwf"] - e_obs, 2)
+        out["model_bias"] = round(sum(r["model"] * r["n"] for r in both) / m - e_obs, 2)
+    return out

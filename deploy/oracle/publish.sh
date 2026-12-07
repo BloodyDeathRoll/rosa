@@ -73,7 +73,7 @@ run_evidence() {
     || echo "warn: station wind measurement failed"
 
   # 4h) satellite wave heights (2026-12-07, `altimeter.py`): every altimeter pass within
-  #     150 km of a spot, paired with the GFS-Wave forecast that was on screen for that
+  #     150 km of a spot, paired with the GFS-Wave and ECMWF forecasts on screen for that
   #     hour, one row per region and pass in data/verify/altimeter/<region>.jsonl. The
   #     sea measured where no buoy floats (most of the fleet). RECORDS ONLY, nothing
   #     published reads it (OPEN-ITEMS 47). Public files, no credentials; it reads the

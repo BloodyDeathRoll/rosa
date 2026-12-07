@@ -19,6 +19,7 @@ from rosa_pipeline.altimeter import (
     Coast,
     Grid,
     decode_hs,
+    ecmwf_run,
     forecast_run,
     hs_byte_range,
     parse_l3,
@@ -160,6 +161,9 @@ class FakeSource:
     def grid(self, cycle: datetime, step: int) -> Grid:
         return Grid(np.full((721, 1440), 2.0, np.float32), 90.0, -0.25, 0.0, 0.25)
 
+    def ecmwf_grid(self, cycle: datetime, step: int) -> Grid | None:
+        return None  # the tests above predate the ECMWF column; it stays empty for them
+
 
 def test_track_reads_each_settled_window_once_and_extends_backwards(tmp_path: Path) -> None:
     coast = Coast([spot("Sri Lanka", 5.96, 80.39)])
@@ -223,3 +227,49 @@ def test_a_cycle_run_beside_a_back_fill_loses_neither_edge(tmp_path: Path) -> No
     state = json.loads((tmp_path / "_state.json").read_text())
     assert state == {"from": "2026-12-06T21:00:00+00:00", "through": "2026-12-07T15:00:00+00:00"}
     assert track(coast, FakeSource(), store, tmp_path, now + timedelta(hours=6)) == 0
+
+
+def test_ecmwf_run_is_the_00_12z_cycle_the_publish_cycle_showed() -> None:
+    # the 18Z GFS-Wave run fires ~22Z; ECMWF's 12Z is published by then (9 h lag)
+    assert ecmwf_run(utc(2026, 12, 6, 18), utc(2026, 12, 7, 7)) == (utc(2026, 12, 6, 12), 18)
+    # the 00Z run fires ~04Z, before ECMWF's 00Z is out: the 12Z of the day before
+    assert ecmwf_run(utc(2026, 12, 7, 0), utc(2026, 12, 7, 13)) == (utc(2026, 12, 6, 12), 24)
+    # a pass between ECMWF's 3-hourly steps takes the nearest
+    assert ecmwf_run(utc(2026, 12, 7, 0), utc(2026, 12, 7, 14)) == (utc(2026, 12, 6, 12), 27)
+
+
+def test_track_records_ecmwf_beside_gfs_wave_and_survives_its_holes(tmp_path: Path) -> None:
+    coast = Coast([spot("Sri Lanka", 5.96, 80.39)])
+    now = utc(2026, 12, 8, 10)
+
+    class WithEcmwf(FakeSource):
+        def __init__(self) -> None:
+            super().__init__()
+            self.asked: list[tuple[datetime, int]] = []
+
+        def ecmwf_grid(self, cycle: datetime, step: int) -> Grid | None:
+            self.asked.append((cycle, step))
+            return Grid(np.full((721, 1440), 1.8, np.float32), 90.0, -0.25, -180.0, 0.25)
+
+    store = FileArchiveStore(tmp_path / "with")
+    src = WithEcmwf()
+    track(coast, src, store, tmp_path / "with", now)
+    (row,) = store.read("sri-lanka")
+    assert (row["obs"], row["model"], row["ecmwf"]) == (1.5, 2.0, 1.8)
+    assert src.asked == [(utc(2026, 12, 6, 12), 18)]  # the 06:10 pass, beside the 18Z GFS run
+    assert summarize([row]) == {
+        "passes": 1,
+        "obs": 1.5,
+        "model": 2.0,
+        "bias": 0.5,
+        "ratio": 1.33,
+        "ecmwf": 1.8,
+        "ecmwf_bias": 0.3,
+        "model_bias": 0.5,
+    }
+
+    hole = FileArchiveStore(tmp_path / "hole")
+    track(coast, FakeSource(), hole, tmp_path / "hole", now)  # FakeSource: no ECMWF file
+    (row,) = hole.read("sri-lanka")
+    assert row["ecmwf"] is None and row["model"] == 2.0
+    assert "ecmwf_bias" not in summarize([row])

@@ -800,11 +800,16 @@ def _cmd_altimeter(args: argparse.Namespace) -> int:
             if s:
                 table.append((s["bias"], region, s))
         print(f"forecast vs satellite wave height, last {args.days} days (m)")
-        print(f"{'region':28} passes  measured  forecast   bias  ratio")
+        print(
+            f"{'region':28} passes  measured  forecast   bias  ratio  | gfs/ecmwf bias, same passes"
+        )
         for _, region, s in sorted(table, reverse=True):
+            both = (
+                f"  | {s['model_bias']:+6.2f} {s['ecmwf_bias']:+6.2f}" if "ecmwf_bias" in s else ""
+            )
             print(
                 f"{region[:28]:28} {s['passes']:6d} {s['obs']:9.2f} {s['model']:9.2f} "
-                f"{s['bias']:+6.2f} {s['ratio']:6.2f}"
+                f"{s['bias']:+6.2f} {s['ratio']:6.2f}{both}"
             )
         return 0
     with httpx.Client(timeout=120.0, follow_redirects=True) as client:
