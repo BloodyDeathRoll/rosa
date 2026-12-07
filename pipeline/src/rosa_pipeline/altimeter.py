@@ -431,7 +431,8 @@ def track(
         for key, region_rows in rows.items():
             store.append(key, region_rows)
             written += len(region_rows)
-        state[edge] = start + step if edge == "through" else start
+        # a cycle's run beside a long back-fill moves the other edge meanwhile: keep it
+        state = {**(_load_state(root) or state), edge: start + step if edge == "through" else start}
         _save_state(root, state)
     return written
 

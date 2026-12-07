@@ -200,3 +200,26 @@ def test_track_resumes_after_a_failed_window_without_repeating(tmp_path: Path) -
     track(coast, src, store, tmp_path, later)
     assert src.windows == [utc(2026, 12, 7, 12), utc(2026, 12, 7, 15)]
     assert len(store.read("sri-lanka")) == 4
+
+
+def test_a_cycle_run_beside_a_back_fill_loses_neither_edge(tmp_path: Path) -> None:
+    coast = Coast([spot("Sri Lanka", 5.96, 80.39)])
+    store = FileArchiveStore(tmp_path)
+    now = utc(2026, 12, 8, 10)
+    seen: list[datetime] = []
+
+    class BackFill(FakeSource):
+        def satellite_files(self, start: datetime) -> dict[str, bytes]:
+            if start == utc(2026, 12, 7, 0):  # mid back-fill, the next cycle's run lands
+                cycle = FakeSource()
+                track(coast, cycle, store, tmp_path, now + timedelta(hours=6))
+                seen.extend(cycle.windows)
+            return super().satellite_files(start)
+
+    src = BackFill()
+    track(coast, src, store, tmp_path, now, since=utc(2026, 12, 6, 23))
+    seen.extend(src.windows)
+    assert len(seen) == len(set(seen)) == 6
+    state = json.loads((tmp_path / "_state.json").read_text())
+    assert state == {"from": "2026-12-06T21:00:00+00:00", "through": "2026-12-07T15:00:00+00:00"}
+    assert track(coast, FakeSource(), store, tmp_path, now + timedelta(hours=6)) == 0
