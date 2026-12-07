@@ -3799,6 +3799,16 @@ same morning, on Open-Meteo's copy of four models at the 12-06/12-07 passes only
 1.94 m against 1.36 m measured and the other three models about 1.7 m; it was read as "the model
 runs high near Sri Lanka", which the three earlier days refute.
 
+**The altimeters did not see the morning's miss.** The two passes of 12-07 agreed with the forecast
+(+0.26, +0.01 m) while the reef was flat under a 0.5-0.8 m forecast: the surf was built from one
+GFS-Wave partition (0.77-0.87 m, 10.4-11.1 s, from 151-152 deg), and total Hs says nothing about it.
+CMEMS's satellite swell product (WAVE_GLO_PHY_SPC-FWK_L3_NRT_014_002, Sentinel-1C + CFOSAT SWIM)
+was read the same day: its shortest swell is 11.3 s (24,523 observations, 12-01 to 12-06), so that
+partition is outside what it sees. Within 500 km of Lazy Left over 12-05 12Z to 12-07 12Z it held
+two swells, 0.31 m at 17.4 s and 0.38 m at 16.9 s from 214 deg - the long SW swell the forecast
+also carried (0.22 m, 16.7 s, 209 deg at 12:30 local). Nothing measured that SSE partition, so
+whether it existed at that size is still unknown.
+
 **Limits.** Altimeters measure total Hs, not the swell partition the surf height is built from. The
 passes ran 68-109 km (median) from the nearest Sri Lanka spot; none crossed Lazy Left. Whether the headland blocks SSE swell at the
 reef is not measured.
