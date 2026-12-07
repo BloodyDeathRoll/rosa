@@ -5613,9 +5613,9 @@ a.rank-card:hover {
 /* ==========================================================================
    BEST SPOTS THIS WEEK (components/BestWeek.tsx, docs/UI.md)
    The home page's top section: level tabs over a world map with the five
-   spots pinned, the ranked list beside it on desktop. Phone: the map alone,
-   edge to edge, with the title and pill tabs in white over its top (the
-   component starts the drawn band below them) and +/- zoom buttons.
+   spots pinned, the ranked list beside it on desktop. Phone: the title, then
+   the map alone, edge to edge, with the pill tabs over its top (the component
+   starts the drawn band below them) and +/- zoom buttons.
    ========================================================================== */
 
 .best-week {
@@ -5624,26 +5624,20 @@ a.rank-card:hover {
   margin: 4px 0 28px calc(50% - 50vw);
 }
 .bw-head {
-  position: absolute;
-  z-index: 2;
-  inset: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 18px 6vw 0;
-  color: #fff;
-  pointer-events: none;
+  padding: 0 6vw;
 }
-.bw-head > * {
-  pointer-events: auto;
-}
+/* 44px row: TITLE_H in BestWeek.tsx, which sizes the map to fill the rest of the third */
 .best-week h2 {
   margin: 0;
   font-size: 24px;
+  line-height: 44px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 .bw-tabs {
+  position: absolute;
+  z-index: 2;
+  top: 54px;
   display: flex;
   gap: 6px;
 }
@@ -5693,28 +5687,12 @@ a.rank-card:hover {
 .bw-map {
   position: relative;
   overflow: hidden;
-  background: #0b1a2a;
+  background: var(--body-bg);
 }
-.bw-map::before {
-  content: "";
+/* two classes: maplibre's own .maplibregl-map sets position: relative, which left the box 0 x 0 */
+.bw-map .bw-world {
   position: absolute;
-  z-index: 1;
-  inset: 0 0 auto;
-  height: 120px;
-  background: linear-gradient(180deg, #000a, #0000);
-  pointer-events: none;
-}
-.bw-world {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 1024px;
-  height: 1024px;
-  transform-origin: 0 0;
-}
-.bw-world img {
-  position: absolute;
-  max-width: none;
+  inset: 0;
 }
 .bw-dot {
   position: absolute;
@@ -5722,7 +5700,7 @@ a.rank-card:hover {
   height: 7px;
   margin: -3.5px 0 0 -3.5px;
   border-radius: 50%;
-  background: #ffffff70;
+  background: color-mix(in srgb, var(--foreground) 45%, transparent);
 }
 .bw-pin {
   position: absolute;
@@ -5778,7 +5756,8 @@ a.rank-card:hover {
   right: 10px;
   bottom: 6px;
   font-size: 10px;
-  color: #fffa;
+  color: var(--muted-foreground);
+  text-shadow: 0 0 3px var(--body-bg), 0 0 3px var(--body-bg); /* readable over a map label */
 }
 .bw-list {
   display: none;
@@ -5832,7 +5811,15 @@ a.rank-card:hover {
   left: 6vw;
   right: 58px; /* clear of the zoom buttons */
   bottom: 26px;
-  color: #fff;
+  color: var(--foreground);
+}
+
+/* the dark basemap swallows a dark see-through pill */
+@media (max-width: 899px) {
+  :root[data-theme="dark"] .bw-tabs button:not(.on),
+  :root[data-theme="dark"] .bw-zoom button {
+    background: #ffffff2e;
+  }
 }
 
 @media (min-width: 900px) {
@@ -5841,7 +5828,7 @@ a.rank-card:hover {
     margin: 4px 0 40px;
   }
   .bw-head {
-    position: static;
+    display: flex;
     flex-direction: row;
     align-items: baseline;
     gap: 36px;
@@ -5851,8 +5838,10 @@ a.rank-card:hover {
   }
   .best-week h2 {
     font-size: 30px;
+    line-height: inherit;
   }
   .bw-tabs {
+    position: static;
     gap: 18px;
   }
   .bw-tabs button,
@@ -5881,9 +5870,6 @@ a.rank-card:hover {
   }
   .bw-map {
     border-radius: 22px;
-  }
-  .bw-map::before {
-    display: none;
   }
   .bw-list {
     display: block;

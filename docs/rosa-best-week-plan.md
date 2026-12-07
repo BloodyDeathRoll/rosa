@@ -35,7 +35,7 @@ Result on that cycle (spots qualifying / tied with #1): Beginner 1,614 / 119, In
 ## Web
 
 - A new section on the home page (`TodayPage.tsx`), under the greeting. Everything below it stays as it is today. It fetches `best.json` on its own and renders nothing until the file exists, so first load stays under 2 s.
-- The map is Esri World Imagery tiles (the same source as the Today cards), with no maplibre: only the tiles in view, at z2. A phone zooms past the world's width, so the map wraps side by side and centres on the selected level's spots, which keeps the pins visible across the date line. Since 2026-12-05 a phone shows the map alone (no list) with +/- zoom to 8x (z3 to z5 tiles over the z2 ones) and drag to pan while zoomed (`docs/UI.md`).
+- The map is the Map tab's OpenFreeMap basemap since 2026-12-07 (maplibre, loaded once `best.json` is in, drawn still; `docs/UI.md`). It was Esri World Imagery tiles with no maplibre until then. A phone zooms past the world's width, so the map wraps side by side and centres on the selected level's spots, which keeps the pins visible across the date line. Since 2026-12-05 a phone shows the map alone (no list) with +/- zoom to 8x and drag to pan while zoomed (`docs/UI.md`).
 - Every level has a shareable URL: `/?level=pro`. A tab click sets it with `replaceState`, and the page reads it on load.
 - Hidden in swim mode, because these are surf ratings.
 - Docs to update: `docs/UI.md`, `docs/SESSIONS.md`, `docs/OPEN-ITEMS.md`.

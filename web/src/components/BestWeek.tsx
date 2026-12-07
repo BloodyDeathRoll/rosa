@@ -3,10 +3,14 @@ import { fetchBest, type BestWeek as Best, type BestLevel } from "../api";
 import { isDesk } from "../desk";
 import { dayLabel, dayNum, todayIn } from "../format";
 import { fmtRange, useUnits } from "../units";
+import { loadMaplibre } from "../maplibre";
+import { ATTRIBUTION, STYLE_URLS } from "../pages/MapPage";
+import type { Map as MLMap } from "maplibre-gl";
 
 /** "Best spots this week" - the home page's top section (docs/UI.md): the five best
     spots worldwide per surfer level, ranked once a day by the pipeline (best.json),
-    pinned on a world map. The level shows in the URL (?level=pro) so a list can be shared. */
+    pinned on a world map (the Map tab's basemap, drawn still: this component owns the
+    view and the pins). The level shows in the URL (?level=pro) so a list can be shared. */
 
 const LEVELS: BestLevel[] = ["beginner", "intermediate", "expert", "pro"];
 const NAME: Record<BestLevel, string> = {
@@ -16,7 +20,7 @@ const NAME: Record<BestLevel, string> = {
   pro: "Pro",
 };
 
-// Web Mercator world at z2 (4 x 4 Esri tiles, 1024 px), cropped to the surfable latitudes
+// Web Mercator world, 1024 px wide (maplibre zoom 1), cropped to the surfable latitudes
 const WORLD = 1024;
 const toPx = (lat: number, lon: number): [number, number] => {
   const r = (lat * Math.PI) / 180;
@@ -24,8 +28,8 @@ const toPx = (lat: number, lon: number): [number, number] => {
 };
 const Y_N = toPx(68, 0)[1];
 const Y_S = toPx(-58, 0)[1];
-const MAX_ZOOM = 8; // phone +/-: 1x to 8x over the fitted world, z2 to z5 tiles
-const mod = (n: number, m: number) => ((n % m) + m) % m;
+const MAX_ZOOM = 8; // phone +/-: 1x to 8x over the fitted world
+const TITLE_H = 44; // phone: the title's row above the map (.best-week h2 in styles.css)
 
 /** Circular mean longitude: the middle of a list that may straddle the date line. */
 const midLon = (lons: number[]) => {
@@ -74,6 +78,9 @@ export function BestWeek() {
   const [centre, setCentre] = useState<[number, number] | null>(null);
   const drag = useRef<{ x: number; y: number; c: [number, number]; moved: boolean } | null>(null);
   const dragged = useRef(false); // the click that ends a drag must not open the pin it started on
+  const glRef = useRef<HTMLDivElement>(null);
+  const [map, setMap] = useState<MLMap | null>(null);
+  const view = useRef<{ center: [number, number]; zoom: number } | null>(null);
 
   useEffect(() => {
     let disposed = false;
@@ -97,14 +104,42 @@ export function BestWeek() {
     return () => removeEventListener("resize", measure);
   }, [best !== null]);
 
+  // maplibre only draws the basemap: loaded once the section has data, never on first paint
+  useEffect(() => {
+    if (!best) return;
+    let live = true;
+    let m: MLMap | null = null;
+    void Promise.all([loadMaplibre(), import("maplibre-gl/dist/maplibre-gl.css")]).then(([ml]) => {
+      if (!live || !glRef.current) return;
+      m = new ml.Map({
+        container: glRef.current,
+        style: STYLE_URLS[document.documentElement.dataset.theme === "dark" ? "dark" : "light"],
+        ...(view.current ?? { center: [0, 0], zoom: 0 }),
+        interactive: false,
+        attributionControl: false, // credited in plain text (.bw-attr)
+      });
+      setMap(m);
+    });
+    return () => {
+      live = false;
+      m?.remove();
+    };
+  }, [best !== null]);
+
+  // every render: the basemap follows the view computed below
+  useEffect(() => {
+    if (map && view.current) map.jumpTo(view.current);
+  });
+
   if (!best) return null;
   const list = best.levels[level];
   if (!list) return null;
 
-  // phone: the map runs edge to edge with the title and tabs over its top, so the
-  // drawn band starts below them; the map is a third of the screen's height
-  const H = desk ? 380 : Math.round(vh / 3);
-  const PAD = desk ? 0 : 96;
+  // phone: the title sits above the map and the two together are a third of the screen's
+  // height; the map runs edge to edge with the tabs over its top, so the drawn band
+  // starts below them
+  const H = desk ? 380 : Math.round(vh / 3) - TITLE_H;
+  const PAD = desk ? 0 : 50;
   // the file is a day old by evening: a spot whose best day has passed drops off
   const live = (l: BestLevel) => (best.levels[l]?.spots ?? []).filter((s) => s.date >= todayIn(s.tz));
   const shown = live(level);
@@ -121,22 +156,12 @@ export function BestWeek() {
   const ox = w / 2 - cx * K;
   // the view centre sits at the drawn band's middle at every zoom
   const oy = (H + PAD) / 2 - cy * K;
-  // only the tiles in view: z2 always (no blank flash while sharper ones load), plus the
-  // zoom's own level on top
-  const tiles = (tz: number) => {
-    const n = 2 ** tz;
-    const ts = WORLD / n; // tile size in z2 world px
-    const out: { key: string; src: string; style: string }[] = [];
-    for (let i = Math.floor(-ox / K / ts); i * ts < (w - ox) / K; i++)
-      for (let j = Math.max(0, Math.floor(-oy / K / ts)); j < n && j * ts < (H - oy) / K; j++)
-        out.push({
-          key: `${tz}-${i}-${j}`,
-          src: `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${tz}/${j}/${mod(i, n)}`,
-          style: `left:${i * ts}px;top:${j * ts}px;width:${ts}px;height:${ts}px`,
-        });
-    return out;
+  // the same view for maplibre: its centre is the box's centre, its zoom 0 is a 512 px world
+  const my = Math.PI * (1 - (2 * (H / 2 - oy)) / K / WORLD);
+  view.current = {
+    center: [((w / 2 - ox) / K / WORLD) * 360 - 180, (Math.atan(Math.sinh(my)) * 180) / Math.PI],
+    zoom: Math.log2(2 * K),
   };
-  const layers = z > 1 ? [...tiles(2), ...tiles(2 + Math.log2(z))] : tiles(2);
 
   const zoomTo = (next: number) => {
     // leaving 1x, the view centres on pin 1 so the first + lands on a spot
@@ -221,17 +246,9 @@ export function BestWeek() {
           onPointerCancel={() => (drag.current = null)}
           onClickCapture={(e) => dragged.current && e.preventDefault()}
         >
+          <div class="bw-world" ref={glRef} aria-hidden="true" />
           {w > 0 && (
             <>
-              <div
-                class="bw-world"
-                style={`transform:translate(${ox}px,${oy}px) scale(${K})`}
-                aria-hidden="true"
-              >
-                {layers.map((t) => (
-                  <img key={t.key} src={t.src} style={t.style} draggable={false} alt="" />
-                ))}
-              </div>
               {others.map((s) => (
                 <span key={`${s.id}-dot`} class="bw-dot" style={at(s.lat, s.lon)} aria-hidden="true" />
               ))}
@@ -261,7 +278,7 @@ export function BestWeek() {
             </button>
           </div>
           {shown.length === 0 && <p class="bw-none bw-none-map">{none}</p>}
-          <span class="bw-attr">Imagery © Esri</span>
+          <span class="bw-attr">{ATTRIBUTION}</span>
         </div>
         <div class="bw-list">
           {shown.length === 0 && (
