@@ -3799,15 +3799,54 @@ same morning, on Open-Meteo's copy of four models at the 12-06/12-07 passes only
 1.94 m against 1.36 m measured and the other three models about 1.7 m; it was read as "the model
 runs high near Sri Lanka", which the three earlier days refute.
 
-**The altimeters did not see the morning's miss.** The two passes of 12-07 agreed with the forecast
-(+0.26, +0.01 m) while the reef was flat under a 0.5-0.8 m forecast: the surf was built from one
-GFS-Wave partition (0.77-0.87 m, 10.4-11.1 s, from 151-152 deg), and total Hs says nothing about it.
-CMEMS's satellite swell product (WAVE_GLO_PHY_SPC-FWK_L3_NRT_014_002, Sentinel-1C + CFOSAT SWIM)
-was read the same day: its shortest swell is 11.3 s (24,523 observations, 12-01 to 12-06), so that
-partition is outside what it sees. Within 500 km of Lazy Left over 12-05 12Z to 12-07 12Z it held
-two swells, 0.31 m at 17.4 s and 0.38 m at 16.9 s from 214 deg - the long SW swell the forecast
-also carried (0.22 m, 16.7 s, 209 deg at 12:30 local). Nothing measured that SSE partition, so
-whether it existed at that size is still unknown.
+**Cause found the same day: GFS-Wave split the sea wrongly, and the surf is built from its split alone.**
+The published 0.5-0.8 m reproduces exactly from one GFS-Wave partition (0.77-0.87 m, 10.4-11.1 s,
+from 151-152 deg; `breaker_height_from_profile` on the published swells returns the published
+heights). The coast does not block it (`horizon --spot lazy-left`: open arc 125-265 deg). At the
+sea point off the spot (5.75N 80.5E, both models' 12-06 12Z run) the two blend members agree on
+the total and disagree on what it is:
+
+| Valid | GFS-Wave total | GFS-Wave peak | ECMWF total | ECMWF peak | ECMWF Hs of 10-12 s waves |
+|---|---|---|---|---|---|
+| 12-06 21Z | 1.20 m | 10.7 s from 157 | 1.00 m | 6.7 s | 0.23 m |
+| 12-07 00Z | 1.07 m | 10.3 s from 158 | 1.00 m | 6.7 s | 0.24 m |
+| 12-07 03Z | 1.00 m | 10.1 s from 159 | 1.07 m | 6.7 s | 0.26 m |
+| 12-07 06Z | 0.95 m | 9.9 s from 160 | 1.16 m | 6.7 s | 0.28 m |
+
+GFS-Wave calls it a 0.7-0.85 m swell of 10-11 s from the SSE plus a 0.6 m wind sea; ECMWF calls it
+a ~1 m sea of 6.7 s from 110-123 deg (mean direction) with a quarter of a metre at 10-12 s. Open-Meteo's
+MeteoFrance and DWD copies also put the swell at ~7 s that day, not 10-12 s. The flat reef fits
+ECMWF: a 6.7 s sea from the ESE does not reach a reef facing 195 deg. Fed ECMWF's split (0.26 m at
+11 s from 151, 0.20 m at 16.7 s from 209, 1.0 m at 6.7 s from 118 - the directions of the two short
+parts are assumed, ECMWF open data has none per band), the shipped transform gives 0.3-0.4 m and 23
+of 40 size points instead of 0.5-0.8 m and 40. `blend.py` takes the partitions from GFS-Wave only;
+ECMWF's total is blended and its bands (`h1012`..`h2530`, fetched every cycle) feed only the
+`consistency` number.
+
+**The open sea was also too high in both models.** Altimeter passes over 3.0-5.9N, 79-82E (the sea
+south of the south coast; the tracker's Sri Lanka rows above are mostly off the east coast):
+
+| Pass | Measured | GFS-Wave | ECMWF |
+|---|---|---|---|
+| 12-01 to 12-03 (10 passes) | 1.07-1.49 m | within -0.30 to +0.14 m | not read |
+| 12-06 10:49Z | 1.13 m | 1.69 (+0.55) | 1.48 (+0.35) |
+| 12-06 12:19Z | 1.23 m | 1.71 (+0.48) | 1.64 (+0.41) |
+| 12-06 22:42Z | 1.72 m | 2.06 (+0.34) | 1.97 (+0.25) |
+| 12-06 22:43Z | 1.63 m | 2.20 (+0.57) | 2.14 (+0.51) |
+| 12-07 00:16Z | 1.55 m | 2.10 (+0.55) | 1.76 (+0.21) |
+| 12-07 04:35Z | 1.95 m | 2.14 (+0.19) | 2.20 (+0.26) |
+
+The measured sea was rising (1.13 -> 1.95 m in 18 h) and both models had it up earlier. The excess
+travelled in along the swell's path: GFS-Wave minus altimeter within 300 km of points on the 152 deg
+bearing from the spot was +0.50 m at 1800 km on 12-04, +0.39 m at 1300 km on 12-05, +0.28 m at 800
+km on 12-05, +0.36 m at 300 km on 12-06 (-0.2 to +0.05 m on the days before at each point).
+
+**What was wrong earlier in this entry's first draft:** it said the 12-07 passes agreed with the
+forecast. Those two passes were off the east coast. CMEMS's satellite swell product
+(WAVE_GLO_PHY_SPC-FWK_L3_NRT_014_002, Sentinel-1C + CFOSAT SWIM) cannot referee the split: its
+shortest swell is 11.3 s (24,523 observations, 12-01 to 12-06). Within 500 km of the spot it held
+only the long SW swell (0.31 m at 17.4 s, 0.38 m at 16.9 s, from 214 deg), which GFS-Wave (0.22 m,
+16.7 s, 209 deg) and ECMWF's 14-21 s bands (0.24 m) both carried.
 
 **Limits.** Altimeters measure total Hs, not the swell partition the surf height is built from. The
 passes ran 68-109 km (median) from the nearest Sri Lanka spot; none crossed Lazy Left. Whether the headland blocks SSE swell at the
