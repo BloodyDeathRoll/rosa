@@ -8,14 +8,23 @@
     "parentHref": "rosa.simple.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
       "provider": "github"
     }
   },
   "lanes": [
-    { "id": "machine", "label": "Your machine" },
-    { "id": "github", "label": "GitHub" },
-    { "id": "server", "label": "Oracle server" }
+    {
+      "id": "machine",
+      "label": "Your machine"
+    },
+    {
+      "id": "github",
+      "label": "GitHub"
+    },
+    {
+      "id": "server",
+      "label": "Oracle server"
+    }
   ],
   "nodes": [
     {
@@ -27,7 +36,12 @@
       "sublabel": "run its tests on this repo",
       "explanation": "tools/dream-review/run-report-tests.sh runs the Dream codebase reviewer's red-to-green tests against this repo with the pipeline's own Python, and shows which proposed fixes are applied.",
       "sources": [
-        { "path": "tools/dream-review/run-report-tests.sh", "line": 1, "end_line": 22, "label": "purpose and usage" }
+        {
+          "path": "tools/dream-review/run-report-tests.sh",
+          "line": 1,
+          "end_line": 22,
+          "label": "purpose and usage"
+        }
       ]
     },
     {
@@ -39,7 +53,12 @@
       "sublabel": "lint check included",
       "explanation": "Committed straight to main. pytest includes pipeline/tests/test_lint.py, which runs ruff format and ruff check.",
       "sources": [
-        { "path": "pipeline/tests/test_lint.py", "line": 31, "end_line": 38, "label": "ruff in pytest" }
+        {
+          "path": "pipeline/tests/test_lint.py",
+          "line": 31,
+          "end_line": 38,
+          "label": "ruff in pytest"
+        }
       ]
     },
     {
@@ -51,7 +70,12 @@
       "sublabel": "a failing push is refused",
       "explanation": ".githooks/pre-push runs ruff format --check and ruff check on the pipeline and refuses the push if either fails.",
       "sources": [
-        { "path": ".githooks/pre-push", "line": 7, "end_line": 13, "label": "pre-push lint" }
+        {
+          "path": ".githooks/pre-push",
+          "line": 7,
+          "end_line": 13,
+          "label": "pre-push lint"
+        }
       ]
     },
     {
@@ -63,7 +87,12 @@
       "sublabel": "no branch needed",
       "explanation": "Rosa commits straight to main; the checks run on the push.",
       "sources": [
-        { "path": ".githooks/pre-push", "line": 2, "end_line": 4, "label": "commits straight to main" }
+        {
+          "path": ".githooks/pre-push",
+          "line": 2,
+          "end_line": 4,
+          "label": "commits straight to main"
+        }
       ]
     },
     {
@@ -73,9 +102,13 @@
       "type": "frontend",
       "label": "Deploy the web app to Vercel",
       "sublabel": "by hand - see the build site flow",
-      "explanation": "Hand-off only: web/package.json's deploy script. The build-site flow draws it.",
+      "explanation": "Hand-off only: web/package.json's deploy script, also run by the forecast server every cycle. The build-site flow draws it.",
       "sources": [
-        { "path": "web/package.json", "line": 14, "label": "deploy script" }
+        {
+          "path": "web/package.json",
+          "line": 14,
+          "label": "deploy script"
+        }
       ]
     },
     {
@@ -87,7 +120,12 @@
       "sublabel": "pipeline, web and both APIs",
       "explanation": "checks.yml: tests and builds on every pull request and push to main. It never schedules or deploys.",
       "sources": [
-        { "path": ".github/workflows/checks.yml", "line": 1, "end_line": 16, "label": "triggers, CI only" }
+        {
+          "path": ".github/workflows/checks.yml",
+          "line": 1,
+          "end_line": 16,
+          "label": "triggers, CI only"
+        }
       ]
     },
     {
@@ -99,7 +137,12 @@
       "sublabel": "on pull requests",
       "explanation": "claude-code-review.yml runs the Claude code review plugin on each pull request and posts its findings as comments.",
       "sources": [
-        { "path": ".github/workflows/claude-code-review.yml", "line": 1, "end_line": 5, "label": "pull request triggers" }
+        {
+          "path": ".github/workflows/claude-code-review.yml",
+          "line": 1,
+          "end_line": 5,
+          "label": "pull request triggers"
+        }
       ]
     },
     {
@@ -111,7 +154,12 @@
       "sublabel": "when someone writes @claude",
       "explanation": "claude.yml runs Claude when an issue or pull request comment mentions @claude.",
       "sources": [
-        { "path": ".github/workflows/claude.yml", "line": 3, "end_line": 19, "label": "mention triggers" }
+        {
+          "path": ".github/workflows/claude.yml",
+          "line": 3,
+          "end_line": 19,
+          "label": "mention triggers"
+        }
       ]
     },
     {
@@ -124,7 +172,12 @@
       "sublabel": "4 times a day",
       "explanation": "Cron runs publish.sh at 02:20/08:20/14:20/20:20 UTC (04:20/10:20/16:20/22:20 Israel winter time).",
       "sources": [
-        { "path": "deploy/oracle/setup.sh", "line": 24, "end_line": 26, "label": "cron line" }
+        {
+          "path": "deploy/oracle/setup.sh",
+          "line": 24,
+          "end_line": 26,
+          "label": "cron line"
+        }
       ]
     },
     {
@@ -136,20 +189,76 @@
       "sublabel": "then the forecast run",
       "explanation": "publish.sh: git pull --ff-only origin main, then uv sync, then the rest of the forecast cycle.",
       "sources": [
-        { "path": "deploy/oracle/publish.sh", "line": 105, "end_line": 112, "label": "git pull and uv sync" }
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 115,
+          "end_line": 122,
+          "label": "git pull and uv sync"
+        }
       ]
     }
   ],
   "edges": [
-    { "from": "dream", "to": "commit", "label": "applied fixes", "role": "branch" },
-    { "from": "commit", "to": "hook", "label": "green suite", "role": "main" },
-    { "from": "hook", "to": "push", "label": "lint clean", "role": "main" },
-    { "from": "push", "to": "checks", "label": "new commit", "role": "branch" },
-    { "from": "push", "to": "review", "label": "pull request", "role": "branch" },
-    { "from": "push", "to": "web", "label": "web changes", "role": "branch" },
-    { "from": "review", "to": "responder", "label": "@claude mention", "role": "branch" },
-    { "from": "push", "to": "wait", "label": "main", "role": "main" },
-    { "from": "wait", "to": "pull", "label": "next cycle", "role": "main" }
+    {
+      "from": "dream",
+      "to": "commit",
+      "label": "applied fixes",
+      "role": "branch"
+    },
+    {
+      "from": "commit",
+      "to": "hook",
+      "label": "green suite",
+      "role": "main"
+    },
+    {
+      "from": "hook",
+      "to": "push",
+      "label": "lint clean",
+      "role": "main"
+    },
+    {
+      "from": "push",
+      "to": "checks",
+      "label": "new commit",
+      "role": "branch"
+    },
+    {
+      "from": "push",
+      "to": "review",
+      "label": "pull request",
+      "role": "branch"
+    },
+    {
+      "from": "push",
+      "to": "web",
+      "label": "web changes",
+      "role": "branch"
+    },
+    {
+      "from": "review",
+      "to": "responder",
+      "label": "@claude mention",
+      "role": "branch"
+    },
+    {
+      "from": "push",
+      "to": "wait",
+      "label": "main",
+      "role": "main"
+    },
+    {
+      "from": "wait",
+      "to": "pull",
+      "label": "next cycle",
+      "role": "main"
+    }
   ],
-  "mainPath": ["commit", "hook", "push", "wait", "pull"]
+  "mainPath": [
+    "commit",
+    "hook",
+    "push",
+    "wait",
+    "pull"
+  ]
 }

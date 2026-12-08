@@ -7,7 +7,7 @@
     "output": "rosa.advanced.seed-spots.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
       "provider": "github"
     }
   },
@@ -34,6 +34,10 @@
       "label": "Write and check each spot"
     },
     {
+      "id": "research",
+      "label": "Research each spot"
+    },
+    {
       "id": "write_fail",
       "label": "Stopped or flagged",
       "variant": "exception"
@@ -53,7 +57,7 @@
       "sources": [
         {
           "path": "docs/spot-db-scraping-playbook.md",
-          "line": 89,
+          "line": 90,
           "label": "secondary flow"
         },
         {
@@ -104,13 +108,13 @@
       "sources": [
         {
           "path": "tools/spot-seed/seed.py",
-          "line": 521,
-          "end_line": 554,
+          "line": 807,
+          "end_line": 840,
           "label": "generate"
         },
         {
           "path": "tools/spot-seed/seed.py",
-          "line": 620,
+          "line": 906,
           "label": "spacing 400"
         }
       ],
@@ -128,7 +132,7 @@
       "sources": [
         {
           "path": "tools/spot-seed/seed.py",
-          "line": 556,
+          "line": 842,
           "label": "bathy_prune"
         },
         {
@@ -156,12 +160,12 @@
       "sources": [
         {
           "path": "tools/spot-seed/seed.py",
-          "line": 599,
+          "line": 885,
           "label": "tier"
         },
         {
           "path": "tools/spot-seed/seed.py",
-          "line": 723,
+          "line": 1011,
           "label": "have / correction / new"
         },
         {
@@ -212,7 +216,7 @@
       "sources": [
         {
           "path": "tools/spot-seed/render.py",
-          "line": 66,
+          "line": 75,
           "label": "render_tiles"
         },
         {
@@ -240,13 +244,13 @@
       "sources": [
         {
           "path": "tools/spot-seed/seed.py",
-          "line": 723,
-          "end_line": 724,
+          "line": 1011,
+          "end_line": 1012,
           "label": "correction rule"
         },
         {
           "path": "tools/spot-seed/render.py",
-          "line": 114,
+          "line": 141,
           "label": "corrections skipped"
         }
       ],
@@ -309,7 +313,7 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2549,
+          "line": 2625,
           "label": "horizon: adopt by hand"
         },
         {
@@ -319,7 +323,7 @@
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2390,
+          "line": 2466,
           "label": "sdb: nothing written"
         }
       ],
@@ -338,13 +342,13 @@
       "sources": [
         {
           "path": "docs/spot-db-scraping-playbook.md",
-          "line": 216,
-          "end_line": 220,
+          "line": 228,
+          "end_line": 232,
           "label": "chunked workflow"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2284,
+          "line": 2360,
           "label": "review the diff"
         }
       ],
@@ -356,7 +360,7 @@
       "col": 5,
       "type": "backend",
       "label": "Build the final list with towns",
-      "sublabel": "nearest OpenStreetMap town within 12 km, north to south",
+      "sublabel": "nearest OpenStreetMap town within 12 km by default, north to south",
       "tag": "python · ca_final.py + towns.py",
       "explanation": "ca_final.py merges the Tier-A new list (minus skip.json) with the web keeps and moves from judge.json, takes each pin's offshore_direction from the nearest coastline candidate, drops ids that clash with the region file, sorts north to south and writes final.json and spots.json. towns.py picks the nearest OSM place within 12 km, a town or city beating a hamlet inside 1.6 times its distance.",
       "sources": [
@@ -372,7 +376,7 @@
         },
         {
           "path": "tools/spot-seed/towns.py",
-          "line": 182,
+          "line": 331,
           "label": "12 km"
         }
       ],
@@ -395,7 +399,7 @@
         },
         {
           "path": "tools/spot-seed/emit_spots.py",
-          "line": 92,
+          "line": 254,
           "label": "older osm-seeded path"
         }
       ],
@@ -413,12 +417,12 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 558,
+          "line": 559,
           "label": "bathy"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 655,
+          "line": 656,
           "label": "tide"
         },
         {
@@ -441,12 +445,12 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 605,
+          "line": 606,
           "label": "sdb"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 635,
+          "line": 636,
           "label": "atl24"
         },
         {
@@ -474,7 +478,7 @@
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 676,
+          "line": 677,
           "label": "horizon"
         },
         {
@@ -498,7 +502,7 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 592,
+          "line": 593,
           "label": "bathing"
         },
         {
@@ -558,17 +562,17 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2864,
+          "line": 2940,
           "label": "bathy guard"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2584,
+          "line": 2660,
           "label": "tide guard"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2567,
+          "line": 2643,
           "label": "no EOT20 grids"
         }
       ],
@@ -586,7 +590,7 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2354,
+          "line": 2430,
           "label": "SDB read failed"
         }
       ],
@@ -604,11 +608,40 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2542,
+          "line": 2618,
           "label": "NARROW flag"
         }
       ],
       "width": 300
+    },
+    {
+      "id": "w_level",
+      "lane": "research",
+      "col": 0,
+      "type": "backend",
+      "label": "Research the surfer level",
+      "sublabel": "web hazards, every quote checked again",
+      "tag": "python · level.py · Gemini, then Claude",
+      "explanation": "Part of every add since 2026-12-06. tools/spot-level/level.py research --region runs one fixed web search per spot, in English and the local language (langs.py): Gemini's free search first, then Claude until --budget is spent, or research agents writing the same files. verify re-fetches every cited page and keeps a finding only if its sentence is there; apply sets level and hazards in data/spots/*.yaml and notes each spot in data/levels/research.json. A spot with no usable source is still done and keeps the break-type level.",
+      "sources": [
+        {
+          "path": "tools/spot-level/level.py",
+          "line": 1,
+          "end_line": 18,
+          "label": "commands"
+        },
+        {
+          "path": "tools/spot-level/langs.py",
+          "line": 1,
+          "label": "local languages"
+        },
+        {
+          "path": "docs/spot-db-scraping-playbook.md",
+          "line": 180,
+          "end_line": 188,
+          "label": "playbook step 5"
+        }
+      ]
     }
   ],
   "edges": [
@@ -709,12 +742,6 @@
       "role": "branch"
     },
     {
-      "from": "w_water",
-      "to": "g_commit",
-      "label": "bathing sites",
-      "role": "main"
-    },
-    {
       "from": "g_adopt",
       "to": "g_commit",
       "label": "edited region file",
@@ -755,6 +782,18 @@
       "to": "y_narrow",
       "label": "narrow",
       "role": "error"
+    },
+    {
+      "from": "w_water",
+      "to": "w_level",
+      "role": "main",
+      "label": "bathing sites"
+    },
+    {
+      "from": "w_level",
+      "to": "g_commit",
+      "role": "main",
+      "label": "level and hazards"
     }
   ],
   "mainPath": [

@@ -3,11 +3,11 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "Forecast cycle, every step and failure",
-    "subtitle": "The scheduled run on the Oracle VM rosa-arm, four times a day: pull code, log the forecast at buoys, download and blend the wave models, rate every spot, deploy the files to Vercel, then measure and report. Not in code, so not drawn: the cron lines for the weekly cam check and the nightly archive copy to rosa-backup (only the README names them), and the healthchecks.io check settings.",
+    "subtitle": "The scheduled run on the Oracle VM rosa-arm, four times a day: pull code, log the forecast at buoys, download and blend the wave models, rate every spot, pick the best spots of the week once a day, deploy the files and rebuild the website on Vercel, then measure and report. Not in code, so not drawn: the cron lines for the weekly cam check and the nightly archive copy to rosa-backup (only the README names them), and the healthchecks.io check settings.",
     "output": "rosa.advanced.forecast-cycle.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
       "provider": "github"
     }
   },
@@ -28,6 +28,10 @@
       "id": "cycle_fail",
       "label": "Part 1 failures",
       "variant": "exception"
+    },
+    {
+      "id": "daily",
+      "label": "Once a day"
     },
     {
       "id": "publish",
@@ -127,8 +131,8 @@
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 287,
-          "end_line": 298,
+          "line": 299,
+          "end_line": 310,
           "label": "release alert"
         },
         {
@@ -158,8 +162,8 @@
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 110,
-          "end_line": 140,
+          "line": 120,
+          "end_line": 150,
           "label": "pull and cam repair"
         },
         {
@@ -181,14 +185,14 @@
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 152,
-          "end_line": 153,
+          "line": 162,
+          "end_line": 163,
           "label": "step 1"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 439,
-          "end_line": 452,
+          "line": 440,
+          "end_line": 453,
           "label": "archive parser"
         }
       ]
@@ -201,24 +205,24 @@
       "label": "Download and blend forecasts",
       "sublabel": "NOAA GFS-Wave, ECMWF, DWD GWAM, Open-Meteo, OISST",
       "tag": "python · blend.py",
-      "explanation": "run --all on the default blend arm: ECMWF open data once per run (0-240 h), NOAA GFS-Wave from the NOMADS grib filter per region box (3-hourly to 384 h, 4 requests in flight), blended with W_GFS = 0.5; past ECMWF's horizon GFS-Wave stands alone. Weather is asked FIRST: Open-Meteo gfs_seamless wind, gusts, pressure, temperature, from the self-hosted copy, then api.open-meteo.com, then a cached body under 24 h old. SST from NOAA OISST, peak periods from DWD GWAM; both are guarded and go blank on an outage.",
+      "explanation": "run --all on the default blend arm: ECMWF open data once per run (0-240 h), NOAA GFS-Wave from the NOMADS grib filter per region box (3-hourly to 384 h, 4 requests in flight), blended with W_GFS = 0.5; past ECMWF's horizon GFS-Wave stands alone. Weather is asked FIRST: Open-Meteo gfs_seamless wind, gusts, pressure, temperature, from the self-hosted copy, then api.open-meteo.com, then a cached body under 24 h old. SST from NOAA OISST, peak periods from DWD GWAM; both are guarded and go blank on an outage. Each hour, GFS-Wave's long swell partitions are then scaled toward ECMWF's period bands (the swell check, spectral.reconcile_partitions); it does nothing past ECMWF's 240 h.",
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1013,
-          "end_line": 1057,
+          "line": 1089,
+          "end_line": 1133,
           "label": "ECMWF then blend"
-        },
-        {
-          "path": "pipeline/src/rosa_pipeline/blend.py",
-          "line": 1100,
-          "end_line": 1130,
-          "label": "BlendedSource.fetch_many"
         },
         {
           "path": "pipeline/src/rosa_pipeline/blend.py",
           "line": 120,
           "label": "W_GFS = 0.5"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/extract.py",
+          "line": 223,
+          "end_line": 225,
+          "label": "swell check"
         }
       ],
       "width": 230
@@ -235,7 +239,7 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 246,
+          "line": 247,
           "label": "run parser"
         },
         {
@@ -245,8 +249,8 @@
         },
         {
           "path": "pipeline/src/rosa_pipeline/score.py",
-          "line": 82,
-          "end_line": 94,
+          "line": 88,
+          "end_line": 100,
           "label": "bucket and score_hour"
         }
       ]
@@ -263,18 +267,18 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1196,
-          "end_line": 1205,
+          "line": 1272,
+          "end_line": 1281,
           "label": "write per spot"
         },
         {
           "path": "pipeline/src/rosa_pipeline/publish.py",
-          "line": 542,
+          "line": 569,
           "label": "write_spot_json"
         },
         {
           "path": "pipeline/src/rosa_pipeline/publish.py",
-          "line": 636,
+          "line": 663,
           "label": "prune_index"
         }
       ]
@@ -291,17 +295,17 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 750,
+          "line": 751,
           "label": "swellmap parser"
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 204,
+          "line": 214,
           "label": "step 2b"
         },
         {
           "path": "pipeline/src/rosa_pipeline/swellmap.py",
-          "line": 871,
+          "line": 1103,
           "label": "run_swellmap_all"
         }
       ]
@@ -338,8 +342,8 @@
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 142,
-          "end_line": 153,
+          "line": 152,
+          "end_line": 163,
           "label": "alert and continue"
         },
         {
@@ -363,14 +367,14 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1004,
-          "end_line": 1010,
+          "line": 1080,
+          "end_line": 1086,
           "label": "quota guard"
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 172,
-          "end_line": 183,
+          "line": 182,
+          "end_line": 193,
           "label": "exit 3 branch"
         },
         {
@@ -394,20 +398,20 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 212,
-          "end_line": 213,
+          "line": 213,
+          "end_line": 214,
           "label": "4 and 5%"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1341,
-          "end_line": 1362,
+          "line": 1417,
+          "end_line": 1438,
           "label": "failure summary"
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 184,
-          "end_line": 195,
+          "line": 194,
+          "end_line": 205,
           "label": "exit 4 branch"
         }
       ]
@@ -425,19 +429,19 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1257,
-          "end_line": 1259,
+          "line": 1333,
+          "end_line": 1335,
           "label": "nothing published"
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 196,
-          "end_line": 200,
+          "line": 206,
+          "end_line": 210,
           "label": "other exit codes"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 717,
+          "line": 718,
           "label": "alert parser"
         }
       ]
@@ -454,8 +458,8 @@
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 206,
-          "end_line": 222,
+          "line": 223,
+          "end_line": 239,
           "label": "step 3"
         }
       ]
@@ -466,14 +470,14 @@
       "col": 4,
       "type": "frontend",
       "label": "Rebuild website spot pages",
-      "sublabel": "only when the spot list changed",
+      "sublabel": "every cycle, with this cycle's forecast as text",
       "tag": "bash · publish.sh · npm run deploy",
-      "explanation": "A sha256 of every spot's id, name, region, town and coordinates from data/out/index.json is compared with ~/.rosa-web-spots.sha. On a change: npm ci and npm run deploy in web/ (build, prerender, vercel deploy to the rosa project), then the signature is saved.",
+      "explanation": "Step 3b, every cycle since 2026-12-02: writes the web project link if missing, then npm ci and PRERENDER_FORECAST=data/out/spots npm run deploy in web/ (build, prerender with each spot's forecast as text, vercel deploy to the rosa project, IndexNow). New, renamed or moved spots get their pages the same way.",
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 224,
-          "end_line": 246,
+          "line": 241,
+          "end_line": 254,
           "label": "step 3b"
         },
         {
@@ -495,13 +499,13 @@
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 248,
-          "end_line": 253,
+          "line": 260,
+          "end_line": 265,
           "label": "step 4"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 693,
+          "line": 694,
           "label": "notify parser"
         }
       ]
@@ -518,19 +522,19 @@
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 255,
-          "end_line": 265,
+          "line": 267,
+          "end_line": 277,
           "label": "step 4b"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 403,
-          "end_line": 410,
+          "line": 404,
+          "end_line": 411,
           "label": "write skill flag"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 961,
+          "line": 1037,
           "label": "run reads it"
         }
       ]
@@ -541,20 +545,21 @@
       "col": 1,
       "type": "backend",
       "label": "Record the evidence legs",
-      "sublabel": "station wind, SWAN; measure accuracy flow",
+      "sublabel": "wind, satellite waves, SWAN; see accuracy flow",
       "tag": "bash · publish.sh run_evidence",
-      "explanation": "Folded here; the measure-accuracy flow draws it. run_evidence runs archive --stations only, verify --stations --archive, and the SoCal SWAN pilot (swan, run.sh under an 80 min timeout, swan-archive), all non-fatal. Also fired from the EXIT trap so a cycle that dies still records. setup-arm.sh builds the SWAN binary it uses.",
+      "explanation": "Folded here; the measure-accuracy flow draws it. run_evidence runs archive --stations only, verify --stations --archive, the satellite wave record (altimeter, under a 15 min timeout) and the SoCal SWAN pilot (swan, run.sh under an 80 min timeout, swan-archive), all non-fatal. Also fired from the EXIT trap so a cycle that dies still records. setup-arm.sh builds the SWAN binary it uses.",
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 53,
-          "end_line": 98,
-          "label": "run_evidence and EXIT trap"
+          "line": 54,
+          "end_line": 107,
+          "label": "run_evidence"
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 270,
-          "label": "called after the deploy"
+          "line": 75,
+          "end_line": 83,
+          "label": "satellite waves"
         },
         {
           "path": "deploy/oracle/setup-arm.sh",
@@ -576,14 +581,14 @@
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 272,
-          "end_line": 285,
+          "line": 284,
+          "end_line": 297,
           "label": "step 4f"
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 300,
-          "end_line": 305,
+          "line": 312,
+          "end_line": 317,
           "label": "step 5 ping"
         }
       ]
@@ -607,7 +612,7 @@
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 222,
+          "line": 239,
           "label": "vercel deploy"
         }
       ]
@@ -619,14 +624,14 @@
       "type": "backend",
       "icon": "failure",
       "label": "Web rebuild failed",
-      "sublabel": "admin alert, live site stays, retried next cycle",
+      "sublabel": "admin alert, live site keeps the last build",
       "tag": "alert",
-      "explanation": "The signature is saved only after a good web deploy, so a failed build is retried next cycle. Meanwhile rosa-pipeline alert warns that new or changed spots may 404. The forecast data already published.",
+      "explanation": "A failed npm ci or npm run deploy runs rosa-pipeline alert: rosa.surf keeps the previous build, so spot pages show the last cycle's forecast text and new or changed spots may 404. The forecast data already published; the next cycle rebuilds anyway.",
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 239,
-          "end_line": 245,
+          "line": 253,
+          "end_line": 258,
           "label": "web deploy or alert"
         }
       ]
@@ -644,8 +649,8 @@
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 278,
-          "end_line": 285,
+          "line": 290,
+          "end_line": 297,
           "label": "fallback alert"
         },
         {
@@ -674,8 +679,8 @@
         },
         {
           "path": "deploy/backup/freshness-watch.py",
-          "line": 26,
-          "end_line": 46,
+          "line": 27,
+          "end_line": 49,
           "label": "URLs and limits"
         }
       ]
@@ -693,9 +698,38 @@
       "sources": [
         {
           "path": "deploy/backup/freshness-watch.py",
-          "line": 162,
-          "end_line": 173,
+          "line": 175,
+          "end_line": 186,
           "label": "alert once per 12 h"
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "lane": "daily",
+      "col": 5,
+      "type": "backend",
+      "label": "Pick the best spots this week",
+      "sublabel": "top 5 worldwide per surfer level, non-fatal",
+      "tag": "python · cli.py best · best.py",
+      "explanation": "Step 2c. Only when data/out/best.json is missing or older than 20 h (normally the 02:20 UTC cycle), rosa-pipeline best reads every published spot file and, for each surfer level, keeps the five spots whose best daylight slot in the next 7 days rates highest (Good or better), into best.json for the home page. One spot per region per list; Beginner takes only spots whose own row says beach break with no level or hazards set. A failure prints a warning and yesterday's file ships.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 216,
+          "end_line": 221,
+          "label": "step 2c"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 764,
+          "end_line": 768,
+          "label": "best parser"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/best.py",
+          "line": 93,
+          "label": "rank"
         }
       ]
     }
@@ -732,16 +766,10 @@
       "label": "spot files, index"
     },
     {
-      "from": "swellmap",
-      "to": "deploy",
-      "role": "main",
-      "label": "swell map frames"
-    },
-    {
       "from": "deploy",
       "to": "web",
       "role": "main",
-      "label": "published index"
+      "label": "published forecast"
     },
     {
       "from": "web",
@@ -856,6 +884,18 @@
       "to": "f_stale",
       "role": "error",
       "label": "too old or unreadable"
+    },
+    {
+      "from": "swellmap",
+      "to": "best",
+      "role": "main",
+      "label": "swell map frames"
+    },
+    {
+      "from": "best",
+      "to": "deploy",
+      "role": "main",
+      "label": "best spots list"
     }
   ],
   "mainPath": [

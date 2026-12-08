@@ -7,7 +7,7 @@
     "output": "rosa.simple.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
       "provider": "github"
     }
   },
@@ -38,12 +38,12 @@
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 171,
+          "line": 181,
           "label": "run --all"
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 222,
+          "line": 239,
           "label": "vercel deploy"
         }
       ],
@@ -92,7 +92,7 @@
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 252,
+          "line": 264,
           "label": "notify"
         },
         {
@@ -187,7 +187,7 @@
       "type": "cloud",
       "label": "Build and deploy the site",
       "sublabel": "Vercel, rosa.surf",
-      "explanation": "web/package.json deploy: vite build, prerender of spot pages, share cards, CSP headers and the edge function, then vercel deploy --prebuilt to the rosa project. Run by hand, or by publish.sh when the spot list changed.",
+      "explanation": "web/package.json deploy: vite build, prerender of spot pages (with the latest forecast as text), share cards, CSP headers and the edge function, then vercel deploy --prebuilt to the rosa project and an IndexNow submit. Run by hand, and by publish.sh every cycle.",
       "sources": [
         {
           "path": "web/package.json",
@@ -214,12 +214,12 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1544,
+          "line": 1620,
           "label": "verify"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1882,
+          "line": 1958,
           "label": "archive"
         }
       ],
@@ -247,7 +247,7 @@
     {
       "from": "forecastCycle",
       "to": "buildSite",
-      "label": "spot list changed",
+      "label": "every cycle",
       "role": "main"
     },
     {

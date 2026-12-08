@@ -3,19 +3,28 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "Build and deploy the website",
-    "subtitle": "How the rosa.surf web app is built and put live on Vercel: by a person, or by the forecast server whenever spots are added, renamed or moved. Not drawn: who picks the Instagram link's target (a publisher outside this repo).",
+    "subtitle": "How the rosa.surf web app is built and put live on Vercel: by a person, or by the forecast server every cycle, so spot pages carry the latest forecast. Not drawn: who picks the Instagram link's target (a publisher outside this repo).",
     "output": "rosa.simple.build-site.html",
     "parentHref": "rosa.simple.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
       "provider": "github"
     }
   },
   "lanes": [
-    { "id": "people", "label": "A person" },
-    { "id": "build", "label": "Build the app" },
-    { "id": "ship", "label": "Pack, ship and serve" }
+    {
+      "id": "people",
+      "label": "A person"
+    },
+    {
+      "id": "build",
+      "label": "Build the app"
+    },
+    {
+      "id": "ship",
+      "label": "Pack, ship and serve"
+    }
   ],
   "nodes": [
     {
@@ -28,7 +37,11 @@
       "icon": "person",
       "explanation": "Before deploying, a person can run the app locally. The sync-data script copies every forecast from data/out into web/public/data for the dev server. The deploy itself never does this.",
       "sources": [
-        { "path": "web/package.json", "line": 7, "label": "sync-data" }
+        {
+          "path": "web/package.json",
+          "line": 7,
+          "label": "sync-data"
+        }
       ]
     },
     {
@@ -39,9 +52,13 @@
       "label": "Deploy by hand",
       "sublabel": "one command builds and ships",
       "icon": "person",
-      "explanation": "A person runs npm run deploy in web/: build, pack, then upload to Vercel.",
+      "explanation": "A person runs npm run deploy in web/: build, pack, upload to Vercel, then tell search engines about new pages.",
       "sources": [
-        { "path": "web/package.json", "line": 14, "label": "deploy" }
+        {
+          "path": "web/package.json",
+          "line": 14,
+          "label": "deploy"
+        }
       ]
     },
     {
@@ -49,12 +66,17 @@
       "lane": "build",
       "col": 0,
       "type": "backend",
-      "label": "Server sees spot changes",
-      "sublabel": "a spot added, renamed or moved",
+      "label": "Server redeploys every cycle",
+      "sublabel": "spot pages carry the latest forecast",
       "icon": "clock",
-      "explanation": "In each forecast cycle the Oracle server compares a fingerprint of every spot's name, region, town and position with the last one it deployed. If it changed, it runs the same deploy command.",
+      "explanation": "In each forecast cycle the Oracle server runs the same deploy command, pointing the build at the forecast it just published, so every spot page shows that forecast as text. New, renamed or moved spots get their pages the same way.",
       "sources": [
-        { "path": "deploy/oracle/publish.sh", "line": 224, "end_line": 240, "label": "step 3b" }
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 241,
+          "end_line": 254,
+          "label": "step 3b"
+        }
       ]
     },
     {
@@ -66,7 +88,11 @@
       "sublabel": "the list only, no forecasts",
       "explanation": "sync-index copies only data/out/index.json into web/public/data.",
       "sources": [
-        { "path": "web/package.json", "line": 9, "label": "sync-index" }
+        {
+          "path": "web/package.json",
+          "line": 9,
+          "label": "sync-index"
+        }
       ]
     },
     {
@@ -78,7 +104,11 @@
       "sublabel": "checks the code, works offline",
       "explanation": "build runs a TypeScript check and a Vite build with the PWA service worker, then the prerender.",
       "sources": [
-        { "path": "web/package.json", "line": 10, "label": "build" }
+        {
+          "path": "web/package.json",
+          "line": 10,
+          "label": "build"
+        }
       ]
     },
     {
@@ -87,11 +117,26 @@
       "col": 3,
       "type": "frontend",
       "label": "Write a page per spot",
-      "sublabel": "so search engines can read them",
-      "explanation": "prerender.mjs reads the spot list from the Rosa data site and writes a page for every spot, the about pages, the main screens and the sitemap.",
+      "sublabel": "forecast as text, for search engines",
+      "explanation": "prerender.mjs reads the spot list from the Rosa data site and writes a page for every spot (with its latest forecast as text when the server builds), a page per region, the about pages, the main screens and the sitemap.",
       "sources": [
-        { "path": "web/package.json", "line": 15, "label": "prerender" },
-        { "path": "web/scripts/prerender.mjs", "line": 158, "end_line": 167, "label": "spot pages" }
+        {
+          "path": "web/package.json",
+          "line": 15,
+          "label": "prerender"
+        },
+        {
+          "path": "web/scripts/prerender.mjs",
+          "line": 204,
+          "end_line": 222,
+          "label": "forecast text"
+        },
+        {
+          "path": "web/scripts/prerender.mjs",
+          "line": 226,
+          "end_line": 249,
+          "label": "spot pages"
+        }
       ]
     },
     {
@@ -100,10 +145,21 @@
       "col": 4,
       "type": "frontend",
       "label": "Draw share cards",
-      "sublabel": "spot name and place, no rating",
-      "explanation": "og-cards.mjs draws one 1200x630 picture per spot for link previews, reusing cards whose text did not change.",
+      "sublabel": "satellite picture, name and place, no rating",
+      "explanation": "og-cards.mjs draws one 1200x630 picture per spot for link previews: the spot's own Esri satellite frame with its name and place on top, reusing cards whose text and position did not change.",
       "sources": [
-        { "path": "web/scripts/og-cards.mjs", "line": 57, "end_line": 75, "label": "writeCards" }
+        {
+          "path": "web/scripts/og-cards.mjs",
+          "line": 58,
+          "end_line": 72,
+          "label": "satellite frame"
+        },
+        {
+          "path": "web/scripts/og-cards.mjs",
+          "line": 90,
+          "end_line": 121,
+          "label": "writeCards"
+        }
       ]
     },
     {
@@ -115,7 +171,12 @@
       "sublabel": "what the browser may load",
       "explanation": "csp.mjs writes the Content-Security-Policy headers from the built pages.",
       "sources": [
-        { "path": "web/scripts/csp.mjs", "line": 89, "end_line": 98, "label": "write config" }
+        {
+          "path": "web/scripts/csp.mjs",
+          "line": 89,
+          "end_line": 98,
+          "label": "write config"
+        }
       ]
     },
     {
@@ -127,8 +188,17 @@
       "sublabel": "forecast data left out",
       "explanation": "prepare-output runs csp.mjs and edge.mjs (the Instagram link function), copies the built files and removes the data folder.",
       "sources": [
-        { "path": "web/package.json", "line": 13, "label": "prepare-output" },
-        { "path": "web/scripts/edge.mjs", "line": 6, "end_line": 19, "label": "edge function" }
+        {
+          "path": "web/package.json",
+          "line": 13,
+          "label": "prepare-output"
+        },
+        {
+          "path": "web/scripts/edge.mjs",
+          "line": 6,
+          "end_line": 19,
+          "label": "edge function"
+        }
       ]
     },
     {
@@ -140,7 +210,11 @@
       "sublabel": "straight to production",
       "explanation": "vercel deploy --prebuilt --prod uploads one archive to the Vercel project rosa.",
       "sources": [
-        { "path": "web/package.json", "line": 14, "label": "deploy" }
+        {
+          "path": "web/package.json",
+          "line": 14,
+          "label": "deploy"
+        }
       ]
     },
     {
@@ -152,7 +226,12 @@
       "sublabel": "new spot pages answer",
       "explanation": "The routes in vercel-output.json serve each spot page and redirect other hosts to rosa.surf.",
       "sources": [
-        { "path": "web/vercel-output.json", "line": 59, "end_line": 85, "label": "page routes" }
+        {
+          "path": "web/vercel-output.json",
+          "line": 59,
+          "end_line": 90,
+          "label": "page routes"
+        }
       ]
     },
     {
@@ -164,7 +243,12 @@
       "sublabel": "sends visitors to the newest reel's page",
       "explanation": "edge/ig.js reads the target from Vercel Edge Config and redirects, only ever to rosa.surf.",
       "sources": [
-        { "path": "web/edge/ig.js", "line": 15, "end_line": 36, "label": "handler" }
+        {
+          "path": "web/edge/ig.js",
+          "line": 15,
+          "end_line": 36,
+          "label": "handler"
+        }
       ]
     },
     {
@@ -176,23 +260,123 @@
       "sublabel": "logged by the Rosa push service",
       "explanation": "Browsers report blocked loads to the push service on Vercel, which logs one line per report and stores nothing.",
       "sources": [
-        { "path": "deploy/push-api/api/csp.js", "line": 20, "end_line": 49, "label": "handler" }
+        {
+          "path": "deploy/push-api/api/csp.js",
+          "line": 20,
+          "end_line": 49,
+          "label": "handler"
+        }
+      ]
+    },
+    {
+      "id": "indexnow",
+      "lane": "ship",
+      "col": 0,
+      "type": "cloud",
+      "label": "Tell search engines",
+      "sublabel": "Bing and other IndexNow engines",
+      "explanation": "After the upload, indexnow.mjs sends Bing and the other IndexNow engines every sitemap address not sent before. Google reads the sitemap instead. A failure never stops the deploy.",
+      "sources": [
+        {
+          "path": "web/package.json",
+          "line": 14,
+          "label": "deploy"
+        },
+        {
+          "path": "web/scripts/indexnow.mjs",
+          "line": 15,
+          "end_line": 44,
+          "label": "submit new URLs"
+        }
       ]
     }
   ],
   "edges": [
-    { "from": "preview", "to": "manual", "label": "optional check", "role": "branch" },
-    { "from": "manual", "to": "syncindex", "label": "deploy", "role": "branch" },
-    { "from": "vmcheck", "to": "syncindex", "label": "spots changed", "role": "main" },
-    { "from": "syncindex", "to": "buildapp", "label": "spot list", "role": "main" },
-    { "from": "buildapp", "to": "prerender", "label": "built app", "role": "main" },
-    { "from": "prerender", "to": "ogcards", "label": "every spot", "role": "main" },
-    { "from": "ogcards", "to": "csp", "label": "pages and cards", "role": "main" },
-    { "from": "csp", "to": "pack", "label": "header rules", "role": "main" },
-    { "from": "pack", "to": "upload", "label": "packed site", "role": "main" },
-    { "from": "upload", "to": "live", "label": "new version", "role": "main" },
-    { "from": "live", "to": "ig", "label": "bio link visit", "role": "branch" },
-    { "from": "live", "to": "cspreport", "label": "blocked load", "role": "branch" }
+    {
+      "from": "preview",
+      "to": "manual",
+      "label": "optional check",
+      "role": "branch"
+    },
+    {
+      "from": "manual",
+      "to": "syncindex",
+      "label": "deploy",
+      "role": "branch"
+    },
+    {
+      "from": "vmcheck",
+      "to": "syncindex",
+      "label": "every cycle",
+      "role": "main"
+    },
+    {
+      "from": "syncindex",
+      "to": "buildapp",
+      "label": "spot list",
+      "role": "main"
+    },
+    {
+      "from": "buildapp",
+      "to": "prerender",
+      "label": "built app",
+      "role": "main"
+    },
+    {
+      "from": "prerender",
+      "to": "ogcards",
+      "label": "every spot",
+      "role": "main"
+    },
+    {
+      "from": "ogcards",
+      "to": "csp",
+      "label": "pages and cards",
+      "role": "main"
+    },
+    {
+      "from": "csp",
+      "to": "pack",
+      "label": "header rules",
+      "role": "main"
+    },
+    {
+      "from": "pack",
+      "to": "upload",
+      "label": "packed site",
+      "role": "main"
+    },
+    {
+      "from": "upload",
+      "to": "live",
+      "label": "new version",
+      "role": "main"
+    },
+    {
+      "from": "live",
+      "to": "ig",
+      "label": "bio link visit",
+      "role": "branch"
+    },
+    {
+      "from": "live",
+      "to": "cspreport",
+      "label": "blocked load",
+      "role": "branch"
+    },
+    {
+      "from": "live",
+      "to": "indexnow",
+      "label": "new pages",
+      "role": "branch"
+    }
   ],
-  "mainPath": ["vmcheck", "syncindex", "buildapp", "prerender", "ogcards", "csp"]
+  "mainPath": [
+    "vmcheck",
+    "syncindex",
+    "buildapp",
+    "prerender",
+    "ogcards",
+    "csp"
+  ]
 }

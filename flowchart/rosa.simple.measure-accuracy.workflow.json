@@ -3,20 +3,36 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "Measure accuracy",
-    "subtitle": "How Rosa learns from results. Four times a day the server records what the forecast said at buoys and wind stations, checks it against what they measured, and collects surfer thumbs. The buoy check sets the confidence shown in the app. People then read the results, test changes side by side, and decide.",
+    "subtitle": "How Rosa learns from results. Four times a day the server records what the forecast said at buoys and wind stations, checks it against what they measured, records satellite wave heights, and collects surfer thumbs. The buoy check sets the confidence shown in the app. People then read the results, test changes side by side, and decide.",
     "output": "rosa.simple.measure-accuracy.html",
     "parentHref": "rosa.simple.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
       "provider": "github"
     }
   },
   "lanes": [
-    { "id": "crowd", "label": "Surfers" },
-    { "id": "cycle", "label": "Four times a day, automatic" },
-    { "id": "hand", "label": "By hand" },
-    { "id": "owner", "label": "Owner" }
+    {
+      "id": "crowd",
+      "label": "Surfers"
+    },
+    {
+      "id": "cycle",
+      "label": "Four times a day, automatic"
+    },
+    {
+      "id": "hand",
+      "label": "By hand"
+    },
+    {
+      "id": "hand2",
+      "label": "By hand: model checks"
+    },
+    {
+      "id": "owner",
+      "label": "Owner"
+    }
   ],
   "nodes": [
     {
@@ -28,8 +44,17 @@
       "sublabel": "thumbs up or down in the app",
       "explanation": "The app and the lock-screen push send a thumbs up or down for a spot and hour. It goes through the Cloudflare Worker, which limits how often one device can post, and is stored in Vercel Blob until the server collects it.",
       "sources": [
-        { "path": "web/src/feedback.ts", "line": 139, "label": "app posts the verdict" },
-        { "path": "deploy/push-api/api/feedback.js", "line": 39, "end_line": 70, "label": "drop box" }
+        {
+          "path": "web/src/feedback.ts",
+          "line": 139,
+          "label": "app posts the verdict"
+        },
+        {
+          "path": "deploy/push-api/api/feedback.js",
+          "line": 39,
+          "end_line": 70,
+          "label": "drop box"
+        }
       ]
     },
     {
@@ -41,8 +66,18 @@
       "sublabel": "Open-Meteo, NOAA GFS-Wave, ECMWF",
       "explanation": "Before each forecast run, the server writes down what each wave model predicts at every registered buoy, for every hour ahead. This record can never be filled in later, so a missed run is lost.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 439, "end_line": 452, "label": "archive subcommand" },
-        { "path": "deploy/oracle/publish.sh", "line": 152, "end_line": 153, "label": "cycle step" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 440,
+          "end_line": 453,
+          "label": "archive subcommand"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 162,
+          "end_line": 163,
+          "label": "cycle step"
+        }
       ]
     },
     {
@@ -54,8 +89,18 @@
       "sublabel": "from Vercel Blob into the server",
       "explanation": "After the forecast is published, the server downloads the new thumbs, adds them to its own record and deletes them from the drop box.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 764, "end_line": 793, "label": "pull" },
-        { "path": "deploy/oracle/publish.sh", "line": 250, "end_line": 253, "label": "cycle step" }
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 764,
+          "end_line": 793,
+          "label": "pull"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 262,
+          "end_line": 265,
+          "label": "cycle step"
+        }
       ]
     },
     {
@@ -67,9 +112,23 @@
       "sublabel": "sets the confidence the app shows",
       "explanation": "The shipped wave forecast is compared with what the buoys measured, by how far ahead it was made. The result sets the highest confidence the next forecast may show for each range of days.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 354, "end_line": 402, "label": "verify subcommand" },
-        { "path": "deploy/oracle/publish.sh", "line": 264, "label": "cycle step" },
-        { "path": "pipeline/src/rosa_pipeline/publish.py", "line": 40, "end_line": 49, "label": "confidence tiers" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 355,
+          "end_line": 403,
+          "label": "verify subcommand"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 276,
+          "label": "cycle step"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/publish.py",
+          "line": 40,
+          "end_line": 49,
+          "label": "confidence tiers"
+        }
       ]
     },
     {
@@ -81,23 +140,52 @@
       "sublabel": "airports and IMS beach stations",
       "explanation": "The forecast wind is recorded at coastal airports and Israeli beach stations and compared with what they reported.",
       "sources": [
-        { "path": "deploy/oracle/publish.sh", "line": 62, "end_line": 73, "label": "cycle steps" },
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 485, "end_line": 496, "label": "station list tool" },
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 1453, "label": "wind scorecard" }
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 62,
+          "end_line": 73,
+          "label": "cycle steps"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 486,
+          "end_line": 497,
+          "label": "station list tool"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1529,
+          "label": "wind scorecard"
+        }
       ]
     },
     {
       "id": "swanPilot",
       "lane": "cycle",
-      "col": 4,
+      "col": 5,
       "type": "backend",
       "label": "Try the SWAN model",
       "sublabel": "Southern California, test only",
       "explanation": "A detailed nearshore wave model runs for Southern California and its answer at the buoys is kept for comparison. The app does not use it yet.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 524, "end_line": 549, "label": "swan subcommand" },
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 551, "end_line": 556, "label": "swan-archive subcommand" },
-        { "path": "deploy/oracle/publish.sh", "line": 89, "end_line": 96, "label": "cycle step" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 525,
+          "end_line": 550,
+          "label": "swan subcommand"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 552,
+          "end_line": 557,
+          "label": "swan-archive subcommand"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 99,
+          "end_line": 106,
+          "label": "cycle step"
+        }
       ]
     },
     {
@@ -109,9 +197,21 @@
       "sublabel": "old and new on the same input",
       "explanation": "Small tools run the current code and a candidate on exactly the same input and show what would change: blend weights, which grid point a spot reads, which seabed data it uses.",
       "sources": [
-        { "path": "tools/a4-gate/README.md", "line": 1, "label": "a4-gate" },
-        { "path": "tools/ab-nodes/ab_nodes.py", "line": 1, "label": "ab-nodes" },
-        { "path": "tools/bathy-ab/README.md", "line": 1, "label": "bathy-ab" }
+        {
+          "path": "tools/a4-gate/README.md",
+          "line": 1,
+          "label": "a4-gate"
+        },
+        {
+          "path": "tools/ab-nodes/ab_nodes.py",
+          "line": 1,
+          "label": "ab-nodes"
+        },
+        {
+          "path": "tools/bathy-ab/README.md",
+          "line": 1,
+          "label": "bathy-ab"
+        }
       ]
     },
     {
@@ -123,8 +223,17 @@
       "sublabel": "against sessions seen by eye",
       "explanation": "Candidate wave-height formulas are graded against surf sessions that were observed and written down in the calibration log.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 737, "end_line": 748, "label": "experiment subcommand" },
-        { "path": "pipeline/src/rosa_pipeline/experiment.py", "line": 178, "label": "grading" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 738,
+          "end_line": 749,
+          "label": "experiment subcommand"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/experiment.py",
+          "line": 178,
+          "label": "grading"
+        }
       ]
     },
     {
@@ -136,8 +245,17 @@
       "sublabel": "thumbs against the rating shown",
       "explanation": "A report shows how often surfers agreed with the rating Rosa showed for that hour.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 506, "end_line": 522, "label": "feedback subcommand" },
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 2182, "label": "report" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 507,
+          "end_line": 523,
+          "label": "feedback subcommand"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2258,
+          "label": "report"
+        }
       ]
     },
     {
@@ -149,8 +267,17 @@
       "sublabel": "scored on hours they never saw",
       "explanation": "Three ways to correct the coastal wind are fitted on older hours and scored on newer ones.",
       "sources": [
-        { "path": "tools/wind-bias/fit_variants.py", "line": 1, "end_line": 5, "label": "fit_variants" },
-        { "path": "tools/wind-bias/README.md", "line": 1, "label": "README" }
+        {
+          "path": "tools/wind-bias/fit_variants.py",
+          "line": 1,
+          "end_line": 5,
+          "label": "fit_variants"
+        },
+        {
+          "path": "tools/wind-bias/README.md",
+          "line": 1,
+          "label": "README"
+        }
       ]
     },
     {
@@ -162,7 +289,12 @@
       "sublabel": "NCEI coastal relief or GEBCO",
       "explanation": "The seabed grids the SWAN test needs are built once per region.",
       "sources": [
-        { "path": "tools/swan-grid/build_grid.py", "line": 1, "end_line": 33, "label": "build_grid" }
+        {
+          "path": "tools/swan-grid/build_grid.py",
+          "line": 1,
+          "end_line": 33,
+          "label": "build_grid"
+        }
       ]
     },
     {
@@ -174,7 +306,12 @@
       "sublabel": "Google Analytics 4",
       "explanation": "A report of where people use Rosa, which spots they open, what they favorite and how many install it.",
       "sources": [
-        { "path": "tools/ga-report/report.py", "line": 118, "end_line": 160, "label": "queries" }
+        {
+          "path": "tools/ga-report/report.py",
+          "line": 118,
+          "end_line": 160,
+          "label": "queries"
+        }
       ]
     },
     {
@@ -187,22 +324,155 @@
       "sublabel": "only with logged evidence",
       "explanation": "A setting changes only when the calibration log and the buoy scorecard back it. The change reaches the server at its next run.",
       "sources": [
-        { "path": "docs/CALIBRATION.md", "line": 3, "end_line": 12, "label": "method rules" }
+        {
+          "path": "docs/CALIBRATION.md",
+          "line": 3,
+          "end_line": 12,
+          "label": "method rules"
+        }
+      ]
+    },
+    {
+      "id": "satWaves",
+      "lane": "cycle",
+      "col": 4,
+      "label": "Record satellite wave heights",
+      "type": "backend",
+      "sublabel": "where no buoy floats, records only",
+      "explanation": "Satellites measure wave height along their track several times a day near most coasts. Each run pairs those readings with what the forecast said for that hour and saves them per region. Nothing the app shows uses it yet.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 75,
+          "end_line": 83,
+          "label": "cycle step"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/altimeter.py",
+          "line": 1,
+          "end_line": 22,
+          "label": "what it records"
+        }
+      ]
+    },
+    {
+      "id": "swellBands",
+      "lane": "hand2",
+      "col": 0,
+      "type": "backend",
+      "label": "Test the swell check at buoys",
+      "sublabel": "measured swell sizes by period",
+      "explanation": "Compares both wave models' swell, period band by period band, with what spectral buoys measured, to decide how much to trust ECMWF's split.",
+      "sources": [
+        {
+          "path": "tools/swell-band-ab/README.md",
+          "line": 1,
+          "label": "swell-band-ab"
+        },
+        {
+          "path": "tools/swell-band-ab/ab_bands.py",
+          "line": 1,
+          "label": "ab_bands"
+        }
       ]
     }
   ],
   "edges": [
-    { "id": "e1", "from": "archiveBuoys", "to": "pullThumbs", "label": "after publishing", "role": "main" },
-    { "id": "e2", "from": "pullThumbs", "to": "scoreBuoys", "label": "next step", "role": "main" },
-    { "id": "e3", "from": "scoreBuoys", "to": "stationWind", "label": "confidence saved", "role": "main" },
-    { "id": "e4", "from": "stationWind", "to": "swanPilot", "label": "wind scores", "role": "main" },
-    { "id": "e5", "from": "crowdRate", "to": "pullThumbs", "label": "thumbs", "role": "branch" },
-    { "id": "e6", "from": "swanGrids", "to": "swanPilot", "label": "seabed grids", "role": "branch" },
-    { "id": "e7", "from": "sideBySide", "to": "decide", "label": "what would change", "role": "branch" },
-    { "id": "e8", "from": "gradeFrames", "to": "decide", "label": "grades", "role": "branch" },
-    { "id": "e9", "from": "readVerdicts", "to": "decide", "label": "verdicts", "role": "branch" },
-    { "id": "e10", "from": "windFit", "to": "decide", "label": "scores", "role": "branch" },
-    { "id": "e11", "from": "decide", "to": "archiveBuoys", "label": "new setting, next run", "role": "return" }
+    {
+      "id": "e1",
+      "from": "archiveBuoys",
+      "to": "pullThumbs",
+      "label": "after publishing",
+      "role": "main"
+    },
+    {
+      "id": "e2",
+      "from": "pullThumbs",
+      "to": "scoreBuoys",
+      "label": "next step",
+      "role": "main"
+    },
+    {
+      "id": "e3",
+      "from": "scoreBuoys",
+      "to": "stationWind",
+      "label": "confidence saved",
+      "role": "main"
+    },
+    {
+      "id": "e5",
+      "from": "crowdRate",
+      "to": "pullThumbs",
+      "label": "thumbs",
+      "role": "branch"
+    },
+    {
+      "id": "e6",
+      "from": "swanGrids",
+      "to": "swanPilot",
+      "label": "seabed grids",
+      "role": "branch"
+    },
+    {
+      "id": "e7",
+      "from": "sideBySide",
+      "to": "decide",
+      "label": "what would change",
+      "role": "branch"
+    },
+    {
+      "id": "e8",
+      "from": "gradeFrames",
+      "to": "decide",
+      "label": "grades",
+      "role": "branch"
+    },
+    {
+      "id": "e9",
+      "from": "readVerdicts",
+      "to": "decide",
+      "label": "verdicts",
+      "role": "branch"
+    },
+    {
+      "id": "e10",
+      "from": "windFit",
+      "to": "decide",
+      "label": "scores",
+      "role": "branch"
+    },
+    {
+      "id": "e11",
+      "from": "decide",
+      "to": "archiveBuoys",
+      "label": "new setting, next run",
+      "role": "return"
+    },
+    {
+      "from": "stationWind",
+      "to": "satWaves",
+      "role": "main",
+      "label": "wind scores"
+    },
+    {
+      "from": "satWaves",
+      "to": "swanPilot",
+      "role": "main",
+      "label": "satellite rows"
+    },
+    {
+      "from": "swellBands",
+      "to": "decide",
+      "role": "branch",
+      "label": "scores"
+    }
   ],
-  "mainPath": ["archiveBuoys", "pullThumbs", "scoreBuoys", "stationWind", "swanPilot"]
+  "mainPath": [
+    "archiveBuoys",
+    "pullThumbs",
+    "scoreBuoys",
+    "stationWind",
+    "satWaves",
+    "swanPilot"
+  ]
 }

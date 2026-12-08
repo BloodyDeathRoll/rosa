@@ -3,11 +3,11 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "Measure accuracy - every step and failure",
-    "subtitle": "How Rosa learns from results. Four times a day the Oracle VM records the forecast at every buoy and coastal wind station, scores the shipped blend against buoys to set the published confidence, pulls surfer thumbs, and runs the SWAN pilot. By hand: read the scorecards and verdicts, run same-input side-by-side tests, then decide. The buoy skill pass runs automatically each cycle, not by hand.",
+    "subtitle": "How Rosa learns from results. Four times a day the Oracle VM records the forecast at every buoy and coastal wind station, scores the shipped blend against buoys to set the published confidence, pulls surfer thumbs, records satellite wave heights against the forecast, and runs the SWAN pilot. By hand: read the scorecards and verdicts, run same-input side-by-side tests, then decide. The buoy skill pass runs automatically each cycle, not by hand.",
     "output": "rosa.advanced.measure-accuracy.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
       "provider": "github"
     },
     "legend": {
@@ -36,6 +36,10 @@
     {
       "id": "hand",
       "label": "By hand on the workstation"
+    },
+    {
+      "id": "hand2",
+      "label": "By hand: model checks"
     },
     {
       "id": "human",
@@ -107,19 +111,19 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 439,
-          "end_line": 452,
+          "line": 440,
+          "end_line": 453,
           "label": "archive subcommand"
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 152,
-          "end_line": 153,
+          "line": 162,
+          "end_line": 163,
           "label": "cycle step 1"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1882,
+          "line": 1958,
           "label": "handler"
         }
       ]
@@ -142,8 +146,8 @@
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2060,
-          "end_line": 2070,
+          "line": 2136,
+          "end_line": 2146,
           "label": "exit 1"
         }
       ]
@@ -166,13 +170,13 @@
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 250,
-          "end_line": 253,
+          "line": 262,
+          "end_line": 265,
           "label": "cycle step 4"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 171,
+          "line": 172,
           "label": "feedback store"
         }
       ]
@@ -207,13 +211,13 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 354,
-          "end_line": 402,
+          "line": 355,
+          "end_line": 403,
           "label": "verify subcommand"
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 264,
+          "line": 276,
           "label": "cycle step 4b"
         },
         {
@@ -236,14 +240,14 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1765,
-          "end_line": 1772,
+          "line": 1841,
+          "end_line": 1848,
           "label": "exit rule"
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 264,
-          "end_line": 265,
+          "line": 276,
+          "end_line": 277,
           "label": "warn"
         }
       ]
@@ -266,13 +270,13 @@
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1453,
+          "line": 1529,
           "label": "station scorecard"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 485,
-          "end_line": 496,
+          "line": 486,
+          "end_line": 497,
           "label": "stations registry tool"
         }
       ]
@@ -289,14 +293,14 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1883,
-          "end_line": 1890,
+          "line": 1959,
+          "end_line": 1966,
           "label": "always exit 0"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 1856,
-          "end_line": 1858,
+          "line": 1932,
+          "end_line": 1934,
           "label": "batch failed"
         }
       ]
@@ -304,7 +308,7 @@
     {
       "id": "swanPilot",
       "lane": "cycle",
-      "col": 4,
+      "col": 5,
       "type": "backend",
       "label": "Run the SWAN nearshore pilot",
       "sublabel": "Southern California, days 0 to 7, test only",
@@ -313,20 +317,20 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 524,
-          "end_line": 549,
+          "line": 525,
+          "end_line": 550,
           "label": "swan subcommand"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 551,
-          "end_line": 556,
+          "line": 552,
+          "end_line": 557,
           "label": "swan-archive subcommand"
         },
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 89,
-          "end_line": 96,
+          "line": 99,
+          "end_line": 106,
           "label": "cycle step 4e"
         }
       ]
@@ -334,7 +338,7 @@
     {
       "id": "swanFailed",
       "lane": "cycleErr",
-      "col": 4,
+      "col": 5,
       "type": "backend",
       "label": "SWAN pilot failed or timed out",
       "sublabel": "log line only, the forecast is unaffected",
@@ -343,13 +347,13 @@
       "sources": [
         {
           "path": "deploy/oracle/publish.sh",
-          "line": 91,
-          "end_line": 94,
+          "line": 101,
+          "end_line": 104,
           "label": "guarded chain"
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2823,
+          "line": 2899,
           "label": "exit 1 on no steps"
         }
       ]
@@ -393,8 +397,8 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 737,
-          "end_line": 748,
+          "line": 738,
+          "end_line": 749,
           "label": "experiment subcommand"
         },
         {
@@ -404,7 +408,7 @@
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2907,
+          "line": 2983,
           "label": "handler"
         }
       ]
@@ -421,8 +425,8 @@
       "sources": [
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 506,
-          "end_line": 522,
+          "line": 507,
+          "end_line": 523,
           "label": "feedback subcommand"
         },
         {
@@ -432,7 +436,7 @@
         },
         {
           "path": "pipeline/src/rosa_pipeline/cli.py",
-          "line": 2182,
+          "line": 2258,
           "label": "handler"
         }
       ]
@@ -520,6 +524,76 @@
         }
       ],
       "width": 240
+    },
+    {
+      "id": "satWaves",
+      "lane": "cycle",
+      "col": 4,
+      "type": "backend",
+      "label": "Record satellite wave heights",
+      "sublabel": "every pass within 150 km of a spot, records only",
+      "tag": "python · cli.py altimeter · altimeter.py",
+      "explanation": "Evidence leg 4h, before SWAN. rosa-pipeline altimeter reads Copernicus Marine along-track wave heights (public, no credentials) for the 3 h windows that settled a day ago, pairs every reading within 150 km of a spot with the GFS-Wave and ECMWF heights forecast for that hour, and appends one row per region and pass to data/verify/altimeter/<region>.jsonl. Nothing published reads it; a correction learned from it needs its own A/B first. By hand, altimeter --report prints bias per region over the last days.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 75,
+          "end_line": 83,
+          "label": "cycle step 4h"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 769,
+          "end_line": 783,
+          "label": "altimeter parser"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/altimeter.py",
+          "line": 1,
+          "end_line": 22,
+          "label": "what it records"
+        }
+      ]
+    },
+    {
+      "id": "satFailed",
+      "lane": "cycleErr",
+      "col": 4,
+      "type": "backend",
+      "label": "Satellite record failed",
+      "sublabel": "warning only, 15 minute limit",
+      "tag": "timeout 900 · warn",
+      "explanation": "A failed or hung altimeter run logs `warn: satellite wave record failed` and the cycle goes on to SWAN. No alert.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 82,
+          "end_line": 83,
+          "label": "guarded call"
+        }
+      ]
+    },
+    {
+      "id": "swellBands",
+      "lane": "hand2",
+      "col": 0,
+      "type": "backend",
+      "label": "Test the swell check at buoys",
+      "sublabel": "measured buoy spectra vs both models, per period band",
+      "tag": "python · ab_bands.py",
+      "explanation": "tools/swell-band-ab: fetch pulls NDBC measured spectra (about 45 days kept) and both models from their public archives; score prints bias, MAE and RMSE per period band for what ships, ECMWF's own bands and each candidate weight; footprint samples every spot for one valid time and prints how far each candidate moves its biggest partition. No Open-Meteo quota. Used for the swell check decision (CALIBRATION 2026-12-07).",
+      "sources": [
+        {
+          "path": "tools/swell-band-ab/README.md",
+          "line": 1,
+          "label": "swell-band-ab"
+        },
+        {
+          "path": "tools/swell-band-ab/ab_bands.py",
+          "line": 1,
+          "label": "ab_bands"
+        }
+      ]
     }
   ],
   "edges": [
@@ -542,13 +616,6 @@
       "from": "scoreBuoys",
       "to": "stationWind",
       "label": "confidence ceilings saved",
-      "role": "main"
-    },
-    {
-      "id": "e4",
-      "from": "stationWind",
-      "to": "swanPilot",
-      "label": "wind scorecard",
       "role": "main"
     },
     {
@@ -641,6 +708,30 @@
       "to": "archiveBuoys",
       "label": "tuned constant, next cycle",
       "role": "return"
+    },
+    {
+      "from": "stationWind",
+      "to": "satWaves",
+      "role": "main",
+      "label": "wind scorecard"
+    },
+    {
+      "from": "satWaves",
+      "to": "swanPilot",
+      "role": "main",
+      "label": "satellite rows"
+    },
+    {
+      "from": "satWaves",
+      "to": "satFailed",
+      "role": "error",
+      "label": "failed or timed out"
+    },
+    {
+      "from": "swellBands",
+      "to": "gateTune",
+      "role": "branch",
+      "label": "band scores"
     }
   ],
   "mainPath": [
@@ -648,6 +739,7 @@
     "pullThumbs",
     "scoreBuoys",
     "stationWind",
+    "satWaves",
     "swanPilot"
   ],
   "cards": [

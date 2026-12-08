@@ -7,20 +7,51 @@
     "output": "rosa.advanced.swell-push.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
       "provider": "github"
     }
   },
   "lanes": [
-    { "id": "human", "label": "Human" },
-    { "id": "phone", "label": "Surfer's phone" },
-    { "id": "phoneX", "label": "Phone problems", "variant": "exception" },
-    { "id": "cloud", "label": "Push service on Cloudflare and Vercel" },
-    { "id": "cloudX", "label": "Refused requests", "variant": "exception" },
-    { "id": "vm", "label": "Oracle VM, every forecast cycle" },
-    { "id": "vmX", "label": "Sender problems", "variant": "exception" },
-    { "id": "ops", "label": "Admin alerts" },
-    { "id": "opsX", "label": "Alert problems", "variant": "exception" }
+    {
+      "id": "human",
+      "label": "Human"
+    },
+    {
+      "id": "phone",
+      "label": "Surfer's phone"
+    },
+    {
+      "id": "phoneX",
+      "label": "Phone problems",
+      "variant": "exception"
+    },
+    {
+      "id": "cloud",
+      "label": "Push service on Cloudflare and Vercel"
+    },
+    {
+      "id": "cloudX",
+      "label": "Refused requests",
+      "variant": "exception"
+    },
+    {
+      "id": "vm",
+      "label": "Oracle VM, every forecast cycle"
+    },
+    {
+      "id": "vmX",
+      "label": "Sender problems",
+      "variant": "exception"
+    },
+    {
+      "id": "ops",
+      "label": "Admin alerts"
+    },
+    {
+      "id": "opsX",
+      "label": "Alert problems",
+      "variant": "exception"
+    }
   ],
   "nodes": [
     {
@@ -34,7 +65,12 @@
       "icon": "person",
       "explanation": "Nothing is sent to anyone who has not opted in. The Settings page turnOn handler calls enablePush, which asks Notification.requestPermission. A 429 from the relay shows 'Too many tries in a row - wait a minute'; any other failure shows that the alert service is down.",
       "sources": [
-        { "path": "web/src/pages/SettingsPage.tsx", "line": 171, "end_line": 183, "label": "turnOn" }
+        {
+          "path": "web/src/pages/SettingsPage.tsx",
+          "line": 171,
+          "end_line": 183,
+          "label": "turnOn"
+        }
       ]
     },
     {
@@ -48,8 +84,18 @@
       "icon": "person",
       "explanation": "Ops alerts go only to the devices in ~/rosa-push/admin-subs.json on the VM, a hand-maintained snapshot of the admin's own subscriptions, refreshed by curling the admin subscriber list with the admin key. The sender reports a dead admin endpoint but never prunes it, because the snapshot is kept by hand.",
       "sources": [
-        { "path": "deploy/oracle/README.md", "line": 236, "end_line": 240, "label": "admin snapshot" },
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 437, "end_line": 440, "label": "maintained by hand" }
+        {
+          "path": "deploy/oracle/README.md",
+          "line": 248,
+          "end_line": 252,
+          "label": "admin snapshot"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 437,
+          "end_line": 440,
+          "label": "maintained by hand"
+        }
       ]
     },
     {
@@ -63,7 +109,12 @@
       "icon": "person",
       "explanation": "The service worker's notificationclick handler only acts on a tap. A plain tap opens the alert's link; the surfed-yes, surfed-no, up and down actions belong to the evening feedback ask, not the swell alert.",
       "sources": [
-        { "path": "web/public/push-sw.js", "line": 36, "end_line": 42, "label": "notificationclick" }
+        {
+          "path": "web/public/push-sw.js",
+          "line": 36,
+          "end_line": 42,
+          "label": "notificationclick"
+        }
       ]
     },
     {
@@ -76,8 +127,18 @@
       "tag": "browser · Preact",
       "explanation": "enablePush subscribes through pushManager with the VAPID public key (VITE_VAPID_PUBLIC) and POSTs {endpoint, keys, spots: favorites, home: nearest spot id (never coordinates), feedback} to VITE_USER_API/push/sub. syncPushSpots re-posts whenever favorites or the feedback toggle change. disablePush sends DELETE and unsubscribes.",
       "sources": [
-        { "path": "web/src/push.ts", "line": 52, "end_line": 86, "label": "post and enablePush" },
-        { "path": "web/src/push.ts", "line": 89, "end_line": 106, "label": "disable and sync" }
+        {
+          "path": "web/src/push.ts",
+          "line": 52,
+          "end_line": 86,
+          "label": "post and enablePush"
+        },
+        {
+          "path": "web/src/push.ts",
+          "line": 89,
+          "end_line": 106,
+          "label": "disable and sync"
+        }
       ]
     },
     {
@@ -90,7 +151,12 @@
       "tag": "browser permission",
       "explanation": "If Notification.requestPermission is not granted, enablePush returns 'denied' or 'off' before any subscription is made or posted.",
       "sources": [
-        { "path": "web/src/push.ts", "line": 74, "end_line": 75, "label": "permission check" }
+        {
+          "path": "web/src/push.ts",
+          "line": 74,
+          "end_line": 75,
+          "label": "permission check"
+        }
       ]
     },
     {
@@ -103,8 +169,17 @@
       "tag": "browser · service worker",
       "explanation": "public/push-sw.js is imported into the Workbox service worker (vite.config.ts importScripts). Its push handler parses the JSON payload and calls showNotification with the title, body, tag and url. The same tag collapses a repeat for the same swell instead of stacking it.",
       "sources": [
-        { "path": "web/public/push-sw.js", "line": 4, "end_line": 30, "label": "push handler" },
-        { "path": "web/vite.config.ts", "line": 61, "label": "importScripts" }
+        {
+          "path": "web/public/push-sw.js",
+          "line": 4,
+          "end_line": 30,
+          "label": "push handler"
+        },
+        {
+          "path": "web/vite.config.ts",
+          "line": 62,
+          "label": "importScripts"
+        }
       ]
     },
     {
@@ -117,8 +192,18 @@
       "tag": "browser · Preact",
       "explanation": "notificationclick navigates and focuses an existing window, else openWindow(url). The url is https://rosa.surf/spot/<id>?ev=<peak date>; SpotPage reads ?ev= and commits that day, also when the app was already open.",
       "sources": [
-        { "path": "web/public/push-sw.js", "line": 73, "end_line": 84, "label": "open or focus" },
-        { "path": "web/src/pages/SpotPage.tsx", "line": 920, "end_line": 932, "label": "?ev= jumps the day" }
+        {
+          "path": "web/public/push-sw.js",
+          "line": 73,
+          "end_line": 84,
+          "label": "open or focus"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 1307,
+          "end_line": 1319,
+          "label": "?ev= jumps the day"
+        }
       ]
     },
     {
@@ -131,9 +216,24 @@
       "tag": "Cloudflare Worker · relay.ts",
       "explanation": "The Worker's /push/sub route (POST and DELETE) applies the SUB_LIMIT rate limit (30 per 60 s per cf-connecting-ip, wrangler.toml), caps the body size, then forwards to rosa-push /api/sub with the x-relay-secret header. The push API's _relay.js accepts a write only with that secret (constant-time compare); the direct-write grace for old app bundles ended 2026-10-22.",
       "sources": [
-        { "path": "deploy/user-api/src/relay.ts", "line": 46, "end_line": 85, "label": "relay" },
-        { "path": "deploy/user-api/wrangler.toml", "line": 44, "end_line": 47, "label": "SUB_LIMIT" },
-        { "path": "deploy/push-api/api/_relay.js", "line": 19, "end_line": 29, "label": "relayOk" }
+        {
+          "path": "deploy/user-api/src/relay.ts",
+          "line": 46,
+          "end_line": 85,
+          "label": "relay"
+        },
+        {
+          "path": "deploy/user-api/wrangler.toml",
+          "line": 44,
+          "end_line": 47,
+          "label": "SUB_LIMIT"
+        },
+        {
+          "path": "deploy/push-api/api/_relay.js",
+          "line": 19,
+          "end_line": 29,
+          "label": "relayOk"
+        }
       ]
     },
     {
@@ -146,8 +246,18 @@
       "tag": "HTTP 429",
       "explanation": "relay() returns 429 when the per-IP budget is spent (503 if the relay secret is not configured, 413 for an oversized body, 502 if the push API is unreachable). push.ts raises PushApiError and the Settings page shows the busy note.",
       "sources": [
-        { "path": "deploy/user-api/src/relay.ts", "line": 56, "end_line": 66, "label": "429 / 503 / 413" },
-        { "path": "web/src/pages/SettingsPage.tsx", "line": 176, "end_line": 181, "label": "busy note" }
+        {
+          "path": "deploy/user-api/src/relay.ts",
+          "line": 56,
+          "end_line": 66,
+          "label": "429 / 503 / 413"
+        },
+        {
+          "path": "web/src/pages/SettingsPage.tsx",
+          "line": 176,
+          "end_line": 181,
+          "label": "busy note"
+        }
       ]
     },
     {
@@ -160,8 +270,18 @@
       "tag": "Vercel function · sub.js",
       "explanation": "api/sub.js upserts push/subs/<sha256(endpoint)>.json in a private Vercel Blob store: endpoint, keys, up to 200 spot ids, home spot, feedback flag, updated time. DELETE removes it. The endpoint must be a browser push service (FCM, Mozilla, Apple, Windows), so the sender can never be aimed at another host.",
       "sources": [
-        { "path": "deploy/push-api/api/sub.js", "line": 58, "end_line": 111, "label": "handler" },
-        { "path": "deploy/push-api/api/sub.js", "line": 39, "end_line": 56, "label": "push hosts only" }
+        {
+          "path": "deploy/push-api/api/sub.js",
+          "line": 58,
+          "end_line": 111,
+          "label": "handler"
+        },
+        {
+          "path": "deploy/push-api/api/sub.js",
+          "line": 39,
+          "end_line": 56,
+          "label": "push hosts only"
+        }
       ]
     },
     {
@@ -174,8 +294,18 @@
       "tag": "HTTP 403 or 400",
       "explanation": "sub.js answers 403 when relayOk fails (no x-relay-secret), 400 'bad endpoint' for a non-push-service URL, 400 'bad subscription' for malformed keys or spot ids, 405 for other methods.",
       "sources": [
-        { "path": "deploy/push-api/api/sub.js", "line": 63, "end_line": 68, "label": "403 and 400" },
-        { "path": "deploy/push-api/api/sub.js", "line": 82, "end_line": 93, "label": "bad subscription" }
+        {
+          "path": "deploy/push-api/api/sub.js",
+          "line": 63,
+          "end_line": 68,
+          "label": "403 and 400"
+        },
+        {
+          "path": "deploy/push-api/api/sub.js",
+          "line": 82,
+          "end_line": 93,
+          "label": "bad subscription"
+        }
       ]
     },
     {
@@ -188,8 +318,18 @@
       "tag": "Vercel function · subs.js",
       "explanation": "GET /api/subs lists every push/subs/ blob and returns the records as one JSON array (no-store). DELETE {endpoint} removes a dead device. Both need x-admin-secret equal to PUSH_ADMIN_SECRET, checked by _admin.js with a constant-time hash compare; otherwise 401.",
       "sources": [
-        { "path": "deploy/push-api/api/subs.js", "line": 11, "end_line": 46, "label": "GET and DELETE" },
-        { "path": "deploy/push-api/api/_admin.js", "line": 11, "end_line": 16, "label": "adminOk" }
+        {
+          "path": "deploy/push-api/api/subs.js",
+          "line": 11,
+          "end_line": 46,
+          "label": "GET and DELETE"
+        },
+        {
+          "path": "deploy/push-api/api/_admin.js",
+          "line": 11,
+          "end_line": 16,
+          "label": "adminOk"
+        }
       ]
     },
     {
@@ -202,9 +342,24 @@
       "tag": "python · rosa-pipeline run",
       "explanation": "Cron runs publish.sh four times a day (20 2,8,14,20 * * * UTC, setup.sh). run --all writes each spot file with an events list from detect_events: a run of 12 h or more where energy is at least 2x the trailing 48 h median (floored at 0.5), with the peak hour rated 50 (Good) or better. Only events whose peak falls on a published day are kept.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/events.py", "line": 24, "end_line": 29, "label": "thresholds" },
-        { "path": "pipeline/src/rosa_pipeline/events.py", "line": 65, "end_line": 99, "label": "detect_events" },
-        { "path": "pipeline/src/rosa_pipeline/publish.py", "line": 456, "end_line": 468, "label": "events in payload" }
+        {
+          "path": "pipeline/src/rosa_pipeline/events.py",
+          "line": 24,
+          "end_line": 29,
+          "label": "thresholds"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/events.py",
+          "line": 65,
+          "end_line": 99,
+          "label": "detect_events"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/publish.py",
+          "line": 466,
+          "end_line": 478,
+          "label": "events in payload"
+        }
       ]
     },
     {
@@ -217,7 +372,12 @@
       "tag": "bash · publish.sh",
       "explanation": "publish.sh deploys data/out to Vercel (vercel deploy --prebuilt --prod --archive=tgz) and redeploys the web app if the spot list changed, before the notify step, so a tapped alert opens a forecast that is already on the CDN.",
       "sources": [
-        { "path": "deploy/oracle/publish.sh", "line": 206, "end_line": 222, "label": "deploy" }
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 223,
+          "end_line": 239,
+          "label": "deploy"
+        }
       ]
     },
     {
@@ -230,9 +390,24 @@
       "tag": "python · cli.py notify",
       "explanation": "publish.sh runs rosa-pipeline notify only when PUSH_SUBS_URL is set in ~/rosa/.env, and a failure only prints a warning. The command reads every published spot file once, keeps events not yet over, and group_events clusters them: same region, peaks within GROUP_PEAK_H = 12 h, directions within GROUP_DIR_DEG = 45 degrees. Then it fetches the subscriber list.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 693, "end_line": 715, "label": "notify parser" },
-        { "path": "deploy/oracle/publish.sh", "line": 248, "end_line": 253, "label": "notify step" },
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 158, "end_line": 179, "label": "group_events" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 694,
+          "end_line": 716,
+          "label": "notify parser"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 260,
+          "end_line": 265,
+          "label": "notify step"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 158,
+          "end_line": 179,
+          "label": "group_events"
+        }
       ]
     },
     {
@@ -245,7 +420,12 @@
       "tag": "exit 2",
       "explanation": "_cmd_notify needs PUSH_SUBS_URL, PUSH_ADMIN_SECRET, VAPID_PRIVATE_KEY and VAPID_SUB (flags or env). Any missing one prints 'notify: missing ...' and exits 2; publish.sh turns that into 'warn: notify failed' and goes on.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 2957, "end_line": 2980, "label": "missing secrets" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 3033,
+          "end_line": 3056,
+          "label": "missing secrets"
+        }
       ]
     },
     {
@@ -258,8 +438,18 @@
       "tag": "python · notify.py",
       "explanation": "plan_notifications per subscription: nothing if a swell push already went out today (UTC day). Keep favorited spots in the home spot's region; with no favorites, fall back to the home spot. Skip swells already peaked or already sent (spot and peak date, plus or minus one day). Of what is left, the best by rating then height wins. Title 'New swell - <region>', body with build and peak times, height, direction, word and '+N more spots'.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 192, "end_line": 232, "label": "plan_notifications" },
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 233, "end_line": 282, "label": "pick the best" }
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 192,
+          "end_line": 232,
+          "label": "plan_notifications"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 233,
+          "end_line": 282,
+          "label": "pick the best"
+        }
       ]
     },
     {
@@ -272,8 +462,18 @@
       "tag": "python · pywebpush",
       "explanation": "webpush() posts the JSON payload {title, body, url, tag} to the subscription endpoint, signed with the VM's VAPID private key. fetch_subscriptions drops any record whose endpoint is not a browser push host. A failure for one subscription is caught and that phone is skipped this run; the rest still go out.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 543, "end_line": 576, "label": "send loop" },
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 418, "end_line": 428, "label": "fetch_subscriptions" }
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 543,
+          "end_line": 576,
+          "label": "send loop"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 418,
+          "end_line": 428,
+          "label": "fetch_subscriptions"
+        }
       ]
     },
     {
@@ -286,8 +486,18 @@
       "tag": "HTTP 404 or 410",
       "explanation": "When the push service answers 404 or 410 the endpoint is gone; prune_subscription sends DELETE {endpoint} to /api/subs with the admin key. Other push errors count as failures for the exit code.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 556, "end_line": 564, "label": "404/410 prune" },
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 459, "end_line": 468, "label": "prune_subscription" }
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 556,
+          "end_line": 564,
+          "label": "404/410 prune"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 459,
+          "end_line": 468,
+          "label": "prune_subscription"
+        }
       ]
     },
     {
@@ -300,8 +510,18 @@
       "tag": "python · notify.py",
       "explanation": "mark_sent stamps <endpoint hash>|<spot>:<peak date> for every event in the sent group; save_state drops stamps older than SENT_TTL_DAYS = 30 and writes data/verify/push-state.json via a temp file and replace, so a kill mid-write cannot make the next cycle re-push every swell.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 330, "end_line": 350, "label": "save_state" },
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 577, "end_line": 579, "label": "saved after the loop" }
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 330,
+          "end_line": 350,
+          "label": "save_state"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 577,
+          "end_line": 579,
+          "label": "saved after the loop"
+        }
       ]
     },
     {
@@ -314,7 +534,12 @@
       "tag": "exit 1",
       "explanation": "If pushes were planned and every one failed (rotated VAPID key, pywebpush missing, admin API changed shape), _cmd_notify prints the first failures and exits 1, so publish.sh's 'warn: notify failed' fires. A partial failure still exits 0.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 2994, "end_line": 3008, "label": "exit 1" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 3070,
+          "end_line": 3084,
+          "label": "exit 1"
+        }
       ]
     },
     {
@@ -327,9 +552,24 @@
       "tag": "python · cli.py alert",
       "explanation": "publish.sh's ERR trap on_fail runs rosa-pipeline alert with 'Cycle FAILED at: <step>' and pings the healthcheck /fail URL. send_alert reads the admin snapshot (default ~/rosa-push/admin-subs.json) and sends a plain VAPID push titled 'Rosa pipeline', tag rosa-admin. Never the public subscriber list.",
       "sources": [
-        { "path": "deploy/oracle/publish.sh", "line": 35, "end_line": 44, "label": "on_fail trap" },
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 717, "end_line": 736, "label": "alert parser" },
-        { "path": "pipeline/src/rosa_pipeline/notify.py", "line": 431, "end_line": 456, "label": "send_alert" }
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 35,
+          "end_line": 44,
+          "label": "on_fail trap"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 718,
+          "end_line": 737,
+          "label": "alert parser"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 431,
+          "end_line": 456,
+          "label": "send_alert"
+        }
       ]
     },
     {
@@ -342,35 +582,157 @@
       "tag": "exit 2",
       "explanation": "_cmd_alert exits 2 when the VAPID key or contact claim is missing or the snapshot file does not exist, and 1 when no admin device took the push. publish.sh then prints 'warn: failure alert push failed too'.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 3011, "end_line": 3031, "label": "_cmd_alert" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 3087,
+          "end_line": 3107,
+          "label": "_cmd_alert"
+        }
       ]
     }
   ],
   "edges": [
-    { "from": "gOn", "to": "subscribe", "label": "permission", "role": "branch" },
-    { "from": "subscribe", "to": "denied", "label": "denied", "role": "error" },
-    { "from": "subscribe", "to": "relay", "label": "device and favorites", "role": "branch" },
-    { "from": "relay", "to": "ratelimited", "label": "429", "role": "error" },
-    { "from": "relay", "to": "store", "label": "with relay key", "role": "branch" },
-    { "from": "store", "to": "refused", "label": "403 or 400", "role": "error" },
-    { "from": "store", "to": "subs", "label": "Blob records", "role": "branch" },
-    { "from": "cycle", "to": "publish", "label": "spot files with events", "role": "main" },
-    { "from": "publish", "to": "group", "label": "live on Vercel", "role": "main" },
-    { "from": "subs", "to": "group", "label": "subscriber list", "role": "branch" },
-    { "from": "group", "to": "noKeys", "label": "exit 2", "role": "error" },
-    { "from": "group", "to": "plan", "label": "swell groups", "role": "main" },
-    { "from": "plan", "to": "send", "label": "one push", "role": "main" },
-    { "from": "send", "to": "dead", "label": "404 or 410", "role": "error" },
-    { "from": "send", "to": "save", "label": "sent keys", "role": "main" },
-    { "from": "save", "to": "nothing", "label": "exit 1", "role": "error" },
-    { "from": "send", "to": "showNote", "label": "Web Push", "role": "branch" },
-    { "from": "showNote", "to": "gTap", "label": "notification", "role": "branch" },
-    { "from": "gTap", "to": "openDay", "label": "spot link with peak day", "role": "branch" },
-    { "from": "cycle", "to": "alert", "label": "step failed", "role": "branch" },
-    { "from": "gAdmin", "to": "alert", "label": "admin device list", "role": "branch" },
-    { "from": "alert", "to": "noSnap", "label": "exit 2", "role": "error" }
+    {
+      "from": "gOn",
+      "to": "subscribe",
+      "label": "permission",
+      "role": "branch"
+    },
+    {
+      "from": "subscribe",
+      "to": "denied",
+      "label": "denied",
+      "role": "error"
+    },
+    {
+      "from": "subscribe",
+      "to": "relay",
+      "label": "device and favorites",
+      "role": "branch"
+    },
+    {
+      "from": "relay",
+      "to": "ratelimited",
+      "label": "429",
+      "role": "error"
+    },
+    {
+      "from": "relay",
+      "to": "store",
+      "label": "with relay key",
+      "role": "branch"
+    },
+    {
+      "from": "store",
+      "to": "refused",
+      "label": "403 or 400",
+      "role": "error"
+    },
+    {
+      "from": "store",
+      "to": "subs",
+      "label": "Blob records",
+      "role": "branch"
+    },
+    {
+      "from": "cycle",
+      "to": "publish",
+      "label": "spot files with events",
+      "role": "main"
+    },
+    {
+      "from": "publish",
+      "to": "group",
+      "label": "live on Vercel",
+      "role": "main"
+    },
+    {
+      "from": "subs",
+      "to": "group",
+      "label": "subscriber list",
+      "role": "branch"
+    },
+    {
+      "from": "group",
+      "to": "noKeys",
+      "label": "exit 2",
+      "role": "error"
+    },
+    {
+      "from": "group",
+      "to": "plan",
+      "label": "swell groups",
+      "role": "main"
+    },
+    {
+      "from": "plan",
+      "to": "send",
+      "label": "one push",
+      "role": "main"
+    },
+    {
+      "from": "send",
+      "to": "dead",
+      "label": "404 or 410",
+      "role": "error"
+    },
+    {
+      "from": "send",
+      "to": "save",
+      "label": "sent keys",
+      "role": "main"
+    },
+    {
+      "from": "save",
+      "to": "nothing",
+      "label": "exit 1",
+      "role": "error"
+    },
+    {
+      "from": "send",
+      "to": "showNote",
+      "label": "Web Push",
+      "role": "branch"
+    },
+    {
+      "from": "showNote",
+      "to": "gTap",
+      "label": "notification",
+      "role": "branch"
+    },
+    {
+      "from": "gTap",
+      "to": "openDay",
+      "label": "spot link with peak day",
+      "role": "branch"
+    },
+    {
+      "from": "cycle",
+      "to": "alert",
+      "label": "step failed",
+      "role": "branch"
+    },
+    {
+      "from": "gAdmin",
+      "to": "alert",
+      "label": "admin device list",
+      "role": "branch"
+    },
+    {
+      "from": "alert",
+      "to": "noSnap",
+      "label": "exit 2",
+      "role": "error"
+    }
   ],
-  "mainPath": ["cycle", "publish", "group", "plan", "send", "save"],
+  "mainPath": [
+    "cycle",
+    "publish",
+    "group",
+    "plan",
+    "send",
+    "save"
+  ],
   "cards": [
     {
       "dot": "cyan",

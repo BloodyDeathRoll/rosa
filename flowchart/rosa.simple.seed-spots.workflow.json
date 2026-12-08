@@ -8,13 +8,23 @@
     "parentHref": "rosa.simple.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
       "provider": "github"
     }
   },
   "lanes": [
-    { "id": "find", "label": "Find candidate spots" },
-    { "id": "write", "label": "Check and save each spot" }
+    {
+      "id": "find",
+      "label": "Find candidate spots"
+    },
+    {
+      "id": "write",
+      "label": "Check and save each spot"
+    },
+    {
+      "id": "research",
+      "label": "Research and commit"
+    }
   ],
   "nodes": [
     {
@@ -27,9 +37,21 @@
       "sublabel": "GEBCO 2024 seabed grid, OpenStreetMap extracts",
       "explanation": "Both datasets are downloaded once by hand and kept off git: the GEBCO 2024 seabed grid and one OpenStreetMap extract per country from Geofabrik.",
       "sources": [
-        { "path": "tools/spot-seed/local_bathy.py", "line": 21, "label": "LocalGebco" },
-        { "path": "tools/spot-seed/osm_local.py", "line": 53, "label": "extract_region" },
-        { "path": "docs/spot-db-scraping-playbook.md", "line": 21, "label": "one-time foundations" }
+        {
+          "path": "tools/spot-seed/local_bathy.py",
+          "line": 21,
+          "label": "LocalGebco"
+        },
+        {
+          "path": "tools/spot-seed/osm_local.py",
+          "line": 53,
+          "label": "extract_region"
+        },
+        {
+          "path": "docs/spot-db-scraping-playbook.md",
+          "line": 21,
+          "label": "one-time foundations"
+        }
       ]
     },
     {
@@ -42,8 +64,17 @@
       "sublabel": "each point gets the direction the shore faces",
       "explanation": "seed.py turns the coastline into candidate points 400 m apart and works out which way the sea is from each.",
       "sources": [
-        { "path": "tools/spot-seed/seed.py", "line": 521, "end_line": 554, "label": "generate" },
-        { "path": "tools/spot-seed/seed.py", "line": 620, "label": "spacing 400" }
+        {
+          "path": "tools/spot-seed/seed.py",
+          "line": 807,
+          "end_line": 840,
+          "label": "generate"
+        },
+        {
+          "path": "tools/spot-seed/seed.py",
+          "line": 906,
+          "label": "spacing 400"
+        }
       ]
     },
     {
@@ -56,8 +87,16 @@
       "sublabel": "land in the way, or too shallow to 3 km",
       "explanation": "A point is dropped when the seabed ray out to 3 km hits land or never gets 2 m deep.",
       "sources": [
-        { "path": "tools/spot-seed/seed.py", "line": 556, "label": "bathy_prune" },
-        { "path": "tools/spot-seed/bathy_gate.py", "line": 78, "label": "classify" }
+        {
+          "path": "tools/spot-seed/seed.py",
+          "line": 842,
+          "label": "bathy_prune"
+        },
+        {
+          "path": "tools/spot-seed/bathy_gate.py",
+          "line": 78,
+          "label": "classify"
+        }
       ]
     },
     {
@@ -70,8 +109,16 @@
       "sublabel": "a mapped surf spot within 450 m",
       "explanation": "A point near a mapped surf spot takes its name. Shops and schools never name a spot. Names the region already has are left alone.",
       "sources": [
-        { "path": "tools/spot-seed/seed.py", "line": 599, "label": "tier" },
-        { "path": "tools/spot-seed/seed.py", "line": 723, "label": "have / correction / new" }
+        {
+          "path": "tools/spot-seed/seed.py",
+          "line": 885,
+          "label": "tier"
+        },
+        {
+          "path": "tools/spot-seed/seed.py",
+          "line": 1011,
+          "label": "have / correction / new"
+        }
       ]
     },
     {
@@ -84,9 +131,21 @@
       "sublabel": "Google Places, Nominatim and Photon",
       "explanation": "Names a person found in surf guides are looked up with three geocoders and checked against OpenStreetMap. Big disagreements are flagged for a wider look.",
       "sources": [
-        { "path": "tools/spot-seed/ca_queue.py", "line": 26, "label": "queue" },
-        { "path": "tools/spot-seed/multi_geocode.py", "line": 87, "label": "provider spread" },
-        { "path": "tools/spot-seed/ca_xref.py", "line": 66, "label": "OSM snap" }
+        {
+          "path": "tools/spot-seed/ca_queue.py",
+          "line": 26,
+          "label": "queue"
+        },
+        {
+          "path": "tools/spot-seed/multi_geocode.py",
+          "line": 87,
+          "label": "provider spread"
+        },
+        {
+          "path": "tools/spot-seed/ca_xref.py",
+          "line": 66,
+          "label": "OSM snap"
+        }
       ]
     },
     {
@@ -99,9 +158,21 @@
       "sublabel": "ESRI World Imagery with a crosshair",
       "explanation": "A headless Chrome takes one satellite picture per pin with a red crosshair on the exact point.",
       "sources": [
-        { "path": "tools/spot-seed/render.py", "line": 66, "label": "render_tiles" },
-        { "path": "tools/spot-verify/shoot.mjs", "line": 45, "label": "screenshot" },
-        { "path": "tools/spot-verify/satverify.html", "line": 38, "label": "ESRI tiles" }
+        {
+          "path": "tools/spot-seed/render.py",
+          "line": 75,
+          "label": "render_tiles"
+        },
+        {
+          "path": "tools/spot-verify/shoot.mjs",
+          "line": 45,
+          "label": "screenshot"
+        },
+        {
+          "path": "tools/spot-verify/satverify.html",
+          "line": 38,
+          "label": "ESRI tiles"
+        }
       ]
     },
     {
@@ -115,8 +186,18 @@
       "sublabel": "keep, move or flag the pin",
       "explanation": "A person or a Claude session looks at each picture. A moved pin is photographed again before it counts.",
       "sources": [
-        { "path": "tools/spot-verify/JUDGING.md", "line": 44, "end_line": 55, "label": "keep / move / flag" },
-        { "path": "tools/spot-seed/ca_final.py", "line": 64, "end_line": 65, "label": "moved but never re-rendered" }
+        {
+          "path": "tools/spot-verify/JUDGING.md",
+          "line": 44,
+          "end_line": 55,
+          "label": "keep / move / flag"
+        },
+        {
+          "path": "tools/spot-seed/ca_final.py",
+          "line": 64,
+          "end_line": 65,
+          "label": "moved but never re-rendered"
+        }
       ]
     },
     {
@@ -129,9 +210,19 @@
       "sublabel": "each with its nearest town, north to south",
       "explanation": "The approved spots get their nearest town and are added to the region's spot list, marked as checked on satellite with the date.",
       "sources": [
-        { "path": "tools/spot-seed/ca_final.py", "line": 92, "label": "north to south" },
-        { "path": "tools/spot-seed/towns.py", "line": 182, "label": "12 km" },
-        { "path": "tools/spot-seed/emit_region.py", "line": 41, "label": "sat-verified tag" }
+        {
+          "path": "tools/spot-seed/ca_final.py",
+          "line": 92
+        },
+        {
+          "path": "tools/spot-seed/towns.py",
+          "line": 331,
+          "label": "12 km default radius"
+        },
+        {
+          "path": "tools/spot-seed/emit_region.py",
+          "line": 41
+        }
       ]
     },
     {
@@ -144,8 +235,16 @@
       "sublabel": "GEBCO 2024 seabed, EOT20 tides",
       "explanation": "Each new spot gets a saved seabed depth profile out to 18 km and its own tide constants.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 558, "label": "bathy" },
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 655, "label": "tide" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 559,
+          "label": "bathy"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 656,
+          "label": "tide"
+        }
       ]
     },
     {
@@ -158,8 +257,16 @@
       "sublabel": "Copernicus satellite depth, NASA lidar",
       "explanation": "Optional checks that compare the seabed profile with satellite depth and laser measurements. They only report.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 605, "label": "sdb" },
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 635, "label": "atl24" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 606,
+          "label": "sdb"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 636,
+          "label": "atl24"
+        }
       ]
     },
     {
@@ -172,8 +279,16 @@
       "sublabel": "a person fixes the file if needed",
       "explanation": "Two checks report whether the spot faces open sea and which swell directions can reach it. A person makes any change by hand.",
       "sources": [
-        { "path": "tools/spot-seed/aim_normal.py", "line": 56, "label": "2 deg sweep" },
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 676, "label": "horizon" }
+        {
+          "path": "tools/spot-seed/aim_normal.py",
+          "line": 56,
+          "label": "2 deg sweep"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 677,
+          "label": "horizon"
+        }
       ]
     },
     {
@@ -182,28 +297,133 @@
       "col": 0,
       "type": "external",
       "width": 300,
-      "label": "Match water sites, test, commit",
-      "sublabel": "EU and NSW bathing water sites within 2 km",
+      "label": "Match bathing water sites",
+      "sublabel": "EU and NSW sites within 2 km",
       "explanation": "Each spot is matched to its nearest official bathing water site, the tests run, and the region is committed.",
       "sources": [
-        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 592, "label": "bathing" },
-        { "path": "docs/spot-db-scraping-playbook.md", "line": 216, "end_line": 220, "label": "test and commit" }
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 593,
+          "label": "bathing"
+        }
+      ]
+    },
+    {
+      "id": "s_level",
+      "lane": "research",
+      "col": 0,
+      "type": "backend",
+      "label": "Surfer level, then commit",
+      "sublabel": "hazards from the web, every quote checked",
+      "explanation": "Each new spot gets the same fixed web research for published hazards; every quote is checked against its page before the spot's level is set. Then the tests run and the region is committed.",
+      "sources": [
+        {
+          "path": "tools/spot-level/level.py",
+          "line": 1,
+          "end_line": 18,
+          "label": "commands"
+        },
+        {
+          "path": "docs/spot-db-scraping-playbook.md",
+          "line": 180,
+          "end_line": 188,
+          "label": "playbook step 5"
+        },
+        {
+          "path": "docs/spot-db-scraping-playbook.md",
+          "line": 228,
+          "end_line": 232,
+          "label": "test and commit"
+        }
       ]
     }
   ],
   "edges": [
-    { "from": "s_data", "to": "s_walk", "label": "coastline", "role": "main" },
-    { "from": "s_walk", "to": "s_seabed", "label": "candidates", "role": "main" },
-    { "from": "s_seabed", "to": "s_osm", "label": "kept points", "role": "main" },
-    { "from": "s_osm", "to": "s_geo", "label": "names found", "role": "main" },
-    { "from": "s_geo", "to": "s_render", "label": "pins", "role": "main" },
-    { "from": "s_render", "to": "s_judge", "label": "pictures", "role": "main" },
-    { "from": "s_judge", "to": "s_emit", "label": "approved pins", "role": "main" },
-    { "from": "s_emit", "to": "s_bathy", "label": "new spots", "role": "main" },
-    { "from": "s_bathy", "to": "s_grade", "label": "profiles", "role": "main" },
-    { "from": "s_grade", "to": "s_aim", "label": "report", "role": "main" },
-    { "from": "s_aim", "to": "s_water", "label": "checked spots", "role": "main" },
-    { "from": "s_water", "to": "s_data", "label": "next region", "role": "return" }
+    {
+      "from": "s_data",
+      "to": "s_walk",
+      "label": "coastline",
+      "role": "main"
+    },
+    {
+      "from": "s_walk",
+      "to": "s_seabed",
+      "label": "candidates",
+      "role": "main"
+    },
+    {
+      "from": "s_seabed",
+      "to": "s_osm",
+      "label": "kept points",
+      "role": "main"
+    },
+    {
+      "from": "s_osm",
+      "to": "s_geo",
+      "label": "names found",
+      "role": "main"
+    },
+    {
+      "from": "s_geo",
+      "to": "s_render",
+      "label": "pins",
+      "role": "main"
+    },
+    {
+      "from": "s_render",
+      "to": "s_judge",
+      "label": "pictures",
+      "role": "main"
+    },
+    {
+      "from": "s_judge",
+      "to": "s_emit",
+      "label": "approved pins",
+      "role": "main"
+    },
+    {
+      "from": "s_emit",
+      "to": "s_bathy",
+      "label": "new spots",
+      "role": "main"
+    },
+    {
+      "from": "s_bathy",
+      "to": "s_grade",
+      "label": "profiles",
+      "role": "main"
+    },
+    {
+      "from": "s_grade",
+      "to": "s_aim",
+      "label": "report",
+      "role": "main"
+    },
+    {
+      "from": "s_aim",
+      "to": "s_water",
+      "label": "checked spots",
+      "role": "main"
+    },
+    {
+      "from": "s_water",
+      "to": "s_level",
+      "role": "main",
+      "label": "checked spots"
+    },
+    {
+      "from": "s_level",
+      "to": "s_data",
+      "role": "return",
+      "label": "next region"
+    }
   ],
-  "mainPath": ["s_data", "s_walk", "s_seabed", "s_osm", "s_geo", "s_render"]
+  "mainPath": [
+    "s_data",
+    "s_walk",
+    "s_seabed",
+    "s_osm",
+    "s_geo",
+    "s_render"
+  ]
 }

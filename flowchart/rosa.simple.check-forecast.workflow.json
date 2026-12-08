@@ -8,7 +8,7 @@
     "parentHref": "rosa.simple.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
       "provider": "github"
     }
   },
@@ -44,7 +44,7 @@
         },
         {
           "path": "web/src/app.tsx",
-          "line": 116,
+          "line": 123,
           "label": "SignInScreen mounted"
         }
       ]
@@ -66,7 +66,7 @@
         },
         {
           "path": "web/src/pages/SpotPage.tsx",
-          "line": 925,
+          "line": 1312,
           "label": "?ev= picks the day"
         }
       ]
@@ -111,14 +111,14 @@
       "sources": [
         {
           "path": "web/index.html",
-          "line": 192,
-          "end_line": 219,
+          "line": 191,
+          "end_line": 215,
           "label": "splash, #app, main.tsx"
         },
         {
           "path": "web/vite.config.ts",
-          "line": 61,
-          "end_line": 80,
+          "line": 62,
+          "end_line": 81,
           "label": "Workbox precache"
         },
         {
@@ -140,8 +140,8 @@
       "sources": [
         {
           "path": "web/src/router.ts",
-          "line": 24,
-          "end_line": 37,
+          "line": 26,
+          "end_line": 42,
           "label": "parseRoute"
         },
         {
@@ -152,8 +152,8 @@
         },
         {
           "path": "web/src/app.tsx",
-          "line": 91,
-          "end_line": 107,
+          "line": 92,
+          "end_line": 112,
           "label": "route to page"
         }
       ]
@@ -170,7 +170,7 @@
         {
           "path": "web/src/api.ts",
           "line": 7,
-          "end_line": 19,
+          "end_line": 57,
           "label": "fetchSpot, fetchIndex"
         },
         {
@@ -180,8 +180,8 @@
         },
         {
           "path": "web/vite.config.ts",
-          "line": 92,
-          "end_line": 102,
+          "line": 93,
+          "end_line": 103,
           "label": "NetworkFirst, 4 s"
         }
       ]
@@ -192,26 +192,26 @@
       "col": 4,
       "type": "frontend",
       "label": "Today, Spots, Map, Charts",
-      "sublabel": "nearest spots, favorites, swell maps",
-      "explanation": "Today shows spots near you, Spots your favorites, Map every spot, Charts the swell moving across the ocean. Maps use OpenFreeMap tiles.",
+      "sublabel": "best spots this week, nearest spots, swell maps",
+      "explanation": "Today starts with the best spots this week for your level on a world map, then the spots near you; Spots shows your favorites, Map every spot, Charts the swell moving across the ocean. Maps use OpenFreeMap tiles.",
       "sources": [
         {
           "path": "web/src/pages/TodayPage.tsx",
-          "line": 403,
-          "end_line": 455,
-          "label": "Today: index, position, spots"
+          "line": 404,
+          "end_line": 425,
+          "label": "Today: index and position"
+        },
+        {
+          "path": "web/src/components/BestWeek.tsx",
+          "line": 85,
+          "end_line": 94,
+          "label": "best spots this week"
         },
         {
           "path": "web/src/pages/ChartsPage.tsx",
-          "line": 293,
-          "end_line": 343,
+          "line": 305,
+          "end_line": 364,
           "label": "Charts: swell frames"
-        },
-        {
-          "path": "web/src/pages/MapPage.tsx",
-          "line": 36,
-          "end_line": 38,
-          "label": "OpenFreeMap styles"
         }
       ]
     },
@@ -226,20 +226,20 @@
       "sources": [
         {
           "path": "web/src/pages/SpotPage.tsx",
-          "line": 889,
-          "end_line": 918,
+          "line": 1276,
+          "end_line": 1305,
           "label": "fetch the spot file"
         },
         {
           "path": "web/src/pages/SpotPage.tsx",
-          "line": 112,
-          "end_line": 160,
+          "line": 117,
+          "end_line": 165,
           "label": "why bars"
         },
         {
           "path": "web/src/pages/SpotPage.tsx",
-          "line": 509,
-          "end_line": 556,
+          "line": 531,
+          "end_line": 588,
           "label": "cam, rating card"
         }
       ]
@@ -255,8 +255,8 @@
       "sources": [
         {
           "path": "web/src/pages/SpotPage.tsx",
-          "line": 238,
-          "end_line": 270,
+          "line": 219,
+          "end_line": 251,
           "label": "CamSection"
         },
         {
@@ -290,8 +290,8 @@
         },
         {
           "path": "web/src/pages/SpotPage.tsx",
-          "line": 1040,
-          "end_line": 1044,
+          "line": 1453,
+          "end_line": 1457,
           "label": "spot share"
         }
       ]
@@ -313,8 +313,8 @@
         },
         {
           "path": "web/src/pages/AboutPage.tsx",
-          "line": 483,
-          "end_line": 495,
+          "line": 484,
+          "end_line": 496,
           "label": "Contact Us"
         },
         {
