@@ -571,7 +571,7 @@ REGIONS = {
     "nsw-south-coast": (-37.15, 149.85, -34.20, 151.05),
     "nsw-central-coast": (-33.60, 151.20, -32.90, 151.80),
     # seeded 2026-11-12 (web flow): Asia, France Atlantic, Caribbean, Mediterranean - spot extent + 0.1 deg
-    "andaman": (10.57, 92.48, 10.77, 92.68),
+    "andaman": (10.45, 92.30, 12.10, 93.10),  # widened 2026-12-08: Little Andaman, South Andaman east coast, Swaraj / Shaheed Dweep
     "antigua": (17.02, -61.99, 17.22, -61.79),
     "bahamas": (25.28, -77.07, 26.61, -76.43),
     "bermuda": (32.15, -64.92, 32.38, -64.67),

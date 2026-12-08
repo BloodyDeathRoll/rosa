@@ -1516,6 +1516,16 @@ case (Temae) breaks the centroid method too - the centroid ray pointed at Tahiti
 the GEBCO arc sweep is the fallback. OPEN-ITEMS 23 blindness confirmed here (first wet
 sample 29-476 m); do not chase it per-spot.
 
+**Andaman widened: 2 spots - 6817 -> 6819 (2026-12-08).** `andaman` bbox widened to Little Andaman,
+South Andaman's east coast and Swaraj / Shaheed Dweep. Primary flow: 0 Tier A (the one OSM `sport=surfing`
+node, Jackson Creek, sat 1.4 km offshore so no candidate matched it), 18 named beaches. Web flow:
+Photon put Kumari Point, Jarawa Point and Jackson Creek all on Little Andaman's centroid and Google stayed
+`REQUEST_DENIED`, so pins came from the local extract and the tile. Added `jackson-creek` (pin moved
+onto the fringing reef, W-facing) and `radhanagar` (Swaraj Dweep, SSW-facing). Dropped `corbyns-cove`:
+GEBCO reads land at 0.25-0.5 km on every bearing out of the cove. Kumari Point, Jarawa Point, Havelock
+"Beach 5" and the "Lighthouse Wave": named by guides, located by nothing. Swell windows from `horizon`;
+GFS-Wave wet node within 0.6 deg for both (2026-12-08 06Z f000).
+
 ## 5a. Australia (as of 2026-08-31, DB = 685 spots)
 
 **Sydney 0 -> 35 and Byron Bay 0 -> 26 (2026-08-31) - the first Australian regions.** Two
