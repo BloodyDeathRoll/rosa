@@ -1,0 +1,72 @@
+{
+  "spot": "te-uritukituki-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -37.8908,
+    177.5503
+  ],
+  "bearing_seaward_deg": 307.0,
+  "nearshore_depth_m": -39.0,
+  "offshore_depth_m": 72.0,
+  "mean_slope_m_per_km": 6.25,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -37.88945,
+      "lon": 177.54802,
+      "depth_m": -39.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -37.88809,
+      "lon": 177.54575,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -37.88539,
+      "lon": 177.5412,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -37.87997,
+      "lon": 177.5321,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -37.87456,
+      "lon": 177.523,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -37.86373,
+      "lon": 177.50481,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -37.84748,
+      "lon": 177.47754,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -37.8258,
+      "lon": 177.44119,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -37.79327,
+      "lon": 177.3867,
+      "depth_m": 72.0
+    }
+  ]
+}

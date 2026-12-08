@@ -23,7 +23,7 @@ spots:
   # tools/spot-seed/work/england-south/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: joss-bay, name: "Joss Bay", town: "Broadstairs", lat: 51.3811, lon: 1.4474, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, <<: *ens }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: joss-bay, name: "Joss Bay", town: "Broadstairs", lat: 51.3811, lon: 1.4474, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks", <<: *ens }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: broadstairs, name: "Broadstairs", town: "Broadstairs", lat: 51.3576, lon: 1.4444, offshore_direction: 307, swell_window: [62, 192], offshore_km: 5.0, <<: *ens }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: the-wall-ramsgate, name: "The Wall", town: "Ramsgate", lat: 51.3305, lon: 1.4254, offshore_direction: 294, swell_window: [49, 179], offshore_km: 5.0, <<: *ens }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked); replaces the web-seeded `ramsgate` pin (0.18 km), the same wave
   - { id: wear-bay, name: "Wear Bay", town: "Folkestone", lat: 51.0898, lon: 1.2048, offshore_direction: 297, swell_window: [52, 182], offshore_km: 5.0, <<: *ens }  # sat-verified 2026-10-09 (websearch-seeded)
@@ -76,3 +76,24 @@ spots:
   - { id: teignmouth, name: "Teignmouth", town: "Teignmouth", lat: 50.5362, lon: -3.4935, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, <<: *ens }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
   - { id: preston-beach, name: "Preston Beach", town: "Paignton", lat: 50.4431, lon: -3.5551, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, <<: *ens }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
   - { id: paignton, name: "Paignton", town: "Paignton", lat: 50.4332, lon: -3.5577, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, <<: *ens }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
+
+  # ==== SEEDED 2026-12-01 - england-south, 14 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: duke-s-mound-naturist-beach, name: "Duke's Mound Naturist Beach", town: "Brighton", lat: 50.8146, lon: -0.1142, offshore_direction: 21, swell_window: [136, 266], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: saltdean-beach, name: "Saltdean beach", town: "Rottingdean", lat: 50.7999, lon: -0.0417, offshore_direction: 357, swell_window: [112, 242], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: indiiana-s-sandpit, name: "Indiiana's Sandpit", town: "Selsey", lat: 50.7383, lon: -0.7681, offshore_direction: 293, swell_window: [48, 178], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: seatown-beach, name: "Seatown Beach", town: "Seatown", lat: 50.7219, lon: -2.8235, offshore_direction: 20, swell_window: [135, 265], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: fisherman-s-walk-beach, name: "Fisherman's Walk Beach", town: "Christchurch", lat: 50.7205, lon: -1.8202, offshore_direction: 5, swell_window: [120, 250], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: bournemouth-west-beach, name: "Bournemouth West Beach", town: "Bournemouth", lat: 50.7148, lon: -1.8805, offshore_direction: 343, swell_window: [98, 228], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: branksome-chine-beach, name: "Branksome Chine Beach", town: "Bournemouth", lat: 50.7067, lon: -1.9072, offshore_direction: 331, swell_window: [86, 216], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: seaton-beach, name: "Seaton Beach", town: "Seaton", lat: 50.7028, lon: -3.0665, offshore_direction: 2, swell_window: [117, 247], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: hive-beach, name: "Hive Beach", town: "Burton Bradstock", lat: 50.6962, lon: -2.7227, offshore_direction: 31, swell_window: [146, 276], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: branscombe-beach, name: "Branscombe Beach", town: "Branscombe", lat: 50.6870, lon: -3.1237, offshore_direction: 359, swell_window: [114, 244], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: rocken-end-beach, name: "Rocken End Beach", town: "Blackgang", lat: 50.5852, lon: -1.3138, offshore_direction: 56, swell_window: [171, 301], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: landcombe-beach, name: "Landcombe Beach", town: "Blackpool", lat: 50.3146, lon: -3.6157, offshore_direction: 298, swell_window: [53, 183], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: beesands, name: "Beesands", town: "Beesands", lat: 50.2551, lon: -3.6558, offshore_direction: 287, swell_window: [42, 172], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: great-mattiscombe-sand, name: "Great Mattiscombe Sand", town: "South Hallsands", lat: 50.2206, lon: -3.6598, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: beach, <<: *ens }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

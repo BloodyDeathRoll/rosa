@@ -1,0 +1,72 @@
+{
+  "spot": "fort-tilden-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.5587,
+    -73.893
+  ],
+  "bearing_seaward_deg": 157.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 34.0,
+  "mean_slope_m_per_km": 1.8,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.55663,
+      "lon": -73.89184,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.55456,
+      "lon": -73.89069,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.55042,
+      "lon": -73.88838,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.54214,
+      "lon": -73.88375,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.53386,
+      "lon": -73.87913,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.51731,
+      "lon": -73.86989,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.49247,
+      "lon": -73.85604,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.45935,
+      "lon": -73.83758,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.40966,
+      "lon": -73.80993,
+      "depth_m": 34.0
+    }
+  ]
+}

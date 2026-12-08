@@ -26,6 +26,17 @@ spots:
   - { id: okaloosa-pier, name: "Okaloosa Pier", town: "Fort Walton Beach", lat: 30.3926, lon: -86.5924, offshore_direction: 10, swell_window: [125, 255], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: navarre-beach-pier, name: "Navarre Beach Pier", town: "Navarre", lat: 30.3778, lon: -86.8628, offshore_direction: 351, swell_window: [106, 236], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: pensacola-beach-pier, name: "Pensacola Beach Pier", town: "Pensacola Beach", lat: 30.3297, lon: -87.1417, offshore_direction: 348, swell_window: [103, 233], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: fort-pickens, name: "Fort Pickens", town: "Pensacola Beach", lat: 30.3258, lon: -87.2982, offshore_direction: 41, swell_window: [156, 286], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: panama-city-beach-pier, name: "Panama City Beach Pier", town: "Panama City Beach", lat: 30.1891, lon: -85.8311, offshore_direction: 27, swell_window: [142, 272], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: st-andrews-jetty, name: "St Andrews Jetty", town: "Panama City Beach", lat: 30.1227, lon: -85.7355, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: fort-pickens, name: "Fort Pickens", town: "Pensacola Beach", lat: 30.3258, lon: -87.2982, offshore_direction: 41, swell_window: [156, 286], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: panama-city-beach-pier, name: "Panama City Beach Pier", town: "Panama City Beach", lat: 30.1891, lon: -85.8311, offshore_direction: 27, swell_window: [142, 272], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: st-andrews-jetty, name: "St Andrews Jetty", town: "Panama City Beach", lat: 30.1227, lon: -85.7355, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks", <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - florida-panhandle, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: public-beach, name: "Public Beach", town: "Dune Allen Beach", lat: 30.3522, lon: -86.2512, offshore_direction: 16, swell_window: [131, 261], offshore_km: 5.0, break_type: beach, <<: *fpa }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: park-east-on-leash-dog-beach, name: "Park East On-Leash Dog Beach", town: "Oriole Beach", lat: 30.3446, lon: -87.0690, offshore_direction: 346, swell_window: [101, 231], offshore_km: 5.0, break_type: beach, <<: *fpa }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: alys-beach, name: "Alys Beach", town: "Alys Beach", lat: 30.2830, lon: -86.0320, offshore_direction: 23, swell_window: [138, 268], offshore_km: 5.0, break_type: beach, <<: *fpa }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: eastern-green-beach, name: "Eastern Green Beach", town: "Rosemary Beach", lat: 30.2751, lon: -86.0103, offshore_direction: 24, swell_window: [139, 269], offshore_km: 5.0, break_type: beach, <<: *fpa }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

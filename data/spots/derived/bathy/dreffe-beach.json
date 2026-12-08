@@ -1,0 +1,72 @@
+{
+  "spot": "dreffe-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.3454,
+    -82.1809
+  ],
+  "bearing_seaward_deg": 19.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 1368.0,
+  "mean_slope_m_per_km": 76.62,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.34753,
+      "lon": -82.18016,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.34965,
+      "lon": -82.17942,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.3539,
+      "lon": -82.17793,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.36241,
+      "lon": -82.17497,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.37091,
+      "lon": -82.172,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.38792,
+      "lon": -82.16606,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.41343,
+      "lon": -82.15716,
+      "depth_m": 530.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.44744,
+      "lon": -82.14528,
+      "depth_m": 429.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.49845,
+      "lon": -82.12747,
+      "depth_m": 1368.0
+    }
+  ]
+}

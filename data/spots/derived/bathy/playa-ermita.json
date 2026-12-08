@@ -1,0 +1,72 @@
+{
+  "spot": "playa-ermita",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    19.6411,
+    -70.2561
+  ],
+  "bearing_seaward_deg": 2.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 1366.0,
+  "mean_slope_m_per_km": 77.07,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 19.64335,
+      "lon": -70.25602,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 19.64559,
+      "lon": -70.25593,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 19.65009,
+      "lon": -70.25577,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 19.65908,
+      "lon": -70.25543,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 19.66806,
+      "lon": -70.2551,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 19.68604,
+      "lon": -70.25443,
+      "depth_m": 85.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 19.713,
+      "lon": -70.25343,
+      "depth_m": 448.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 19.74895,
+      "lon": -70.2521,
+      "depth_m": 699.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 19.80288,
+      "lon": -70.2501,
+      "depth_m": 1366.0
+    }
+  ]
+}

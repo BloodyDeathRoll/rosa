@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-sao-pedro-do-estoril",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.6936,
+    -9.37
+  ],
+  "bearing_seaward_deg": 253.0,
+  "nearshore_depth_m": -19.0,
+  "offshore_depth_m": 110.0,
+  "mean_slope_m_per_km": 7.27,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.69294,
+      "lon": -9.37275,
+      "depth_m": -19.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.69229,
+      "lon": -9.37551,
+      "depth_m": -14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.69097,
+      "lon": -9.38102,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.68834,
+      "lon": -9.39204,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.68571,
+      "lon": -9.40305,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.68044,
+      "lon": -9.42508,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.67253,
+      "lon": -9.45813,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.66197,
+      "lon": -9.50217,
+      "depth_m": 89.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.6461,
+      "lon": -9.56821,
+      "depth_m": 110.0
+    }
+  ]
+}

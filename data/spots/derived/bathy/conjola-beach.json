@@ -1,0 +1,72 @@
+{
+  "spot": "conjola-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.2789,
+    150.4927
+  ],
+  "bearing_seaward_deg": 129.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 123.0,
+  "mean_slope_m_per_km": 7.44,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.28031,
+      "lon": 150.49484,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.28173,
+      "lon": 150.49698,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.28456,
+      "lon": 150.50126,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.29022,
+      "lon": 150.50983,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.29588,
+      "lon": 150.51839,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.30719,
+      "lon": 150.53552,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.32416,
+      "lon": 150.56123,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.34677,
+      "lon": 150.59552,
+      "depth_m": 90.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.38067,
+      "lon": 150.647,
+      "depth_m": 123.0
+    }
+  ]
+}

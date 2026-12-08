@@ -1,0 +1,72 @@
+{
+  "spot": "connelly-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.0663,
+    114.9981
+  ],
+  "bearing_seaward_deg": 326.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 43.0,
+  "mean_slope_m_per_km": 2.87,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.06444,
+      "lon": 114.99658,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.06257,
+      "lon": 114.99506,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.05884,
+      "lon": 114.99203,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.05139,
+      "lon": 114.98596,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.04393,
+      "lon": 114.97989,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.02902,
+      "lon": 114.96776,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.00664,
+      "lon": 114.94957,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -33.97681,
+      "lon": 114.92533,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -33.93205,
+      "lon": 114.889,
+      "depth_m": 43.0
+    }
+  ]
+}

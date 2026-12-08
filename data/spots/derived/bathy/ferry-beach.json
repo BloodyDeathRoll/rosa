@@ -1,0 +1,72 @@
+{
+  "spot": "ferry-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.4747,
+    -70.3838
+  ],
+  "bearing_seaward_deg": 87.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 57.0,
+  "mean_slope_m_per_km": 2.87,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.47482,
+      "lon": -70.38071,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.47494,
+      "lon": -70.37761,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.47517,
+      "lon": -70.37142,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.47564,
+      "lon": -70.35905,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.47611,
+      "lon": -70.34667,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.47704,
+      "lon": -70.32192,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.47842,
+      "lon": -70.28479,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.48025,
+      "lon": -70.23528,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.48296,
+      "lon": -70.161,
+      "depth_m": 57.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "spring-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -42.5787,
+    147.91
+  ],
+  "bearing_seaward_deg": 74.0,
+  "nearshore_depth_m": -14.0,
+  "offshore_depth_m": 54.0,
+  "mean_slope_m_per_km": 3.83,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -42.57808,
+      "lon": 147.91294,
+      "depth_m": -14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -42.57746,
+      "lon": 147.91587,
+      "depth_m": -14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -42.57622,
+      "lon": 147.92174,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -42.57374,
+      "lon": 147.93348,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -42.57126,
+      "lon": 147.94522,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -42.56629,
+      "lon": 147.96869,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -42.55883,
+      "lon": 148.00389,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -42.54887,
+      "lon": 148.05081,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -42.53389,
+      "lon": 148.12117,
+      "depth_m": 54.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "port-edward-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -31.0442,
+    30.2283
+  ],
+  "bearing_seaward_deg": 90.0,
+  "nearshore_depth_m": -17.0,
+  "offshore_depth_m": 1021.0,
+  "mean_slope_m_per_km": 58.48,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -31.0442,
+      "lon": 30.23092,
+      "depth_m": -17.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -31.0442,
+      "lon": 30.23355,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -31.0442,
+      "lon": 30.2388,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -31.0442,
+      "lon": 30.24929,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -31.0442,
+      "lon": 30.25979,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -31.04419,
+      "lon": 30.28078,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -31.04417,
+      "lon": 30.31227,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -31.04414,
+      "lon": 30.35426,
+      "depth_m": 104.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -31.04406,
+      "lon": 30.41724,
+      "depth_m": 1021.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "mill-beach-nsw-south-coast",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.6673,
+    150.302
+  ],
+  "bearing_seaward_deg": 64.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 122.0,
+  "mean_slope_m_per_km": 6.76,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.66631,
+      "lon": 150.30449,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.66533,
+      "lon": 150.30697,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.66336,
+      "lon": 150.31195,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.65941,
+      "lon": 150.3219,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.65547,
+      "lon": 150.33184,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.64758,
+      "lon": 150.35173,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.63573,
+      "lon": 150.38156,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.61993,
+      "lon": 150.42132,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.59621,
+      "lon": 150.48093,
+      "depth_m": 122.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-maimba",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -20.7457,
+    -40.5555
+  ],
+  "bearing_seaward_deg": 139.0,
+  "nearshore_depth_m": 14.0,
+  "offshore_depth_m": 23.0,
+  "mean_slope_m_per_km": 0.51,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -20.7474,
+      "lon": -40.55392,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -20.74909,
+      "lon": -40.55235,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -20.75249,
+      "lon": -40.54919,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -20.75927,
+      "lon": -40.54288,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -20.76606,
+      "lon": -40.53657,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -20.77963,
+      "lon": -40.52395,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -20.79999,
+      "lon": -40.50501,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -20.82713,
+      "lon": -40.47975,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -20.86783,
+      "lon": -40.44184,
+      "depth_m": 23.0
+    }
+  ]
+}

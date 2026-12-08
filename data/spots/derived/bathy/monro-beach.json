@@ -1,0 +1,72 @@
+{
+  "spot": "monro-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -43.6959,
+    169.2656
+  ],
+  "bearing_seaward_deg": 313.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 869.0,
+  "mean_slope_m_per_km": 48.85,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -43.69437,
+      "lon": 169.26333,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -43.69283,
+      "lon": 169.26105,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -43.68977,
+      "lon": 169.2565,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -43.68363,
+      "lon": 169.24741,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -43.6775,
+      "lon": 169.23832,
+      "depth_m": 87.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -43.66522,
+      "lon": 169.22014,
+      "depth_m": 146.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -43.64681,
+      "lon": 169.19288,
+      "depth_m": 208.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -43.62225,
+      "lon": 169.15657,
+      "depth_m": 463.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -43.58538,
+      "lon": 169.10216,
+      "depth_m": 869.0
+    }
+  ]
+}

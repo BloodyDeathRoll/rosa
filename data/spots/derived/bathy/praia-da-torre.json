@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-torre",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.3491,
+    -8.7913
+  ],
+  "bearing_seaward_deg": 244.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 627.0,
+  "mean_slope_m_per_km": 34.87,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.34811,
+      "lon": -8.79388,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.34713,
+      "lon": -8.79645,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.34516,
+      "lon": -8.80161,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.34121,
+      "lon": -8.81191,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.33727,
+      "lon": -8.82222,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.32938,
+      "lon": -8.84282,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.31753,
+      "lon": -8.87372,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.30173,
+      "lon": -8.9149,
+      "depth_m": 111.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.27799,
+      "lon": -8.97664,
+      "depth_m": 627.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "plage-turig",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.564,
+    1.8308
+  ],
+  "bearing_seaward_deg": 336.0,
+  "nearshore_depth_m": 84.0,
+  "offshore_depth_m": 2456.0,
+  "mean_slope_m_per_km": 133.63,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.56605,
+      "lon": 1.82966,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.56811,
+      "lon": 1.82852,
+      "depth_m": 123.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.57222,
+      "lon": 1.82625,
+      "depth_m": 148.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.58043,
+      "lon": 1.82169,
+      "depth_m": 266.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.58865,
+      "lon": 1.81713,
+      "depth_m": 466.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.60508,
+      "lon": 1.80802,
+      "depth_m": 1030.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.62972,
+      "lon": 1.79434,
+      "depth_m": 1466.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.66258,
+      "lon": 1.77608,
+      "depth_m": 2054.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.71185,
+      "lon": 1.74867,
+      "depth_m": 2456.0
+    }
+  ]
+}

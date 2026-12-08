@@ -1,0 +1,72 @@
+{
+  "spot": "playa-venecia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -12.2313,
+    -76.9741
+  ],
+  "bearing_seaward_deg": 207.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 106.0,
+  "mean_slope_m_per_km": 5.86,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -12.2333,
+      "lon": -76.97514,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -12.23531,
+      "lon": -76.97619,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -12.23931,
+      "lon": -76.97828,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -12.24733,
+      "lon": -76.98246,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -12.25534,
+      "lon": -76.98663,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -12.27136,
+      "lon": -76.99499,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -12.2954,
+      "lon": -77.00753,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -12.32745,
+      "lon": -77.02425,
+      "depth_m": 94.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -12.37552,
+      "lon": -77.04934,
+      "depth_m": 106.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-gaucha",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.4084,
+    -49.7768
+  ],
+  "bearing_seaward_deg": 124.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 31.0,
+  "mean_slope_m_per_km": 1.75,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.40966,
+      "lon": -49.77466,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.41091,
+      "lon": -49.77252,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.41343,
+      "lon": -49.76824,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.41846,
+      "lon": -49.75968,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.42348,
+      "lon": -49.75112,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.43354,
+      "lon": -49.734,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.44861,
+      "lon": -49.7083,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.46871,
+      "lon": -49.67404,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.49883,
+      "lon": -49.62261,
+      "depth_m": 31.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-saline",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    17.8875,
+    -62.8213
+  ],
+  "bearing_seaward_deg": 159.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 55.0,
+  "mean_slope_m_per_km": 2.65,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 17.8854,
+      "lon": -62.82045,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 17.8833,
+      "lon": -62.81961,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 17.8791,
+      "lon": -62.81791,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 17.87071,
+      "lon": -62.81453,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 17.86231,
+      "lon": -62.81114,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 17.84552,
+      "lon": -62.80437,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 17.82033,
+      "lon": -62.79422,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 17.78675,
+      "lon": -62.78068,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 17.73636,
+      "lon": -62.76039,
+      "depth_m": 55.0
+    }
+  ]
+}

@@ -55,3 +55,14 @@ export function findRegion(
 export function boundsCenter(b: Bounds): [number, number] {
   return [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2];
 }
+
+/** URL slug of a region name: "Rio de Janeiro" -> "rio-de-janeiro", accents dropped.
+    The prerender (scripts/prerender.mjs) imports this too, so shells and app agree. */
+export function regionSlug(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-ponta-ruiva",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0684,
+    -8.9643
+  ],
+  "bearing_seaward_deg": 313.0,
+  "nearshore_depth_m": -31.0,
+  "offshore_depth_m": 142.0,
+  "mean_slope_m_per_km": 9.75,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.06993,
+      "lon": -8.96636,
+      "depth_m": -31.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.07147,
+      "lon": -8.96842,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.07453,
+      "lon": -8.97254,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.08067,
+      "lon": -8.98079,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.0868,
+      "lon": -8.98903,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.09906,
+      "lon": -9.00553,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.11745,
+      "lon": -9.03029,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.14196,
+      "lon": -9.06331,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.17871,
+      "lon": -9.11289,
+      "depth_m": 142.0
+    }
+  ]
+}

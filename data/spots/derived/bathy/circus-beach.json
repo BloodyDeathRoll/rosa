@@ -1,0 +1,72 @@
+{
+  "spot": "circus-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.031,
+    116.7138
+  ],
+  "bearing_seaward_deg": 210.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 55.0,
+  "mean_slope_m_per_km": 2.82,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 4,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.03295,
+      "lon": 116.71243,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.03489,
+      "lon": 116.71105,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.03879,
+      "lon": 116.70831,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.04658,
+      "lon": 116.70282,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.05436,
+      "lon": 116.69732,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.06994,
+      "lon": 116.68633,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.0933,
+      "lon": 116.66984,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.12444,
+      "lon": 116.64783,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.17115,
+      "lon": 116.61478,
+      "depth_m": 55.0
+    }
+  ]
+}

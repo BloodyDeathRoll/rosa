@@ -1,0 +1,72 @@
+{
+  "spot": "vadanapilly-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.4598,
+    76.0651
+  ],
+  "bearing_seaward_deg": 240.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 2.14,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.45868,
+      "lon": 76.06312,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.45755,
+      "lon": 76.06114,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.4553,
+      "lon": 76.05718,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.45081,
+      "lon": 76.04926,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.44631,
+      "lon": 76.04134,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.43731,
+      "lon": 76.0255,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.42382,
+      "lon": 76.00175,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.40583,
+      "lon": 75.97008,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.37883,
+      "lon": 75.92258,
+      "depth_m": 30.0
+    }
+  ]
+}

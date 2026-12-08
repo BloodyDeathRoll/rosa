@@ -120,9 +120,20 @@ export interface SpotPayload {
     /** Nearest settlement - search matches it, nothing renders it as part of the name. */
     town?: string;
     tide_best?: "low" | "mid" | "high" | null;
+    /** Break geometry from the spot DB (degrees): the seaward-facing azimuth, the
+        swell window (lo, hi; may wrap through 360) and the direction offshore wind
+        blows FROM. Absent from payloads published before they were added. */
+    shore_normal?: number;
+    swell_window?: [number, number];
+    offshore_direction?: number;
     /** Shore type from the spot DB; absent for almost every spot. rock / reef = not
         a swimming beach, and swim mode says so instead of rating the water. */
     shore?: "sand" | "rock" | "reef" | "mixed";
+    /** Break type from the spot DB. Anything but a beach break is never a beginner's wave. */
+    break_type?: "beach" | "reef" | "point" | "rivermouth" | "jetty";
+    /** The surfer the break asks for on its usual day, lowest to highest (0 Beginner,
+        1 Intermediate, 2 Expert, 3 Pro), and the label/value reasons behind it. */
+    level?: { range: [number, number]; why: [string, string][] };
     lat: number;
     lon: number;
     timezone: string;

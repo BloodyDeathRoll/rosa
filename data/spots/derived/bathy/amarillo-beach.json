@@ -1,0 +1,72 @@
+{
+  "spot": "amarillo-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.0304,
+    -118.7036
+  ],
+  "bearing_seaward_deg": 174.0,
+  "nearshore_depth_m": 12.0,
+  "offshore_depth_m": 547.0,
+  "mean_slope_m_per_km": 30.14,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.02816,
+      "lon": -118.70332,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.02593,
+      "lon": -118.70303,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.02146,
+      "lon": -118.70247,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.01251,
+      "lon": -118.70133,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.00357,
+      "lon": -118.7002,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.98568,
+      "lon": -118.69793,
+      "depth_m": 88.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.95885,
+      "lon": -118.69453,
+      "depth_m": 348.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.92307,
+      "lon": -118.69001,
+      "depth_m": 427.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.86941,
+      "lon": -118.68322,
+      "depth_m": 547.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "bengunnu-point-south-1",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -36.6028,
+    150.0374
+  ],
+  "bearing_seaward_deg": 88.0,
+  "nearshore_depth_m": -16.0,
+  "offshore_depth_m": 138.0,
+  "mean_slope_m_per_km": 8.68,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -36.60272,
+      "lon": 150.0402,
+      "depth_m": -16.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -36.60264,
+      "lon": 150.043,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -36.60249,
+      "lon": 150.0486,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -36.60217,
+      "lon": 150.05979,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -36.60185,
+      "lon": 150.07099,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -36.60122,
+      "lon": 150.09338,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -36.60026,
+      "lon": 150.12696,
+      "depth_m": 87.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -36.59896,
+      "lon": 150.17174,
+      "depth_m": 115.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -36.59698,
+      "lon": 150.23891,
+      "depth_m": 138.0
+    }
+  ]
+}

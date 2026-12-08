@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-forte-portugal",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.6228,
+    -9.2224
+  ],
+  "bearing_seaward_deg": 234.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 117.0,
+  "mean_slope_m_per_km": 6.99,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.62148,
+      "lon": -9.22473,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.62016,
+      "lon": -9.22706,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.61751,
+      "lon": -9.23171,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.61223,
+      "lon": -9.24102,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.60694,
+      "lon": -9.25033,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.59636,
+      "lon": -9.26895,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.58049,
+      "lon": -9.29686,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.55931,
+      "lon": -9.33405,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.52753,
+      "lon": -9.3898,
+      "depth_m": 117.0
+    }
+  ]
+}

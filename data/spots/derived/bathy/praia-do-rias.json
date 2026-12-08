@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-rias",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.2933,
+    -8.7461
+  ],
+  "bearing_seaward_deg": 21.0,
+  "nearshore_depth_m": -26.0,
+  "offshore_depth_m": 99.0,
+  "mean_slope_m_per_km": 7.04,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.2954,
+      "lon": -8.74499,
+      "depth_m": -26.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.2975,
+      "lon": -8.74389,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.3017,
+      "lon": -8.74167,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.31009,
+      "lon": -8.73724,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.31849,
+      "lon": -8.73281,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.33528,
+      "lon": -8.72395,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.36046,
+      "lon": -8.71064,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.39404,
+      "lon": -8.69288,
+      "depth_m": 101.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.4444,
+      "lon": -8.6662,
+      "depth_m": 99.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-lu-bagnu",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.9038,
+    8.6847
+  ],
+  "bearing_seaward_deg": 295.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 52.0,
+  "mean_slope_m_per_km": 2.87,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.90475,
+      "lon": 8.682,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.9057,
+      "lon": 8.67931,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.9076,
+      "lon": 8.67392,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.9114,
+      "lon": 8.66313,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.9152,
+      "lon": 8.65234,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.92279,
+      "lon": 8.63076,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.93417,
+      "lon": 8.59839,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.94934,
+      "lon": 8.5552,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.97205,
+      "lon": 8.49039,
+      "depth_m": 52.0
+    }
+  ]
+}

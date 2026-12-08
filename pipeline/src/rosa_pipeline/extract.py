@@ -8,6 +8,7 @@ from datetime import UTC, datetime, timedelta
 from .confidence import agreement_from_members, member_directions_at, member_heights_at
 from .fetch import TP_MODEL, TP_SUFFIX, RawForecast
 from .models import HourForecast, SpectralSea, SwellPartition
+from .spectral import reconcile_partitions
 
 # a 3-hourly published hour joins the nearest 6-hourly ECMWF step within this - the
 # spectral-shape quantities it feeds vary over hours, not minutes
@@ -219,6 +220,9 @@ def extract_hours(
         total_hs = marine["wave_height"][i]
         time = datetime.fromisoformat(t).replace(tzinfo=UTC)
         sp = _nearest_spectral(time, sp_series, sp_times)
+        # the second model's word on the SPLIT (spectral.reconcile_partitions): only
+        # ever lowers a partition, and is inert where ECMWF is silent (past 240 h)
+        partitions = reconcile_partitions(partitions, sp)
         # the ECMWF member joins the OM ensemble as one more independent voice in the
         # per-hour agreement (Stage 1 confidence axis - the plan's "two birds")
         member_hs = (

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-quemaito",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    18.1225,
+    -71.0683
+  ],
+  "bearing_seaward_deg": 110.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 3334.0,
+  "mean_slope_m_per_km": 188.06,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 18.12173,
+      "lon": -71.06608,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 18.12096,
+      "lon": -71.06385,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 18.11942,
+      "lon": -71.05941,
+      "depth_m": 256.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 18.11635,
+      "lon": -71.05052,
+      "depth_m": 651.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 18.11327,
+      "lon": -71.04163,
+      "depth_m": 1089.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 18.10712,
+      "lon": -71.02384,
+      "depth_m": 1463.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 18.09788,
+      "lon": -70.99717,
+      "depth_m": 1995.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 18.08556,
+      "lon": -70.96162,
+      "depth_m": 2727.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 18.06707,
+      "lon": -70.9083,
+      "depth_m": 3334.0
+    }
+  ]
+}

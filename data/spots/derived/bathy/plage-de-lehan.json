@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-lehan",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    47.7922,
+    -4.256
+  ],
+  "bearing_seaward_deg": 170.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 95.0,
+  "mean_slope_m_per_km": 5.41,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 47.78999,
+      "lon": -4.25542,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 47.78777,
+      "lon": -4.25484,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 47.78334,
+      "lon": -4.25368,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 47.77449,
+      "lon": -4.25135,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 47.76563,
+      "lon": -4.24903,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 47.74792,
+      "lon": -4.24439,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 47.72135,
+      "lon": -4.23743,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 47.68592,
+      "lon": -4.22816,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 47.63277,
+      "lon": -4.21429,
+      "depth_m": 95.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-chorrillos",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.3456,
+    -71.9752
+  ],
+  "bearing_seaward_deg": 274.0,
+  "nearshore_depth_m": -21.0,
+  "offshore_depth_m": 293.0,
+  "mean_slope_m_per_km": 17.69,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.34544,
+      "lon": -71.97792,
+      "depth_m": -21.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.34529,
+      "lon": -71.98063,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.34497,
+      "lon": -71.98607,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.34434,
+      "lon": -71.99693,
+      "depth_m": 109.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.34371,
+      "lon": -72.0078,
+      "depth_m": 137.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.34245,
+      "lon": -72.02953,
+      "depth_m": 141.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.34055,
+      "lon": -72.06212,
+      "depth_m": 123.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.338,
+      "lon": -72.10558,
+      "depth_m": 168.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.33415,
+      "lon": -72.17076,
+      "depth_m": 293.0
+    }
+  ]
+}

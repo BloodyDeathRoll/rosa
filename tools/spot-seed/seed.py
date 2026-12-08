@@ -68,6 +68,17 @@ OVERPASS = [
 # non-surf northern lagoons); others cover the mapped coast.
 REGIONS = {
     "new-zealand": (-47.30, 166.35, -34.40, 178.60),
+    # NZ regions seeded 2026-11-12 (council surf break layers): pin extents + 0.05 deg
+    "northland": (-36.43, 172.62, -34.37, 174.65),
+    "auckland": (-37.33, 174.30, -36.09, 175.55),
+    "coromandel": (-37.41, 175.48, -36.55, 175.99),
+    "waikato": (-38.75, 174.57, -37.35, 174.88),
+    "bay-of-plenty": (-38.04, 175.89, -37.33, 177.30),
+    "gisborne": (-38.75, 177.94, -38.33, 178.37),
+    "hawkes-bay": (-40.22, 176.78, -38.97, 177.94),
+    "taranaki": (-39.99, 173.70, -38.93, 175.03),
+    "wellington": (-41.65, 174.72, -40.69, 176.29),
+    "south-island": (-46.70, 169.06, -41.72, 174.23),
     "sri-lanka": (5.85, 79.60, 7.05, 81.95),
     # ---- mainland India (2026-10-29), one box per surfed state on Geofabrik's zone extracts
     # (asia/india/{western,southern,eastern}-zone; Goa on western, Odisha on eastern, the rest
@@ -167,6 +178,10 @@ REGIONS = {
     # Sunshine Coast: Caloundra up through Alexandra Headland, Coolum and Peregian to
     # Noosa's points
     "sunshine-coast": (-26.85, 152.95, -26.35, 153.20),
+    # Moreton Bay islands: Point Lookout (North Stradbroke), Moreton North Point, Woorim (Bribie)
+    "moreton-bay": (-27.50, 153.15, -27.00, 153.60),
+    # Queensland Central: Double Island Point, Bargara, Agnes Water, the Capricorn Coast
+    "queensland-central": (-26.00, 150.70, -23.00, 153.25),
     # Victoria's Bass Strait surf: the Surf Coast from Lorne through Bells and Torquay,
     # the Mornington Peninsula back beaches and Phillip Island; Port Phillip Bay is inside
     # the box but bathy-prunes itself (enclosed water)
@@ -191,6 +206,8 @@ REGIONS = {
     "simeulue": (1.95, 95.70, 3.00, 97.55),
     "nias": (0.45, 97.00, 1.55, 98.00),
     "krui": (-6.00, 103.70, -4.85, 104.80),
+    # Bengkulu city's Pantai Panjang (2026-11-19), between the Mentawai box and Krui
+    "bengkulu": (-4.00, 102.10, -3.60, 102.40),
     # Japan's southern islands, north half: Tanegashima and Yakushima (just south of the
     # japan box's 30.0 edge), Amami Oshima, Tokunoshima and Okinoerabu
     "tanegashima-amami": (27.0, 128.3, 30.9, 131.2),
@@ -290,6 +307,18 @@ REGIONS = {
     "reunion": (-21.42, 55.18, -20.84, 55.86),
     # Liberia: Robertsport's points (Grand Cape Mount) south-east to Monrovia's beaches
     "liberia": (6.10, -11.55, 6.95, -10.55),
+    # Sierra Leone: the Freetown Peninsula (River No. 2, Bureh)
+    "sierra-leone": (8.10, -13.35, 8.50, -13.05),
+    # Gambia: Kotu and Senegambia south to Kartong
+    "gambia": (13.05, -16.85, 13.50, -16.65),
+    # Ivory Coast: Sassandra (Grand Drewin) east to Assinie
+    "ivory-coast": (4.80, -6.30, 5.30, -3.10),
+    # Nigeria: the Lagos harbour mouth (Tarkwa Bay, Lighthouse Beach)
+    "nigeria": (6.35, 3.30, 6.45, 3.50),
+    # Sao Tome: the island
+    "sao-tome": (-0.05, 6.40, 0.45, 6.80),
+    # Congo: Pointe-Noire
+    "congo": (-4.95, 11.70, -4.65, 11.95),
     # ---- the US east coast. Every box is Atlantic-facing only; bays, sounds and the
     # Gulf side are excluded, and each box is scoped to ONE state extract.
     # New York's ocean beaches: Rockaway and Long Beach west, the Fire Island barrier,
@@ -348,6 +377,14 @@ REGIONS = {
     # Matagorda, Port Aransas, Corpus Christi's Padre Island and South Padre (Central time).
     # Galveston Bay, the Laguna Madre and the back bays are inside the box and carry no swell.
     "texas": (25.90, -97.60, 29.80, -93.80),
+    # Gulf Coast: Alabama (Orange Beach to Dauphin Island) and Louisiana (Grand Isle, Holly Beach)
+    "gulf-coast": (29.20, -93.55, 30.32, -87.50),
+    # Delmarva: Cape Henlopen to Ocean City Inlet
+    "delmarva": (38.28, -75.13, 38.80, -75.00),
+    # Alaska: Yakutat, Kodiak, Sitka
+    "alaska": (57.00, -152.45, 59.55, -135.30),
+    # Haida Gwaii: Graham Island's north beach
+    "haida-gwaii": (53.95, -132.10, 54.10, -131.90),
     # ---- Spain. One box per autonomous community, each on its own Geofabrik extract
     # (europe/spain/<community>); the Mediterranean coast is barely surfed and is left out.
     # The Basque coast from Hondarribia west past Zarautz, Mundaka and Sopelana to Muskiz.
@@ -403,7 +440,10 @@ REGIONS = {
     "scotland-east": (55.85, -3.60, 57.75, -1.75),
     # Norway's south-west: Lista and Jaeren (Borestranda, Brusand, Point Perfect) north to
     # Stad (Hoddevik, Ervik). Lofoten is its own box.
-    "norway-south": (57.95, 4.80, 62.30, 7.20),
+    # Hustadvika (Farstadsanden) added 2026-11-12
+    "norway-south": (57.95, 4.80, 63.10, 7.30),
+    # Norway North: Bleik on Andoya
+    "norway-north": (69.20, 15.80, 69.35, 16.10),
     # Lofoten: Unstad, Flakstad, Skagsanden
     "lofoten": (67.85, 12.90, 68.45, 14.50),
     # Iceland: the whole island - Reykjanes (Sandvik, Grindavik, Hafnir, Gardur), Thorlakshofn,
@@ -467,6 +507,10 @@ REGIONS = {
     "rio-grande-do-norte": (-6.50, -38.00, -4.80, -34.95),
     # Ceara: Fortaleza, Paracuru, Taiba and Jericoacoara on the north-facing trade coast
     "ceara": (-4.90, -41.40, -2.70, -37.20),
+    # Maranhao: Sao Luis's ocean beaches and Travosa
+    "maranhao": (-2.60, -44.40, -2.30, -43.20),
+    # Para: Salinopolis
+    "para": (-0.65, -47.45, -0.55, -47.25),
     # the Brazilian north-east gaps closed 2026-09-16, all three on the nordeste extract
     # Paraiba: Joao Pessoa's city beaches (Cabo Branco, Bessa) and Tambaba south of it.
     # The N edge is the Rio Guaju, the PB/RN border - at -6.00 the box overran into Rio
@@ -507,12 +551,103 @@ REGIONS = {
     # Point, Brandons) and the west coast reefs; the island only exists inside Geofabrik's
     # whole central-america extract, so barbados.osm.pbf is a local bbox cut of it
     "barbados": (13.03, -59.67, 13.34, -59.41),
+    "puerto-rico": (17.85, -67.35, 18.55, -65.55),
+    "vancouver-island": (48.35, -126.10, 49.25, -124.00),
+    "nova-scotia": (43.35, -66.35, 46.95, -59.70),
+    "liguria": (43.75, 7.50, 44.45, 10.05),
+    "tuscany": (42.35, 10.05, 44.00, 11.40),
+    "lazio": (41.15, 11.70, 42.40, 13.80),
+    "sardinia": (38.85, 8.10, 41.30, 9.85),
+    "campania": (39.95, 13.76, 41.21, 15.38),
+    "basilicata": (39.90, 15.60, 40.46, 16.94),
+    "calabria": (37.82, 15.69, 39.91, 16.67),
+    "puglia": (40.11, 15.85, 42.05, 18.56),
+    "dakhla": (23.40, -16.20, 24.10, -15.60),
+    "tobago": (11.10, -60.90, 11.40, -60.45),
+    "british-virgin-islands": (18.35, -64.75, 18.50, -64.50),
+    "malaysia": (1.30, 102.90, 5.60, 104.40),
+    "thailand": (7.70, 98.15, 8.85, 98.45),
+    "nsw-mid-north-coast": (-33.25, 151.60, -29.00, 153.50),
+    "nsw-south-coast": (-37.15, 149.85, -34.20, 151.05),
+    "nsw-central-coast": (-33.60, 151.20, -32.90, 151.80),
+    # seeded 2026-11-12 (web flow): Asia, France Atlantic, Caribbean, Mediterranean - spot extent + 0.1 deg
+    "andaman": (10.45, 92.30, 12.10, 93.10),  # widened 2026-12-08: Little Andaman, South Andaman east coast, Swaraj / Shaheed Dweep
+    "antigua": (17.02, -61.99, 17.22, -61.79),
+    "bahamas": (25.28, -77.07, 26.61, -76.43),
+    "bermuda": (32.15, -64.92, 32.38, -64.67),
+    "brunei": (4.88, 114.79, 5.08, 114.99),
+    "bulgaria": (42.31, 27.60, 42.51, 27.80),
+    "charente-maritime": (45.53, -1.64, 46.36, -0.95),
+    "corsica": (41.64, 8.52, 42.83, 9.44),
+    "curacao": (12.08, -68.97, 12.28, -68.77),
+    "egypt": (31.11, 29.82, 31.31, 30.02),
+    "emilia-romagna": (43.98, 12.18, 44.63, 12.68),
+    "gironde": (44.55, -1.36, 45.67, -0.98),
+    "greece": (34.91, 20.50, 38.88, 27.21),
+    "guadeloupe": (15.90, -61.86, 16.57, -61.12),
+    "iran": (25.17, 60.65, 25.37, 60.85),
+    "jamaica": (17.83, -76.88, 18.26, -76.22),
+    # Cuba: Havana's north coast east to Guanabo; Baracoa; Santiago
+    "cuba": (19.90, -82.50, 23.25, -74.20),
+    # Haiti: Jacmel's south coast
+    "haiti": (18.15, -72.60, 18.30, -72.30),
+    # Dominica: Pagua Bay, Rosalie, Scotts Head
+    "dominica": (15.18, -61.42, 15.55, -61.22),
+    # Saint Lucia: Cas en Bas on the north-east coast
+    "saint-lucia": (14.05, -60.96, 14.12, -60.90),
+    "languedoc": (43.29, 3.57, 43.64, 4.07),
+    "lebanon": (33.55, 35.31, 34.35, 35.76),
+    "loire-atlantique": (47.09, -2.60, 47.38, -2.06),
+    "maharashtra": (16.27, 72.65, 19.54, 73.47),
+    "malta": (35.83, 14.24, 36.03, 14.44),
+    "maluku": (2.55, 128.46, 2.75, 128.66),
+    "marche": (43.47, 12.93, 43.95, 13.69),
+    "martinique": (14.31, -61.32, 14.97, -60.75),
+    "myanmar": (16.76, 94.29, 16.96, 94.49),
+    "oman": (21.74, 59.47, 22.60, 59.91),
+    "pakistan": (24.73, 65.36, 25.49, 67.03),
+    "papua": (-2.72, 133.98, -0.71, 140.85),
+    "provence": (42.98, 4.93, 43.64, 7.14),
+    "sabah": (5.85, 115.94, 7.13, 116.85),
+    "saint-barthelemy": (17.80, -62.94, 18.01, -62.70),
+    "saint-martin": (17.95, -63.25, 18.22, -62.91),
+    "savu": (-10.74, 121.42, -10.54, 121.62),
+    "timor-leste": (-8.62, 125.51, -8.42, 125.71),
+    "trinidad": (10.62, -61.54, 10.94, -60.82),
+    "turkey-black-sea": (41.08, 28.93, 41.35, 29.72),
+    "turkey-med": (36.44, 31.89, 36.64, 32.12),
+    "united-arab-emirates": (25.05, 55.09, 25.25, 55.29),
+    "us-virgin-islands": (18.27, -65.06, 18.47, -64.86),
+    "vendee": (46.24, -2.41, 47.04, -1.36),
+    "vietnam": (10.24, 106.99, 16.22, 109.31),
     # Guatemala's Pacific coast: Ocos and Tilapa on the Mexican border through Champerico,
     # El Paredon, Sipacate, Puerto San Jose, Iztapa and Monterrico to Las Lisas
     "guatemala": (13.70, -92.25, 14.60, -90.08),
     # the Galapagos: San Cristobal (Carola, El Canon, Loberia, Tongo Reef, Manglecito, Punta
     # Pitt) and Santa Cruz (Tortuga Bay, Cerro Gallina, Seymour Norte) - 900 km off Ecuador
     "galapagos": (-1.10, -90.65, -0.30, -89.15),
+    # Easter Island: the whole island
+    "easter-island": (-27.21, -109.47, -27.05, -109.21),
+    # Guam: the west reef (Hagatna) and Talofofo
+    "guam": (13.24, 144.61, 13.66, 144.96),
+    # Pohnpei: the barrier-reef passes
+    "pohnpei": (6.72, 158.08, 7.06, 158.40),
+    # ---- candidates batch 3 (2026-11-26): zero-spot coasts and OSM sport=surfing leads
+    "kosrae": (5.19, 162.82, 5.43, 163.13),
+    "nauru": (-0.63, 166.85, -0.43, 167.05),
+    # North Tarawa (Naa) and Kiritimati: one country, two time zones (UTC+12 / UTC+14)
+    "kiribati": (1.54, 172.86, 1.74, 173.06),
+    "line-islands": (1.83, -157.60, 2.03, -157.40),
+    "libya": (32.74, 12.91, 32.94, 13.11),
+    "san-andres": (12.38, -81.83, 12.62, -81.61),
+    "aruba": (12.34, -70.15, 12.72, -69.77),
+    "cayman-islands": (19.19, -81.30, 19.39, -81.10),
+    "grenada": (11.89, -61.86, 12.16, -61.66),
+    "togo": (6.12, 1.49, 6.32, 1.69),
+    "benin": (6.19, 1.83, 6.47, 2.80),
+    "cameroon": (3.96, 8.95, 4.16, 9.15),
+    # Gabon: Cap Lopez (Port-Gentil) and Mayumba
+    "gabon": (-3.56, 8.60, -0.54, 10.77),
     # ---- the south-west Atlantic. Uruguay and Argentina face E-SE into the same swell
     # Uruguay: Montevideo east through Punta del Este, La Paloma and Punta del Diablo
     "uruguay": (-35.10, -56.60, -33.60, -53.10),
@@ -566,6 +701,46 @@ REGIONS = {
     "zhejiang": (29.60, 121.80, 30.85, 123.00),
     # Shandong: Qingdao's beaches (Shilaoren, Laoshan, Huangdao) and Weihai
     "shandong": (35.70, 119.90, 37.60, 122.60),
+    # gap batch 2026-11-12b
+    # Kamchatka: Khalaktyrsky Beach, Avacha Gulf's open Pacific shore
+    "kamchatka": (52.70, 158.60, 53.30, 159.30),
+    # Newfoundland: the Avalon's south shore (St. Vincent's)
+    "newfoundland": (46.55, -53.90, 46.95, -53.40),
+    # Gulf of St Lawrence: the Magdalen Islands and Perce
+    "gulf-of-st-lawrence": (47.15, -64.40, 48.60, -61.35),
+    # Seychelles: Mahe's south and east coasts
+    "seychelles": (-4.85, 55.38, -4.52, 55.56),
+    # Tanzania: Dar es Salaam's Msasani peninsula (Coco Beach)
+    "tanzania": (-6.85, 39.20, -6.70, 39.35),
+    # Bangladesh: Cox's Bazar south to Inani
+    "bangladesh": (21.10, 91.90, 21.50, 92.10),
+    # Poland: the Baltic coast, Kolobrzeg east to the Hel peninsula
+    "poland": (54.10, 15.30, 54.90, 18.85),
+    # Lithuania: Klaipeda and Palanga
+    "lithuania": (55.65, 20.95, 55.95, 21.15),
+    # Latvia: Liepaja north to Pavilosta
+    "latvia": (56.45, 20.90, 56.95, 21.25),
+    # gap batch 2026-11-12c
+    # Laayoune: Tarfaya south to Foum el Oued
+    "laayoune": (27.00, -13.60, 28.05, -12.80),
+    # Christmas Island: Flying Fish Cove
+    "christmas-island": (-10.60, 105.50, -10.38, 105.75),
+    # Primorye: Vladivostok, Russky Island, Shamora
+    "primorye": (42.90, 131.80, 43.30, 132.25),
+    # Sakhalin: the south (Aniva Bay, Okhotskoye, the Tatar Strait side)
+    "sakhalin": (46.60, 141.80, 48.20, 143.30),
+    # Orkney's west coast and Dingieshowe; Shetland's south end
+    "orkney-shetland": (58.85, -3.45, 59.95, -1.20),
+    # the Marquesas: Nuku Hiva
+    "marquesas": (-9.00, -140.30, -8.75, -139.95),
+    # gap batch 2026-11-12d
+    # Estonia: Hiiumaa's west tip (Ristna)
+    "estonia": (58.80, 21.90, 59.05, 22.20),
+    # Kaliningrad: Baltiysk north to the Sambia coast and Zelenogradsk
+    "kaliningrad": (54.60, 19.80, 55.00, 20.55),
+    # gap batch 2026-11-12e
+    # the Falklands: Surf Bay by Stanley, Bertha's Beach
+    "falklands": (-51.95, -58.45, -51.65, -57.70),
 }
 
 
@@ -775,7 +950,9 @@ def main():
     def get_coastline():
         if use_local_osm:
             coast, _b = _local_osm()
-            return [{"geometry": [{"lat": la, "lon": lo} for la, lo in w]} for w in coast]
+            s, w, n, e = bbox  # a shared (whole-continent) extract: keep the ways near this box
+            near = [c for c in coast if any(s - 0.3 <= la <= n + 0.3 and w - 0.3 <= lo <= e + 0.3 for la, lo in c)]
+            return [{"geometry": [{"lat": la, "lon": lo} for la, lo in c]} for c in near]
         return fetch_coastline(bbox)
 
     def get_beacons():

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-juan-angel",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    19.4885,
+    -96.3221
+  ],
+  "bearing_seaward_deg": 46.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 84.0,
+  "mean_slope_m_per_km": 4.79,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 19.49006,
+      "lon": -96.32038,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 19.49162,
+      "lon": -96.31867,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 19.49475,
+      "lon": -96.31524,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 19.50099,
+      "lon": -96.30837,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 19.50724,
+      "lon": -96.30151,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 19.51973,
+      "lon": -96.28778,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 19.53847,
+      "lon": -96.26718,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 19.56345,
+      "lon": -96.23971,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 19.60091,
+      "lon": -96.19849,
+      "depth_m": 84.0
+    }
+  ]
+}

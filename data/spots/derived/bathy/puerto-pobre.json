@@ -1,0 +1,72 @@
+{
+  "spot": "puerto-pobre",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -9.4349,
+    -78.392
+  ],
+  "bearing_seaward_deg": 225.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 99.0,
+  "mean_slope_m_per_km": 5.18,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -9.43649,
+      "lon": -78.39361,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -9.43808,
+      "lon": -78.39522,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -9.44126,
+      "lon": -78.39845,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -9.44762,
+      "lon": -78.40489,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -9.45398,
+      "lon": -78.41134,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -9.46669,
+      "lon": -78.42423,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -9.48577,
+      "lon": -78.44358,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -9.5112,
+      "lon": -78.46937,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -9.54935,
+      "lon": -78.50807,
+      "depth_m": 99.0
+    }
+  ]
+}

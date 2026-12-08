@@ -1,0 +1,72 @@
+{
+  "spot": "playa-nance",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.803,
+    -85.699
+  ],
+  "bearing_seaward_deg": 220.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 71.0,
+  "mean_slope_m_per_km": 4.17,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.80128,
+      "lon": -85.70047,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.79956,
+      "lon": -85.70194,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.79611,
+      "lon": -85.70488,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.78922,
+      "lon": -85.71077,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.78233,
+      "lon": -85.71665,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.76855,
+      "lon": -85.72842,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.74788,
+      "lon": -85.74607,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.72032,
+      "lon": -85.7696,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.67898,
+      "lon": -85.80489,
+      "depth_m": 71.0
+    }
+  ]
+}

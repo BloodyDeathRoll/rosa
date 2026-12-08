@@ -1,0 +1,72 @@
+{
+  "spot": "beaumaris-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -41.4176,
+    148.2803
+  ],
+  "bearing_seaward_deg": 104.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 107.0,
+  "mean_slope_m_per_km": 5.92,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -41.41814,
+      "lon": 148.28321,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -41.41869,
+      "lon": 148.28612,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -41.41978,
+      "lon": 148.29194,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -41.42195,
+      "lon": 148.30357,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -41.42412,
+      "lon": 148.31521,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -41.42846,
+      "lon": 148.33849,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -41.43497,
+      "lon": 148.37341,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -41.44362,
+      "lon": 148.41999,
+      "depth_m": 91.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -41.45657,
+      "lon": 148.48988,
+      "depth_m": 107.0
+    }
+  ]
+}

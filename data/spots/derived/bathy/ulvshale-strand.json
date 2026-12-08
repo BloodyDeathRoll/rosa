@@ -1,0 +1,72 @@
+{
+  "spot": "ulvshale-strand",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    55.0379,
+    12.2849
+  ],
+  "bearing_seaward_deg": 48.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 15.0,
+  "mean_slope_m_per_km": 0.73,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 55.0394,
+      "lon": 12.28782,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 55.04091,
+      "lon": 12.29073,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 55.04392,
+      "lon": 12.29656,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 55.04993,
+      "lon": 12.30823,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 55.05595,
+      "lon": 12.3199,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 55.06797,
+      "lon": 12.34326,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 55.08601,
+      "lon": 12.37832,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 55.11003,
+      "lon": 12.42511,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 55.14604,
+      "lon": 12.4954,
+      "depth_m": 15.0
+    }
+  ]
+}

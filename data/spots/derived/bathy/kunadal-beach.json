@@ -1,0 +1,72 @@
+{
+  "spot": "kunadal-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    8.2563,
+    77.8489
+  ],
+  "bearing_seaward_deg": 160.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 24.0,
+  "mean_slope_m_per_km": 1.92,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 8.25419,
+      "lon": 77.84968,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 8.25207,
+      "lon": 77.85045,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 8.24785,
+      "lon": 77.85201,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 8.2394,
+      "lon": 77.85512,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 8.23095,
+      "lon": 77.85822,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 8.21405,
+      "lon": 77.86444,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 8.18869,
+      "lon": 77.87376,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 8.15489,
+      "lon": 77.88619,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 8.10418,
+      "lon": 77.90482,
+      "depth_m": 24.0
+    }
+  ]
+}

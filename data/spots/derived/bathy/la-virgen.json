@@ -1,0 +1,72 @@
+{
+  "spot": "la-virgen",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -38.2374,
+    -57.7562
+  ],
+  "bearing_seaward_deg": 149.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 53.0,
+  "mean_slope_m_per_km": 3.66,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -38.23933,
+      "lon": -57.75473,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -38.24125,
+      "lon": -57.75325,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -38.24511,
+      "lon": -57.7503,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -38.25282,
+      "lon": -57.7444,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -38.26052,
+      "lon": -57.7385,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -38.27594,
+      "lon": -57.7267,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -38.29906,
+      "lon": -57.70898,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -38.32988,
+      "lon": -57.68535,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -38.37611,
+      "lon": -57.64985,
+      "depth_m": 53.0
+    }
+  ]
+}

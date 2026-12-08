@@ -1,0 +1,72 @@
+{
+  "spot": "playa-guiria",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.669,
+    -63.3315
+  ],
+  "bearing_seaward_deg": 327.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 42.0,
+  "mean_slope_m_per_km": 2.82,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.67089,
+      "lon": -63.33275,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.67277,
+      "lon": -63.33399,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.67654,
+      "lon": -63.33648,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.68408,
+      "lon": -63.34147,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.69163,
+      "lon": -63.34645,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.70671,
+      "lon": -63.35642,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.72934,
+      "lon": -63.37138,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.7595,
+      "lon": -63.39133,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.80475,
+      "lon": -63.42126,
+      "depth_m": 42.0
+    }
+  ]
+}

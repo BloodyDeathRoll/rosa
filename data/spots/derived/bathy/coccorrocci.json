@@ -1,0 +1,72 @@
+{
+  "spot": "coccorrocci",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.7251,
+    9.6747
+  ],
+  "bearing_seaward_deg": 112.0,
+  "nearshore_depth_m": -19.0,
+  "offshore_depth_m": 1478.0,
+  "mean_slope_m_per_km": 84.34,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.72426,
+      "lon": 9.67741,
+      "depth_m": -19.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.72342,
+      "lon": 9.68012,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.72173,
+      "lon": 9.68554,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.71836,
+      "lon": 9.69638,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.71499,
+      "lon": 9.70722,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.70824,
+      "lon": 9.72889,
+      "depth_m": 349.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.69812,
+      "lon": 9.7614,
+      "depth_m": 473.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.6846,
+      "lon": 9.80472,
+      "depth_m": 817.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.6643,
+      "lon": 9.86967,
+      "depth_m": 1478.0
+    }
+  ]
+}

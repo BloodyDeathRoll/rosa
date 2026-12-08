@@ -1,0 +1,72 @@
+{
+  "spot": "tsirangoa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -25.2659,
+    46.0925
+  ],
+  "bearing_seaward_deg": 150.0,
+  "nearshore_depth_m": -36.0,
+  "offshore_depth_m": 49.0,
+  "mean_slope_m_per_km": 4.79,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -25.26785,
+      "lon": 46.09374,
+      "depth_m": -36.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -25.26979,
+      "lon": 46.09499,
+      "depth_m": -36.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -25.27369,
+      "lon": 46.09747,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -25.28148,
+      "lon": 46.10245,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -25.28926,
+      "lon": 46.10742,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -25.30484,
+      "lon": 46.11737,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -25.3282,
+      "lon": 46.1323,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -25.35935,
+      "lon": 46.15221,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -25.40606,
+      "lon": 46.1821,
+      "depth_m": 49.0
+    }
+  ]
+}

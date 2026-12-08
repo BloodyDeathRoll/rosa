@@ -1,0 +1,72 @@
+{
+  "spot": "playa-vichayito",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -4.1318,
+    -81.102
+  ],
+  "bearing_seaward_deg": 298.0,
+  "nearshore_depth_m": -13.0,
+  "offshore_depth_m": 603.0,
+  "mean_slope_m_per_km": 34.7,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -4.13074,
+      "lon": -81.10399,
+      "depth_m": -13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -4.12969,
+      "lon": -81.10598,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -4.12758,
+      "lon": -81.10996,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -4.12336,
+      "lon": -81.11792,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -4.11913,
+      "lon": -81.12588,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -4.11069,
+      "lon": -81.14181,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -4.09802,
+      "lon": -81.16569,
+      "depth_m": 122.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -4.08113,
+      "lon": -81.19753,
+      "depth_m": 352.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -4.05579,
+      "lon": -81.24529,
+      "depth_m": 603.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-cavero",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -11.8456,
+    -77.1748
+  ],
+  "bearing_seaward_deg": 247.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 100.0,
+  "mean_slope_m_per_km": 5.8,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -11.84648,
+      "lon": -77.17691,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -11.84736,
+      "lon": -77.17903,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -11.84911,
+      "lon": -77.18326,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -11.85263,
+      "lon": -77.19172,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -11.85614,
+      "lon": -77.20018,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -11.86317,
+      "lon": -77.21709,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -11.8737,
+      "lon": -77.24247,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -11.88775,
+      "lon": -77.27632,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -11.90881,
+      "lon": -77.32709,
+      "depth_m": 100.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "laniloa-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    21.6417,
+    -157.9187
+  ],
+  "bearing_seaward_deg": 76.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 1863.0,
+  "mean_slope_m_per_km": 104.79,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 21.64224,
+      "lon": -157.91635,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 21.64279,
+      "lon": -157.91401,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 21.64388,
+      "lon": -157.90931,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 21.64605,
+      "lon": -157.89992,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 21.64822,
+      "lon": -157.89054,
+      "depth_m": 73.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 21.65257,
+      "lon": -157.87176,
+      "depth_m": 211.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 21.65909,
+      "lon": -157.84359,
+      "depth_m": 380.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 21.66777,
+      "lon": -157.80603,
+      "depth_m": 645.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 21.68078,
+      "lon": -157.74967,
+      "depth_m": 1863.0
+    }
+  ]
+}

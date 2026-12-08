@@ -1,0 +1,72 @@
+{
+  "spot": "selva-playa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    18.3679,
+    -65.6906
+  ],
+  "bearing_seaward_deg": 359.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 718.0,
+  "mean_slope_m_per_km": 40.11,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 18.37015,
+      "lon": -65.69064,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 18.3724,
+      "lon": -65.69068,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 18.37689,
+      "lon": -65.69077,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 18.38588,
+      "lon": -65.69093,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 18.39488,
+      "lon": -65.6911,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 18.41286,
+      "lon": -65.69143,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 18.43983,
+      "lon": -65.69192,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 18.4758,
+      "lon": -65.69259,
+      "depth_m": 410.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 18.52975,
+      "lon": -65.69358,
+      "depth_m": 718.0
+    }
+  ]
+}

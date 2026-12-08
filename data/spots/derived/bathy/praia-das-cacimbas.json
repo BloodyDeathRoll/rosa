@@ -1,0 +1,72 @@
+{
+  "spot": "praia-das-cacimbas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -19.4429,
+    -39.7227
+  ],
+  "bearing_seaward_deg": 108.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 1.18,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -19.44359,
+      "lon": -39.72043,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -19.44429,
+      "lon": -39.71816,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -19.44568,
+      "lon": -39.71363,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -19.44846,
+      "lon": -39.70456,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -19.45124,
+      "lon": -39.69549,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -19.45679,
+      "lon": -39.67734,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -19.46512,
+      "lon": -39.65013,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -19.47622,
+      "lon": -39.61383,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -19.49285,
+      "lon": -39.55938,
+      "depth_m": 30.0
+    }
+  ]
+}

@@ -31,18 +31,34 @@ spots:
   - { id: miramar,            name: "Miramar", town: "El Velero",                  lat: 12.1448, lon: -86.7519, offshore_direction: 70,  break_type: reef, swell_window: [195, 300], <<: *nic }  # sat-verified 2026-08-15
   - { id: el-transito,        name: "El Tránsito", town: "Tecolote",              lat: 12.0235, lon: -86.695, offshore_direction: 55,  swell_window: [155, 315], <<: *nic }  # sat-verified 2026-07-23
   # ---- Rivas / Popoyo zone ----
-  - { id: el-astillero,       name: "El Astillero", town: "El Astillero",             lat: 11.5125, lon: -86.168, offshore_direction: 50,  swell_window: [180, 320], <<: *nic }  # sat-verified 2026-07-23
+  - { id: el-astillero,       name: "El Astillero", town: "El Astillero",             lat: 11.5125, lon: -86.168, offshore_direction: 50,  swell_window: [180, 320], level: [intermediate, expert], hazards: "Rocks, rip currents", <<: *nic }  # sat-verified 2026-07-23
   - { id: popoyo,             name: "Popoyo", town: "Popoyo",                   lat: 11.452, lon: -86.102, offshore_direction: 50,  break_type: reef, swell_window: [150, 305], <<: *nic }  # sat-verified 2026-07-23 (main reef; outer reef holds XL)
   - { id: playa-santana,      name: "Playa Santana", town: "Jiquelite",            lat: 11.4445, lon: -86.0905, offshore_direction: 55,  swell_window: [170, 295], <<: *nic }  # sat-verified 2026-08-15 (kept)
   - { id: panga-drops,        name: "Panga Drops", town: "El Limón",              lat: 11.4315, lon: -86.077, offshore_direction: 60,  break_type: reef, <<: *nic }  # sat-verified 2026-07-23 (wide-open A-frame on volcanic reef)
   - { id: playa-colorado,     name: "Playa Colorado", town: "El Gigante",           lat: 11.411, lon: -86.061, offshore_direction: 55,  swell_window: [145, 270], <<: *nic }  # sat-verified 2026-07-23 (Nicaragua's barrel magnet)
   - { id: playa-gigante,      name: "Playa Gigante", town: "El Gigante",            lat: 11.39, lon: -86.0329, offshore_direction: 60,  swell_window: [195, 320], <<: *nic }  # sat-verified 2026-08-15
   # ---- San Juan del Sur zone ----
-  - { id: playa-maderas,      name: "Playa Maderas", town: "San Lorenzo",            lat: 11.3061, lon: -85.9245, offshore_direction: 80,  swell_window: [170, 280], <<: *nic }  # sat-verified 2026-08-15 (SJDS's everyday peak)
-  - { id: playa-remanso,      name: "Playa Remanso", town: "Playa Remanso",            lat: 11.2212, lon: -85.8485, offshore_direction: 60,  swell_window: [185, 290], <<: *nic }  # sat-verified 2026-08-15 (beginner-friendly)
+  - { id: playa-maderas,      name: "Playa Maderas", town: "San Lorenzo",            lat: 11.3061, lon: -85.9245, offshore_direction: 80,  swell_window: [170, 280], level: [intermediate, expert], hazards: "Rocks, strong currents", <<: *nic }  # sat-verified 2026-08-15 (SJDS's everyday peak)
+  - { id: playa-remanso,      name: "Playa Remanso", town: "Playa Remanso",            lat: 11.2212, lon: -85.8485, offshore_direction: 60,  swell_window: [185, 290], level: [intermediate, expert], hazards: "Rocks", <<: *nic }  # sat-verified 2026-08-15 (beginner-friendly)
   - { id: playa-hermosa-sjds, name: "Playa Hermosa (SJDS)", town: "Escamequita",     lat: 11.2025, lon: -85.836, offshore_direction: 50,  swell_window: [165, 310], <<: *nic }  # sat-verified 2026-07-23
-  - { id: playa-yankee,       name: "Playa Yankee", town: "El Coco",             lat: 11.179, lon: -85.818, offshore_direction: 55,  swell_window: [160, 295], <<: *nic }  # sat-verified 2026-07-23 (punchy, uncrowded)
+  - { id: playa-yankee,       name: "Playa Yankee", town: "El Coco",             lat: 11.179, lon: -85.818, offshore_direction: 55,  swell_window: [160, 295], level: [expert, pro], hazards: "Big waves, rocks, strong currents", <<: *nic }  # sat-verified 2026-07-23 (punchy, uncrowded)
 
   # ==== WEB-SEARCH-SEEDED (2026-07-24) - surf-guide discovery, Google/Nominatim/Photon
   # geocode cross-checked + ESRI sat-verified. Locations verified; params TODO-tune. ====
   - { id: manzanillo, name: "Manzanillo (Tola)", town: "Guacalito de la Isla", lat: 11.3705, lon: -86.0093, offshore_direction: 50, offshore_bearing: 230.0, offshore_km: 5.0, <<: *nic }  # websearch-seeded 2026-07-24 (geocoded+sat-verified) - TODO verify
+
+  # ==== SEEDED 2026-11-12 - 7 more (web-search flow; coordinates from OSM / Nominatim / Photon, every pin
+  # rendered and judged at z16)
+  - { id: jiquilillo, name: "Jiquilillo", town: "Jiquilillo", lat: 12.7235, lon: -87.4363, offshore_direction: 50, swell_window: [165, 295], offshore_km: 5.0, break_type: beach, <<: *nic }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: poneloya, name: "Poneloya", town: "Poneloya", lat: 12.3772, lon: -87.0435, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: beach, <<: *nic }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: las-penitas, name: "Las Peñitas", town: "Las Peñitas", lat: 12.3589, lon: -87.0225, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, break_type: beach, <<: *nic }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: salinas-grandes, name: "Salinas Grandes", town: "Salinas Grandes", lat: 12.2578, lon: -86.8589, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *nic }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: playa-amarillo, name: "Playa Amarillo", town: "El Gigante", lat: 11.3986, lon: -86.0385, offshore_direction: 55, swell_window: [170, 300], offshore_km: 5.0, break_type: beach, <<: *nic }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: playa-escameca, name: "Playa Escameca", town: "El Coco", lat: 11.1690, lon: -85.8087, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, break_type: beach, <<: *nic }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: playa-el-coco, name: "Playa El Coco", town: "El Coco", lat: 11.1575, lon: -85.8032, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, break_type: beach, <<: *nic }  # sat-verified 2026-11-12 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - gap batch 4, 1 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/gap4-centralam/). North to south.
+  - { id: playa-guasacate, name: "Playa Guasacate", town: "Guasacate", lat: 11.4674, lon: -86.1199, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, break_type: beach, <<: *nic }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)

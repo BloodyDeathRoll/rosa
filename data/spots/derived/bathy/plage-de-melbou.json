@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-melbou",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.6424,
+    5.3489
+  ],
+  "bearing_seaward_deg": 353.0,
+  "nearshore_depth_m": 33.0,
+  "offshore_depth_m": 1107.0,
+  "mean_slope_m_per_km": 60.51,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.64463,
+      "lon": 5.34856,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.64686,
+      "lon": 5.34822,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.65133,
+      "lon": 5.34753,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.66025,
+      "lon": 5.34617,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.66918,
+      "lon": 5.3448,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.68703,
+      "lon": 5.34207,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.71381,
+      "lon": 5.33796,
+      "depth_m": 248.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.74951,
+      "lon": 5.33249,
+      "depth_m": 690.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.80307,
+      "lon": 5.32426,
+      "depth_m": 1107.0
+    }
+  ]
+}

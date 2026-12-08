@@ -1,0 +1,72 @@
+{
+  "spot": "pistachio-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.1894,
+    -122.3976
+  ],
+  "bearing_seaward_deg": 270.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 99.0,
+  "mean_slope_m_per_km": 5.13,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.1894,
+      "lon": -122.40042,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.1894,
+      "lon": -122.40324,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.1894,
+      "lon": -122.40889,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.1894,
+      "lon": -122.42018,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.1894,
+      "lon": -122.43147,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.18939,
+      "lon": -122.45404,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.18937,
+      "lon": -122.48791,
+      "depth_m": 74.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.18932,
+      "lon": -122.53307,
+      "depth_m": 89.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.18923,
+      "lon": -122.6008,
+      "depth_m": 99.0
+    }
+  ]
+}

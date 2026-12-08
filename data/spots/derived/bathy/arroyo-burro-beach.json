@@ -1,0 +1,72 @@
+{
+  "spot": "arroyo-burro-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.4029,
+    -119.7443
+  ],
+  "bearing_seaward_deg": 202.0,
+  "nearshore_depth_m": -17.0,
+  "offshore_depth_m": 333.0,
+  "mean_slope_m_per_km": 19.72,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.40082,
+      "lon": -119.74532,
+      "depth_m": -17.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.39873,
+      "lon": -119.74634,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.39456,
+      "lon": -119.74838,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.38622,
+      "lon": -119.75246,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.37788,
+      "lon": -119.75655,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.36121,
+      "lon": -119.76471,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.33619,
+      "lon": -119.77694,
+      "depth_m": 123.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.30283,
+      "lon": -119.79324,
+      "depth_m": 270.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.25279,
+      "lon": -119.81766,
+      "depth_m": 333.0
+    }
+  ]
+}

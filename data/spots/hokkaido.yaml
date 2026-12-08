@@ -25,10 +25,10 @@ spots:
   # place nodes (tools/spot-seed/towns.py). North to south.
   - { id: usuya, name: "Usuya", town: "Obira", lat: 43.9993, lon: 141.6551, offshore_direction: 113, swell_window: [228, 358], offshore_km: 5.0, <<: *hk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: atta, name: "Atta", town: "Ishikari", lat: 43.3959, lon: 141.4312, offshore_direction: 88, swell_window: [203, 333], offshore_km: 5.0, <<: *hk }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: ishikari, name: "Ishikari", town: "Ishikari", lat: 43.2493, lon: 141.3498, offshore_direction: 130, swell_window: [245, 15], offshore_km: 5.0, <<: *hk }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: ishikari, name: "Ishikari", town: "Ishikari", lat: 43.2493, lon: 141.3498, offshore_direction: 130, swell_window: [245, 15], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents, strong currents", <<: *hk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: shioya, name: "Shioya", town: "Otaru", lat: 43.2110, lon: 140.9152, offshore_direction: 171, swell_window: [286, 56], offshore_km: 5.0, <<: *hk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: dream-beach, name: "Dream Beach", town: "Otaru", lat: 43.1568, lon: 141.2053, offshore_direction: 156, swell_window: [271, 41], offshore_km: 5.0, <<: *hk }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: zenibako, name: "Zenibako", town: "Otaru", lat: 43.1469, lon: 141.1726, offshore_direction: 186, swell_window: [301, 71], offshore_km: 5.0, <<: *hk }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: zenibako, name: "Zenibako", town: "Otaru", lat: 43.1469, lon: 141.1726, offshore_direction: 186, swell_window: [301, 71], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *hk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: atsunai, name: "Atsunai", town: "Urahoro", lat: 42.8104, lon: 143.8260, offshore_direction: 341, swell_window: [96, 226], offshore_km: 5.0, <<: *hk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: yufutsu, name: "Yufutsu", town: "Tomakomai", lat: 42.6267, lon: 141.7225, offshore_direction: 14, swell_window: [129, 259], offshore_km: 5.0, <<: *hk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: hamaatsuma, name: "Hamaatsuma", town: "Atsuma", lat: 42.6014, lon: 141.8310, offshore_direction: 19, swell_window: [134, 264], offshore_km: 5.0, <<: *hk }  # sat-verified 2026-09-29 (websearch-seeded)

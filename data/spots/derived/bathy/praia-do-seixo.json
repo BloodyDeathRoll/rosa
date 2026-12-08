@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-seixo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    42.6248,
+    -9.0494
+  ],
+  "bearing_seaward_deg": 296.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 107.0,
+  "mean_slope_m_per_km": 5.46,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 42.62579,
+      "lon": -9.05215,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 42.62677,
+      "lon": -9.05489,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 42.62874,
+      "lon": -9.06039,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 42.63268,
+      "lon": -9.07137,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 42.63662,
+      "lon": -9.08236,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 42.6445,
+      "lon": -9.10434,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 42.65631,
+      "lon": -9.13733,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 42.67203,
+      "lon": -9.18132,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 42.69559,
+      "lon": -9.24736,
+      "depth_m": 107.0
+    }
+  ]
+}

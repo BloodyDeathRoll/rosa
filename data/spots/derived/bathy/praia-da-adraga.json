@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-adraga",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.8033,
+    -9.4847
+  ],
+  "bearing_seaward_deg": 323.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 116.0,
+  "mean_slope_m_per_km": 6.31,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.8051,
+      "lon": -9.48644,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.80689,
+      "lon": -9.48817,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.81048,
+      "lon": -9.49165,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.81766,
+      "lon": -9.49859,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.82485,
+      "lon": -9.50554,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.83921,
+      "lon": -9.51944,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.86075,
+      "lon": -9.5403,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.88946,
+      "lon": -9.56814,
+      "depth_m": 106.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.93251,
+      "lon": -9.60994,
+      "depth_m": 116.0
+    }
+  ]
+}

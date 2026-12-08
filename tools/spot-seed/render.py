@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import shutil
+import signal
 import socket
 import subprocess
 import sys
@@ -57,6 +58,14 @@ def _wait_cdp(port, timeout=25):
     raise RuntimeError("Chrome CDP endpoint did not come up")
 
 
+def _die_with_parent():
+    """Linux: SIGTERM this child when the render process dies. A killed render (pkill, a
+    timeout) otherwise orphans its headless Chrome - 182 were still running on 2026-11-30."""
+    import ctypes
+
+    ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGTERM)  # 1 = PR_SET_PDEATHSIG
+
+
 def _free_port():
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -67,19 +76,29 @@ def render_tiles(spots, out_dir, zoom=16, http_port=None, cdp_port=None):
     """spots: list[{id,name,lat,lon}] -> writes <out_dir>/<id>.png per spot.
     Ports default to free ones, so parallel runs never share a server or a Chrome (the
     fixed 4180/9230 made seven forks' renders kill each other on 2026-09-10)."""
+    if signal.getsignal(signal.SIGTERM) is signal.SIG_DFL:
+        # a plain SIGTERM (pkill, `timeout`) skips `finally`; as SystemExit it runs the cleanup
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     http_port = http_port or _free_port()
     cdp_port = cdp_port or _free_port()
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    sj = out_dir / "spots.json"
+    # a per-call input file: a fixed out_dir/spots.json let parallel runs into one out_dir
+    # overwrite each other's list and all shoot the same spots (2026-11-30)
+    fd, name = tempfile.mkstemp(prefix="spots-", suffix=".json", dir=out_dir)
+    os.close(fd)
+    sj = Path(name)
     sj.write_text(json.dumps(spots))
     srv = subprocess.Popen(
         [sys.executable, "-m", "http.server", str(http_port)],
         cwd=str(VERIFY),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
+        preexec_fn=_die_with_parent,
     )
-    udd = tempfile.mkdtemp()
+    # a fresh Chrome profile per call, removed in `finally`: left behind, 303 of them filled the
+    # RAM-backed /tmp (46 GB) on 2026-11-30 and every later write failed with EDQUOT
+    udd = tempfile.mkdtemp(prefix="rosa-render-")
     chrome = subprocess.Popen(
         [
             _chrome(),
@@ -90,6 +109,7 @@ def render_tiles(spots, out_dir, zoom=16, http_port=None, cdp_port=None):
         ],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
+        preexec_fn=_die_with_parent,
     )
     try:
         _wait_cdp(cdp_port)
@@ -102,6 +122,13 @@ def render_tiles(spots, out_dir, zoom=16, http_port=None, cdp_port=None):
     finally:
         srv.terminate()
         chrome.terminate()
+        try:
+            chrome.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            chrome.kill()
+            chrome.wait()
+        shutil.rmtree(udd, ignore_errors=True)
+        sj.unlink(missing_ok=True)
     pngs = sorted(out_dir.glob("*.png"))
     return out_dir, pngs
 

@@ -1,0 +1,72 @@
+{
+  "spot": "najeong-sandy-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    35.7832,
+    129.4915
+  ],
+  "bearing_seaward_deg": 93.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 195.0,
+  "mean_slope_m_per_km": 11.66,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 35.78308,
+      "lon": 129.49427,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 35.78296,
+      "lon": 129.49704,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 35.78273,
+      "lon": 129.50257,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 35.78226,
+      "lon": 129.51364,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 35.78178,
+      "lon": 129.52471,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 35.78083,
+      "lon": 129.54685,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 35.7794,
+      "lon": 129.58006,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 35.77748,
+      "lon": 129.62434,
+      "depth_m": 111.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 35.77456,
+      "lon": 129.69075,
+      "depth_m": 195.0
+    }
+  ]
+}

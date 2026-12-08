@@ -1,0 +1,72 @@
+{
+  "spot": "moeraki-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -45.3497,
+    170.8286
+  ],
+  "bearing_seaward_deg": 70.0,
+  "nearshore_depth_m": -17.0,
+  "offshore_depth_m": 34.0,
+  "mean_slope_m_per_km": 2.87,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -45.34893,
+      "lon": 170.83161,
+      "depth_m": -17.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -45.34816,
+      "lon": 170.83461,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -45.34662,
+      "lon": 170.84062,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -45.34355,
+      "lon": 170.85265,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -45.34047,
+      "lon": 170.86467,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -45.3343,
+      "lon": 170.88871,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -45.32505,
+      "lon": 170.92476,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -45.3127,
+      "lon": 170.9728,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -45.29413,
+      "lon": 171.04484,
+      "depth_m": 34.0
+    }
+  ]
+}

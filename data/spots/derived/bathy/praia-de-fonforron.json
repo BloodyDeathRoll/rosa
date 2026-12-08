@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-fonforron",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    42.7153,
+    -9.009
+  ],
+  "bearing_seaward_deg": 260.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 100.0,
+  "mean_slope_m_per_km": 5.24,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 42.71491,
+      "lon": -9.01201,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 42.71452,
+      "lon": -9.01503,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 42.71374,
+      "lon": -9.02105,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 42.71217,
+      "lon": -9.03311,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 42.71061,
+      "lon": -9.04516,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 42.70748,
+      "lon": -9.06926,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 42.70277,
+      "lon": -9.10541,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 42.69647,
+      "lon": -9.15361,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 42.68699,
+      "lon": -9.22588,
+      "depth_m": 100.0
+    }
+  ]
+}

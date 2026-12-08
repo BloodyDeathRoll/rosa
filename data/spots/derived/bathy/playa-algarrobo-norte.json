@@ -1,0 +1,72 @@
+{
+  "spot": "playa-algarrobo-norte",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -33.3411,
+    -71.6528
+  ],
+  "bearing_seaward_deg": 278.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 381.0,
+  "mean_slope_m_per_km": 21.86,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -33.34079,
+      "lon": -71.65547,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -33.34047,
+      "lon": -71.65813,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -33.33985,
+      "lon": -71.66346,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -33.33859,
+      "lon": -71.67412,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -33.33734,
+      "lon": -71.68478,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -33.33483,
+      "lon": -71.7061,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -33.33106,
+      "lon": -71.73807,
+      "depth_m": 117.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -33.32602,
+      "lon": -71.7807,
+      "depth_m": 127.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -33.31842,
+      "lon": -71.84463,
+      "depth_m": 381.0
+    }
+  ]
+}

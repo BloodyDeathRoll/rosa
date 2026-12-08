@@ -1,0 +1,72 @@
+{
+  "spot": "kaipapau-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    21.625,
+    -157.9186
+  ],
+  "bearing_seaward_deg": 46.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 1381.0,
+  "mean_slope_m_per_km": 77.24,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 21.62656,
+      "lon": -157.91686,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 21.62812,
+      "lon": -157.91512,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 21.63125,
+      "lon": -157.91164,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 21.63749,
+      "lon": -157.90468,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 21.64374,
+      "lon": -157.89772,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 21.65623,
+      "lon": -157.8838,
+      "depth_m": 99.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 21.67497,
+      "lon": -157.86291,
+      "depth_m": 286.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 21.69995,
+      "lon": -157.83505,
+      "depth_m": 505.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 21.7374,
+      "lon": -157.79324,
+      "depth_m": 1381.0
+    }
+  ]
+}

@@ -55,7 +55,7 @@ spots:
   - { id: buffalo-bay, name: "Buffalo Bay", town: "Buffelsbaai", lat: -34.0863, lon: 22.9693, offshore_direction: 42, swell_window: [157, 287], offshore_km: 5.0, <<: *saw }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: the-hoek, name: "The Hoek", town: "Noordhoek", lat: -34.0969, lon: 18.3524, offshore_direction: 39, swell_window: [154, 284], offshore_km: 5.0, <<: *saw }  # sat-verified 2026-09-29 (websearch-seeded; normal re-aimed to the open-water arc)
   - { id: sunrise-beach, name: "Sunrise Beach", town: "Muizenberg", lat: -34.1026, lon: 18.4894, offshore_direction: 337, swell_window: [92, 222], offshore_km: 5.0, <<: *saw }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: muizenberg, name: "Muizenberg", town: "Muizenberg", lat: -34.1097, lon: 18.4702, offshore_direction: 296, swell_window: [51, 181], offshore_km: 5.0, <<: *saw }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: muizenberg, name: "Muizenberg", town: "Muizenberg", lat: -34.1097, lon: 18.4702, offshore_direction: 296, swell_window: [51, 181], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *saw }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: noordhoek, name: "Noordhoek", town: "Noordhoek", lat: -34.1130, lon: 18.3518, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, <<: *saw }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: strand, name: "Strand", town: "Strand", lat: -34.1185, lon: 18.8265, offshore_direction: 53, swell_window: [168, 298], offshore_km: 5.0, <<: *saw }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: danger-reef, name: "Danger Reef", town: "Muizenberg", lat: -34.1212, lon: 18.4569, offshore_direction: 320, swell_window: [75, 205], offshore_km: 5.0, <<: *saw }  # sat-verified 2026-09-29 (websearch-seeded; normal re-aimed to the open-water arc)
@@ -114,3 +114,32 @@ spots:
   - { id: witsands, name: "Witsands", town: "Scarborough", lat: -34.1791, lon: 18.3556, offshore_direction: 34, swell_window: [149, 279], offshore_km: 5.0, <<: *saw }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: kanon, name: "Kanon", town: "Kanon", lat: -34.3325, lon: 21.9058, offshore_direction: 254, swell_window: [9, 139], offshore_km: 5.0, <<: *saw }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: platboom, name: "Platboom", town: "Cape Point", lat: -34.3379, lon: 18.4525, offshore_direction: 18, swell_window: [133, 263], offshore_km: 5.0, <<: *saw }  # sat-verified 2026-09-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-04 - famous-break gap pass (web flow; OSM name search + ESRI z14/z16 render, every pin judged on the tile)
+  - { id: dungeons, name: "Dungeons", town: "Hout Bay", lat: -34.0710, lon: 18.3331, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, <<: *saw }  # sat-verified 2026-11-04 (websearch-seeded; big-wave reef off The Sentinel, Hout Bay - the breaking ring is on the tile)
+
+  # ==== SEEDED 2026-11-12 - gap batch 3, 2 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/gap3-south/). North to south.
+  - { id: the-wedge-plett, name: "The Wedge (Plett)", town: "Plettenberg Bay", lat: -34.0547, lon: 23.3796, offshore_direction: 280, swell_window: [35, 165], offshore_km: 5.0, break_type: beach, <<: *saw }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.8)
+  - { id: goukamma-river-mouth, name: "Goukamma River Mouth", town: "Buffelsbaai", lat: -34.0785, lon: 22.9503, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, break_type: rivermouth, <<: *saw }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-11-19 - candidates batch, 2 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/cand-capes/). North to south.
+  - { id: walker-point, name: "Walker Point", town: "Buffelsbaai", lat: -34.0909, lon: 22.9789, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: reef, <<: *saw }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.75)
+  - { id: 365s, name: "365s", town: "Kommetjie", lat: -34.1577, lon: 18.3225, offshore_direction: 63, swell_window: [178, 308], offshore_km: 5.0, break_type: reef, <<: *saw }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-12-01 - south-africa-west, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: spoegriviermond, name: "Spoegriviermond", town: "Hondeklipbaai", lat: -30.4705, lon: 17.3583, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, break_type: beach, <<: *saw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: keurboomstrand, name: "Keurboomstrand", town: "Keurboomstrand", lat: -34.0165, lon: 23.4234, offshore_direction: 324, swell_window: [79, 209], offshore_km: 5.0, break_type: beach, <<: *saw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: eersterivierstrand, name: "Eersterivierstrand", town: "Oubosstrand", lat: -34.0711, lon: 24.2155, offshore_direction: 8, swell_window: [123, 253], offshore_km: 5.0, break_type: beach, <<: *saw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: 1st-beach, name: "1st Beach", town: "Danabaai", lat: -34.2072, lon: 22.0328, offshore_direction: 343, swell_window: [98, 228], offshore_km: 5.0, break_type: beach, <<: *saw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: hippo-pools, name: "Hippo Pools", town: "De Hoop Village", lat: -34.4781, lon: 20.5122, offshore_direction: 34, swell_window: [149, 279], offshore_km: 5.0, break_type: beach, <<: *saw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

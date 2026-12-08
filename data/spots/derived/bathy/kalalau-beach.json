@@ -1,0 +1,72 @@
+{
+  "spot": "kalalau-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    22.173,
+    -159.6588
+  ],
+  "bearing_seaward_deg": 329.0,
+  "nearshore_depth_m": 14.0,
+  "offshore_depth_m": 2710.0,
+  "mean_slope_m_per_km": 151.89,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 22.17493,
+      "lon": -159.66005,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 22.17685,
+      "lon": -159.6613,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 22.18071,
+      "lon": -159.6638,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 22.18842,
+      "lon": -159.6688,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 22.19613,
+      "lon": -159.67381,
+      "depth_m": 90.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 22.21154,
+      "lon": -159.68382,
+      "depth_m": 456.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 22.23466,
+      "lon": -159.69883,
+      "depth_m": 1352.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 22.26549,
+      "lon": -159.71886,
+      "depth_m": 1995.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 22.31173,
+      "lon": -159.74892,
+      "depth_m": 2710.0
+    }
+  ]
+}

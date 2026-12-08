@@ -32,3 +32,65 @@ spots:
   - { id: tiruchendur, name: "Tiruchendur", town: "Tiruchendur", lat: 8.4930, lon: 78.1290, offshore_direction: 309, swell_window: [64, 194], offshore_km: 5.0, <<: *tn }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: manapad-point, name: "Manapad Point", town: "Manapad", lat: 8.3719, lon: 78.0663, offshore_direction: 338, swell_window: [93, 223], offshore_km: 5.0, <<: *tn }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: vattakottai, name: "Vattakottai", town: "Kanyakumari", lat: 8.1269, lon: 77.5667, offshore_direction: 321, swell_window: [76, 206], offshore_km: 5.0, <<: *tn }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - tamil-nadu, 11 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: kottivakkam-beach, name: "Kottivakkam Beach", town: "Alandur", lat: 12.9693, lon: 80.2656, offshore_direction: 280, swell_window: [35, 165], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: neelangarai-beach, name: "Neelangarai Beach", town: "Alandur", lat: 12.9496, lon: 80.2617, offshore_direction: 279, swell_window: [34, 164], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: french-beach-tamil-nadu, name: "French Beach", town: "Keelpettai", lat: 12.1436, lon: 79.9356, offshore_direction: 302, swell_window: [57, 187], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: kilinjalmedu-beach, name: "Kilinjalmedu Beach", town: "Kilinjalmedu", lat: 10.9458, lon: 79.8530, offshore_direction: 274, swell_window: [29, 159], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: kuttam-beach, name: "Kuttam Beach", town: "Kuttam", lat: 8.3088, lon: 77.9444, offshore_direction: 336, swell_window: [91, 221], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: navaladi-beach, name: "Navaladi Beach", town: "Navaladi", lat: 8.2496, lon: 77.8290, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: thengapattnam-beach, name: "Thengapattnam Beach", town: "Enayam Puthenthurai", lat: 8.2232, lon: 77.1820, offshore_direction: 55, swell_window: [170, 300], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: panjal-beach, name: "Panjal Beach", town: "Perumanal", lat: 8.1586, lon: 77.6593, offshore_direction: 344, swell_window: [99, 229], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: ethankadu-beach, name: "Ethankadu Beach", town: "Kanahappapuram", lat: 8.1417, lon: 77.5891, offshore_direction: 319, swell_window: [74, 204], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: blue-beach-thekkurichi, name: "Blue Beach - Thekkurichi", town: "Rajakkamangalam", lat: 8.1204, lon: 77.3605, offshore_direction: 15, swell_window: [130, 260], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: sanguthurai-beach, name: "Sanguthurai Beach", town: "Puthenthurai", lat: 8.1002, lon: 77.4253, offshore_direction: 16, swell_window: [131, 261], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - tamil-nadu, 26 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: koraikuppam-beach, name: "Koraikuppam Beach", town: "Pazhaverkadu", lat: 13.3823, lon: 80.3335, offshore_direction: 251, swell_window: [6, 136], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: arupadaiveedu-temple-beach, name: "Arupadaiveedu Temple Beach", town: "Chennai", lat: 12.9890, lon: 80.2697, offshore_direction: 282, swell_window: [37, 167], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: paramankeni, name: "Paramankeni", town: "Cheyur", lat: 12.3603, lon: 80.0768, offshore_direction: 307, swell_window: [62, 192], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: thirtavari-beach, name: "Thirtavari Beach", town: "Ekkiar Kuppam", lat: 12.1946, lon: 79.9698, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: anumanthai-kuppam-beach, name: "Anumanthai Kuppam Beach", town: "Anumanthai Kuppam", lat: 12.1208, lon: 79.9213, offshore_direction: 302, swell_window: [57, 187], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: chettinagar-rock-beach, name: "Chettinagar Rock Beach", town: "Chettinagar", lat: 12.1026, lon: 79.9093, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: puthupattu-beach, name: "Puthupattu Beach", town: "Kilputhupattu", lat: 12.0519, lon: 79.8787, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: kalapet-beach, name: "Kalapet beach", town: "Kalapet", lat: 12.0285, lon: 79.8674, offshore_direction: 293, swell_window: [48, 178], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: eden-beach-blue-flag-beach, name: "Eden Beach - Blue flag Beach", town: "Veerampattinam", lat: 11.8814, lon: 79.8244, offshore_direction: 282, swell_window: [37, 167], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: panitithu-beach, name: "Panitithu Beach", town: "Panitithu", lat: 11.8280, lon: 79.8054, offshore_direction: 288, swell_window: [43, 173], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: narambai-beach, name: "Narambai Beach", town: "Narambai", lat: 11.8117, lon: 79.8010, offshore_direction: 283, swell_window: [38, 168], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: silver-beach-devanampattanam, name: "Silver Beach, Devanampattanam", town: "Devanampattanam", lat: 11.7365, lon: 79.7862, offshore_direction: 283, swell_window: [38, 168], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: cuddalore-old-town-beach, name: "Cuddalore Old Town Beach", town: "Cuddalore Old Town", lat: 11.7119, lon: 79.7809, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: raasapettai-beach, name: "Raasapettai Beach", town: "Raasapettai", lat: 11.6818, lon: 79.7725, offshore_direction: 284, swell_window: [39, 169], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: chitrai-pettai-beach, name: "Chitrai Pettai Beach", town: "Chitiraipettai", lat: 11.6385, lon: 79.7636, offshore_direction: 281, swell_window: [36, 166], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: saamiyaar-pettai-beach, name: "Saamiyaar Pettai Beach", town: "Saamiyarpettai", lat: 11.5501, lon: 79.7598, offshore_direction: 261, swell_window: [16, 146], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: chinna-vaaikaal-beach, name: "Chinna Vaaikaal Beach", town: "Pichavaram", lat: 11.4496, lon: 79.8016, offshore_direction: 253, swell_window: [8, 138], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: chidambaram-beach, name: "Chidambaram Beach", town: "Kodiyampalaiyam", lat: 11.4085, lon: 79.8145, offshore_direction: 260, swell_window: [15, 145], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: toduvai-beach, name: "Toduvai Beach", town: "Toduvaipattanacheri", lat: 11.2725, lon: 79.8407, offshore_direction: 261, swell_window: [16, 146], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: chandirapadi-beach, name: "Chandirapadi Beach", town: "Chandirapadi", lat: 10.9999, lon: 79.8547, offshore_direction: 272, swell_window: [27, 157], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: neravy-beach, name: "Neravy Beach", town: "Karaikal", lat: 10.9022, lon: 79.8525, offshore_direction: 269, swell_window: [24, 154], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: nagore-beach, name: "Nagore Beach", town: "Nagore", lat: 10.8122, lon: 79.8509, offshore_direction: 266, swell_window: [21, 151], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: kunadal-beach, name: "Kunadal Beach", town: "Kalikumarapuram", lat: 8.2563, lon: 77.8489, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: thoomaiyarpuram-beach, name: "Thoomaiyarpuram Beach", town: "Thoomaiyarpuram Kabi", lat: 8.1901, lon: 77.7611, offshore_direction: 328, swell_window: [83, 213], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: kudankulam-kappaladi-beach, name: "Kudankulam Kappaladi Beach", town: "Perumanal", lat: 8.1611, lon: 77.6800, offshore_direction: 356, swell_window: [111, 241], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: chettikulam-anuvijay-beach, name: "Chettikulam Anuvijay Beach", town: "Perumanal", lat: 8.1559, lon: 77.6346, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - tamil-nadu, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: nanjai-beach, name: "Nanjai Beach", town: "Nayakkar Pettai", lat: 11.6137, lon: 79.7595, offshore_direction: 277, swell_window: [32, 162], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: silver-beach, name: "Silver Beach", town: "Pudukuppam", lat: 11.5273, lon: 79.7659, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: mandavamedu-beach, name: "Mandavamedu Beach", town: "Mandavamedu", lat: 11.3318, lon: 79.8362, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: emerald-beach-tamil-nadu, name: "Emerald Beach", town: "Sinnurpet", lat: 10.9807, lon: 79.8540, offshore_direction: 271, swell_window: [26, 156], offshore_km: 5.0, break_type: beach, <<: *tn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

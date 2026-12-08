@@ -1,0 +1,72 @@
+{
+  "spot": "nagtabon-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.9338,
+    118.6435
+  ],
+  "bearing_seaward_deg": 313.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 70.0,
+  "mean_slope_m_per_km": 4.56,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.93533,
+      "lon": 118.64183,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.93687,
+      "lon": 118.64016,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.93993,
+      "lon": 118.63682,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.94607,
+      "lon": 118.63014,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.9522,
+      "lon": 118.62347,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.96447,
+      "lon": 118.61011,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.98286,
+      "lon": 118.59007,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.00739,
+      "lon": 118.56335,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.04418,
+      "lon": 118.52327,
+      "depth_m": 70.0
+    }
+  ]
+}

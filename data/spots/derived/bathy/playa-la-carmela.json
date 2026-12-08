@@ -1,0 +1,72 @@
+{
+  "spot": "playa-la-carmela",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.0486,
+    -64.3467
+  ],
+  "bearing_seaward_deg": 341.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 51.0,
+  "mean_slope_m_per_km": 2.99,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.05073,
+      "lon": -64.34745,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.05285,
+      "lon": -64.34819,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.0571,
+      "lon": -64.34968,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.06561,
+      "lon": -64.35267,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.07411,
+      "lon": -64.35565,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.09112,
+      "lon": -64.36162,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.11662,
+      "lon": -64.37057,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.15064,
+      "lon": -64.38251,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.20165,
+      "lon": -64.40043,
+      "depth_m": 51.0
+    }
+  ]
+}

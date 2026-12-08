@@ -25,14 +25,14 @@ spots:
   # tools/spot-seed/work/panama/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: isla-grande-portobelo, name: "Isla Grande", town: "Isla Grande", lat: 9.6367, lon: -79.5661, offshore_direction: 183, swell_window: [298, 68], offshore_km: 5.0, ideal: {wind_dir: [140, 280], size_m: [0.8, 2.5]}, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
+  - { id: isla-grande-portobelo, name: "Isla Grande", town: "Isla Grande", lat: 9.6367, lon: -79.5661, offshore_direction: 183, swell_window: [298, 68], offshore_km: 5.0, ideal: {wind_dir: [140, 280], size_m: [0.8, 2.5]}, level: [intermediate, expert], hazards: "Rocks", <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: maria-chiquita, name: "María Chiquita", town: "María Chiquita", lat: 9.4468, lon: -79.7630, offshore_direction: 198, swell_window: [313, 83], offshore_km: 5.0, ideal: {wind_dir: [140, 280], size_m: [0.8, 2.5]}, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: playa-bluff, name: "Playa Bluff", town: "Bocas del Toro", lat: 9.4049, lon: -82.2484, offshore_direction: 233, swell_window: [348, 118], offshore_km: 5.0, ideal: {wind_dir: [140, 280], size_m: [0.8, 2.5]}, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: playa-paunch, name: "Paunch", town: "Big Creek", lat: 9.3691, lon: -82.2397, offshore_direction: 246, swell_window: [1, 131], offshore_km: 5.0, ideal: {wind_dir: [140, 280], size_m: [0.8, 2.5]}, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: old-mans-carenero, name: "Old Man's", town: "Bocas del Toro", lat: 9.3538, lon: -82.2276, offshore_direction: 177, swell_window: [292, 62], offshore_km: 5.0, ideal: {wind_dir: [140, 280], size_m: [0.8, 2.5]}, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: wizard-beach, name: "Wizard Beach", town: "Old Bank", lat: 9.3519, lon: -82.1975, offshore_direction: 219, swell_window: [334, 104], offshore_km: 5.0, ideal: {wind_dir: [140, 280], size_m: [0.8, 2.5]}, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: black-rock-carenero, name: "Black Rock", town: "Bocas del Toro", lat: 9.3494, lon: -82.2287, offshore_direction: 246, swell_window: [1, 131], offshore_km: 5.0, ideal: {wind_dir: [140, 280], size_m: [0.8, 2.5]}, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
-  - { id: playa-malibu-gorgona, name: "Playa Malibú", town: "Chame", lat: 8.5589, lon: -79.8425, offshore_direction: 346, swell_window: [101, 231], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
+  - { id: playa-malibu-gorgona, name: "Playa Malibú", town: "Chame", lat: 8.5589, lon: -79.8425, offshore_direction: 346, swell_window: [101, 231], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: playa-coronado, name: "Playa Coronado", town: "Coronado", lat: 8.5294, lon: -79.8783, offshore_direction: 335, swell_window: [90, 220], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: playa-teta, name: "Playa Teta", town: "Coronado", lat: 8.5070, lon: -79.9165, offshore_direction: 343, swell_window: [98, 228], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: playa-el-palmar, name: "Playa El Palmar", town: "San Carlos", lat: 8.4674, lon: -79.9542, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
@@ -42,9 +42,42 @@ spots:
   - { id: playa-la-barqueta, name: "Playa La Barqueta", town: "Guarumal", lat: 8.2697, lon: -82.4875, offshore_direction: 18, swell_window: [133, 263], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: playa-las-lajas, name: "Playa Las Lajas", town: "Las Lajas", lat: 8.1714, lon: -81.8754, offshore_direction: 20, swell_window: [135, 265], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: morro-negrito, name: "Morro Negrito", town: "Quebrada de Piedra", lat: 8.0452, lon: -81.7124, offshore_direction: 100, swell_window: [215, 345], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
-  - { id: santa-catalina, name: "Santa Catalina", town: "Santa Catalina", lat: 7.6257, lon: -81.2515, offshore_direction: 346, swell_window: [101, 231], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
-  - { id: playa-estero, name: "Playa Estero", town: "Santa Catalina", lat: 7.6241, lon: -81.2450, offshore_direction: 26, swell_window: [141, 271], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
-  - { id: playa-destiladeros, name: "Playa Destiladeros", town: "Pedasí", lat: 7.4508, lon: -80.0393, offshore_direction: 19, swell_window: [134, 264], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
+  - { id: santa-catalina, name: "Santa Catalina", town: "Santa Catalina", lat: 7.6257, lon: -81.2515, offshore_direction: 346, swell_window: [101, 231], offshore_km: 5.0, level: [expert, pro], hazards: "Big waves, rocks", <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
+  - { id: playa-estero, name: "Playa Estero", town: "Santa Catalina", lat: 7.6241, lon: -81.2450, offshore_direction: 26, swell_window: [141, 271], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
+  - { id: playa-destiladeros, name: "Playa Destiladeros", town: "Pedasí", lat: 7.4508, lon: -80.0393, offshore_direction: 19, swell_window: [134, 264], offshore_km: 5.0, level: [expert, pro], hazards: "Big waves", <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: playa-venao, name: "Playa Venao", town: "Pedasí", lat: 7.4321, lon: -80.1929, offshore_direction: 6, swell_window: [121, 251], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: playa-guanico, name: "Playa Guánico", town: "Guanico Abajo", lat: 7.2743, lon: -80.4166, offshore_direction: 354, swell_window: [109, 239], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
   - { id: playa-cambutal, name: "Playa Cambutal", town: "Cambutal", lat: 7.2492, lon: -80.5036, offshore_direction: 47, swell_window: [162, 292], offshore_km: 5.0, <<: *pa }  # sat-verified 2026-08-27 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - gap batch 4, 7 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/gap4-centralam/). North to south.
+  - { id: silverbacks, name: "Silverbacks", town: "Old Bank", lat: 9.3615, lon: -82.2032, offshore_direction: 165, swell_window: [280, 50], offshore_km: 5.0, break_type: reef, <<: *pa }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.8)
+  - { id: playa-serena-coronado, name: "Playa Serena", town: "Coronado", lat: 8.5222, lon: -79.8991, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+  - { id: punta-burica, name: "Punta Burica", town: "Bella Vista", lat: 8.0310, lon: -82.8705, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, break_type: reef, <<: *pa }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
+  - { id: punta-brava, name: "Punta Brava", town: "Santa Catalina", lat: 7.6151, lon: -81.2397, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, break_type: point, <<: *pa }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.75)
+  - { id: playa-el-toro, name: "Playa El Toro", town: "Pedasí", lat: 7.5297, lon: -80.0025, offshore_direction: 250, swell_window: [5, 135], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
+  - { id: playa-morrillo, name: "Playa Morrillo", town: "Morrillo", lat: 7.4906, lon: -80.9551, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+  - { id: punta-mala, name: "Punta Mala", town: "Punta Mala", lat: 7.4679, lon: -79.9997, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-11-30 - panama, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: playa-maggi, name: "Playa Maggi", town: "Ailidub", lat: 9.5596, lon: -79.0853, offshore_direction: 210, swell_window: [325, 95], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: dreffe-beach, name: "Dreffe Beach", town: "Old Bank", lat: 9.3454, lon: -82.1809, offshore_direction: 199, swell_window: [314, 84], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - panama, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: cocuye-abajo, name: "Cocuyé Abajo", town: "Santa Isabel", lat: 9.5540, lon: -79.1282, offshore_direction: 159, swell_window: [274, 44], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-paraguito, name: "Playa Paragüito", town: "Bijao", lat: 8.3897, lon: -80.0792, offshore_direction: 325, swell_window: [80, 210], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: farallon, name: "Farallón", town: "Farallon", lat: 8.3598, lon: -80.1309, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: playa-reina, name: "Playa Reina", town: "Mariato", lat: 7.6209, lon: -80.9972, offshore_direction: 16, swell_window: [131, 261], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: playa-panamaes, name: "Playa Panamaes", town: "Pedasí", lat: 7.4411, lon: -80.0761, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, break_type: beach, <<: *pa }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)

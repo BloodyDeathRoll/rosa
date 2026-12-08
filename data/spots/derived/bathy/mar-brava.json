@@ -1,0 +1,72 @@
+{
+  "spot": "mar-brava",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -9.2836,
+    -78.5043
+  ],
+  "bearing_seaward_deg": 210.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 95.0,
+  "mean_slope_m_per_km": 4.79,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -9.28555,
+      "lon": -78.50544,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -9.28749,
+      "lon": -78.50658,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -9.29139,
+      "lon": -78.50886,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -9.29918,
+      "lon": -78.51341,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -9.30696,
+      "lon": -78.51797,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -9.32254,
+      "lon": -78.52708,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -9.3459,
+      "lon": -78.54076,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -9.37706,
+      "lon": -78.55899,
+      "depth_m": 88.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -9.42378,
+      "lon": -78.58635,
+      "depth_m": 95.0
+    }
+  ]
+}

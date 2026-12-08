@@ -1,0 +1,72 @@
+{
+  "spot": "gunwalloe-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.0615,
+    -5.2857
+  ],
+  "bearing_seaward_deg": 234.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 60.0,
+  "mean_slope_m_per_km": 2.82,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.06018,
+      "lon": -5.28853,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.05886,
+      "lon": -5.29137,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.05621,
+      "lon": -5.29703,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.05093,
+      "lon": -5.30836,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.04564,
+      "lon": -5.31969,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.03506,
+      "lon": -5.34234,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.01918,
+      "lon": -5.37629,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 49.99799,
+      "lon": -5.42152,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 49.96617,
+      "lon": -5.4893,
+      "depth_m": 60.0
+    }
+  ]
+}

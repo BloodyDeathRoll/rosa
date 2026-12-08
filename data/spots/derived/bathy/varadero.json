@@ -1,0 +1,72 @@
+{
+  "spot": "varadero",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    23.1526,
+    -81.2568
+  ],
+  "bearing_seaward_deg": 331.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 966.0,
+  "mean_slope_m_per_km": 54.25,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 23.15457,
+      "lon": -81.25799,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 23.15653,
+      "lon": -81.25917,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 23.16047,
+      "lon": -81.26154,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 23.16833,
+      "lon": -81.26628,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 23.1762,
+      "lon": -81.27103,
+      "depth_m": 85.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 23.19193,
+      "lon": -81.28052,
+      "depth_m": 315.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 23.21552,
+      "lon": -81.29475,
+      "depth_m": 571.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 23.24698,
+      "lon": -81.31374,
+      "depth_m": 781.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 23.29416,
+      "lon": -81.34224,
+      "depth_m": 966.0
+    }
+  ]
+}

@@ -68,8 +68,7 @@
       }
       /* The app's own bottom treatment, so the splash hands over to a screen that
          already looks like it: the two-tone mesh here, the particle field on the
-         canvas below (mounted by main.tsx the moment the bundle parses - the
-         splash is still up for at least a second after that). Values are copied
+         canvas below (mounted by main.tsx the moment the bundle parses). Values are copied
          rather than tokenised because this block is painted before styles.css
          exists; keep them in step with --glow-* there. */
       #splash .splash-glow,
@@ -209,13 +208,10 @@
           rating formula is public - see <a href="/about/how">how it works</a> and
           <a href="/about/reading">reading the forecast</a>.
         </p>
-        <p><a href="/map">Surf map</a> · <a href="/charts">Swell charts</a></p>
+        <p><a href="/map">Surf map</a> · <a href="/charts">Swell charts</a> · <a href="/regions">Surf spots by region</a></p>
       </main>
       <!-- /prerender:app-static -->
     </div>
-    <script>
-      window.__ROSA_SPLASH_T = Date.now();
-    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

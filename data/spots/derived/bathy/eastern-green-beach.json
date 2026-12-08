@@ -1,0 +1,72 @@
+{
+  "spot": "eastern-green-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    30.2751,
+    -86.0103
+  ],
+  "bearing_seaward_deg": 204.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 28.0,
+  "mean_slope_m_per_km": 1.41,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 30.27305,
+      "lon": -86.01136,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 30.27099,
+      "lon": -86.01242,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 30.26688,
+      "lon": -86.01454,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 30.25867,
+      "lon": -86.01877,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 30.25045,
+      "lon": -86.023,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 30.23402,
+      "lon": -86.03147,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 30.20937,
+      "lon": -86.04416,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 30.1765,
+      "lon": -86.06108,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 30.1272,
+      "lon": -86.08642,
+      "depth_m": 28.0
+    }
+  ]
+}

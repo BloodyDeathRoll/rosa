@@ -1,0 +1,72 @@
+{
+  "spot": "ventura",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    6.429,
+    79.9932
+  ],
+  "bearing_seaward_deg": 247.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 57.0,
+  "mean_slope_m_per_km": 3.15,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 6.42812,
+      "lon": 79.99112,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 6.42724,
+      "lon": 79.98903,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 6.42549,
+      "lon": 79.98487,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 6.42197,
+      "lon": 79.97654,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 6.41846,
+      "lon": 79.96821,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 6.41143,
+      "lon": 79.95155,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 6.40088,
+      "lon": 79.92656,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 6.38682,
+      "lon": 79.89324,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 6.36573,
+      "lon": 79.84327,
+      "depth_m": 57.0
+    }
+  ]
+}

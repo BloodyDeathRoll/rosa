@@ -24,22 +24,22 @@ spots:
   # tools/spot-seed/work/outer-banks/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: corolla, name: "Corolla", town: "Corolla", lat: 36.3815, lon: -75.8241, offshore_direction: 258, swell_window: [13, 143], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: kitty-hawk-pier, name: "Kitty Hawk Pier", town: "Kitty Hawk", lat: 36.1011, lon: -75.7092, offshore_direction: 247, swell_window: [2, 132], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: corolla, name: "Corolla", town: "Corolla", lat: 36.3815, lon: -75.8241, offshore_direction: 258, swell_window: [13, 143], offshore_km: 5.0, level: [intermediate, expert], hazards: "Heavy shorebreak, rip currents", <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: kitty-hawk-pier, name: "Kitty Hawk Pier", town: "Kitty Hawk", lat: 36.1011, lon: -75.7092, offshore_direction: 247, swell_window: [2, 132], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: avalon-pier, name: "Avalon Pier", town: "Kill Devil Hills", lat: 36.0439, lon: -75.6726, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: nags-head-pier, name: "Nags Head Pier", town: "Nags Head", lat: 35.9730, lon: -75.6295, offshore_direction: 244, swell_window: [359, 129], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: jennette-s-pier, name: "Jennette's Pier", town: "Nags Head", lat: 35.9096, lon: -75.5939, offshore_direction: 248, swell_window: [3, 133], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: nags-head-pier, name: "Nags Head Pier", town: "Nags Head", lat: 35.9730, lon: -75.6295, offshore_direction: 244, swell_window: [359, 129], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: jennette-s-pier, name: "Jennette's Pier", town: "Nags Head", lat: 35.9096, lon: -75.5939, offshore_direction: 248, swell_window: [3, 133], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: s-turns-nc, name: "S-Turns", town: "Rodanthe", lat: 35.5945, lon: -75.4613, offshore_direction: 263, swell_window: [18, 148], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: avon-pier, name: "Avon Pier", town: "Avon", lat: 35.3470, lon: -75.4997, offshore_direction: 284, swell_window: [39, 169], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: avon-pier, name: "Avon Pier", town: "Avon", lat: 35.3470, lon: -75.4997, offshore_direction: 284, swell_window: [39, 169], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: cape-hatteras-lighthouse, name: "Cape Hatteras Lighthouse", town: "Buxton", lat: 35.2539, lon: -75.5197, offshore_direction: 302, swell_window: [57, 187], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: the-cove-nc, name: "The Cove", town: "Buxton", lat: 35.2262, lon: -75.5280, offshore_direction: 1, swell_window: [116, 246], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: frisco-pier, name: "Frisco Pier", town: "Frisco", lat: 35.2233, lon: -75.6424, offshore_direction: 343, swell_window: [98, 228], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: ocracoke-beach, name: "Ocracoke Beach", town: "Ocracoke", lat: 35.1051, lon: -75.9504, offshore_direction: 325, swell_window: [80, 210], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: emerald-isle, name: "Emerald Isle", town: "Emerald Isle", lat: 34.6589, lon: -77.0328, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: topsail-beach, name: "Topsail Beach", town: "Topsail Beach", lat: 34.3634, lon: -77.6281, offshore_direction: 315, swell_window: [70, 200], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: crystal-pier, name: "Crystal Pier", town: "Wrightsville Beach", lat: 34.1926, lon: -77.8033, offshore_direction: 299, swell_window: [54, 184], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: carolina-beach-pier, name: "Carolina Beach Pier", town: "Carolina Beach", lat: 34.0564, lon: -77.8797, offshore_direction: 291, swell_window: [46, 176], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: kure-beach, name: "Kure Beach", town: "Kure Beach", lat: 33.9864, lon: -77.9077, offshore_direction: 285, swell_window: [40, 170], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: ocracoke-beach, name: "Ocracoke Beach", town: "Ocracoke", lat: 35.1051, lon: -75.9504, offshore_direction: 325, swell_window: [80, 210], offshore_km: 5.0, level: [intermediate, expert], hazards: "Heavy shorebreak, rip currents", <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: emerald-isle, name: "Emerald Isle", town: "Emerald Isle", lat: 34.6589, lon: -77.0328, offshore_direction: 345, swell_window: [100, 230], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: topsail-beach, name: "Topsail Beach", town: "Topsail Beach", lat: 34.3634, lon: -77.6281, offshore_direction: 315, swell_window: [70, 200], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: crystal-pier, name: "Crystal Pier", town: "Wrightsville Beach", lat: 34.1926, lon: -77.8033, offshore_direction: 299, swell_window: [54, 184], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: carolina-beach-pier, name: "Carolina Beach Pier", town: "Carolina Beach", lat: 34.0564, lon: -77.8797, offshore_direction: 291, swell_window: [46, 176], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: kure-beach, name: "Kure Beach", town: "Kure Beach", lat: 33.9864, lon: -77.9077, offshore_direction: 285, swell_window: [40, 170], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *obx }  # sat-verified 2026-09-03 (websearch-seeded)
 
   # ==== SEEDED 2026-10-09 - outer-banks, 6 spots (primary coastline flow: 0 OSM surf beacons,
   # © OpenStreetMap contributors, ODbL; secondary web-search flow: 6 named breaks, multi-geocoded
@@ -49,8 +49,28 @@ spots:
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
   - { id: surf-city-pier, name: "Surf City Pier", town: "Surf City", lat: 34.4250, lon: -77.5446, offshore_direction: 325, swell_window: [80, 210], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: masonboro-inlet, name: "Masonboro Inlet", town: "Wrightsville Beach", lat: 34.1866, lon: -77.8069, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: fort-fisher, name: "Fort Fisher", town: "Kure Beach", lat: 33.9649, lon: -77.9198, offshore_direction: 292, swell_window: [47, 177], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: holden-beach, name: "Holden Beach", town: "Holden Beach", lat: 33.9099, lon: -78.2972, offshore_direction: 354, swell_window: [109, 239], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: masonboro-inlet, name: "Masonboro Inlet", town: "Wrightsville Beach", lat: 34.1866, lon: -77.8069, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents, strong currents", <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: fort-fisher, name: "Fort Fisher", town: "Kure Beach", lat: 33.9649, lon: -77.9198, offshore_direction: 292, swell_window: [47, 177], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: holden-beach, name: "Holden Beach", town: "Holden Beach", lat: 33.9099, lon: -78.2972, offshore_direction: 354, swell_window: [109, 239], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: oak-island-pier, name: "Oak Island Pier", town: "Oak Island", lat: 33.9030, lon: -78.0814, offshore_direction: 14, swell_window: [129, 259], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: ocean-isle-beach-pier, name: "Ocean Isle Beach Pier", town: "Ocean Isle Beach", lat: 33.8868, lon: -78.4352, offshore_direction: 344, swell_window: [99, 229], offshore_km: 5.0, <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: ocean-isle-beach-pier, name: "Ocean Isle Beach Pier", town: "Ocean Isle Beach", lat: 33.8868, lon: -78.4352, offshore_direction: 344, swell_window: [99, 229], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents, strong currents", <<: *obx }  # sat-verified 2026-10-09 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - outer-banks, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: coquina-beach, name: "Coquina Beach", town: "Wanchese", lat: 35.8341, lon: -75.5577, offshore_direction: 252, swell_window: [7, 137], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Heavy shorebreak, rip currents", <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: bald-beach, name: "Bald Beach", town: "Little Kinnakeet", lat: 35.4132, lon: -75.4846, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: beach, <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: indian-beach, name: "Indian Beach", town: "Salter Path", lat: 34.6879, lon: -76.8712, offshore_direction: 356, swell_window: [111, 241], offshore_km: 5.0, break_type: beach, <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: sea-haven-beach, name: "Sea Haven Beach", town: "North Topsail Beach", lat: 34.4641, lon: -77.4766, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: beach, <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: masonboro-island-reserve, name: "Masonboro Island Reserve", town: "Myrtle Grove", lat: 34.1225, lon: -77.8517, offshore_direction: 294, swell_window: [49, 179], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Strong currents", <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - outer-banks, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: bare-sand-beach, name: "Bare Sand Beach", town: "Harkers Island", lat: 34.6757, lon: -76.4844, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *obx }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

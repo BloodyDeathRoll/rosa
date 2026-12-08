@@ -1,0 +1,72 @@
+{
+  "spot": "edingsville-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    32.5236,
+    -80.2686
+  ],
+  "bearing_seaward_deg": 143.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 13.0,
+  "mean_slope_m_per_km": 0.85,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 32.5218,
+      "lon": -80.267,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 32.52001,
+      "lon": -80.26539,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 32.51642,
+      "lon": -80.26218,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 32.50923,
+      "lon": -80.25576,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 32.50205,
+      "lon": -80.24935,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 32.48768,
+      "lon": -80.23652,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 32.46613,
+      "lon": -80.21728,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 32.43739,
+      "lon": -80.19165,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 32.39427,
+      "lon": -80.15323,
+      "depth_m": 13.0
+    }
+  ]
+}

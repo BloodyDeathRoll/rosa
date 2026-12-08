@@ -1,0 +1,72 @@
+{
+  "spot": "plage-le-figuier-1-boumerdas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.7735,
+    3.5072
+  ],
+  "bearing_seaward_deg": 337.0,
+  "nearshore_depth_m": -16.0,
+  "offshore_depth_m": 1429.0,
+  "mean_slope_m_per_km": 81.41,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.77557,
+      "lon": 3.5061,
+      "depth_m": -16.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.77764,
+      "lon": 3.50501,
+      "depth_m": -16.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.78178,
+      "lon": 3.50281,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.79006,
+      "lon": 3.49842,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.79833,
+      "lon": 3.49404,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.81489,
+      "lon": 3.48525,
+      "depth_m": 185.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.83972,
+      "lon": 3.47207,
+      "depth_m": 733.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.87283,
+      "lon": 3.45449,
+      "depth_m": 849.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.92248,
+      "lon": 3.42808,
+      "depth_m": 1429.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-chica-peru-2",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -11.1554,
+    -77.5998
+  ],
+  "bearing_seaward_deg": 249.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 84.0,
+  "mean_slope_m_per_km": 5.13,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -11.15621,
+      "lon": -77.60194,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -11.15701,
+      "lon": -77.60408,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -11.15862,
+      "lon": -77.60836,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -11.16185,
+      "lon": -77.61692,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -11.16507,
+      "lon": -77.62547,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -11.17151,
+      "lon": -77.64259,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -11.18118,
+      "lon": -77.66827,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -11.19406,
+      "lon": -77.7025,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -11.21337,
+      "lon": -77.75387,
+      "depth_m": 84.0
+    }
+  ]
+}

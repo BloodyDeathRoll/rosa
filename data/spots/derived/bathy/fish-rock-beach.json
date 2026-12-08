@@ -1,0 +1,72 @@
+{
+  "spot": "fish-rock-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.8031,
+    -123.5807
+  ],
+  "bearing_seaward_deg": 209.0,
+  "nearshore_depth_m": -20.0,
+  "offshore_depth_m": 147.0,
+  "mean_slope_m_per_km": 9.41,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.80113,
+      "lon": -123.5821,
+      "depth_m": -20.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.79917,
+      "lon": -123.5835,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.79523,
+      "lon": -123.58629,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.78737,
+      "lon": -123.59189,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.7795,
+      "lon": -123.59748,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.76377,
+      "lon": -123.60866,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.74017,
+      "lon": -123.62542,
+      "depth_m": 94.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.70869,
+      "lon": -123.64775,
+      "depth_m": 120.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.66148,
+      "lon": -123.68121,
+      "depth_m": 147.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "squibnocket-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.3065,
+    -70.7856
+  ],
+  "bearing_seaward_deg": 217.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 32.0,
+  "mean_slope_m_per_km": 1.63,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.3047,
+      "lon": -70.7874,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.30291,
+      "lon": -70.7892,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.29932,
+      "lon": -70.7928,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.29213,
+      "lon": -70.80001,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.28495,
+      "lon": -70.80721,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.27058,
+      "lon": -70.8216,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.24903,
+      "lon": -70.84319,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.22028,
+      "lon": -70.87194,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.17715,
+      "lon": -70.91503,
+      "depth_m": 32.0
+    }
+  ]
+}

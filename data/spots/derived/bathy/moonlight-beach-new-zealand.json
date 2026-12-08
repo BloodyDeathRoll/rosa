@@ -1,0 +1,72 @@
+{
+  "spot": "moonlight-beach-new-zealand",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -43.3515,
+    169.9892
+  ],
+  "bearing_seaward_deg": 315.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 170.0,
+  "mean_slope_m_per_km": 9.18,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -43.34991,
+      "lon": 169.98701,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -43.34832,
+      "lon": 169.98483,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -43.34514,
+      "lon": 169.98046,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -43.33878,
+      "lon": 169.97171,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -43.33242,
+      "lon": 169.96297,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -43.3197,
+      "lon": 169.9455,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -43.30061,
+      "lon": 169.9193,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -43.27514,
+      "lon": 169.88439,
+      "depth_m": 122.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -43.23693,
+      "lon": 169.83208,
+      "depth_m": 170.0
+    }
+  ]
+}

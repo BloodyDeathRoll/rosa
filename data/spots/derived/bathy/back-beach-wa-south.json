@@ -1,0 +1,72 @@
+{
+  "spot": "back-beach-wa-south",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.0302,
+    117.2979
+  ],
+  "bearing_seaward_deg": 184.0,
+  "nearshore_depth_m": -41.0,
+  "offshore_depth_m": 75.0,
+  "mean_slope_m_per_km": 6.54,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.03244,
+      "lon": 117.29771,
+      "depth_m": -41.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.03469,
+      "lon": 117.29752,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.03917,
+      "lon": 117.29713,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.04814,
+      "lon": 117.29637,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.05711,
+      "lon": 117.2956,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.07506,
+      "lon": 117.29407,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.10197,
+      "lon": 117.29177,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.13786,
+      "lon": 117.28869,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.19168,
+      "lon": 117.28408,
+      "depth_m": 75.0
+    }
+  ]
+}

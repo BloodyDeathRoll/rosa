@@ -1,0 +1,72 @@
+{
+  "spot": "playa-la-tiza",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -12.4367,
+    -76.7748
+  ],
+  "bearing_seaward_deg": 263.0,
+  "nearshore_depth_m": -51.0,
+  "offshore_depth_m": 109.0,
+  "mean_slope_m_per_km": 9.01,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -12.43697,
+      "lon": -76.77709,
+      "depth_m": -51.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -12.43725,
+      "lon": -76.77937,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -12.4378,
+      "lon": -76.78394,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -12.43889,
+      "lon": -76.79308,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -12.43999,
+      "lon": -76.80222,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -12.44218,
+      "lon": -76.8205,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -12.44546,
+      "lon": -76.84793,
+      "depth_m": 80.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -12.44983,
+      "lon": -76.88449,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -12.45638,
+      "lon": -76.93934,
+      "depth_m": 109.0
+    }
+  ]
+}

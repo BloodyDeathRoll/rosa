@@ -24,15 +24,45 @@ spots:
   # tools/spot-seed/work/east-java/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: teleng-ria, name: "Teleng Ria", town: "Pacitan", lat: -8.2220, lon: 111.0786, offshore_direction: 10, swell_window: [125, 255], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: pancer-door, name: "Pancer Door", town: "Pacitan", lat: -8.2343, lon: 111.1020, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: watu-karung, name: "Watu Karung", town: "Watu Karung", lat: -8.2373, lon: 110.9733, offshore_direction: 12, swell_window: [127, 257], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: srau, name: "Srau", town: "Pacitan", lat: -8.2503, lon: 110.9949, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: ngliyep, name: "Ngliyep", town: "Ngliyep", lat: -8.3836, lon: 112.4242, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: balekambang, name: "Balekambang", town: "Balekambang", lat: -8.4033, lon: 112.5398, offshore_direction: 358, swell_window: [113, 243], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: red-island, name: "Red Island", town: "Pulau Merah", lat: -8.5910, lon: 114.0174, offshore_direction: 27, swell_window: [142, 272], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: teleng-ria, name: "Teleng Ria", town: "Pacitan", lat: -8.2220, lon: 111.0786, offshore_direction: 10, swell_window: [125, 255], offshore_km: 5.0, level: [intermediate, pro], hazards: "Rip currents", <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: pancer-door, name: "Pancer Door", town: "Pacitan", lat: -8.2343, lon: 111.1020, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, level: [expert, pro], hazards: "Big waves, strong currents", <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: watu-karung, name: "Watu Karung", town: "Watu Karung", lat: -8.2373, lon: 110.9733, offshore_direction: 12, swell_window: [127, 257], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, big waves, rip currents", <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: srau, name: "Srau", town: "Pacitan", lat: -8.2503, lon: 110.9949, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, level: [intermediate, pro], hazards: "Rocks", <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: ngliyep, name: "Ngliyep", town: "Ngliyep", lat: -8.3836, lon: 112.4242, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, level: [expert, pro], hazards: "Big waves", <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: balekambang, name: "Balekambang", town: "Balekambang", lat: -8.4033, lon: 112.5398, offshore_direction: 358, swell_window: [113, 243], offshore_km: 5.0, level: [expert, pro], hazards: "Big waves", <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: red-island, name: "Red Island", town: "Pulau Merah", lat: -8.5910, lon: 114.0174, offshore_direction: 27, swell_window: [142, 272], offshore_km: 5.0, level: [expert, pro], hazards: "Big waves", <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
   - { id: lampon, name: "Lampon", town: "Pesanggaran", lat: -8.6161, lon: 114.0978, offshore_direction: 6, swell_window: [121, 251], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: tiger-tracks, name: "Tiger Tracks", town: "Grajagan", lat: -8.7070, lon: 114.3755, offshore_direction: 60, swell_window: [175, 305], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: g-land-kongs, name: "G-Land (Kongs)", town: "Grajagan", lat: -8.7283, lon: 114.3472, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: g-land-moneytrees, name: "G-Land (Moneytrees)", town: "Grajagan", lat: -8.7334, lon: 114.3408, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: g-land-speedies, name: "G-Land (Speedies)", town: "Grajagan", lat: -8.7392, lon: 114.3378, offshore_direction: 50, swell_window: [165, 295], offshore_km: 5.0, <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: tiger-tracks, name: "Tiger Tracks", town: "Grajagan", lat: -8.7070, lon: 114.3755, offshore_direction: 60, swell_window: [175, 305], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: g-land-kongs, name: "G-Land (Kongs)", town: "Grajagan", lat: -8.7283, lon: 114.3472, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, big waves, rip currents", <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: g-land-moneytrees, name: "G-Land (Moneytrees)", town: "Grajagan", lat: -8.7334, lon: 114.3408, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, big waves, strong currents", <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: g-land-speedies, name: "G-Land (Speedies)", town: "Grajagan", lat: -8.7392, lon: 114.3378, offshore_direction: 50, swell_window: [165, 295], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, big waves", <<: *ejv }  # sat-verified 2026-09-02 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - east-java, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pantai-modangan, name: "Pantai Modangan", town: "Kalitekuk", lat: -8.3494, lon: 112.3607, offshore_direction: 28, swell_window: [143, 273], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Strong currents", <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: sendiki-beach, name: "Sendiki Beach", town: "Tambakrejo", lat: -8.4170, lon: 112.7248, offshore_direction: 0, swell_window: [115, 245], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Heavy shorebreak", <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: watu-ulo, name: "Watu Ulo", town: "Watuulo", lat: -8.4252, lon: 113.5647, offshore_direction: 354, swell_window: [109, 239], offshore_km: 5.0, break_type: beach, level: [expert, pro], hazards: "Big waves, strong currents", <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: pantai-meru, name: "Pantai Meru", town: "Andongrejo", lat: -8.4952, lon: 113.8031, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - east-java, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pantai-pelang, name: "Pantai Pelang", town: "Panggul", lat: -8.2587, lon: 111.4249, offshore_direction: 4, swell_window: [119, 249], offshore_km: 5.0, break_type: beach, level: [expert, pro], hazards: "Big waves", <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: pantai-pondok-urang, name: "Pantai Pondok Urang", town: "Ngliyep", lat: -8.3989, lon: 112.4856, offshore_direction: 19, swell_window: [134, 264], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: pantai-rajegwesi, name: "Pantai Rajegwesi", town: "Rajegwesi", lat: -8.5589, lon: 113.9387, offshore_direction: 14, swell_window: [129, 259], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: pantai-sukamade, name: "Pantai Sukamade", town: "Rajegwesi", lat: -8.5639, lon: 113.8902, offshore_direction: 22, swell_window: [137, 267], offshore_km: 5.0, break_type: beach, <<: *ejv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - east-java, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pantai-wonogoro, name: "Pantai Wonogoro", town: "Wonorogo", lat: -8.4048, lon: 112.5655, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, break_type: beach, level: [expert, pro], hazards: "Big waves", <<: *ejv }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

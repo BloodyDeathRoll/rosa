@@ -1,0 +1,72 @@
+{
+  "spot": "black-sands-beach-california",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.8241,
+    -122.5082
+  ],
+  "bearing_seaward_deg": 247.0,
+  "nearshore_depth_m": 13.0,
+  "offshore_depth_m": 34.0,
+  "mean_slope_m_per_km": 1.18,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.82322,
+      "lon": -122.51082,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.82234,
+      "lon": -122.51344,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.82059,
+      "lon": -122.51868,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.81707,
+      "lon": -122.52916,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.81355,
+      "lon": -122.53964,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.80652,
+      "lon": -122.56059,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.79596,
+      "lon": -122.59201,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.78187,
+      "lon": -122.63389,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.7607,
+      "lon": -122.69668,
+      "depth_m": 34.0
+    }
+  ]
+}

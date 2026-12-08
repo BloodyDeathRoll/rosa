@@ -1,0 +1,72 @@
+{
+  "spot": "menasina",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    42.1334,
+    8.6153
+  ],
+  "bearing_seaward_deg": 225.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 1281.0,
+  "mean_slope_m_per_km": 71.83,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 42.13181,
+      "lon": 8.61316,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 42.13022,
+      "lon": 8.61101,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 42.12704,
+      "lon": 8.60673,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 42.12068,
+      "lon": 8.59815,
+      "depth_m": 79.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 42.11432,
+      "lon": 8.58958,
+      "depth_m": 201.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 42.1016,
+      "lon": 8.57245,
+      "depth_m": 309.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 42.08251,
+      "lon": 8.54675,
+      "depth_m": 637.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 42.05704,
+      "lon": 8.51252,
+      "depth_m": 1248.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 42.01883,
+      "lon": 8.46123,
+      "depth_m": 1281.0
+    }
+  ]
+}

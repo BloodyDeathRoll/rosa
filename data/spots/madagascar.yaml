@@ -26,3 +26,26 @@ spots:
   - { id: lavanono, name: "Lavanono", town: "Lavanono", lat: -25.4280, lon: 44.9370, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, <<: *mad }  # sat-verified 2026-09-04 (websearch-seeded)
   - { id: baie-maxime, name: "Baie Maxime", town: "Mahambo", lat: -17.4852, lon: 49.4755, offshore_direction: 260, swell_window: [15, 145], offshore_km: 5.0, <<: *mad }  # sat-verified 2026-09-04 (websearch-seeded)
   - { id: libanona, name: "Libanona", town: "Fort Dauphin", lat: -25.0360, lon: 46.9830, offshore_direction: 320, swell_window: [75, 205], offshore_km: 5.0, <<: *mad }  # sat-verified 2026-09-04 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - gap batch, 1 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/gap-indian/). North to south.
+  - { id: plage-monseigneur, name: "Plage Monseigneur", town: "Fort Dauphin", lat: -25.0362, lon: 46.9986, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: reef, <<: *mad }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-11-30 - madagascar, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-de-bevava, name: "Plage de Bevava", town: "Tolanaro", lat: -25.0686, lon: 46.9445, offshore_direction: 19, swell_window: [134, 264], offshore_km: 5.0, break_type: beach, <<: *mad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+
+  # ==== SEEDED 2026-11-30 - madagascar, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: mananivo, name: "Mananivo", town: "Sainte Luce", lat: -24.7952, lon: 47.1811, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: beach, <<: *mad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: tsirangoa, name: "Tsirangoa", town: "Ambovombe", lat: -25.2659, lon: 46.0925, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, break_type: beach, <<: *mad }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

@@ -1,0 +1,72 @@
+{
+  "spot": "bald-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    35.4132,
+    -75.4846
+  ],
+  "bearing_seaward_deg": 90.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 25.0,
+  "mean_slope_m_per_km": 1.18,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 35.4132,
+      "lon": -75.48184,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 35.4132,
+      "lon": -75.47908,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 35.4132,
+      "lon": -75.47357,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 35.4132,
+      "lon": -75.46253,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 35.4132,
+      "lon": -75.4515,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 35.41319,
+      "lon": -75.42943,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 35.41317,
+      "lon": -75.39632,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 35.41313,
+      "lon": -75.35218,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 35.41304,
+      "lon": -75.28598,
+      "depth_m": 25.0
+    }
+  ]
+}

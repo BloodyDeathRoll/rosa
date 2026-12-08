@@ -1,0 +1,72 @@
+{
+  "spot": "playa-agua-salada",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.2207,
+    -65.688
+  ],
+  "bearing_seaward_deg": 21.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 91.0,
+  "mean_slope_m_per_km": 5.35,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.2228,
+      "lon": -65.68718,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.2249,
+      "lon": -65.68636,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.2291,
+      "lon": -65.68473,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.23749,
+      "lon": -65.68145,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.24589,
+      "lon": -65.67817,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.26268,
+      "lon": -65.67162,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.28787,
+      "lon": -65.6618,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.32145,
+      "lon": -65.64869,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.37182,
+      "lon": -65.62902,
+      "depth_m": 91.0
+    }
+  ]
+}

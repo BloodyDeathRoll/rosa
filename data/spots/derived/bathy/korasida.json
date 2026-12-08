@@ -1,0 +1,72 @@
+{
+  "spot": "korasida",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.481,
+    24.1878
+  ],
+  "bearing_seaward_deg": 93.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 418.0,
+  "mean_slope_m_per_km": 23.21,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.48088,
+      "lon": 24.19067,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.48076,
+      "lon": 24.19354,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.48053,
+      "lon": 24.19927,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.48006,
+      "lon": 24.21074,
+      "depth_m": 73.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.47958,
+      "lon": 24.22222,
+      "depth_m": 133.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.47863,
+      "lon": 24.24516,
+      "depth_m": 289.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.4772,
+      "lon": 24.27958,
+      "depth_m": 516.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.47527,
+      "lon": 24.32546,
+      "depth_m": 551.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.47235,
+      "lon": 24.39428,
+      "depth_m": 418.0
+    }
+  ]
+}

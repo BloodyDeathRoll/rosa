@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-dei-bianchi",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    44.1686,
+    8.3455
+  ],
+  "bearing_seaward_deg": 164.0,
+  "nearshore_depth_m": 14.0,
+  "offshore_depth_m": 976.0,
+  "mean_slope_m_per_km": 54.2,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 44.16644,
+      "lon": 8.34636,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 44.16428,
+      "lon": 8.34723,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 44.15996,
+      "lon": 8.34896,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 44.15131,
+      "lon": 8.35241,
+      "depth_m": 154.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 44.14267,
+      "lon": 8.35586,
+      "depth_m": 265.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 44.12537,
+      "lon": 8.36277,
+      "depth_m": 505.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 44.09944,
+      "lon": 8.37311,
+      "depth_m": 815.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 44.06485,
+      "lon": 8.3869,
+      "depth_m": 803.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 44.01298,
+      "lon": 8.40754,
+      "depth_m": 976.0
+    }
+  ]
+}

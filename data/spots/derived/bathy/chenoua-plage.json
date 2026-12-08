@@ -1,0 +1,72 @@
+{
+  "spot": "chenoua-plage",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.6029,
+    2.4115
+  ],
+  "bearing_seaward_deg": 31.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 301.0,
+  "mean_slope_m_per_km": 16.68,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.60483,
+      "lon": 2.41294,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.60675,
+      "lon": 2.41438,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.61061,
+      "lon": 2.41727,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.61832,
+      "lon": 2.42304,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.62602,
+      "lon": 2.42881,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.64144,
+      "lon": 2.44036,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.66456,
+      "lon": 2.45769,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.69538,
+      "lon": 2.48082,
+      "depth_m": 129.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.74161,
+      "lon": 2.51554,
+      "depth_m": 301.0
+    }
+  ]
+}

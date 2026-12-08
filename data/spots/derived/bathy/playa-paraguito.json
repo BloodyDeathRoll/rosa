@@ -1,0 +1,72 @@
+{
+  "spot": "playa-paraguito",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    8.3897,
+    -80.0792
+  ],
+  "bearing_seaward_deg": 145.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 29.0,
+  "mean_slope_m_per_km": 2.2,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 8.38786,
+      "lon": -80.0779,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 8.38602,
+      "lon": -80.07659,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 8.38233,
+      "lon": -80.07399,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 8.37497,
+      "lon": -80.06877,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 8.3676,
+      "lon": -80.06356,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 8.35287,
+      "lon": -80.05313,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 8.33076,
+      "lon": -80.03749,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 8.30129,
+      "lon": -80.01665,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 8.25709,
+      "lon": -79.98538,
+      "depth_m": 29.0
+    }
+  ]
+}

@@ -372,7 +372,7 @@ button {
   /* Frosted: a translucent wash of the page colour plus a heavy blur. Blur
      alone left the cards scrolling underneath legible straight through the
      greeting (2026-09-13); the wash is what keeps the header text readable. */
-  background: color-mix(in srgb, var(--body-bg) 75%, transparent);
+  background: color-mix(in srgb, var(--body-bg) 90%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -400,7 +400,7 @@ button {
 .brand-lead {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 20.6px;
+  font-size: 16px;
   letter-spacing: -0.01em;
   line-height: 1;
 }
@@ -677,7 +677,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--card) 85%, transparent);
+  background: color-mix(in srgb, var(--body-bg) 90%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -773,7 +773,7 @@ button {
   position: sticky;
   top: 52px;
   z-index: 18;
-  background: color-mix(in srgb, var(--card) 85%, transparent);
+  background: color-mix(in srgb, var(--body-bg) 90%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -1007,7 +1007,7 @@ button {
   padding: 10px calc(var(--edge, 12px) + var(--coast-pad)) 16px;
   /* Same frosted treatment as the app header above it, so the two read as one
      band and the dates stay readable over the cards passing underneath. */
-  background: color-mix(in srgb, var(--body-bg) 75%, transparent);
+  background: color-mix(in srgb, var(--body-bg) 90%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -1639,12 +1639,29 @@ a.rank-card:hover {
 /* The open spot's name, left-aligned beside the chevron. */
 .spot-top .spot-top-name {
   flex: 0 1 auto;
+  margin: 0;
   min-width: 0;
   font-size: 18.7px;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* The selected day's surfer level: a small line of its own under the name, starting where the name starts. */
+.spot-top {
+  flex-wrap: wrap;
+}
+.spot-top .spot-top-level {
+  flex: 0 0 100%;
+  margin: -12px 0 6px;
+  padding-left: 44px; /* the back arrow and its gap */
+  font-size: 12.1px;
+  color: var(--muted-foreground);
+}
+.spot-top .spot-top-level b {
+  font-weight: 600;
+  color: var(--foreground);
 }
 
 /* Spot screen sticky head: top bar + date bar move as one block, pinned to the
@@ -1654,7 +1671,7 @@ a.rank-card:hover {
   top: 0;
   z-index: 19;
   padding-top: env(safe-area-inset-top);
-  background: color-mix(in srgb, var(--card) 88%, transparent);
+  background: color-mix(in srgb, var(--body-bg) 90%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -2010,6 +2027,10 @@ a.rank-card:hover {
 }
 .cam {
   margin: 0 0 14px;
+}
+/* LocationMap: desktop only, the DESKTOP block shows it in the cam's place */
+.spot-map {
+  display: none;
 }
 
 .cam-frame {
@@ -2590,11 +2611,297 @@ a.rank-card:hover {
   border-top: 1px solid var(--border);
 }
 
+/* About the break, today, the week's best day, the water (SpotFacts): four
+   sections of one anatomy - a title, then a card with a drawing of the data
+   beside its label/value rows. Separated by space and card ground only, no rules. */
+.facts-sec {
+  /* small labels: the page's muted grey is ~3.3:1 at this size, this is 4.5:1 or better in both themes */
+  --ink-2: color-mix(in srgb, var(--foreground) 68%, transparent);
+  /* the drawings' blue and green: a step deeper than the page's on the light
+     card, so the band reads on the sea and the arrow on the sand */
+  --blue: #0985d1;
+  --green: color-mix(in srgb, var(--wind-good) 40%, var(--rating-firing));
+  --track: color-mix(in srgb, var(--foreground) 9%, transparent);
+  --rest: 42%; /* how much of its colour a bar keeps when it is not the best day's */
+  padding: 14px 0 6px;
+}
+/* A phone shows one card at a time: the Map tab's snap strip, a card a view,
+   each under its own title. A stand-in of the last card sits before the first
+   and one of the first after the last, so a swipe past either end carries on
+   round (SpotFacts steps off a stand-in once the strip is at rest). */
+.facts-strip {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.facts-strip::-webkit-scrollbar {
+  display: none;
+}
+.fact-block {
+  flex: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 8px; /* the bottom keeps the card's shadow inside the strip */
+  /* holds the card's .sr-only text: with no positioned box inside the strip that text
+     escapes the strip's clip, sits a card or two right of the screen and widens the
+     page, so a phone could pinch out to 3.4 screens (2026-12-03) */
+  position: relative;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+/* which card is showing; a dot also takes a key or a tap to its card */
+.facts-dots {
+  display: flex;
+  justify-content: center;
+}
+.facts-dots button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 24px;
+}
+.facts-dots button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--foreground) 24%, transparent);
+  transition: background 0.2s;
+}
+.facts-dots .on::before {
+  background: var(--foreground);
+}
+.facts-dots button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+:root[data-theme="dark"] .facts-sec {
+  --blue: var(--accent);
+  --green: color-mix(in srgb, var(--wind-good) 76%, #fff);
+  --track: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --rest: 24%; /* the bright tiers glow on the dark card: held further back, or a fair day outshines an epic one */
+}
+.facts-sec .eyebrow {
+  display: block;
+  margin: 0 0 10px;
+  font-size: 12.1px;
+  color: var(--ink-2);
+}
+.facts-sec .nw {
+  white-space: nowrap;
+}
+.fact-card {
+  flex: 1; /* every card as tall as the tallest, so the page holds still as the strip turns */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 12px 6px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+}
+/* every drawing: one box, the compass's - a 92 disc in the middle, a margin for the rim letters */
+.fg {
+  --sea: color-mix(in srgb, var(--accent) 20%, transparent);
+  --sand: #ecd3a1;
+  --coast: #cfa868;
+  flex: none;
+  width: 124px;
+  height: 124px;
+}
+:root[data-theme="dark"] .fg {
+  --sea: color-mix(in srgb, var(--accent) 24%, transparent);
+  --sand: #6c573c;
+  --coast: #b3925f;
+}
+.bc-sea {
+  fill: var(--sea);
+}
+.bc-land {
+  fill: var(--sand);
+}
+.bc-coast {
+  stroke: var(--coast);
+  stroke-width: 1.5;
+}
+.bc-band {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.bc-face,
+.bc-spot {
+  fill: var(--foreground);
+}
+.bc-face {
+  stroke: var(--foreground);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+/* in units of the 138 box: 11px on screen at this width; the desktop sizes set their own */
+.bc-pt {
+  font-size: 12.2px;
+  font-weight: 600;
+  fill: var(--ink-2);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.bc-wind {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* today: a ring, the rating's share of it in the rating's colour, the score inside */
+.fg-ring {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 9;
+}
+.fg-arc {
+  stroke-linecap: round;
+}
+.fg-num {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  fill: var(--foreground);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+/* the week: every day's bar in its rating's colour, held back so the best day's is the strongest */
+.fg-bar {
+  fill: color-mix(in srgb, var(--c) var(--rest), var(--track));
+}
+.fg .on .fg-bar {
+  fill: var(--c);
+}
+.fg .on .bc-pt {
+  font-weight: 700;
+  fill: var(--foreground);
+}
+/* the level: a scale of four named levels, the break's own stretch filled and its names standing out */
+.fg-fill {
+  fill: var(--blue);
+}
+.fg .fg-scale.on {
+  font-weight: 700;
+  fill: var(--foreground);
+}
+/* the water: glass, mercury, a scale */
+.fg-glass {
+  fill: var(--track);
+}
+.fg-merc {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.fg-bulb {
+  fill: var(--blue);
+}
+.fg-tick {
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.fg .fg-scale {
+  text-anchor: start;
+  font-weight: 500;
+}
+.facts {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+  color: var(--foreground);
+}
+/* row keys, the house wetsuit icon among them: one size, one weight */
+.facts svg {
+  grid-row: 1 / span 2;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.facts .fi-face {
+  fill: currentColor;
+}
+.facts .fi-band,
+.facts .fi-tide,
+.facts .fi-thermo {
+  stroke: var(--blue);
+  stroke-width: 3.2;
+}
+.facts .fi-tide {
+  stroke-width: 2.2;
+}
+.facts .fi-thermo circle {
+  fill: var(--blue);
+}
+.facts .fi-level {
+  stroke: var(--blue);
+  stroke-width: 4;
+}
+.facts .fi-level .fi-rail {
+  stroke: var(--track);
+}
+.facts .fi-wind {
+  stroke: var(--green);
+  stroke-width: 2.4;
+}
+.facts .fi-dot {
+  stroke: none;
+}
+.facts dt {
+  font-size: 11.1px;
+  color: var(--ink-2);
+}
+.facts dd {
+  margin: 1px 0 0;
+  font-size: 14.3px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
 /* Other nearby spots - the Map tab's cards, scrolling under the sun row. */
 .nearby-sec {
   padding: 16px 0 22px;
   margin-top: 12px;
   border-top: 1px solid var(--border);
+}
+.spot-about {
+  margin: 0;
+  padding: 0 16px 24px;
+  font-size: 13.2px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.spot-about a {
+  color: inherit;
 }
 .nearby-sec .eyebrow {
   display: block;
@@ -3073,6 +3380,36 @@ a.rank-card:hover {
   pointer-events: none;
 }
 
+/* Charts: the tapped point's band range, a pill above a dot on the point itself */
+.chart-probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--tabbar-bg);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  box-shadow: var(--tabbar-shadow);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.chart-probe::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -13px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--foreground);
+  box-shadow: 0 0 0 2px var(--tabbar-bg);
+}
+
 /* Charts instrument deck: a card floating just above the nav pill, in the pill's
    own chrome (same width, fill, border, shadow) - the controls used to lie
    straight on the chart under a gradient scrim and got lost against a busy
@@ -3296,13 +3633,45 @@ a.rank-card:hover {
   border-radius: 6px;
 }
 
-/* Colormap ramp stretches between the tag and the clock; the clock is
-   right-aligned and never wraps or spills past the edge */
-.deck-legend {
+/* Colour key under the head: one block per band, numbers on the band edges,
+   the unit at the end. Each number is a zero-width box so it centres on its edge. */
+.deck-scale {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 4px 2px;
+}
+.deck-scale-bar {
   flex: 1;
   min-width: 0;
-  height: 4px;
+}
+.deck-legend {
+  display: block;
+  height: 8px;
   border-radius: 2px;
+}
+.deck-nums {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.deck-nums i {
+  width: 0;
+  display: flex;
+  justify-content: center;
+  font-style: normal;
+  white-space: nowrap;
+}
+.deck-unit {
+  flex: none;
+  margin-top: -3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
 }
 .deck-clock {
   flex: none;
@@ -4154,6 +4523,7 @@ a.rank-card:hover {
    ========================================================================== */
 
 .desk-bar,
+.desk-foot,
 .sheet-title {
   display: none;
 }
@@ -4168,6 +4538,7 @@ a.rank-card:hover {
     --desk-max: 1440px;
     /* the reading column for text-and-rows screens (Spots, Profile, About, Search) */
     --desk-narrow: 760px;
+    --desk-foot-h: 36px;
   }
   :root:has(.desk-ticker) {
     --desk-top: calc(var(--desk-bar-h) + var(--desk-ticker-h));
@@ -4176,6 +4547,45 @@ a.rank-card:hover {
   .app {
     max-width: none;
     box-shadow: none;
+    /* the pinned footer covers this strip */
+    padding-bottom: var(--desk-foot-h);
+  }
+
+  /* ----- Footer: pinned to the bottom of every screen */
+  .desk-foot {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    /* the same frost as the top bar */
+    background: color-mix(in srgb, var(--body-bg) 90%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+  }
+  .desk-foot-row {
+    height: var(--desk-foot-h);
+    max-width: var(--desk-max);
+    margin: 0 auto;
+    padding: 0 var(--desk-pad);
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 13px;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+  .desk-foot-row a {
+    color: inherit;
+    transition: color 0.15s;
+  }
+  .desk-foot-row a:hover {
+    color: var(--foreground);
+  }
+  .desk-foot-row span {
+    margin-left: auto;
   }
   .tabs {
     display: none;
@@ -4192,7 +4602,7 @@ a.rank-card:hover {
     top: 0;
     z-index: 30;
     /* the same frost as the phone header and the day axis under it */
-    background: color-mix(in srgb, var(--body-bg) 75%, transparent);
+    background: color-mix(in srgb, var(--body-bg) 90%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
@@ -4225,8 +4635,8 @@ a.rank-card:hover {
   .desk-nav a {
     padding: 8px 13px;
     border-radius: 9999px;
-    font-size: 16.5px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 400;
     color: var(--muted-foreground);
     transition: color 0.15s, background 0.15s;
   }
@@ -4428,11 +4838,50 @@ a.rank-card:hover {
     flex: none;
     width: auto;
   }
+  /* one row only: as many cards as the 320 px columns fit (n columns need 340n - 20 px), the rest hidden */
+  .home-cards {
+    container-type: inline-size;
+  }
+  @container (width < 660px) {
+    .hc-slide:nth-child(n + 2) {
+      display: none;
+    }
+  }
+  @container (660px <= width < 1000px) {
+    .hc-slide:nth-child(n + 3) {
+      display: none;
+    }
+  }
+  @container (1000px <= width < 1340px) {
+    .hc-slide:nth-child(n + 4) {
+      display: none;
+    }
+  }
+  @container (1340px <= width < 1680px) {
+    .hc-slide:nth-child(n + 5) {
+      display: none;
+    }
+  }
+  @container (1680px <= width < 2020px) {
+    .hc-slide:nth-child(n + 6) {
+      display: none;
+    }
+  }
   .detail-card {
     border-radius: 18px;
   }
   .detail-card .dc-cam {
     height: 160px;
+  }
+  .detail-card .top .spot-title b {
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .detail-card .surf-range {
+    font-size: 22px;
+  }
+  .detail-card .line {
+    font-size: 13px;
   }
   .detail-card {
     transition: transform 0.18s ease, box-shadow 0.18s ease;
@@ -4490,7 +4939,7 @@ a.rank-card:hover {
   .spot-sticky {
     top: var(--desk-top);
     padding-top: 0;
-    background: color-mix(in srgb, var(--body-bg) 88%, transparent);
+    background: color-mix(in srgb, var(--body-bg) 90%, transparent);
   }
   .spot-top {
     padding: 26px 0 10px;
@@ -4501,6 +4950,10 @@ a.rank-card:hover {
   .spot-top .spot-top-search,
   .spot-top .spot-top-share {
     display: none;
+  }
+  .spot-top .spot-top-level {
+    padding-left: 0;
+    font-size: 14.3px;
   }
   .spot-top .spot-top-name {
     font-size: 37.4px;
@@ -4556,6 +5009,41 @@ a.rank-card:hover {
   }
   .cam-frame {
     border-radius: 18px;
+  }
+  .spot-map {
+    grid-column: 2;
+    grid-row: 1;
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--secondary);
+    cursor: pointer;
+  }
+  /* two classes: maplibre's own .maplibregl-map sets position: relative, which left the box 0 x 0 */
+  .spot-map .spot-map-gl {
+    position: absolute;
+    inset: 0;
+  }
+  .spot-map .sm-pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -100%);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+  }
+  .spot-map .sm-attr {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    font-size: 9.7px;
+    color: var(--muted-foreground);
+  }
+  .spot-map:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .cam-credit {
     padding: 8px 4px 0;
@@ -4620,6 +5108,71 @@ a.rank-card:hover {
     background: var(--emphasis-bg);
   }
 
+  /* No strip here: the four cards in one row across the page's width while each
+     still fits its drawing beside its rows, two by two below that. Each card's
+     pair sits centred. */
+  .facts-sec {
+    padding: 8px 0 12px;
+  }
+  .facts-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    overflow: visible;
+  }
+  .fact-clone,
+  .facts-dots {
+    display: none;
+  }
+  /* section titles as "Other nearby spots" wears them */
+  .facts-sec .eyebrow {
+    margin-bottom: 14px;
+    font-size: 14.3px;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  .fact-block {
+    width: auto;
+    padding: 0;
+  }
+  .fact-card {
+    justify-content: center;
+    gap: 20px;
+    padding: 14px 20px;
+    border-radius: 18px;
+  }
+  .fg {
+    width: 164px;
+    height: 164px;
+  }
+  .bc-pt {
+    font-size: 9.3px; /* 11px on screen at this width */
+  }
+  .facts {
+    flex: 0 1 216px;
+  }
+  @media (min-width: 1360px) {
+    .facts-strip {
+      grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+      gap: 20px;
+    }
+    .fact-card {
+      gap: 6px;
+      padding: 12px 12px 12px 6px;
+    }
+    .fg {
+      width: 116px;
+      height: 116px;
+    }
+    .bc-pt {
+      font-size: 13.1px; /* 11px on screen at this width */
+    }
+    .facts {
+      flex: 0 1 auto;
+    }
+  }
   .nearby-sec {
     padding: 28px 0 40px;
     margin-top: 0;
@@ -4647,7 +5200,7 @@ a.rank-card:hover {
   /* ----- Map & Charts: full bleed under the bar */
   .map-page,
   .app:has(.map-page) .map-canvas {
-    height: calc(100dvh - var(--desk-top));
+    height: calc(100dvh - var(--desk-top) - var(--desk-foot-h));
   }
   .map-screen {
     height: 100%;
@@ -4742,6 +5295,7 @@ a.rank-card:hover {
   .page:has(.brand-title) .app-head,
   .spots-page,
   .settings-page,
+  .region-page .spot-top,
   .page:not(.map-page) .search-head,
   .app:has(.search-head) .spots-page {
     width: 100%;
@@ -4799,7 +5353,7 @@ a.rank-card:hover {
     left: 0;
     top: var(--desk-top);
     width: 50vw;
-    height: calc(100dvh - var(--desk-top));
+    height: calc(100dvh - var(--desk-top) - var(--desk-foot-h));
     aspect-ratio: auto;
     align-items: center;
     z-index: 1;
@@ -5038,6 +5592,290 @@ a.rank-card:hover {
 .seo-static ul {
   padding-left: 18px;
 }
+.seo-static table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.seo-static th,
+.seo-static td {
+  text-align: left;
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.seo-static th {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
 .seo-static a {
   color: var(--accent);
+}
+
+/* ==========================================================================
+   BEST SPOTS THIS WEEK (components/BestWeek.tsx, docs/UI.md)
+   The home page's top section: level tabs over a world map with the five
+   spots pinned, the ranked list beside it on desktop. Phone: the title, then
+   the map alone, edge to edge, with the pill tabs over its top (the component
+   starts the drawn band below them) and +/- zoom buttons.
+   ========================================================================== */
+
+.best-week {
+  position: relative;
+  width: 100vw;
+  margin: 4px 0 28px calc(50% - 50vw);
+}
+.bw-head {
+  padding: 0 6vw;
+}
+/* 44px row: TITLE_H in BestWeek.tsx, which sizes the map to fill the rest of the third */
+.best-week h2 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.bw-tabs {
+  position: absolute;
+  z-index: 2;
+  top: 54px;
+  display: flex;
+  gap: 6px;
+}
+.bw-tabs button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 9999px;
+  background: #0000008c;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.bw-tabs button .lvl-glyph {
+  display: none;
+}
+.bw-tabs button.on {
+  background: #fff;
+  color: #0d1225;
+  font-weight: 600;
+}
+.lvl-glyph {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 13px;
+}
+.lvl-glyph i {
+  width: 3.5px;
+  border-radius: 1px;
+  background: color-mix(in srgb, currentColor 25%, transparent);
+}
+.lvl-glyph i:nth-child(1) { height: 4px; }
+.lvl-glyph i:nth-child(2) { height: 7px; }
+.lvl-glyph i:nth-child(3) { height: 10px; }
+.lvl-glyph i:nth-child(4) { height: 13px; }
+.lvl-glyph i.on {
+  background: currentColor;
+}
+.bw-map {
+  position: relative;
+  overflow: hidden;
+  background: var(--body-bg);
+}
+/* two classes: maplibre's own .maplibregl-map sets position: relative, which left the box 0 x 0 */
+.bw-map .bw-world {
+  position: absolute;
+  inset: 0;
+}
+.bw-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--foreground) 45%, transparent);
+}
+.bw-pin {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 0 3px #fff, 0 4px 12px #0008;
+}
+.bw-zoom {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bw-zoom button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #0000008c;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+}
+.bw-zoom button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.bw-zoom svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.bw-attr {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  font-size: 10px;
+  color: var(--muted-foreground);
+  text-shadow: 0 0 3px var(--body-bg), 0 0 3px var(--body-bg); /* readable over a map label */
+}
+.bw-list {
+  display: none;
+}
+.bw-list a {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 2px 10px;
+  align-items: baseline;
+  padding: 11px 2px;
+  color: inherit;
+  text-decoration: none;
+}
+.bw-list .k {
+  grid-row: span 2;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.bw-list .nm,
+.bw-list .h {
+  font-size: 17px;
+  font-weight: 600;
+}
+.bw-list .h {
+  text-align: right;
+}
+.bw-list .s,
+.bw-list .d {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.bw-list .d {
+  text-align: right;
+}
+.bw-tie {
+  display: block;
+  padding: 6px 2px 0 34px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.bw-none {
+  margin: 0;
+  padding: 12px 2px;
+  color: var(--muted-foreground);
+}
+/* phone: the list is hidden, so an empty level says so over the map */
+.bw-none-map {
+  position: absolute;
+  z-index: 2;
+  left: 6vw;
+  right: 58px; /* clear of the zoom buttons */
+  bottom: 26px;
+  color: var(--foreground);
+}
+
+/* the dark basemap swallows a dark see-through pill */
+@media (max-width: 899px) {
+  :root[data-theme="dark"] .bw-tabs button:not(.on),
+  :root[data-theme="dark"] .bw-zoom button {
+    background: #ffffff2e;
+  }
+}
+
+@media (min-width: 900px) {
+  .best-week {
+    width: auto;
+    margin: 4px 0 40px;
+  }
+  .bw-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 36px;
+    padding: 0;
+    margin-bottom: 14px;
+    color: var(--foreground);
+  }
+  .best-week h2 {
+    font-size: 30px;
+    line-height: inherit;
+  }
+  .bw-tabs {
+    position: static;
+    gap: 18px;
+  }
+  .bw-tabs button,
+  .bw-tabs button.on {
+    padding: 4px 0 6px;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted-foreground);
+    font-size: 15px;
+  }
+  .bw-tabs button.on {
+    color: var(--foreground);
+    border-bottom-color: var(--accent);
+  }
+  .bw-tabs button .lvl-glyph {
+    display: inline-flex;
+  }
+  .bw-body {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 36px;
+    align-items: center;
+  }
+  .bw-map {
+    border-radius: 22px;
+  }
+  .bw-list {
+    display: block;
+  }
+  .bw-zoom,
+  .bw-none-map {
+    display: none;
+  }
 }

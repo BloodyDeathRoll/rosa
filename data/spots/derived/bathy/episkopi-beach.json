@@ -1,0 +1,72 @@
+{
+  "spot": "episkopi-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    35.3512,
+    24.3411
+  ],
+  "bearing_seaward_deg": 2.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 508.0,
+  "mean_slope_m_per_km": 28.39,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 35.35345,
+      "lon": 24.3412,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 35.35569,
+      "lon": 24.34129,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 35.36019,
+      "lon": 24.34148,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 35.36918,
+      "lon": 24.34187,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 35.37816,
+      "lon": 24.34225,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 35.39614,
+      "lon": 24.34303,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 35.4231,
+      "lon": 24.34418,
+      "depth_m": 115.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 35.45905,
+      "lon": 24.34572,
+      "depth_m": 338.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 35.51298,
+      "lon": 24.34804,
+      "depth_m": 508.0
+    }
+  ]
+}

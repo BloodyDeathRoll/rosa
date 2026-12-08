@@ -1,0 +1,72 @@
+{
+  "spot": "playa-gandoca",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.5988,
+    -82.6061
+  ],
+  "bearing_seaward_deg": 54.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 1127.0,
+  "mean_slope_m_per_km": 63.55,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.60012,
+      "lon": -82.60426,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.60144,
+      "lon": -82.60241,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.60409,
+      "lon": -82.59872,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.60937,
+      "lon": -82.59134,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.61466,
+      "lon": -82.58396,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.62523,
+      "lon": -82.5692,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.64108,
+      "lon": -82.54706,
+      "depth_m": 314.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.66222,
+      "lon": -82.51754,
+      "depth_m": 693.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.69392,
+      "lon": -82.47324,
+      "depth_m": 1127.0
+    }
+  ]
+}

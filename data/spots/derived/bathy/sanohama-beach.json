@@ -1,0 +1,72 @@
+{
+  "spot": "sanohama-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.695,
+    139.3823
+  ],
+  "bearing_seaward_deg": 148.0,
+  "nearshore_depth_m": -18.0,
+  "offshore_depth_m": 104.0,
+  "mean_slope_m_per_km": 6.87,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.69309,
+      "lon": 139.38375,
+      "depth_m": -18.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.69119,
+      "lon": 139.3852,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.68737,
+      "lon": 139.3881,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.67975,
+      "lon": 139.39389,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.67212,
+      "lon": 139.39968,
+      "depth_m": 119.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.65686,
+      "lon": 139.41127,
+      "depth_m": 313.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.63398,
+      "lon": 139.42864,
+      "depth_m": 471.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.60346,
+      "lon": 139.45178,
+      "depth_m": 133.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.55768,
+      "lon": 139.48646,
+      "depth_m": 104.0
+    }
+  ]
+}

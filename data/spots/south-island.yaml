@@ -1,0 +1,86 @@
+# Rosa spot database - South Island (seeded 2026-11-12).
+# Kaikoura's reefs (Mangamaunu, Kahutara), Christchurch's beaches, Dunedin and the Otago
+# Peninsula, Southland and the West Coast. S-SE Southern Ocean swell on the east, W-SW on the west.
+# Names and coordinates from the regional councils' coastal-plan surf break layers and the NZCPS 2010 schedule,
+# cross-read with surf guides and tourism boards.
+# Every spot carries offshore_km along its own seaward normal; break_type per spot.
+# Defaults are TODO calibrate.
+
+country: "New Zealand"
+
+defaults: &sinz
+  timezone: Pacific/Auckland
+  height_coeff: 1.0
+  break_type: beach
+  swell_window: [51, 181]
+  ideal:
+    wind_dir: [251, 341]
+    size_m: [0.6, 2.5]
+
+spots:
+
+  # ==== SEEDED 2026-11-12 - south-island, 24 spots (web-search flow; coordinates from OSM /
+  # Nominatim / Photon, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: tauranga-bay, name: "Tauranga Bay", town: "Tauranga Bay", lat: -41.7684, lon: 171.4594, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: ward-beach, name: "Ward Beach", town: "Ward", lat: -41.8455, lon: 174.1836, offshore_direction: 301, swell_window: [56, 186], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: kekerengu, name: "Kekerengu", town: "Kekerengu", lat: -42.0019, lon: 174.0116, offshore_direction: 292, swell_window: [47, 177], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: okiwi-bay, name: "Okiwi Bay", town: "Clarence", lat: -42.2190, lon: 173.8601, offshore_direction: 318, swell_window: [73, 203], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: mangamaunu, name: "Mangamaunu", town: "Kaikōura", lat: -42.2972, lon: 173.7497, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: point, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: goochs-beach, name: "Gooch's Beach", town: "Kaikōura", lat: -42.4166, lon: 173.6763, offshore_direction: 41, swell_window: [156, 286], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: kahutara, name: "Kahutara", town: "Peketa", lat: -42.4353, lon: 173.5891, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: point, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: oaro, name: "Oaro", town: "Oaro", lat: -42.5152, lon: 173.5075, offshore_direction: 282, swell_window: [37, 167], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: gore-bay, name: "Gore Bay", town: "Gore Bay", lat: -42.8548, lon: 173.3126, offshore_direction: 293, swell_window: [48, 178], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: waimairi-beach, name: "Waimairi Beach", town: "Spencerville", lat: -43.4857, lon: 172.7245, offshore_direction: 257, swell_window: [12, 142], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: north-beach-christchurch, name: "North Beach", town: "Christchurch", lat: -43.4908, lon: 172.7262, offshore_direction: 256, swell_window: [11, 141], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: new-brighton-christchurch, name: "New Brighton", town: "Christchurch", lat: -43.5053, lon: 172.7313, offshore_direction: 255, swell_window: [10, 140], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: south-new-brighton, name: "South New Brighton", town: "Lyttelton", lat: -43.5293, lon: 172.7409, offshore_direction: 252, swell_window: [7, 137], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: southshore, name: "Southshore", town: "Lyttelton", lat: -43.5497, lon: 172.7516, offshore_direction: 255, swell_window: [10, 140], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: hickory-bay, name: "Hickory Bay", town: "Le Bons Bay", lat: -43.7766, lon: 173.1078, offshore_direction: 306, swell_window: [61, 191], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: magnet-bay, name: "Magnet Bay", town: "Birdlings Flat", lat: -43.8421, lon: 172.7396, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: point, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: karitane, name: "Karitane", town: "Karitāne", lat: -45.6398, lon: 170.6739, offshore_direction: 258, swell_window: [13, 143], offshore_km: 5.0, break_type: point, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: whareakeake-murderers, name: "Whareakeake (Murderers)", town: "Long Beach", lat: -45.7627, lon: 170.6699, offshore_direction: 170, shore_normal: 33, swell_window: [328, 98], offshore_km: 5.0, break_type: point, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: aramoana-the-spit, name: "Aramoana (The Spit)", town: "Aramoana", lat: -45.7752, lon: 170.7081, offshore_direction: 241, swell_window: [356, 126], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: smaills-beach, name: "Smaills Beach", town: "Highcliff", lat: -45.9071, lon: 170.5617, offshore_direction: 15, swell_window: [130, 260], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: st-kilda-dunedin, name: "St Kilda", town: "Dunedin", lat: -45.9089, lon: 170.5120, offshore_direction: 354, swell_window: [109, 239], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: blackhead-dunedin, name: "Blackhead (Dunedin)", town: "Westwood", lat: -45.9237, lon: 170.4434, offshore_direction: 355, swell_window: [110, 240], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: kaka-point, name: "Kaka Point", town: "Kākā Point", lat: -46.3833, lon: 169.7847, offshore_direction: 272, swell_window: [27, 157], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: porpoise-bay, name: "Porpoise Bay", town: "Curio Bay", lat: -46.6453, lon: 169.1148, offshore_direction: 328, swell_window: [83, 213], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - south-island coastline pass, 24 more (primary flow: named OSM beaches
+  # more than 400 m from a DB pin, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: marfells-beach, name: "Marfells Beach", town: "Ward", lat: -41.7255, lon: 174.2064, offshore_direction: 221, swell_window: [336, 106], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: nine-mile-beach-tauranga-bay, name: "Nine Mile Beach", town: "Tauranga Bay", lat: -41.8295, lon: 171.4591, offshore_direction: 93, swell_window: [208, 338], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: punakaiki-beach, name: "Punakaiki Beach", town: "Punakaiki", lat: -42.1015, lon: 171.3362, offshore_direction: 105, swell_window: [220, 350], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: pakiroa-beach, name: "Pakiroa Beach", town: "Punakaiki", lat: -42.1459, lon: 171.3223, offshore_direction: 109, swell_window: [224, 354], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: kararo-beach, name: "Kararo Beach", town: "Greymouth", lat: -42.4682, lon: 171.1851, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: three-mile-beach, name: "Three Mile Beach", town: "Ōkārito", lat: -43.2514, lon: 170.1147, offshore_direction: 128, swell_window: [243, 13], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: waiho-beach, name: "Waiho Beach", town: "Ōkārito", lat: -43.2979, lon: 170.0439, offshore_direction: 118, swell_window: [233, 3], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: gillespies-beach, name: "Gillespies Beach", town: "Karangarua", lat: -43.4159, lon: 169.8175, offshore_direction: 136, swell_window: [251, 21], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: hunt-beach, name: "Hunt Beach", town: "Jacobs River", lat: -43.5320, lon: 169.7026, offshore_direction: 122, swell_window: [237, 7], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: murphy-beach, name: "Murphy Beach", town: "Haast", lat: -43.7123, lon: 169.2313, offshore_direction: 177, swell_window: [292, 62], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: bushy-beach, name: "Bushy Beach", town: "Ōamaru", lat: -45.1225, lon: 170.9802, offshore_direction: 318, swell_window: [73, 203], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: te-hakapureirei-beach, name: "Te Hakapureirei Beach", town: "Kākaunui", lat: -45.2322, lon: 170.8690, offshore_direction: 313, swell_window: [68, 198], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: hampden-beach, name: "Hampden Beach", town: "Hampden", lat: -45.3307, lon: 170.8248, offshore_direction: 273, swell_window: [28, 158], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: katiki-beach, name: "Kātiki Beach", town: "Moeraki", lat: -45.4047, lon: 170.8349, offshore_direction: 304, swell_window: [59, 189], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: south-beach-waikouaiti, name: "South Beach", town: "Waikouaiti", lat: -45.5337, lon: 170.7561, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: victory-beach, name: "Victory Beach", town: "Otakou", lat: -45.8358, lon: 170.7299, offshore_direction: 266, swell_window: [21, 151], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: allans-beach, name: "Allans Beach", town: "Sandymount", lat: -45.8761, lon: 170.6974, offshore_direction: 337, swell_window: [92, 222], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: sandfly-bay, name: "Sandfly Bay", town: "Sandymount", lat: -45.8966, lon: 170.6461, offshore_direction: 1, swell_window: [116, 246], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: boulder-beach-pukehiki, name: "Boulder Beach", town: "Pukehiki", lat: -45.8972, lon: 170.6134, offshore_direction: 2, swell_window: [117, 247], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: measly-beach, name: "Measly Beach", town: "Toko Mouth", lat: -46.2297, lon: 170.0285, offshore_direction: 322, swell_window: [77, 207], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: surat-bay-beach, name: "Surat Bay Beach", town: "New Haven", lat: -46.4773, lon: 169.7328, offshore_direction: 347, swell_window: [102, 232], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: tautuku-beach, name: "Tautuku Beach", town: "Papatowai", lat: -46.5821, lon: 169.4425, offshore_direction: 318, swell_window: [73, 203], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: wallace-beach, name: "Wallace Beach", town: "Progress Valley", lat: -46.6223, lon: 169.2849, offshore_direction: 22, swell_window: [137, 267], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: long-beach-progress-valley, name: "Long Beach", town: "Progress Valley", lat: -46.6274, lon: 169.2634, offshore_direction: 298, swell_window: [53, 183], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-11-12 - 6 more, gap pass (web-search flow; coordinates from OSM, every pin
+  # rendered and judged at z16)
+  - { id: whites-bay, name: "Whites Bay", town: "Rārangi", lat: -41.3866, lon: 174.0583, offshore_direction: 350, swell_window: [105, 235], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: meatworks, name: "Meatworks", town: "Kaikōura", lat: -42.3197, lon: 173.7507, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, break_type: reef, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: nine-mile-greymouth, name: "Nine Mile", town: "Rapahoe", lat: -42.3487, lon: 171.2560, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, break_type: reef, <<: *sinz }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: patiti-point, name: "Patiti Point", town: "Timaru", lat: -44.4121, lon: 171.2657, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: point, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: jacks-point-timaru, name: "Jack's Point", town: "Scarborough", lat: -44.4428, lon: 171.2613, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, break_type: point, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: pipikaretu-beach, name: "Pipikaretu Beach", town: "Harington Point", lat: -45.8013, lon: 170.7440, offshore_direction: 250, swell_window: [5, 135], offshore_km: 5.0, break_type: beach, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-11-12 - 1 more, leftover pass (web-search flow; OSM coordinate, rendered and judged at z16)
+  - { id: mitchells-bay, name: "Mitchells Bay", town: "Riverton / Aparima", lat: -46.3715, lon: 168.0297, offshore_direction: 250, shore_normal: 130, swell_window: [65, 195], offshore_km: 5.0, break_type: point, <<: *sinz }  # sat-verified 2026-11-12 (osm-seeded)

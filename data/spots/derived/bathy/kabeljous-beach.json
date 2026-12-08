@@ -1,0 +1,72 @@
+{
+  "spot": "kabeljous-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.0049,
+    24.9391
+  ],
+  "bearing_seaward_deg": 149.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 67.0,
+  "mean_slope_m_per_km": 3.44,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.00683,
+      "lon": 24.9405,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.00875,
+      "lon": 24.94189,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.01261,
+      "lon": 24.94469,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.02032,
+      "lon": 24.95028,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.02802,
+      "lon": 24.95587,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.04344,
+      "lon": 24.96705,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.06656,
+      "lon": 24.98383,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.09739,
+      "lon": 25.00622,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.14362,
+      "lon": 25.03984,
+      "depth_m": 67.0
+    }
+  ]
+}

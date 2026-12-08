@@ -1,0 +1,72 @@
+{
+  "spot": "playa-cambiaso",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    19.9006,
+    -70.8809
+  ],
+  "bearing_seaward_deg": 307.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 1531.0,
+  "mean_slope_m_per_km": 86.31,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 19.90195,
+      "lon": -70.88281,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 19.90331,
+      "lon": -70.88472,
+      "depth_m": -19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 19.90601,
+      "lon": -70.88854,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 19.91142,
+      "lon": -70.89618,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 19.91684,
+      "lon": -70.90382,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 19.92766,
+      "lon": -70.9191,
+      "depth_m": 111.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 19.94389,
+      "lon": -70.94202,
+      "depth_m": 769.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 19.96552,
+      "lon": -70.9726,
+      "depth_m": 550.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 19.99797,
+      "lon": -71.01848,
+      "depth_m": 1531.0
+    }
+  ]
+}

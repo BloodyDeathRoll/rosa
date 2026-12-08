@@ -35,3 +35,21 @@ spots:
   - { id: park-hotel, name: "Park Hotel", town: "Visakhapatnam", lat: 17.7207, lon: 83.3388, offshore_direction: 328, swell_window: [83, 213], offshore_km: 5.0, <<: *ap }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: rk-beach, name: "RK Beach", town: "Visakhapatnam", lat: 17.7121, lon: 83.3201, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, <<: *ap }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: yarada, name: "Yarada", town: "Yarada", lat: 17.6518, lon: 83.2644, offshore_direction: 327, swell_window: [82, 212], offshore_km: 5.0, <<: *ap }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - andhra-pradesh, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: uppada-beach, name: "Uppada Beach", town: "Uppāda", lat: 17.0816, lon: 82.3414, offshore_direction: 319, swell_window: [74, 204], offshore_km: 5.0, break_type: beach, <<: *ap }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: odalarevu-beach, name: "Odalarevu Beach", town: "Odalarevu", lat: 16.4133, lon: 81.9773, offshore_direction: 333, swell_window: [88, 218], offshore_km: 5.0, break_type: beach, <<: *ap }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - andhra-pradesh, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: thanthadi-beach, name: "Thanthadi Beach", town: "Thanthadhi", lat: 17.5256, lon: 83.0651, offshore_direction: 337, swell_window: [92, 222], offshore_km: 5.0, break_type: beach, <<: *ap }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: rambilli-beach, name: "Rambilli Beach", town: "Vadapalem", lat: 17.4459, lon: 82.9305, offshore_direction: 307, swell_window: [62, 192], offshore_km: 5.0, break_type: beach, <<: *ap }  # sat-verified 2026-11-30 (osm-seeded, opus 0.86)

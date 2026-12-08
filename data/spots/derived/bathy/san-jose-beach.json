@@ -1,0 +1,72 @@
+{
+  "spot": "san-jose-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    14.1636,
+    122.9525
+  ],
+  "bearing_seaward_deg": 20.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 36.0,
+  "mean_slope_m_per_km": 2.31,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 14.16571,
+      "lon": 122.95329,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 14.16783,
+      "lon": 122.95409,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 14.17205,
+      "lon": 122.95567,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 14.1805,
+      "lon": 122.95885,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 14.18895,
+      "lon": 122.96202,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 14.20585,
+      "lon": 122.96836,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 14.23121,
+      "lon": 122.97789,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 14.26501,
+      "lon": 122.99058,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 14.31571,
+      "lon": 123.00964,
+      "depth_m": 36.0
+    }
+  ]
+}

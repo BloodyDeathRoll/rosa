@@ -1,0 +1,72 @@
+{
+  "spot": "kelly-s-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -33.6103,
+    26.8902
+  ],
+  "bearing_seaward_deg": 99.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 74.0,
+  "mean_slope_m_per_km": 4.23,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -33.61065,
+      "lon": 26.89287,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -33.611,
+      "lon": 26.89553,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -33.61171,
+      "lon": 26.90087,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -33.61311,
+      "lon": 26.91153,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -33.61452,
+      "lon": 26.9222,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -33.61732,
+      "lon": 26.94353,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -33.62153,
+      "lon": 26.97554,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -33.62712,
+      "lon": 27.01821,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -33.63547,
+      "lon": 27.08224,
+      "depth_m": 74.0
+    }
+  ]
+}

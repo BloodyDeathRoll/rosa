@@ -1,0 +1,72 @@
+{
+  "spot": "cowdroy-s-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -36.6749,
+    149.9958
+  ],
+  "bearing_seaward_deg": 115.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 118.0,
+  "mean_slope_m_per_km": 6.59,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -36.67585,
+      "lon": 149.99834,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -36.6768,
+      "lon": 150.00088,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -36.6787,
+      "lon": 150.00596,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -36.6825,
+      "lon": 150.01613,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -36.6863,
+      "lon": 150.02629,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -36.69389,
+      "lon": 150.04662,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -36.70528,
+      "lon": 150.07713,
+      "depth_m": 72.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -36.72045,
+      "lon": 150.11782,
+      "depth_m": 91.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -36.74317,
+      "lon": 150.17889,
+      "depth_m": 118.0
+    }
+  ]
+}

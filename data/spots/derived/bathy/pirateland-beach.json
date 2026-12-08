@@ -1,0 +1,72 @@
+{
+  "spot": "pirateland-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.6352,
+    -78.9428
+  ],
+  "bearing_seaward_deg": 132.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 14.0,
+  "mean_slope_m_per_km": 0.68,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.6337,
+      "lon": -78.94079,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.63219,
+      "lon": -78.93879,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.62918,
+      "lon": -78.93477,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.62316,
+      "lon": -78.92675,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.61714,
+      "lon": -78.91872,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.60511,
+      "lon": -78.90268,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.58704,
+      "lon": -78.87862,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.56295,
+      "lon": -78.84655,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.5268,
+      "lon": -78.79849,
+      "depth_m": 14.0
+    }
+  ]
+}

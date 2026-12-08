@@ -1,0 +1,72 @@
+{
+  "spot": "praia-dos-veleiros",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -21.0684,
+    -40.8362
+  ],
+  "bearing_seaward_deg": 99.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 20.0,
+  "mean_slope_m_per_km": 1.63,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -21.06875,
+      "lon": -40.83382,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -21.0691,
+      "lon": -40.83144,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -21.06981,
+      "lon": -40.82668,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -21.07121,
+      "lon": -40.81716,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -21.07262,
+      "lon": -40.80764,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -21.07543,
+      "lon": -40.7886,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -21.07964,
+      "lon": -40.76004,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -21.08524,
+      "lon": -40.72196,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -21.09364,
+      "lon": -40.66483,
+      "depth_m": 20.0
+    }
+  ]
+}

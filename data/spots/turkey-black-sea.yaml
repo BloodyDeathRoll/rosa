@@ -1,0 +1,29 @@
+# Rosa spot database - Turkey, Black Sea coast (seeded 2026-11-12). Kilyos and Ciftalan near Istanbul: N Black Sea
+# wind swell, short and choppy, best autumn to winter.
+# Every spot carries offshore_km along its own seaward normal; break_type per spot.
+# Defaults are TODO calibrate.
+
+country: "Turkey"
+
+defaults: &trb
+  timezone: Europe/Istanbul
+  height_coeff: 1.0
+  break_type: beach
+  swell_window: [320, 90]
+  ideal:
+    wind_dir: [160, 250]
+    size_m: [0.5, 1.5]
+
+spots:
+
+  # ==== SEEDED 2026-11-12 - turkey-black-sea, 2 spots (web-search flow; coordinates from OSM /
+  # Nominatim / Photon, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: kilyos, name: "Kilyos", town: "Kilyos", lat: 41.2458, lon: 29.0299, offshore_direction: 170, swell_window: [285, 55], offshore_km: 5.0, break_type: beach, <<: *trb }  # sat-verified 2026-11-12 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - turkey-black-sea, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: ksrkaya-beach, name: "Kısırkaya Beach", town: "Çiftalan", lat: 41.2533, lon: 28.9698, offshore_direction: 208, swell_window: [323, 93], offshore_km: 5.0, break_type: beach, <<: *trb }  # sat-verified 2026-12-01 (osm-seeded, opus 0.87)

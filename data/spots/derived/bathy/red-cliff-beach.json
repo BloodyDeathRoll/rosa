@@ -1,0 +1,72 @@
+{
+  "spot": "red-cliff-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.5706,
+    153.3378
+  ],
+  "bearing_seaward_deg": 56.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 52.0,
+  "mean_slope_m_per_km": 3.15,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.56934,
+      "lon": 153.33994,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.56809,
+      "lon": 153.34209,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.56557,
+      "lon": 153.34637,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.56054,
+      "lon": 153.35494,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.55551,
+      "lon": 153.36351,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.54545,
+      "lon": 153.38065,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.53035,
+      "lon": 153.40635,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.51021,
+      "lon": 153.44061,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.47999,
+      "lon": 153.49196,
+      "depth_m": 52.0
+    }
+  ]
+}

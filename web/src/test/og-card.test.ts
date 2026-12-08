@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardWhere, escXml, fitLine, fitName, ogCardSvg, textEm } from "../ogCard";
+import { cardWhere, escXml, fitLine, fitName, ogCardSvg, satBbox, textEm } from "../ogCard";
 import { spotHead } from "../head";
 
 const MARK = { d: "M0,0L10,10Z", viewBox: "0 0 762.6 828.1" };
@@ -35,6 +35,26 @@ describe("share card template", () => {
   it("skips a town or region that repeats the name, like spotHead", () => {
     expect(cardWhere({ name: "Hobe Sound", town: "Hobe Sound", region: "South Florida" })).toBe("South Florida");
     expect(cardWhere({ name: "Þorlákshöfn" })).toBe("");
+  });
+
+  it("frames the satellite background on the spot, as wide as the app's card", () => {
+    const [x0, y0, x1, y1] = satBbox(0, 0);
+    expect(x0).toBeCloseTo(-x1);
+    expect(y0).toBeCloseTo(-y1);
+    expect(x1 - x0).toBeCloseTo(398 * 19.109257, 1); // 398 px of z13 tiles, in metres
+    expect((x1 - x0) / (y1 - y0)).toBeCloseTo(1200 / 630);
+    const [t0, , t1] = satBbox(0, 0, 0.75);
+    expect(t1 - t0).toBeCloseTo(0.75 * (x1 - x0));
+    // the corner of the Web Mercator square
+    const [a, b, c, d] = satBbox(85.0511287798, 180);
+    expect((a + c) / 2).toBeCloseTo(20037508.34, 1);
+    expect((b + d) / 2).toBeCloseTo(20037508.34, 1);
+  });
+
+  it("credits the imagery only when the card carries it", () => {
+    const sp = { name: "Beit Yanai", region: "Israel" };
+    expect(ogCardSvg(sp, MARK, "Imagery © Esri")).toContain("Imagery © Esri</text>");
+    expect(ogCardSvg(sp, MARK)).not.toContain("Imagery");
   });
 
   it("points a spot page's share image at its build-time card", () => {

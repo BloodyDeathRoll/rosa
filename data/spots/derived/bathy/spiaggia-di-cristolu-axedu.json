@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-cristolu-axedu",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.3577,
+    9.5989
+  ],
+  "bearing_seaward_deg": 95.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 1073.0,
+  "mean_slope_m_per_km": 60.28,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.3575,
+      "lon": 9.6018,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.35731,
+      "lon": 9.60469,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.35692,
+      "lon": 9.61049,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.35613,
+      "lon": 9.62207,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.35534,
+      "lon": 9.63366,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.35377,
+      "lon": 9.65683,
+      "depth_m": 146.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.35139,
+      "lon": 9.69159,
+      "depth_m": 190.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.34821,
+      "lon": 9.73792,
+      "depth_m": 834.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.34341,
+      "lon": 9.80742,
+      "depth_m": 1073.0
+    }
+  ]
+}

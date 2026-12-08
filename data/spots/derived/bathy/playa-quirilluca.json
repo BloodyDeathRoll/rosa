@@ -1,0 +1,72 @@
+{
+  "spot": "playa-quirilluca",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -32.6976,
+    -71.4583
+  ],
+  "bearing_seaward_deg": 285.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 213.0,
+  "mean_slope_m_per_km": 11.72,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -32.69702,
+      "lon": -71.46088,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -32.69644,
+      "lon": -71.46346,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -32.69527,
+      "lon": -71.46862,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -32.69294,
+      "lon": -71.47894,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -32.69061,
+      "lon": -71.48927,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -32.68595,
+      "lon": -71.50991,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -32.67895,
+      "lon": -71.54086,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -32.66961,
+      "lon": -71.58213,
+      "depth_m": 136.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -32.65557,
+      "lon": -71.64402,
+      "depth_m": 213.0
+    }
+  ]
+}

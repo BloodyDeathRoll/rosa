@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-rocha",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.1174,
+    -8.5395
+  ],
+  "bearing_seaward_deg": 190.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 70.0,
+  "mean_slope_m_per_km": 3.94,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.11519,
+      "lon": -8.53999,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.11297,
+      "lon": -8.54048,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.10854,
+      "lon": -8.54146,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.09969,
+      "lon": -8.54342,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.09083,
+      "lon": -8.54537,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.07312,
+      "lon": -8.54929,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.04655,
+      "lon": -8.55515,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.01112,
+      "lon": -8.56297,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.95798,
+      "lon": -8.57468,
+      "depth_m": 70.0
+    }
+  ]
+}

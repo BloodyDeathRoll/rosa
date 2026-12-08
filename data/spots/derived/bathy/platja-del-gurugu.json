@@ -1,0 +1,72 @@
+{
+  "spot": "platja-del-gurugu",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.4059,
+    0.4233
+  ],
+  "bearing_seaward_deg": 124.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 57.0,
+  "mean_slope_m_per_km": 2.93,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.40464,
+      "lon": 0.42575,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.40339,
+      "lon": 0.4282,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.40087,
+      "lon": 0.43309,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.39584,
+      "lon": 0.44288,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.39081,
+      "lon": 0.45267,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.38075,
+      "lon": 0.47224,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.36564,
+      "lon": 0.50158,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.34549,
+      "lon": 0.54069,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.31525,
+      "lon": 0.5993,
+      "depth_m": 57.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "cala-murtas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.5233,
+    9.6357
+  ],
+  "bearing_seaward_deg": 111.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 1069.0,
+  "mean_slope_m_per_km": 59.83,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.52249,
+      "lon": 9.63842,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.52169,
+      "lon": 9.64114,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.52008,
+      "lon": 9.64658,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.51685,
+      "lon": 9.65747,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.51363,
+      "lon": 9.66835,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.50717,
+      "lon": 9.69011,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.49748,
+      "lon": 9.72274,
+      "depth_m": 168.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.48455,
+      "lon": 9.76624,
+      "depth_m": 712.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.46512,
+      "lon": 9.83146,
+      "depth_m": 1069.0
+    }
+  ]
+}

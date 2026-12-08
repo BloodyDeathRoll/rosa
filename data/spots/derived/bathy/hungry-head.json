@@ -1,0 +1,72 @@
+{
+  "spot": "hungry-head",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -30.5311,
+    153.0258
+  ],
+  "bearing_seaward_deg": 87.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 65.0,
+  "mean_slope_m_per_km": 4.11,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -30.53098,
+      "lon": 153.02841,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -30.53086,
+      "lon": 153.03101,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -30.53063,
+      "lon": 153.03623,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -30.53016,
+      "lon": 153.04665,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -30.52968,
+      "lon": 153.05708,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -30.52874,
+      "lon": 153.07793,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -30.52731,
+      "lon": 153.10921,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -30.52539,
+      "lon": 153.15091,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -30.52249,
+      "lon": 153.21346,
+      "depth_m": 65.0
+    }
+  ]
+}

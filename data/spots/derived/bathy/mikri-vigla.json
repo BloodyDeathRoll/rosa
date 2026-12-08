@@ -1,0 +1,72 @@
+{
+  "spot": "mikri-vigla",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0275,
+    25.3704
+  ],
+  "bearing_seaward_deg": 206.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 79.0,
+  "mean_slope_m_per_km": 4.0,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.02548,
+      "lon": 25.36917,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.02346,
+      "lon": 25.36793,
+      "depth_m": -16.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.01942,
+      "lon": 25.36546,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.01133,
+      "lon": 25.36053,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.00325,
+      "lon": 25.35559,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.98708,
+      "lon": 25.34572,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.96283,
+      "lon": 25.33093,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.93049,
+      "lon": 25.31122,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.88197,
+      "lon": 25.28168,
+      "depth_m": 79.0
+    }
+  ]
+}

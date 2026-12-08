@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-dois-rios",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -23.1831,
+    -44.188
+  ],
+  "bearing_seaward_deg": 115.0,
+  "nearshore_depth_m": 17.0,
+  "offshore_depth_m": 47.0,
+  "mean_slope_m_per_km": 1.69,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -23.18405,
+      "lon": -44.18578,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -23.185,
+      "lon": -44.18357,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -23.1869,
+      "lon": -44.17913,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -23.1907,
+      "lon": -44.17027,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -23.1945,
+      "lon": -44.1614,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -23.2021,
+      "lon": -44.14366,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -23.21349,
+      "lon": -44.11705,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -23.22867,
+      "lon": -44.08156,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -23.25143,
+      "lon": -44.02832,
+      "depth_m": 47.0
+    }
+  ]
+}

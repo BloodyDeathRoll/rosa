@@ -1,0 +1,72 @@
+{
+  "spot": "mitoma-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.7007,
+    130.4139
+  ],
+  "bearing_seaward_deg": 306.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 41.0,
+  "mean_slope_m_per_km": 2.03,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.70202,
+      "lon": 130.41171,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.70334,
+      "lon": 130.40953,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.70599,
+      "lon": 130.40515,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.71127,
+      "lon": 130.39641,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.71656,
+      "lon": 130.38766,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.72712,
+      "lon": 130.37016,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.74297,
+      "lon": 130.3439,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.76409,
+      "lon": 130.30888,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.79575,
+      "lon": 130.25631,
+      "depth_m": 41.0
+    }
+  ]
+}

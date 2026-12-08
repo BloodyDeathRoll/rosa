@@ -1,0 +1,72 @@
+{
+  "spot": "dukchun-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.569,
+    129.4226
+  ],
+  "bearing_seaward_deg": 37.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 118.0,
+  "mean_slope_m_per_km": 6.54,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.5708,
+      "lon": 129.42428,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.57259,
+      "lon": 129.42597,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.57618,
+      "lon": 129.42934,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.58336,
+      "lon": 129.43608,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.59055,
+      "lon": 129.44282,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.60491,
+      "lon": 129.45631,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.62645,
+      "lon": 129.47655,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.65516,
+      "lon": 129.50356,
+      "depth_m": 73.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.69822,
+      "lon": 129.5441,
+      "depth_m": 118.0
+    }
+  ]
+}

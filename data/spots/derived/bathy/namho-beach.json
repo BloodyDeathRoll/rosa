@@ -1,0 +1,72 @@
+{
+  "spot": "namho-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.3276,
+    129.3801
+  ],
+  "bearing_seaward_deg": 84.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 146.0,
+  "mean_slope_m_per_km": 8.0,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.32783,
+      "lon": 129.38288,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.32807,
+      "lon": 129.38565,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.32854,
+      "lon": 129.3912,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.32948,
+      "lon": 129.4023,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.33042,
+      "lon": 129.41341,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.33229,
+      "lon": 129.43561,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.33509,
+      "lon": 129.46892,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.33881,
+      "lon": 129.51334,
+      "depth_m": 109.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.34435,
+      "lon": 129.57997,
+      "depth_m": 146.0
+    }
+  ]
+}

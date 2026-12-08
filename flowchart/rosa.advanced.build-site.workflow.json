@@ -1,0 +1,668 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Build and deploy the website",
+    "subtitle": "How the rosa.surf web app is built and shipped to Vercel by command line: by a person, or by the forecast server every cycle. Every step, the one human decision and each failure state. Not drawn: who sets the Instagram link target in Vercel Edge Config (a publisher outside this repo) and the deploy of the Rosa push service itself.",
+    "output": "rosa.advanced.build-site.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    {
+      "id": "human",
+      "label": "Human"
+    },
+    {
+      "id": "build",
+      "label": "Build the app"
+    },
+    {
+      "id": "buildfail",
+      "label": "Build stops",
+      "variant": "exception"
+    },
+    {
+      "id": "ship",
+      "label": "Pack, ship and serve"
+    },
+    {
+      "id": "shipfail",
+      "label": "Ship and serve failures",
+      "variant": "exception"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "preview",
+      "lane": "human",
+      "col": 0,
+      "type": "frontend",
+      "label": "Preview on own computer",
+      "sublabel": "copies every forecast, not part of the deploy",
+      "tag": "npm · sync-data + dev",
+      "icon": "person",
+      "explanation": "The sync-data script wipes web/public/data and copies all of ../data/out into it, so the local dev server (npm run dev, which runs sync-data first) can show real forecasts. The deploy never runs it: build uses sync-index instead, and prepare-output strips /data from the upload.",
+      "sources": [
+        {
+          "path": "web/package.json",
+          "line": 7,
+          "label": "sync-data"
+        },
+        {
+          "path": "web/package.json",
+          "line": 8,
+          "label": "dev runs sync-data"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "lane": "human",
+      "col": 1,
+      "type": "external",
+      "label": "◆ Gate · Deploy by hand",
+      "sublabel": "a person runs the deploy command",
+      "tag": "human",
+      "icon": "person",
+      "explanation": "A person runs cd web && npm run deploy. The deploy script chains build, prepare-output, vercel deploy --prebuilt --prod --archive=tgz and then scripts/indexnow.mjs. Vercel Git integration is not used: nothing builds the site on a push.",
+      "sources": [
+        {
+          "path": "web/package.json",
+          "line": 14,
+          "label": "deploy"
+        }
+      ]
+    },
+    {
+      "id": "vmcheck",
+      "lane": "build",
+      "col": 0,
+      "type": "backend",
+      "label": "Server redeploys every cycle",
+      "sublabel": "spot pages carry this cycle's forecast",
+      "tag": "bash · publish.sh 3b",
+      "icon": "clock",
+      "explanation": "In every forecast cycle on the Oracle VM rosa-arm, after the data deploy, publish.sh step 3b writes the web project link if missing, runs npm ci and then npm run deploy in web/ with PRERENDER_FORECAST pointing at data/out/spots, so each prerendered spot page carries that cycle's forecast as text (today, the week, the break's facts, a short Q&A). Since 2026-12-02 it runs every cycle; before, only when the spot list changed. New, renamed or moved spots are covered by the same rebuild.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 241,
+          "end_line": 254,
+          "label": "step 3b"
+        }
+      ]
+    },
+    {
+      "id": "syncindex",
+      "lane": "build",
+      "col": 1,
+      "type": "backend",
+      "label": "Copy the spot list",
+      "sublabel": "spot index only, no forecasts",
+      "tag": "npm · sync-index",
+      "explanation": "sync-index wipes public/data and copies only ../data/out/index.json into it (or nothing, without failing, if it is missing). The prerender uses this copy only as a fallback when the live data site cannot be reached.",
+      "sources": [
+        {
+          "path": "web/package.json",
+          "line": 9,
+          "label": "sync-index"
+        }
+      ]
+    },
+    {
+      "id": "buildapp",
+      "lane": "build",
+      "col": 2,
+      "type": "frontend",
+      "label": "Type-check and build the app",
+      "sublabel": "Preact app + offline service worker",
+      "tag": "npm · build · tsc + vite",
+      "explanation": "build runs sync-index, tsc --noEmit, vite build, then the prerender. Vite with the PWA plugin writes dist/ and the service worker (generateSW, autoUpdate, skipWaiting). The precache holds the app shell; forecast JSON under /data/ is network-first with a 4 s timeout, cached for offline.",
+      "sources": [
+        {
+          "path": "web/package.json",
+          "line": 10,
+          "label": "build"
+        },
+        {
+          "path": "web/vite.config.ts",
+          "line": 8,
+          "end_line": 21,
+          "label": "PWA plugin"
+        },
+        {
+          "path": "web/vite.config.ts",
+          "line": 92,
+          "end_line": 102,
+          "label": "data network-first"
+        }
+      ]
+    },
+    {
+      "id": "buildfail",
+      "lane": "buildfail",
+      "col": 2,
+      "type": "external",
+      "label": "Build fails",
+      "sublabel": "type or bundle error, nothing uploaded",
+      "tag": "exit code · npm && chain",
+      "icon": "failure",
+      "explanation": "The build script is an && chain: a tsc or vite error stops it, so prepare-output and vercel deploy never run and the live site keeps the previous deploy.",
+      "sources": [
+        {
+          "path": "web/package.json",
+          "line": 10,
+          "label": "build chain"
+        }
+      ]
+    },
+    {
+      "id": "prerender",
+      "lane": "build",
+      "col": 3,
+      "type": "frontend",
+      "label": "Write a page per spot",
+      "sublabel": "spot pages with forecast, regions, sitemap",
+      "tag": "node · prerender.mjs",
+      "explanation": "prerender builds the SSR bundle (vite build --ssr src/prerender-entry.tsx) then runs scripts/prerender.mjs: fetches index.json from VITE_DATA_BASE (the rosa-data Vercel site, 20 s timeout, falls back to public/data), and writes dist/spot/<id>.html for every spot with title, description, canonical, Open Graph, JSON-LD and links to its 8 nearest spots. With PRERENDER_FORECAST set (the VM), each spot page also carries its published forecast as text, skipped when the payload is over 12 h old; the sitemap lastmod is that forecast's time. Also /regions and /region/<slug> pages, the about pages, the main screens and sitemap.xml. Runs after vite build so the shells never enter the service worker precache.",
+      "sources": [
+        {
+          "path": "web/scripts/prerender.mjs",
+          "line": 37,
+          "end_line": 49,
+          "label": "index from data CDN"
+        },
+        {
+          "path": "web/scripts/prerender.mjs",
+          "line": 204,
+          "end_line": 222,
+          "label": "forecast text"
+        },
+        {
+          "path": "web/scripts/prerender.mjs",
+          "line": 226,
+          "end_line": 249,
+          "label": "spot pages"
+        }
+      ]
+    },
+    {
+      "id": "prerenderfail",
+      "lane": "buildfail",
+      "col": 3,
+      "type": "external",
+      "label": "Prerender refuses",
+      "sublabel": "under 100 spots or wrong build order",
+      "tag": "throw Error · prerender.mjs",
+      "icon": "failure",
+      "explanation": "prerender.mjs throws, failing the build, if dist/spot already exists or dist/sw.js is missing (it must run after a fresh vite build), if index.html lost its prerender:app-static block or a head tag it rewrites, or if the index holds fewer than 100 spots.",
+      "sources": [
+        {
+          "path": "web/scripts/prerender.mjs",
+          "line": 54,
+          "end_line": 58,
+          "label": "order guards"
+        },
+        {
+          "path": "web/scripts/prerender.mjs",
+          "line": 199,
+          "label": "100-spot floor"
+        }
+      ]
+    },
+    {
+      "id": "ogcards",
+      "lane": "build",
+      "col": 4,
+      "type": "frontend",
+      "label": "Draw a share card per spot",
+      "sublabel": "satellite picture, name and place, no rating",
+      "tag": "node · og-cards.mjs · resvg + sharp",
+      "explanation": "Called at the end of prerender.mjs. For every spot, og-cards.mjs fetches the spot's own satellite frame from Esri World Imagery (export, 30 s timeout, retried a quarter tighter), rasterises the SVG overlay from src/ogCard.ts (Rosa mark, spot name, town and region, Esri credit) with resvg and the committed Inter TTFs, composites it with sharp at JPEG quality 50 to dist/og/spot/<id>.jpg, 16 at a time. A spot whose imagery fails gets the darkened og.jpg photo for this build and is not cached. Cards are cached in ~/.cache/rosa-og-cards keyed by template version, quality, text and coordinates, so a rebuild fetches only new, renamed or moved spots.",
+      "sources": [
+        {
+          "path": "web/scripts/prerender.mjs",
+          "line": 334,
+          "end_line": 335,
+          "label": "writeCards call"
+        },
+        {
+          "path": "web/scripts/og-cards.mjs",
+          "line": 58,
+          "end_line": 72,
+          "label": "satellite frame"
+        },
+        {
+          "path": "web/scripts/og-cards.mjs",
+          "line": 90,
+          "end_line": 121,
+          "label": "cache + render"
+        }
+      ]
+    },
+    {
+      "id": "csp",
+      "lane": "build",
+      "col": 5,
+      "type": "security",
+      "label": "Write the security headers",
+      "sublabel": "inline scripts allowed by hash, enforced",
+      "tag": "node · csp.mjs",
+      "explanation": "First step of prepare-output (after it recreates .vercel/output/static). csp.mjs reads vercel-output.json, hashes every inline script of the built dist/index.html and dist/widget/index.html, and writes .vercel/output/config.json with an enforced Content-Security-Policy for the site (frame-ancestors none) and a separate one for the embeddable widget (frame-ancestors *). Both report violations to the push service /api/csp.",
+      "sources": [
+        {
+          "path": "web/scripts/csp.mjs",
+          "line": 23,
+          "end_line": 27,
+          "label": "inline hashes"
+        },
+        {
+          "path": "web/scripts/csp.mjs",
+          "line": 89,
+          "end_line": 98,
+          "label": "write config.json"
+        },
+        {
+          "path": "web/vercel-output.json",
+          "line": 3,
+          "end_line": 23,
+          "label": "header routes"
+        }
+      ]
+    },
+    {
+      "id": "cspfail",
+      "lane": "buildfail",
+      "col": 5,
+      "type": "external",
+      "label": "Header build refuses",
+      "sublabel": "missing setting or route, nothing uploaded",
+      "tag": "throw Error · csp.mjs",
+      "icon": "failure",
+      "explanation": "csp.mjs throws if a VITE_* origin is missing from .env.production, if vercel-output.json lost the site-wide or /widget/ header route, or if the widget does not have exactly one inline script. prepare-output stops, so nothing is deployed.",
+      "sources": [
+        {
+          "path": "web/scripts/csp.mjs",
+          "line": 18,
+          "end_line": 21,
+          "label": "missing origin"
+        },
+        {
+          "path": "web/scripts/csp.mjs",
+          "line": 91,
+          "end_line": 96,
+          "label": "route + widget guards"
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "lane": "ship",
+      "col": 5,
+      "type": "cloud",
+      "label": "Add Instagram link, pack",
+      "sublabel": "built files in, forecast data folder out",
+      "tag": "npm · prepare-output · edge.mjs",
+      "explanation": "prepare-output then runs edge.mjs, which copies edge/ig.js to .vercel/output/functions/ig.func with an edge-runtime .vc-config.json (env EDGE_CONFIG), copies dist/ into .vercel/output/static and deletes static/data, so the site never ships a copy of the forecasts; the app reads them from VITE_DATA_BASE.",
+      "sources": [
+        {
+          "path": "web/package.json",
+          "line": 13,
+          "label": "prepare-output"
+        },
+        {
+          "path": "web/scripts/edge.mjs",
+          "line": 6,
+          "end_line": 19,
+          "label": "edge function"
+        }
+      ]
+    },
+    {
+      "id": "upload",
+      "lane": "ship",
+      "col": 4,
+      "type": "cloud",
+      "label": "Upload to Vercel",
+      "sublabel": "one archive, production, project rosa",
+      "tag": "Vercel CLI · npm run deploy",
+      "explanation": "vercel deploy --prebuilt --prod --archive=tgz uploads the Build Output as one tarball to the Vercel project rosa (rosa.surf). On the VM, the link file web/.vercel/project.json is written if missing and VERCEL_TOKEN comes from ~/rosa/.env.",
+      "sources": [
+        {
+          "path": "web/package.json",
+          "line": 14,
+          "label": "deploy"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 250,
+          "end_line": 254,
+          "label": "VM link + deploy"
+        }
+      ]
+    },
+    {
+      "id": "deployfail",
+      "lane": "shipfail",
+      "col": 4,
+      "type": "external",
+      "label": "Server redeploy failed",
+      "sublabel": "admin alert, old site keeps serving",
+      "tag": "alert push · publish.sh",
+      "icon": "failure",
+      "explanation": "On the VM, any failure of npm ci or npm run deploy (build, prerender, headers or upload) runs rosa-pipeline alert: the admin devices hear that rosa.surf keeps the previous build, so spot pages show the last cycle's forecast text and new or changed spots may 404. The next cycle rebuilds anyway. It runs inside an if, so it does not trip the cycle's ERR trap.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 253,
+          "end_line": 258,
+          "label": "web deploy or alert"
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "lane": "ship",
+      "col": 3,
+      "type": "frontend",
+      "label": "rosa.surf serves the new site",
+      "sublabel": "spot pages, redirects to rosa.surf",
+      "tag": "Vercel · project rosa",
+      "explanation": "vercel-output.json routes: rosa-rust.vercel.app page loads and www.rosa.surf redirect (308) to rosa.surf; /spot/<id>, /about/<doc> and the screens map to their prerendered files; anything else gets index.html with status 404. Forecast JSON is fetched from the separate rosa-data site.",
+      "sources": [
+        {
+          "path": "web/vercel-output.json",
+          "line": 24,
+          "end_line": 54,
+          "label": "redirects"
+        },
+        {
+          "path": "web/vercel-output.json",
+          "line": 59,
+          "end_line": 90,
+          "label": "page routes"
+        }
+      ]
+    },
+    {
+      "id": "ig",
+      "lane": "ship",
+      "col": 2,
+      "type": "cloud",
+      "label": "Instagram bio link redirect",
+      "sublabel": "newest reel's page, rosa.surf only",
+      "tag": "Vercel Edge · ig.js",
+      "explanation": "The route ^/ig/?$ sits before handle: filesystem. edge/ig.js reads key rosa_ig from Vercel Edge Config (EDGE_CONFIG) and answers 302 to it, no-store and noindex, only if the value starts with https://rosa.surf/; it is not an open redirect.",
+      "sources": [
+        {
+          "path": "web/vercel-output.json",
+          "line": 55,
+          "end_line": 58,
+          "label": "/ig route"
+        },
+        {
+          "path": "web/edge/ig.js",
+          "line": 15,
+          "end_line": 36,
+          "label": "handler"
+        }
+      ]
+    },
+    {
+      "id": "igfail",
+      "lane": "shipfail",
+      "col": 2,
+      "type": "external",
+      "label": "Link target unreadable",
+      "sublabel": "sends to the plain bio page instead",
+      "tag": "fallback · ig.js catch",
+      "icon": "failure",
+      "explanation": "No EDGE_CONFIG, a failed fetch, a non-200 answer or a target outside rosa.surf keeps the FALLBACK: https://rosa.surf/?utm_source=instagram&utm_medium=social&utm_campaign=bio. The link never dead-ends.",
+      "sources": [
+        {
+          "path": "web/edge/ig.js",
+          "line": 12,
+          "label": "FALLBACK"
+        },
+        {
+          "path": "web/edge/ig.js",
+          "line": 26,
+          "end_line": 31,
+          "label": "guard + catch"
+        }
+      ]
+    },
+    {
+      "id": "cspreport",
+      "lane": "ship",
+      "col": 1,
+      "type": "backend",
+      "label": "Security violation reports",
+      "sublabel": "one trimmed log line each, nothing stored",
+      "tag": "Vercel function · push-api csp.js",
+      "explanation": "Browsers POST CSP violation reports to the Rosa push service (rosa-push on Vercel) at /api/csp. The handler logs document, directive, blocked URI, source file and line, each cut to 200 characters, and answers 204. Nothing is stored.",
+      "sources": [
+        {
+          "path": "deploy/push-api/api/csp.js",
+          "line": 36,
+          "end_line": 48,
+          "label": "log + 204"
+        },
+        {
+          "path": "web/scripts/csp.mjs",
+          "line": 64,
+          "label": "report-uri"
+        }
+      ]
+    },
+    {
+      "id": "cspreportfail",
+      "lane": "shipfail",
+      "col": 1,
+      "type": "external",
+      "label": "Report refused",
+      "sublabel": "wrong method, over 8 KB or not a report",
+      "tag": "HTTP 405 / 413 / 400 · csp.js",
+      "icon": "failure",
+      "explanation": "csp.js answers 405 for anything but POST, 413 for a body over 8192 bytes, and 400 for invalid JSON or a body without a csp-report object.",
+      "sources": [
+        {
+          "path": "deploy/push-api/api/csp.js",
+          "line": 6,
+          "label": "MAX_BYTES"
+        },
+        {
+          "path": "deploy/push-api/api/csp.js",
+          "line": 21,
+          "end_line": 37,
+          "label": "refusals"
+        }
+      ]
+    },
+    {
+      "id": "indexnow",
+      "lane": "ship",
+      "col": 0,
+      "type": "cloud",
+      "label": "Tell search engines",
+      "sublabel": "new pages to Bing via IndexNow, non-fatal",
+      "tag": "node · indexnow.mjs",
+      "explanation": "Last step of npm run deploy, after the Vercel upload. scripts/indexnow.mjs reads dist/sitemap.xml and POSTs the URLs not sent before from this machine (remembered in ~/.cache/rosa-indexnow-sent.txt) to api.indexnow.org, up to 10000 per request, with the public key served at rosa.surf/<key>.txt. Google does not take IndexNow; it reads the sitemap. A refused or failed submit logs a warning and exits 0.",
+      "sources": [
+        {
+          "path": "web/package.json",
+          "line": 14,
+          "label": "deploy"
+        },
+        {
+          "path": "web/scripts/indexnow.mjs",
+          "line": 15,
+          "end_line": 44,
+          "label": "submit new URLs"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "preview",
+      "to": "gate",
+      "label": "local look",
+      "role": "branch"
+    },
+    {
+      "from": "gate",
+      "to": "syncindex",
+      "label": "manual deploy",
+      "role": "branch"
+    },
+    {
+      "from": "vmcheck",
+      "to": "syncindex",
+      "label": "every cycle",
+      "role": "main"
+    },
+    {
+      "from": "syncindex",
+      "to": "buildapp",
+      "label": "spot index",
+      "role": "main"
+    },
+    {
+      "from": "buildapp",
+      "to": "prerender",
+      "label": "built app",
+      "role": "main"
+    },
+    {
+      "from": "buildapp",
+      "to": "buildfail",
+      "label": "error",
+      "role": "error"
+    },
+    {
+      "from": "prerender",
+      "to": "ogcards",
+      "label": "every spot",
+      "role": "main"
+    },
+    {
+      "from": "prerender",
+      "to": "prerenderfail",
+      "label": "guard trips",
+      "role": "error"
+    },
+    {
+      "from": "ogcards",
+      "to": "csp",
+      "label": "pages and cards",
+      "role": "main"
+    },
+    {
+      "from": "csp",
+      "to": "cspfail",
+      "label": "guard trips",
+      "role": "error"
+    },
+    {
+      "from": "csp",
+      "to": "pack",
+      "label": "header rules",
+      "role": "main"
+    },
+    {
+      "from": "pack",
+      "to": "upload",
+      "label": "packed output",
+      "role": "main"
+    },
+    {
+      "from": "upload",
+      "to": "deployfail",
+      "label": "non-zero exit",
+      "role": "error"
+    },
+    {
+      "from": "upload",
+      "to": "live",
+      "label": "production deploy",
+      "role": "main"
+    },
+    {
+      "from": "live",
+      "to": "ig",
+      "label": "bio link visit",
+      "role": "branch"
+    },
+    {
+      "from": "ig",
+      "to": "igfail",
+      "label": "no valid target",
+      "role": "error"
+    },
+    {
+      "from": "live",
+      "to": "cspreport",
+      "label": "violation report",
+      "role": "branch"
+    },
+    {
+      "from": "cspreport",
+      "to": "cspreportfail",
+      "label": "bad request",
+      "role": "error"
+    },
+    {
+      "from": "live",
+      "to": "indexnow",
+      "label": "new sitemap URLs",
+      "role": "branch"
+    }
+  ],
+  "mainPath": [
+    "vmcheck",
+    "syncindex",
+    "buildapp",
+    "prerender",
+    "ogcards",
+    "csp"
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Forecasts never ship with the site",
+      "items": [
+        "The build copies only the spot index, and packing deletes the data folder before upload.",
+        "The app and the spot pages read forecasts from the separate Rosa data site on Vercel."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "The server redeploys only when spots change",
+      "items": [
+        "A fingerprint of every spot's name, region, town and position decides; it is saved only after a good deploy.",
+        "A failed redeploy pushes an admin alert and the old site keeps serving."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Security rules are rebuilt every deploy",
+      "items": [
+        "Inline scripts are allowed by hash taken from the built pages, so a stale hash cannot ship.",
+        "Only the widget may be framed by other sites; violation reports are logged, never stored."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Share cards and the Instagram link stay safe",
+      "items": [
+        "Share cards show spot name and place only, no rating, and only new or renamed spots are redrawn.",
+        "The Instagram link sends people only to rosa.surf and falls back to the plain bio page."
+      ]
+    }
+  ]
+}

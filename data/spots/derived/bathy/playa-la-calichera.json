@@ -1,0 +1,72 @@
+{
+  "spot": "playa-la-calichera",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -11.538,
+    -77.295
+  ],
+  "bearing_seaward_deg": 221.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 76.0,
+  "mean_slope_m_per_km": 4.51,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -11.5397,
+      "lon": -77.29651,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -11.54139,
+      "lon": -77.29801,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -11.54479,
+      "lon": -77.30102,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -11.55157,
+      "lon": -77.30704,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -11.55836,
+      "lon": -77.31307,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -11.57193,
+      "lon": -77.32511,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -11.59229,
+      "lon": -77.34318,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -11.61944,
+      "lon": -77.36728,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -11.66015,
+      "lon": -77.40344,
+      "depth_m": 76.0
+    }
+  ]
+}

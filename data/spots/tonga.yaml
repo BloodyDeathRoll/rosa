@@ -35,3 +35,11 @@ spots:
   - { id: motels, name: "Motels", town: "Ha'atafu", lat: -21.0680, lon: -175.3359, offshore_direction: 131, swell_window: [246, 16], offshore_km: 5.0, <<: *to }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: the-pass-tongatapu, name: "The Pass", town: "Kanokupolu", lat: -21.0736, lon: -175.3409, offshore_direction: 127, swell_window: [242, 12], offshore_km: 5.0, <<: *to }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: ufilei, name: "Ufilei", town: "ʻOhonua", lat: -21.3313, lon: -174.9499, offshore_direction: 144, swell_window: [259, 29], offshore_km: 5.0, <<: *to }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - tonga, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: matatahi-felekie, name: "Matatahi Felekie", town: "Niutōua", lat: -21.1432, lon: -175.0359, offshore_direction: 226, swell_window: [341, 111], offshore_km: 5.0, break_type: beach, <<: *to }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

@@ -1,0 +1,72 @@
+{
+  "spot": "banwell-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -42.3624,
+    148.0107
+  ],
+  "bearing_seaward_deg": 115.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 64.0,
+  "mean_slope_m_per_km": 3.38,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -42.36335,
+      "lon": 148.01346,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -42.3643,
+      "lon": 148.01622,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -42.3662,
+      "lon": 148.02173,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -42.37,
+      "lon": 148.03276,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -42.3738,
+      "lon": 148.0438,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -42.38139,
+      "lon": 148.06587,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -42.39277,
+      "lon": 148.09899,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -42.40793,
+      "lon": 148.14317,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -42.43064,
+      "lon": 148.20947,
+      "depth_m": 64.0
+    }
+  ]
+}

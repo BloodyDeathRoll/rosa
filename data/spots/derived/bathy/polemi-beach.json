@@ -1,0 +1,72 @@
+{
+  "spot": "polemi-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.7678,
+    27.0471
+  ],
+  "bearing_seaward_deg": 178.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 391.0,
+  "mean_slope_m_per_km": 21.8,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.76555,
+      "lon": 27.0472,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.76331,
+      "lon": 27.0473,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.75881,
+      "lon": 27.04749,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.74982,
+      "lon": 27.04788,
+      "depth_m": 149.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.74084,
+      "lon": 27.04827,
+      "depth_m": 190.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.72286,
+      "lon": 27.04906,
+      "depth_m": 301.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.6959,
+      "lon": 27.05023,
+      "depth_m": 383.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.65995,
+      "lon": 27.05179,
+      "depth_m": 422.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.60602,
+      "lon": 27.05414,
+      "depth_m": 391.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-las-conchas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    29.2763,
+    -13.5155
+  ],
+  "bearing_seaward_deg": 232.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 215.0,
+  "mean_slope_m_per_km": 11.55,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 29.27492,
+      "lon": -13.51753,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 29.27353,
+      "lon": -13.51956,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 29.27076,
+      "lon": -13.52362,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 29.26523,
+      "lon": -13.53175,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 29.25969,
+      "lon": -13.53987,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 29.24861,
+      "lon": -13.55611,
+      "depth_m": 209.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 29.23199,
+      "lon": -13.58047,
+      "depth_m": 360.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 29.20982,
+      "lon": -13.61293,
+      "depth_m": 272.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 29.17656,
+      "lon": -13.6616,
+      "depth_m": 215.0
+    }
+  ]
+}

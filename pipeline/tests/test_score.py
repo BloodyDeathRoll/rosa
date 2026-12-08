@@ -1,5 +1,7 @@
 from datetime import UTC, datetime
 
+import pytest
+
 from rosa_pipeline.models import HourForecast, Spot, SwellPartition
 from rosa_pipeline.score import bucket, period_score, score_hour, size_score, wind_score
 
@@ -42,11 +44,16 @@ class TestSizeScore:
         assert size_score(0.0, self.IDEAL) == 0
 
     def test_ramp_below_ideal(self):
-        assert size_score(0.3, self.IDEAL) == 40 * 0.3 / 0.6
+        assert size_score(0.3, self.IDEAL) == 20 * 0.3 / 0.6
 
-    def test_full_inside_ideal(self):
-        assert size_score(0.6, self.IDEAL) == 40
-        assert size_score(1.0, self.IDEAL) == 40
+    def test_half_at_band_bottom_climbing_to_mid(self):
+        # 2026-12-07: the bottom of the band earns half; full points from mid-band (1.05)
+        assert size_score(0.6, self.IDEAL) == 20
+        assert size_score(0.825, self.IDEAL) == pytest.approx(30)
+        assert size_score(1.05, self.IDEAL) == 40
+
+    def test_full_from_mid_to_top(self):
+        assert size_score(1.2, self.IDEAL) == 40
         assert size_score(1.5, self.IDEAL) == 40
 
     def test_taper_above_with_floor(self):
@@ -102,10 +109,11 @@ class TestBucket:
 
 class TestScoreHour:
     def test_good_day(self):
-        # chest-high 10s W swell, light offshore -> size 40 + period 10 + wind 33 = 83
-        # (q(10) = 1.0 so effective height == raw; wind gate (40+10)/60 = 0.83, not saturated)
+        # chest-high 10s W swell, light offshore -> size 37.7 + period 10 + wind 31.8 = 80
+        # (q(10) = 1.0 so effective height == raw; 1.0 m sits just under mid-band 1.05, so
+        # size is a little short of 40; wind gate (37.7+10)/60 = 0.80, not saturated)
         s = score_hour(SPOT, hour((SwellPartition(1.0, 10.0, 290.0),)))
-        assert s.rating == 83
+        assert s.rating == 80
         assert s.bucket == "FIRING"
         assert s.wind_class == "offshore"
         assert s.phrase == "chest-high"
@@ -127,10 +135,10 @@ class TestScoreHour:
         assert len(s.hour.partitions) == 1  # partition kept for display
 
     def test_onshore_blown_out(self):
-        # good swell, 30 kph onshore: size 40 + period 10 + wind 0 = 50
+        # good swell, 30 kph onshore: size 37.7 + period 10 + wind 0 = 48
         s = score_hour(SPOT, hour((SwellPartition(1.0, 10.0, 290.0),), 30.0, 270.0))
         assert s.wind_score == 0
-        assert s.rating == 50
+        assert s.rating == 48
         assert s.wind_class == "onshore"
 
     def test_tide_shifts_breaker_height(self):

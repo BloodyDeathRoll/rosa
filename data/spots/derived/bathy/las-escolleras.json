@@ -1,0 +1,72 @@
+{
+  "spot": "las-escolleras",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    16.1563,
+    -95.2323
+  ],
+  "bearing_seaward_deg": 141.0,
+  "nearshore_depth_m": 17.0,
+  "offshore_depth_m": 41.0,
+  "mean_slope_m_per_km": 1.35,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 16.15455,
+      "lon": -95.23083,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 16.15281,
+      "lon": -95.22935,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 16.14931,
+      "lon": -95.22641,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 16.14232,
+      "lon": -95.22052,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 16.13533,
+      "lon": -95.21462,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 16.12135,
+      "lon": -95.20284,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 16.10038,
+      "lon": -95.18517,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 16.07242,
+      "lon": -95.16162,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 16.03047,
+      "lon": -95.12631,
+      "depth_m": 41.0
+    }
+  ]
+}

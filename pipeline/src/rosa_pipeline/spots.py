@@ -32,7 +32,7 @@ from typing import Any
 import yaml
 
 from .bathymetry import destination  # great-circle geodesy, shared rather than re-derived
-from .models import Spot, SpotCam
+from .models import LEVELS, Spot, SpotCam
 
 OFFSHORE_LON_OFFSET = 0.06  # deg west (~5.5 km) to a deep-water grid cell
 
@@ -121,6 +121,18 @@ def load_spots_file(path: Path) -> list[Spot]:
         shore = raw.get("shore")
         if shore is not None and shore not in ("sand", "rock", "reef", "mixed"):
             raise ValueError(f"{raw['id']}: shore must be sand|rock|reef|mixed, got {shore!r}")
+        level = raw.get("level")
+        if level is not None:
+            if len(level) != 2 or any(x not in LEVELS for x in level):
+                raise ValueError(
+                    f"{raw['id']}: level must be [lowest, highest] of {'|'.join(LEVELS)}"
+                )
+            level = (LEVELS.index(level[0]), LEVELS.index(level[1]))
+            if level[0] > level[1]:
+                raise ValueError(f"{raw['id']}: level must run lowest to highest")
+        hazards = raw.get("hazards") or None
+        if hazards and level is None:
+            raise ValueError(f"{raw['id']}: hazards needs a level beside it")
         if "cam" in raw and "cams" in raw:
             raise ValueError(f"{raw['id']}: use either cam: or cams:, not both")
         raw_cams = raw.get("cams") or ([raw["cam"]] if raw.get("cam") else [])
@@ -164,10 +176,29 @@ def load_spots_file(path: Path) -> list[Spot]:
                 town=(raw.get("town") or None),
                 tide_best=tide_best,
                 shore=shore,
+                level=level,
+                hazards=hazards,
                 cams=tuple(cams),
             )
         )
     return spots
+
+
+def beginner_checked(spots_dir: Path) -> set[str]:
+    """Spots the Best-this-week Beginner list may show: the spot's OWN row says
+    ``break_type: beach`` and carries no ``level``/``hazards``. A break type merged in
+    from the region's ``<<: *anchor`` default does not count - nobody checked it spot by
+    spot (OPEN-ITEMS 46c). Read from the YAML node tree, where the merge is still visible."""
+    ok: set[str] = set()
+    for path in sorted(spots_dir.glob("*.yaml")):
+        root = yaml.compose(path.read_text(encoding="utf-8"))
+        rows = next((v for k, v in root.value if k.value == "spots"), None)
+        for row in rows.value if rows is not None else []:
+            own = {k.value: v for k, v in row.value}
+            bt = own.get("break_type")
+            if bt is not None and bt.value == "beach" and not {"level", "hazards"} & own.keys():
+                ok.add(own["id"].value)
+    return ok
 
 
 def load_spots(spots_dir: Path) -> dict[str, Spot]:

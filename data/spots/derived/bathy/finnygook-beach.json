@@ -1,0 +1,72 @@
+{
+  "spot": "finnygook-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.3613,
+    -4.3078
+  ],
+  "bearing_seaward_deg": 208.0,
+  "nearshore_depth_m": -16.0,
+  "offshore_depth_m": 53.0,
+  "mean_slope_m_per_km": 3.89,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.35931,
+      "lon": -4.30945,
+      "depth_m": -16.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.35733,
+      "lon": -4.31111,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.35336,
+      "lon": -4.31442,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.34542,
+      "lon": -4.32103,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.33748,
+      "lon": -4.32764,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.32159,
+      "lon": -4.34086,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.29776,
+      "lon": -4.36067,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.26599,
+      "lon": -4.38706,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 50.21831,
+      "lon": -4.42657,
+      "depth_m": 53.0
+    }
+  ]
+}

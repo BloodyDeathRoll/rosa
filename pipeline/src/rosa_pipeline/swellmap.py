@@ -35,20 +35,65 @@ from .spots import load_spots
 
 # One basin box can serve several spot regions (Costa Rica + Nicaragua share a coast).
 BASINS: dict[str, tuple[str, ...]] = {
-    "new-zealand": ("New Zealand",),
+    # the ten NZ regions seeded 2026-11-12 from the councils' surf break layers share the frame
+    "new-zealand": (
+        "New Zealand",
+        "Northland",
+        "Auckland",
+        "Coromandel",
+        "Waikato",
+        "Bay Of Plenty",
+        "Gisborne",
+        "Hawkes Bay",
+        "Taranaki",
+        "Wellington",
+        "South Island",
+    ),
     "israel": ("Israel",),
     # Cyprus sits in the same Levantine wind-swell sea as Israel but 300 km north-west;
     # its own frame keeps Israel's box as it is
-    "cyprus": ("Cyprus",),
+    # Lebanon, Alanya on Turkey's south coast and Alexandria (seeded 2026-11-12) ring the same sea
+    "cyprus": ("Cyprus", "Lebanon", "Turkey Med", "Egypt"),
+    # Greece: the Ionian, Crete and the Aegean in one frame
+    "greece": ("Greece",),
+    # the western Black Sea: Istanbul's north coast and Sozopol, short N-NE wind swell
+    "black-sea": ("Turkey Black Sea", "Bulgaria"),
     # Sicily sits between the Tyrrhenian (north coast, NW mistral swell), the Strait of
     # Sicily (south coast, SW-S) and the Ionian (east coast, SE-E): its own frame
-    "sicily": ("Sicily",),
+    # Malta, 90 km south of Sicily, rides in the same frame
+    "sicily": ("Sicily", "Malta", "Libya"),
+    # mainland Italy's Tyrrhenian / Ligurian coast and Sardinia: one western-Mediterranean frame
+    # on the same mistral (NW) and libeccio (SW) wind swell; Sicily keeps its own
+    # Provence and Corsica (seeded 2026-11-12) continue it west and across the Ligurian Sea
+    "tyrrhenian": (
+        "Liguria",
+        "Tuscany",
+        "Lazio",
+        "Sardinia",
+        "Campania",
+        "Provence",
+        "Corsica",
+    ),
+    # the northern and central Adriatic, Ravenna to Ancona: bora (NE) and scirocco (SE) wind swell
+    "adriatic": ("Emilia Romagna", "Marche"),
+    # southern Italy east of Campania: the Gulf of Taranto, the Ionian and the southern Adriatic
+    # (scirocco SE, levante E, bora N-NE wind swell); Calabria's and Basilicata's short Tyrrhenian
+    # stretch rides in the same frame
+    "southern-italy": ("Basilicata", "Calabria", "Puglia"),
     # Algeria's north-facing coast: Mistral and Gulf of Lion storms from the NW, a sea of
     # its own between Spain and Sardinia
     "algeria": ("Algeria",),
     # the Spanish Mediterranean: the north shore of the same western Mediterranean that
     # Algeria faces (Levante and Gulf of Lion wind swell); Algeria keeps its own frame
-    "western-med": ("Catalonia", "Valencia", "Murcia", "Andalusia", "Balearic Islands"),
+    # Languedoc is the Gulf of Lion shore of the same sea
+    "western-med": (
+        "Catalonia",
+        "Valencia",
+        "Murcia",
+        "Andalusia",
+        "Balearic Islands",
+        "Languedoc",
+    ),
     # Brazil in two frames: the south and south-east (Rio Grande do Sul to Espirito Santo)
     # takes Southern Ocean groundswell from the S-SE; the north-east (Bahia to Ceara, plus
     # Noronha) the SE trade swell and, in the north, North Atlantic groundswell
@@ -69,6 +114,9 @@ BASINS: dict[str, tuple[str, ...]] = {
         "Fernando de Noronha",
         "Rio Grande do Norte",
         "Ceara",
+        # Maranhao and Para (seeded 2026-11-12) continue the N-NE trade-swell coast west
+        "Maranhao",
+        "Para",
     ),
     # Cadiz joins Portugal: the Gulf of Cadiz is inside Portugal's padded frame already,
     # and it takes the same W-SW Atlantic swell as the Algarve
@@ -77,6 +125,11 @@ BASINS: dict[str, tuple[str, ...]] = {
     # north-facing coast (Basque Country to Galicia) is the bay's southern shore
     "biscay-celtic": (
         "Landes",
+        # the coast between Brittany and the Landes, seeded 2026-11-12
+        "Loire Atlantique",
+        "Vendee",
+        "Charente Maritime",
+        "Gironde",
         "Brittany",
         "Normandy",
         "Cornwall Devon",
@@ -89,8 +142,14 @@ BASINS: dict[str, tuple[str, ...]] = {
     ),
     # the Canaries: 100 km off Morocco, but its own frame - the north shores face the
     # open North Atlantic and Morocco's box would have to stretch 700 km south-west.
-    # Madeira, ~450 km north, takes the same open North Atlantic swell
-    "canaries": ("Canary Islands", "Madeira"),
+    # Madeira, ~450 km north, takes the same open North Atlantic swell; Dakhla's points,
+    # ~450 km south-west of Gran Canaria, the same NW groundswell under the N trade
+    # Tarfaya and Foum el Oued (Laayoune, seeded 2026-11-12) face Fuerteventura across 100 km of sea
+    "canaries": ("Canary Islands", "Madeira", "Dakhla", "Laayoune"),
+    # the southern Baltic (seeded 2026-11-12): Poland, Lithuania, Latvia, W-N storm wind swell;
+    # the North Sea frame would have to stretch 900 km east over Denmark and Sweden
+    # Kaliningrad and Hiiumaa (seeded 2026-11-12, batch 3) on the same southern Baltic
+    "baltic": ("Poland", "Lithuania", "Latvia", "Kaliningrad", "Estonia"),
     # the North Sea / Pentland Firth coasts face the other way
     "north-sea": (
         "North East England",
@@ -104,9 +163,11 @@ BASINS: dict[str, tuple[str, ...]] = {
     ),
     # Scotland's Atlantic side takes open North Atlantic groundswell from the W-NW; the
     # Faroes, ~300 km north of Lewis, see the same swell train
-    "scotland-west": ("Scotland West", "Faroe Islands"),
+    # Orkney and Shetland (seeded 2026-11-12) sit between Lewis and the Faroes
+    "scotland-west": ("Scotland West", "Faroe Islands", "Orkney and Shetland"),
     # Lofoten, above the Arctic Circle: Norwegian Sea swell, ~1,000 km north of Jaeren
-    "lofoten": ("Lofoten",),
+    # Bleik on Andoya (Norway North) is 120 km up the same coast
+    "lofoten": ("Lofoten", "Norway North"),
     # Iceland, mid North Atlantic: every coast faces open ocean, its own frame
     "iceland": ("Iceland",),
     # the Azores, mid North Atlantic 1,400 km west of Lisbon: every coast faces open ocean and
@@ -125,11 +186,17 @@ BASINS: dict[str, tuple[str, ...]] = {
     # India's two coasts face opposite seas: the west coast takes the SW monsoon and
     # Southern Ocean swell up the Arabian Sea, the east coast S-SE swell and cyclone swell
     # in the Bay of Bengal - one box over both would swallow the whole subcontinent
-    "arabian-sea": ("Goa", "Karnataka", "Kerala"),
-    "bay-of-bengal": ("Tamil Nadu", "Andhra Pradesh", "Odisha"),
+    "arabian-sea": ("Goa", "Karnataka", "Kerala", "Maharashtra"),
+    # Myanmar's Ngwe Saung and Little Andaman sit on the east side of the same bay
+    # Cox's Bazar (Bangladesh, seeded 2026-11-12) sits at the head of the same bay
+    "bay-of-bengal": ("Tamil Nadu", "Andhra Pradesh", "Odisha", "Myanmar", "Andaman", "Bangladesh"),
+    # the north-west Arabian Sea: Oman's east coast, the Makran coast of Iran and Pakistan and
+    # Karachi take the same SW monsoon swell; Dubai's Gulf wind swell rides in the frame
+    "gulf-of-oman": ("Oman", "Pakistan", "Iran", "United Arab Emirates"),
     # Hokkaido joins Honshu's frame: the same NE Pacific / Sea of Japan swell, and the
     # padded Honshu box already reaches 44 N
-    "japan": ("Japan", "Hokkaido"),
+    # Vladivostok and south Sakhalin (seeded 2026-11-12) sit on the Sea of Japan / Okhotsk edge
+    "japan": ("Japan", "Hokkaido", "Primorye", "Sakhalin"),
     # the Ryukyu arc is 600-1,000 km SW of Honshu's surf coast: its own frame
     "ryukyu": ("Tanegashima Amami", "Okinawa"),
     # Taiwan sits between the Ryukyu arc and Luzon, but its breaks face every way (NE
@@ -137,15 +204,34 @@ BASINS: dict[str, tuple[str, ...]] = {
     # south): its own frame rather than stretching ryukyu or philippines over it
     "taiwan": ("Taiwan",),
     "philippines": ("Philippines",),
+    # the east coast of Peninsular Malaysia: NE monsoon wind swell off the South China Sea, Nov-Mar;
+    # the Philippines box would have to stretch 2,000 km south-west
+    # Sabah and Brunei face the same sea from Borneo's north-west coast
+    "malaysia": ("Malaysia", "Sabah", "Brunei"),
     "california": ("California",),
-    # Oregon + Washington share one Pacific Northwest frame: 900 km of one coastline
-    "pacific-northwest": ("Oregon", "Washington"),
+    # Oregon + Washington share one Pacific Northwest frame: 900 km of one coastline;
+    # Vancouver Island's west coast (Tofino, Jordan River) continues it north
+    "pacific-northwest": ("Oregon", "Washington", "Vancouver Island"),
     "hawaii": ("Hawaii",),
     "morocco": ("Morocco",),
     # the West African Atlantic: the same NW groundswell that lights Morocco, arriving
     # smaller and from further north; Cape Verde sits in the same frame
     # Liberia (Robertsport, Monrovia) sits between Senegal and Ghana on the same coast
-    "west-africa": ("Senegal", "Cape Verde", "Ghana", "Liberia"),
+    # Sierra Leone, Ivory Coast and Lagos (seeded 2026-11-12) fill the same coast
+    "west-africa": (
+        "Senegal",
+        # Gambia (seeded 2026-11-12) sits inside Senegal's coast
+        "Gambia",
+        "Cape Verde",
+        "Ghana",
+        "Liberia",
+        "Sierra Leone",
+        "Ivory Coast",
+        "Nigeria",
+        # Togo and Benin (seeded 2026-11-26) between Ghana and Lagos
+        "Togo",
+        "Benin",
+    ),
     # the south-west Indian Ocean: Southern Ocean groundswell up the South African
     # coast into Mozambique, and the monsoon swell on the equatorial reefs; Reunion sits
     # 200 km west of Mauritius in the same frame
@@ -157,11 +243,16 @@ BASINS: dict[str, tuple[str, ...]] = {
         "Reunion",
         "Kenya",
         "Zanzibar",
+        # Dar es Salaam and the Seychelles (seeded 2026-11-12) sit inside the Kenya-Mauritius box
+        "Tanzania",
+        "Seychelles",
     ),
     # the US east coast: North Atlantic groundswell and, Aug-Oct, hurricane swell
     # tracking up the seaboard; one frame from Florida to New England
     "us-east": (
         "South Florida",
+        # Eleuthera and Abaco face the same Atlantic 300 km east of Florida
+        "Bahamas",
         "Florida Space Coast",
         "Florida Northeast",
         "Georgia",
@@ -169,17 +260,26 @@ BASINS: dict[str, tuple[str, ...]] = {
         "Outer Banks",
         "New Jersey",
         "Long Island",
+        # Delaware and Ocean City MD (seeded 2026-11-12), between the Outer Banks and New Jersey
+        "Delmarva",
         "Rhode Island",
         "Massachusetts",
         "New Hampshire",
         "Maine",
         # Virginia Beach sits between the Outer Banks and New Jersey on the same seaboard
         "Virginia",
+        # Nova Scotia's Atlantic shore continues the seaboard past Maine
+        "Nova Scotia",
+        # Newfoundland, the Magdalen Islands and Perce (seeded 2026-11-12) extend it north-east
+        "Newfoundland",
+        "Gulf of St Lawrence",
     ),
     # the Gulf of Mexico: local windswell off winter fronts and tropical-storm swell; the
     # Florida panhandle, the Gulf side of the peninsula and the Texas coast share one closed basin
-    "gulf-of-mexico": ("Florida Panhandle", "Florida Gulf", "Texas"),
-    "angola": ("Angola",),
+    # Alabama and Louisiana (Gulf Coast, seeded 2026-11-12) fill the gap between them
+    "gulf-of-mexico": ("Florida Panhandle", "Florida Gulf", "Texas", "Gulf Coast"),
+    # Pointe-Noire and Sao Tome (seeded 2026-11-12) take the same SW swell further up the coast
+    "angola": ("Angola", "Congo", "Sao Tome", "Cameroon", "Gabon"),
     # the south-east Atlantic: Southern Ocean SW groundswell up the Cape and Namibian
     # coasts, Cape Agulhas round to the Kunene, between Angola's frame and east-africa's
     "southwest-africa": ("South Africa West", "Namibia"),
@@ -191,13 +291,61 @@ BASINS: dict[str, tuple[str, ...]] = {
     "ecuador": ("Ecuador", "Colombia Pacific"),
     # the southern Caribbean: NE trade windswell and the winter N swells on the Colombian
     # and Venezuelan coasts, Cartagena to the Paria peninsula; Barbados, the Atlantic edge
-    # of the Lesser Antilles, takes the same trade swell
-    "caribbean-south": ("Colombia Caribbean", "Venezuela", "Barbados"),
+    # of the Lesser Antilles, takes the same trade swell; Tobago sits between them
+    # Trinidad, Curacao and Martinique (seeded 2026-11-12) sit in the same frame
+    "caribbean-south": (
+        "Colombia Caribbean",
+        "Venezuela",
+        "Barbados",
+        "Tobago",
+        "Trinidad",
+        "Curacao",
+        "Martinique",
+        # Saint Lucia and Dominica either side of Martinique (seeded 2026-11-12)
+        "Saint Lucia",
+        "Dominica",
+        # Grenada, Aruba and San Andres (seeded 2026-11-26) on the same trade windswell
+        "Grenada",
+        "Aruba",
+        "San Andres",
+    ),
     # the northern Caribbean: Hispaniola's north coast faces the open North Atlantic winter
-    # swell, its south coast the Caribbean - a frame of its own (Puerto Rico will join it)
-    "caribbean-north": ("Dominican Republic",),
+    # swell, its south coast the Caribbean - a frame of its own; Puerto Rico's Rincon and
+    # Isabela coasts sit 130 km east on the same winter swell, Tortola's north shore 100 km
+    # further east
+    # further east; the northern Lesser Antilles down to Guadeloupe continue it, and Jamaica
+    # sits west of Hispaniola in the same sea (seeded 2026-11-12)
+    "caribbean-north": (
+        "Dominican Republic",
+        "Puerto Rico",
+        "British Virgin Islands",
+        "Us Virgin Islands",
+        "Saint Martin",
+        "Saint Barthelemy",
+        "Antigua",
+        "Guadeloupe",
+        "Jamaica",
+        # Haiti and Cuba share Hispaniola's sea and winter N swell (seeded 2026-11-12)
+        "Haiti",
+        "Cuba",
+        # Grand Cayman (seeded 2026-11-26), between Jamaica and Cuba
+        "Cayman Islands",
+    ),
+    # Bermuda, 1,000 km off Cape Hatteras: its own small frame
+    "bermuda": ("Bermuda",),
+    # the Gulf of Alaska: Yakutat, Kodiak, Sitka and Haida Gwaii on the same North Pacific storms
+    "gulf-of-alaska": ("Alaska", "Haida Gwaii"),
+    # Kamchatka (seeded 2026-11-12), across the North Pacific from Alaska: its own small frame
+    "kamchatka": ("Kamchatka",),
     # the Galapagos, 900 km offshore: its own small frame rather than stretching Ecuador's
     "galapagos": ("Galapagos",),
+    # Easter Island, 3,500 km off Chile: its own small frame
+    "easter-island": ("Easter Island",),
+    # Kiritimati (seeded 2026-11-26), 3,000 km east of Tarawa across the antimeridian:
+    # its own small frame
+    "line-islands": ("Line Islands",),
+    # Micronesia: Guam and Pohnpei on the same N-NE North Pacific winter swell
+    "micronesia": ("Guam", "Pohnpei", "Kosrae", "Nauru", "Kiribati"),
     # Chile in two frames: the desert north (Arica to Antofagasta) takes the same S-SW
     # Southern Ocean groundswell arriving from much further away than it does in the
     # south, and one box over 24 deg of latitude would drown the detail in sea room
@@ -206,9 +354,25 @@ BASINS: dict[str, tuple[str, ...]] = {
     # the south-west Atlantic: Southern Ocean swell wrapping up onto the Uruguayan and
     # Argentine shelf, and the local S-SE wind swell that most of these beaches run on
     "argentina-uruguay": ("Uruguay", "Mar del Plata", "Patagonia Argentina"),
+    # the Falklands (seeded 2026-11-12), 500 km east of Patagonia: their own small frame
+    "falklands": ("Falklands",),
     "maldives": ("Maldives",),
     # Sydney + Byron Bay share one east-Australian frame: same Tasman/Coral Sea swell
-    "australia-east": ("Sydney", "Byron Bay", "Gold Coast", "Sunshine Coast"),
+    # the NSW Mid North Coast (Angourie to Newcastle) and South Coast (Illawarra to Eden) fill
+    # the coast between and below them on the same swell
+    "australia-east": (
+        "Sydney",
+        "Byron Bay",
+        "Gold Coast",
+        "Sunshine Coast",
+        # Moreton Bay islands and Queensland Central (Double Island Point to Yeppoon),
+        # seeded 2026-11-12
+        "Moreton Bay",
+        "Queensland Central",
+        "NSW Mid North Coast",
+        "NSW South Coast",
+        "NSW Central Coast",
+    ),
     # Bass Strait: Southern Ocean swell from the SW, a different frame from the east coast
     "australia-south": ("Victoria", "South Australia", "Tasmania", "WA South", "Esperance"),
     # Perth + Margaret River share one Indian Ocean frame: the same SW groundswell
@@ -229,13 +393,26 @@ BASINS: dict[str, tuple[str, ...]] = {
         "Simeulue",
         "Nias",
         "Krui",
+        # Bengkulu (2026-11-19), between Mentawai and Krui on the same coast
+        "Bengkulu",
+        # Phuket and Khao Lak, 500 km NE of Aceh up the Andaman Sea: the same SW monsoon swell
+        "Thailand",
+        # Raijua (Savu Sea) and Dili, east of Rote on the same arc
+        "Savu",
+        "Timor Leste",
+        # Christmas Island (seeded 2026-11-12), 350 km south of Java
+        "Christmas Island",
     ),
     "french-polynesia": ("French Polynesia",),
+    # the Marquesas (seeded 2026-11-12), 1,400 km NE of Tahiti: their own small frame
+    "marquesas": ("Marquesas",),
     "fiji": ("Fiji",),
     # Melanesia, seeded 2026-09-21: PNG's two clusters sit ~1,300 km apart on the same
     # north coast and ~2,000 km from Vanuatu/New Caledonia - each gets its own frame
     # rather than one box that would swallow most of the Coral Sea
-    "papua-new-guinea": ("Papua New Guinea",),
+    # Indonesian Papua's north coast (Jayapura is 30 km from Vanimo) and Morotai take the same
+    # N Pacific swell
+    "papua-new-guinea": ("Papua New Guinea", "Papua", "Maluku"),
     "vanuatu": ("Vanuatu",),
     "new-caledonia": ("New Caledonia",),
     "solomon-islands": ("Solomon Islands",),
@@ -247,7 +424,8 @@ BASINS: dict[str, tuple[str, ...]] = {
     "tonga": ("Tonga",),
     # the northern South China Sea: Hainan, the Guangdong coast and Hong Kong share the NE
     # monsoon swell in winter and the SW monsoon / typhoon swell in summer
-    "south-china-sea": ("Hainan", "Guangdong", "Hong Kong"),
+    # Vietnam faces the same sea from the west
+    "south-china-sea": ("Hainan", "Guangdong", "Hong Kong", "Vietnam"),
     # Fujian north through Zhoushan to Qingdao: the Taiwan Strait and East China Sea coast,
     # NE monsoon swell down the strait and typhoon swell tracking north in summer
     "east-china-sea": ("Fujian", "Zhejiang", "Shandong"),

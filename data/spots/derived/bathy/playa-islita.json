@@ -1,0 +1,72 @@
+{
+  "spot": "playa-islita",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.8515,
+    -85.4009
+  ],
+  "bearing_seaward_deg": 164.0,
+  "nearshore_depth_m": -19.0,
+  "offshore_depth_m": 37.0,
+  "mean_slope_m_per_km": 3.15,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.84934,
+      "lon": -85.40027,
+      "depth_m": -19.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.84718,
+      "lon": -85.39964,
+      "depth_m": -20.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.84286,
+      "lon": -85.39838,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.83421,
+      "lon": -85.39587,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.82557,
+      "lon": -85.39335,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.80828,
+      "lon": -85.38832,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.78234,
+      "lon": -85.38078,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.74776,
+      "lon": -85.37072,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.69589,
+      "lon": -85.35563,
+      "depth_m": 37.0
+    }
+  ]
+}

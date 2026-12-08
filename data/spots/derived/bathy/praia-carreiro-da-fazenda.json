@@ -1,0 +1,72 @@
+{
+  "spot": "praia-carreiro-da-fazenda",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.7235,
+    -8.7921
+  ],
+  "bearing_seaward_deg": 266.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 158.0,
+  "mean_slope_m_per_km": 9.24,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.72334,
+      "lon": -8.79494,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.72319,
+      "lon": -8.79777,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.72287,
+      "lon": -8.80344,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.72224,
+      "lon": -8.81478,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.72161,
+      "lon": -8.82613,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.72035,
+      "lon": -8.84881,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.71845,
+      "lon": -8.88283,
+      "depth_m": 98.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.71589,
+      "lon": -8.92819,
+      "depth_m": 120.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.71203,
+      "lon": -8.99623,
+      "depth_m": 158.0
+    }
+  ]
+}

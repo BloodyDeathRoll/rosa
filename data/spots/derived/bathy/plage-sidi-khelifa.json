@@ -1,0 +1,72 @@
+{
+  "spot": "plage-sidi-khelifa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.8858,
+    4.5155
+  ],
+  "bearing_seaward_deg": 359.0,
+  "nearshore_depth_m": 50.0,
+  "offshore_depth_m": 1698.0,
+  "mean_slope_m_per_km": 92.85,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.88805,
+      "lon": 4.51545,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.8903,
+      "lon": 4.5154,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.89479,
+      "lon": 4.5153,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.90378,
+      "lon": 4.51511,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.91278,
+      "lon": 4.51491,
+      "depth_m": 140.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.93076,
+      "lon": 4.51452,
+      "depth_m": 448.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.95773,
+      "lon": 4.51393,
+      "depth_m": 941.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.9937,
+      "lon": 4.51314,
+      "depth_m": 1371.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.04765,
+      "lon": 4.51196,
+      "depth_m": 1698.0
+    }
+  ]
+}

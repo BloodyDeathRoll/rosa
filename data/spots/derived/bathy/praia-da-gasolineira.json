@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-gasolineira",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.3636,
+    -8.7964
+  ],
+  "bearing_seaward_deg": 253.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 131.0,
+  "mean_slope_m_per_km": 7.21,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.36294,
+      "lon": -8.79914,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.36229,
+      "lon": -8.80188,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.36097,
+      "lon": -8.80737,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.35834,
+      "lon": -8.81834,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.35571,
+      "lon": -8.8293,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.35044,
+      "lon": -8.85123,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.34253,
+      "lon": -8.88412,
+      "depth_m": 73.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.33197,
+      "lon": -8.92796,
+      "depth_m": 97.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.31611,
+      "lon": -8.9937,
+      "depth_m": 131.0
+    }
+  ]
+}

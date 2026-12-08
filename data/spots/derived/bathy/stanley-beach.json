@@ -1,0 +1,72 @@
+{
+  "spot": "stanley-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    48.6648,
+    -124.8405
+  ],
+  "bearing_seaward_deg": 245.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 90.0,
+  "mean_slope_m_per_km": 5.35,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 48.66385,
+      "lon": -124.84359,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 48.6629,
+      "lon": -124.84667,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 48.661,
+      "lon": -124.85284,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 48.6572,
+      "lon": -124.86518,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 48.65339,
+      "lon": -124.87751,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 48.64578,
+      "lon": -124.90218,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 48.63435,
+      "lon": -124.93917,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 48.6191,
+      "lon": -124.98845,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 48.59617,
+      "lon": -125.06233,
+      "depth_m": 90.0
+    }
+  ]
+}

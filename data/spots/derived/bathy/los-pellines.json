@@ -1,0 +1,72 @@
+{
+  "spot": "los-pellines",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.508,
+    -72.5388
+  ],
+  "bearing_seaward_deg": 329.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 105.0,
+  "mean_slope_m_per_km": 6.08,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.50607,
+      "lon": -72.54022,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.50415,
+      "lon": -72.54164,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.50029,
+      "lon": -72.54449,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.49258,
+      "lon": -72.55018,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.48487,
+      "lon": -72.55587,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.46945,
+      "lon": -72.56724,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.44632,
+      "lon": -72.58428,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.41548,
+      "lon": -72.607,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.3692,
+      "lon": -72.64104,
+      "depth_m": 105.0
+    }
+  ]
+}

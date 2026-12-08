@@ -1,0 +1,72 @@
+{
+  "spot": "malibu-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.7942,
+    27.1547
+  ],
+  "bearing_seaward_deg": 155.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 393.0,
+  "mean_slope_m_per_km": 22.48,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.79216,
+      "lon": 27.15589,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.79012,
+      "lon": 27.15707,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.78605,
+      "lon": 27.15945,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.7779,
+      "lon": 27.16419,
+      "depth_m": 126.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.76975,
+      "lon": 27.16893,
+      "depth_m": 279.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.75344,
+      "lon": 27.17842,
+      "depth_m": 624.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.72899,
+      "lon": 27.19264,
+      "depth_m": 643.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.69638,
+      "lon": 27.21158,
+      "depth_m": 649.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.64746,
+      "lon": 27.23997,
+      "depth_m": 393.0
+    }
+  ]
+}

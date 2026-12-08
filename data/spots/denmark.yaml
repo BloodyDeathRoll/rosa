@@ -21,17 +21,17 @@ spots:
   # tools/spot-seed/work/denmark/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: hirtshals, name: "Hirtshals", town: "Hirtshals", lat: 57.5906, lon: 9.9495, offshore_direction: 145, swell_window: [260, 30], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: hirtshals, name: "Hirtshals", town: "Hirtshals", lat: 57.5906, lon: 9.9495, offshore_direction: 145, swell_window: [260, 30], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: lokken, name: "Løkken", town: "Løkken", lat: 57.3629, lon: 9.6957, offshore_direction: 115, swell_window: [230, 0], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: hanstholm-middles, name: "Middles", town: "Hanstholm", lat: 57.1220, lon: 8.6359, offshore_direction: 187, swell_window: [302, 72], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: vigso-bay, name: "Vigsø Bay", town: "Vigsø", lat: 57.1018, lon: 8.7284, offshore_direction: 224, swell_window: [339, 109], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: tolderstien, name: "Tolderstien", town: "Klitmøller", lat: 57.0443, lon: 8.4936, offshore_direction: 147, swell_window: [262, 32], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: tolderstien, name: "Tolderstien", town: "Klitmøller", lat: 57.0443, lon: 8.4936, offshore_direction: 147, swell_window: [262, 32], offshore_km: 5.0, level: [expert, pro], hazards: "Big waves, heavy shorebreak", <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: klitmoller-reef, name: "Klitmøller Reef", town: "Klitmøller", lat: 57.0442, lon: 8.4818, offshore_direction: 179, swell_window: [294, 64], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: bunkers, name: "Bunkers", town: "Klitmøller", lat: 57.0331, lon: 8.4638, offshore_direction: 116, swell_window: [231, 1], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: bogsted-rende, name: "Bøgsted Rende", town: "Nørre Vorupør", lat: 56.9800, lon: 8.4038, offshore_direction: 119, swell_window: [234, 4], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: bunkers, name: "Bunkers", town: "Klitmøller", lat: 57.0331, lon: 8.4638, offshore_direction: 116, swell_window: [231, 1], offshore_km: 5.0, level: [intermediate, expert], hazards: "Heavy shorebreak", <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: bogsted-rende, name: "Bøgsted Rende", town: "Nørre Vorupør", lat: 56.9800, lon: 8.4038, offshore_direction: 119, swell_window: [234, 4], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: vorupor, name: "Vorupør", town: "Nørre Vorupør", lat: 56.9598, lon: 8.3687, offshore_direction: 160, swell_window: [275, 45], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: vorupor-south-side, name: "Vorupør South Side", town: "Nørre Vorupør", lat: 56.9591, lon: 8.3598, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: stenbjerg, name: "Stenbjerg", town: "Stenbjerg", lat: 56.9298, lon: 8.3361, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: stenbjerg, name: "Stenbjerg", town: "Stenbjerg", lat: 56.9298, lon: 8.3361, offshore_direction: 110, swell_window: [225, 355], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks, strong currents", <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: lyngby-thy, name: "Lyngby", town: "Lyngby", lat: 56.8790, lon: 8.2895, offshore_direction: 113, swell_window: [228, 358], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: agger, name: "Agger", town: "Agger", lat: 56.7805, lon: 8.2287, offshore_direction: 94, swell_window: [209, 339], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: the seeded normal (22) followed a groyne; re-aimed to the middle of the open arc]
   - { id: bonnerup, name: "Bønnerup", town: "Bønnerup", lat: 56.5336, lon: 10.7205, offshore_direction: 164, swell_window: [279, 49], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
@@ -47,3 +47,22 @@ spots:
   - { id: borsmose, name: "Børsmose", town: "Børsmose Strand", lat: 55.6717, lon: 8.1407, offshore_direction: 106, swell_window: [221, 351], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: vejers-strand, name: "Vejers Strand", town: "Vejers Strand", lat: 55.6265, lon: 8.1150, offshore_direction: 108, swell_window: [223, 353], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: rodvig, name: "Rødvig", town: "Rødvig", lat: 55.2503, lon: 12.3635, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, <<: *dk }  # sat-verified 2026-09-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - gap batch 3, 1 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/gap3-nordic/). North to south.
+  - { id: balka, name: "Balka", town: "Balka", lat: 55.0353, lon: 15.1106, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-12-01 - denmark, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: bratten-strand, name: "Bratten Strand", town: "Bratten", lat: 57.5163, lon: 10.4716, offshore_direction: 233, swell_window: [348, 118], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: grenaa-strand, name: "Grenaa Strand", town: "Grenaa Strand", lat: 56.3768, lon: 10.9168, offshore_direction: 272, swell_window: [27, 157], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: stngehus-strand, name: "Stængehus Strand", town: "Karsemose Overdrev", lat: 56.0396, lon: 12.0265, offshore_direction: 134, swell_window: [249, 19], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: trekanten, name: "Trekanten", town: "Hundested", lat: 55.9676, lon: 11.8470, offshore_direction: 163, swell_window: [278, 48], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.86)
+  - { id: houstrup-strand, name: "Houstrup Strand", town: "Nymindegab", lat: 55.7854, lon: 8.1759, offshore_direction: 86, swell_window: [201, 331], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.95)
+  - { id: ulvshale-strand, name: "Ulvshale Strand", town: "Ulvshale Strand", lat: 55.0379, lon: 12.2849, offshore_direction: 228, swell_window: [343, 113], offshore_km: 5.0, break_type: beach, <<: *dk }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

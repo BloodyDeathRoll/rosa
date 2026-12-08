@@ -1,0 +1,72 @@
+{
+  "spot": "kalapet-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    12.0285,
+    79.8674
+  ],
+  "bearing_seaward_deg": 113.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 37.0,
+  "mean_slope_m_per_km": 1.97,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 12.02762,
+      "lon": 79.86952,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 12.02674,
+      "lon": 79.87163,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 12.02499,
+      "lon": 79.87586,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 12.02147,
+      "lon": 79.88433,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 12.01796,
+      "lon": 79.89279,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 12.01093,
+      "lon": 79.90972,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 12.00038,
+      "lon": 79.93511,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.98631,
+      "lon": 79.96895,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.96521,
+      "lon": 80.01972,
+      "depth_m": 37.0
+    }
+  ]
+}

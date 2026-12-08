@@ -1,0 +1,72 @@
+{
+  "spot": "guhagar-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    17.4854,
+    73.1865
+  ],
+  "bearing_seaward_deg": 237.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 28.0,
+  "mean_slope_m_per_km": 2.25,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 17.48418,
+      "lon": 73.18452,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 17.48295,
+      "lon": 73.18255,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 17.4805,
+      "lon": 73.17859,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 17.4756,
+      "lon": 73.17069,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 17.4707,
+      "lon": 73.16278,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 17.46091,
+      "lon": 73.14697,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 17.44621,
+      "lon": 73.12325,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 17.4266,
+      "lon": 73.09164,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 17.39718,
+      "lon": 73.04423,
+      "depth_m": 28.0
+    }
+  ]
+}

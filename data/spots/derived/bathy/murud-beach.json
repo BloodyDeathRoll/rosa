@@ -1,0 +1,72 @@
+{
+  "spot": "murud-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    18.3264,
+    72.9557
+  ],
+  "bearing_seaward_deg": 255.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 20.0,
+  "mean_slope_m_per_km": 1.24,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 18.32582,
+      "lon": 72.95341,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 18.32524,
+      "lon": 72.95112,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 18.32407,
+      "lon": 72.94655,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 18.32174,
+      "lon": 72.9374,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 18.31942,
+      "lon": 72.92825,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 18.31476,
+      "lon": 72.90995,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 18.30777,
+      "lon": 72.8825,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 18.29844,
+      "lon": 72.84591,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 18.28443,
+      "lon": 72.79102,
+      "depth_m": 20.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "ursa-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.7906,
+    -9.4922
+  ],
+  "bearing_seaward_deg": 237.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 115.0,
+  "mean_slope_m_per_km": 6.31,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.78938,
+      "lon": -9.49462,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.78815,
+      "lon": -9.49704,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.7857,
+      "lon": -9.50188,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.7808,
+      "lon": -9.51155,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.7759,
+      "lon": -9.52122,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.7661,
+      "lon": -9.54057,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.75139,
+      "lon": -9.56957,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.73177,
+      "lon": -9.60822,
+      "depth_m": 96.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.70231,
+      "lon": -9.66616,
+      "depth_m": 115.0
+    }
+  ]
+}

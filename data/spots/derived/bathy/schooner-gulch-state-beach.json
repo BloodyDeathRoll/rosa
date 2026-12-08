@@ -1,0 +1,72 @@
+{
+  "spot": "schooner-gulch-state-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.868,
+    -123.6553
+  ],
+  "bearing_seaward_deg": 215.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 148.0,
+  "mean_slope_m_per_km": 9.01,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.86616,
+      "lon": -123.65696,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.86432,
+      "lon": -123.65861,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.86063,
+      "lon": -123.66192,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.85327,
+      "lon": -123.66855,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.8459,
+      "lon": -123.67517,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.83116,
+      "lon": -123.68841,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.80905,
+      "lon": -123.70826,
+      "depth_m": 98.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.77957,
+      "lon": -123.7347,
+      "depth_m": 124.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.73534,
+      "lon": -123.77433,
+      "depth_m": 148.0
+    }
+  ]
+}

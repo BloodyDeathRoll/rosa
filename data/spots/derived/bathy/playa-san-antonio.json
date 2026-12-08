@@ -1,0 +1,72 @@
+{
+  "spot": "playa-san-antonio",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.375,
+    -71.9944
+  ],
+  "bearing_seaward_deg": 312.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 152.0,
+  "mean_slope_m_per_km": 8.68,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.3735,
+      "lon": -71.99642,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.37199,
+      "lon": -71.99845,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.36898,
+      "lon": -72.0025,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.36296,
+      "lon": -72.01059,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.35694,
+      "lon": -72.01869,
+      "depth_m": 137.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.34491,
+      "lon": -72.03487,
+      "depth_m": 138.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.32684,
+      "lon": -72.05914,
+      "depth_m": 122.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.30275,
+      "lon": -72.09148,
+      "depth_m": 150.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.2666,
+      "lon": -72.13996,
+      "depth_m": 152.0
+    }
+  ]
+}

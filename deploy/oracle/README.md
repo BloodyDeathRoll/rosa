@@ -88,12 +88,17 @@ the *published* data over HTTPS and never talks to the pipeline.
 4. `vercel deploy --prebuilt` of `data/out` → the **rosa-data** project
    (https://rosa-data-opal.vercel.app, `/data/*` with permissive CORS; the app fetches it via
    `VITE_DATA_BASE`). Logs to `~/rosa/publish.log`.
-4b. **Web spot pages (since 2026-10-08, OPEN-ITEMS 35e)** - when the published spot list
-   changed (signature of every spot's id/name/region/town/coordinates vs
-   `~/.rosa-web-spots.sha`), `npm ci && npm run deploy` in `web/` redeploys rosa.surf so new,
-   renamed or moved spots get their prerendered `/spot/<id>` page and share card (~11 s build
-   on this box with `web/.og-cache` warm; ~115 ms per new card, so a cold cache is ~6 min).
-   `web/.vercel/project.json` is written if missing. Non-fatal; a failed build alerts.
+4b. **Web spot pages - every cycle since 2026-12-02** (was: only when the spot list changed,
+   2026-10-08, OPEN-ITEMS 35e). `npm ci && PRERENDER_FORECAST=~/rosa/data/out/spots npm run
+   deploy` in `web/` rebuilds and redeploys rosa.surf, so each prerendered `/spot/<id>` page
+   carries this cycle's forecast as text for search engines and AI answers (today, the week,
+   the break's facts, a short Q&A - `web/scripts/prerender.mjs`, `docs/UI.md`), and new,
+   renamed or moved spots get their page and share card in the same cycle. The app on main
+   therefore ships with every cycle. Measured on the workstation 2026-12-02: the whole `npm run build`
+   took 18 s for 6817 spots with the share cards warm in `~/.cache/rosa-og-cards`, and the
+   spot pages came to 81 MB (not timed on this box yet).
+   `web/.vercel/project.json` is written if missing. Non-fatal; a failed build keeps the
+   live site and alerts. `~/.rosa-web-spots.sha` is no longer read.
 5. `rosa-pipeline notify` - grouped swell-alert Web Pushes (one swell = one notification)
    to every subscription stored by https://rosa-push.vercel.app. Skipped silently unless the
    push secrets are in `~/rosa/.env`; sent-state lives in `data/verify/push-state.json`.
@@ -149,6 +154,13 @@ right: anyone holding it can suppress your outage alerts). Open-Meteo and NDBC a
   of a spot, five of them on the beach) read `IMS_API_TOKEN` from `~/rosa/.env` (there
   since 2026-09-14; free, by mail from ims@ims.gov.il). Without it those stations fail
   per station and the pass is METAR-only.
+- **Satellite wave record (2026-12-07):** step 4h (`rosa-pipeline altimeter`) appends every
+  altimeter pass within 150 km of a spot, paired with the GFS-Wave forecast on screen for that
+  hour, to `data/verify/altimeter/<region>.jsonl` (one row per region and pass; `_state.json`
+  holds the stretch of 3 h windows already read). Public files (Copernicus Marine S3, NOAA's AWS
+  GFS mirror), no credentials. It reads windows a day after they close, because CMEMS re-issues a
+  window's files for ~12 h. `altimeter --report` prints the record by region;
+  `altimeter --since YYYY-MM-DD` back-fills. Evidence only (OPEN-ITEMS 47).
 - **Measured confidence ceilings (2026-08-07):** every cycle ends with
   `verify --all-buoys --archive --source blend --write-skill`, which scores the whole
   fleet on the blend `run --all` actually ships (since 2026-10-08, OPEN-ITEMS 37a; it
@@ -244,10 +256,11 @@ quiet, and healthchecks.io catches both boxes going quiet together:
   `$PUSH_SUBS_URL` still counts devices that opted into push; Vercel Analytics counts visitors.
 - **Stale-data watchdog (rosa-backup, 10.0.0.11):** hourly cron runs
   `~/rosa-watch/freshness-watch.py` (source: `deploy/backup/freshness-watch.py`) -
-  alerts when rosa-data's `fetched_at` is > 8 h old or unreadable, so a dead VM or
-  dead cron still pages. Re-alerts at most every 12 h. (8 h, not 7: `fetched_at` is
-  stamped at cycle START and publishing takes 60-90 min, so served age legitimately
-  peaks near 6.9 h - 7 h left ~6 min of headroom and a slow cycle paged falsely.)
+  alerts when rosa-data's last deploy (the payload's `Last-Modified` header) is > 8 h old
+  or unreadable, so a dead VM or dead cron still pages. Re-alerts at most every 12 h.
+  (Since 2026-12-01 it measures from the deploy, not `fetched_at`: `fetched_at` is stamped
+  at cycle START, and the start-to-deploy time grows with the spot count - past ~2 h
+  (4750 spots, 2026-11-13) every cycle paged falsely. The deploy time does not grow.)
 - **Third eye - healthchecks.io (LIVE since 2026-08-04):** `HEALTHCHECK_URL` is set in
   `~/rosa/.env`; publish.sh pings it on success and `$HEALTHCHECK_URL/fail` (with the
   failed step in the body, so the email names the command that died) on failure. This is

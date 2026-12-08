@@ -1,0 +1,72 @@
+{
+  "spot": "barlings-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.8295,
+    150.1999
+  ],
+  "bearing_seaward_deg": 152.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 113.0,
+  "mean_slope_m_per_km": 6.65,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.83149,
+      "lon": 150.2012,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.83347,
+      "lon": 150.2025,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.83744,
+      "lon": 150.20511,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.84538,
+      "lon": 150.21032,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.85332,
+      "lon": 150.21553,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.8692,
+      "lon": 150.22595,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.89302,
+      "lon": 150.24159,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.92477,
+      "lon": 150.26247,
+      "depth_m": 85.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.97239,
+      "lon": 150.2938,
+      "depth_m": 113.0
+    }
+  ]
+}

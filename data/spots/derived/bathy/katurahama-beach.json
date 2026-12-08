@@ -1,0 +1,72 @@
+{
+  "spot": "katurahama-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.4974,
+    133.5749
+  ],
+  "bearing_seaward_deg": 152.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 103.0,
+  "mean_slope_m_per_km": 5.3,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.49541,
+      "lon": 133.57617,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.49343,
+      "lon": 133.57743,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.48946,
+      "lon": 133.57996,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.48152,
+      "lon": 133.58502,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.47358,
+      "lon": 133.59008,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.45769,
+      "lon": 133.6002,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.43387,
+      "lon": 133.61537,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.4021,
+      "lon": 133.63559,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.35444,
+      "lon": 133.66588,
+      "depth_m": 103.0
+    }
+  ]
+}

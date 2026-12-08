@@ -1,0 +1,72 @@
+{
+  "spot": "plage-du-teven",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    47.8526,
+    -4.1539
+  ],
+  "bearing_seaward_deg": 143.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 2.0,
+  "mean_slope_m_per_km": 0.17,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 47.8508,
+      "lon": -4.15188,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 47.84901,
+      "lon": -4.14987,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 47.84542,
+      "lon": -4.14584,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 47.83823,
+      "lon": -4.13777,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 47.83105,
+      "lon": -4.12971,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 47.81668,
+      "lon": -4.1136,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 47.79512,
+      "lon": -4.08945,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 47.76637,
+      "lon": -4.05728,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 47.72323,
+      "lon": -4.00908,
+      "depth_m": 2.0
+    }
+  ]
+}

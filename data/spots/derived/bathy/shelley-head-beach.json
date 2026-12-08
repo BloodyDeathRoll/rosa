@@ -1,0 +1,72 @@
+{
+  "spot": "shelley-head-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.5285,
+    153.3598
+  ],
+  "bearing_seaward_deg": 88.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 66.0,
+  "mean_slope_m_per_km": 4.34,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.52842,
+      "lon": 153.36238,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.52834,
+      "lon": 153.36496,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.52819,
+      "lon": 153.37013,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.52787,
+      "lon": 153.38046,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.52755,
+      "lon": 153.39079,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.52692,
+      "lon": 153.41145,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.52596,
+      "lon": 153.44243,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.52468,
+      "lon": 153.48375,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.52272,
+      "lon": 153.54572,
+      "depth_m": 66.0
+    }
+  ]
+}

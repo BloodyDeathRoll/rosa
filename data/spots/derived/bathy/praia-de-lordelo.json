@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-lordelo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.6372,
+    -8.8209
+  ],
+  "bearing_seaward_deg": 272.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 89.0,
+  "mean_slope_m_per_km": 5.24,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.63728,
+      "lon": -8.82391,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.63736,
+      "lon": -8.82691,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.63751,
+      "lon": -8.83293,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.63783,
+      "lon": -8.84495,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.63814,
+      "lon": -8.85698,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.63875,
+      "lon": -8.88103,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.63967,
+      "lon": -8.91711,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.64088,
+      "lon": -8.96522,
+      "depth_m": 71.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.64265,
+      "lon": -9.03738,
+      "depth_m": 89.0
+    }
+  ]
+}

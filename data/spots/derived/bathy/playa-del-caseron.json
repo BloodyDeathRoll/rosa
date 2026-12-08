@@ -1,0 +1,72 @@
+{
+  "spot": "playa-del-caseron",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    28.7098,
+    -13.8381
+  ],
+  "bearing_seaward_deg": 93.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 1142.0,
+  "mean_slope_m_per_km": 64.62,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 28.70968,
+      "lon": -13.83554,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 28.70956,
+      "lon": -13.83298,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 28.70933,
+      "lon": -13.82786,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 28.70886,
+      "lon": -13.81762,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 28.70838,
+      "lon": -13.80738,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 28.70744,
+      "lon": -13.7869,
+      "depth_m": 577.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 28.70601,
+      "lon": -13.75619,
+      "depth_m": 841.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 28.7041,
+      "lon": -13.71523,
+      "depth_m": 981.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 28.7012,
+      "lon": -13.6538,
+      "depth_m": 1142.0
+    }
+  ]
+}

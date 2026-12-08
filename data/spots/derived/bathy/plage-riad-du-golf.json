@@ -1,0 +1,72 @@
+{
+  "spot": "plage-riad-du-golf",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.2624,
+    -8.4225
+  ],
+  "bearing_seaward_deg": 337.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 49.0,
+  "mean_slope_m_per_km": 3.1,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.26447,
+      "lon": -8.42355,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.26654,
+      "lon": -8.4246,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.27068,
+      "lon": -8.4267,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.27896,
+      "lon": -8.43091,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.28723,
+      "lon": -8.43511,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.30379,
+      "lon": -8.44352,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.32862,
+      "lon": -8.45614,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.36173,
+      "lon": -8.47299,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.41139,
+      "lon": -8.49827,
+      "depth_m": 49.0
+    }
+  ]
+}

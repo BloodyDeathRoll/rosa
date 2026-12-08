@@ -1,0 +1,72 @@
+{
+  "spot": "praia-campista",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -22.3973,
+    -41.7851
+  ],
+  "bearing_seaward_deg": 147.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 42.0,
+  "mean_slope_m_per_km": 2.59,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -22.39919,
+      "lon": -41.78378,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -22.40107,
+      "lon": -41.78245,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -22.40484,
+      "lon": -41.7798,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -22.41238,
+      "lon": -41.7745,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -22.41993,
+      "lon": -41.7692,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -22.43501,
+      "lon": -41.7586,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -22.45763,
+      "lon": -41.7427,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -22.4878,
+      "lon": -41.72149,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -22.53303,
+      "lon": -41.68965,
+      "depth_m": 42.0
+    }
+  ]
+}

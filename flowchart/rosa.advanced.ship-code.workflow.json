@@ -1,0 +1,566 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Ship code - how a change reaches production",
+    "subtitle": "Every step, gate and failure from a commit on main to the server and GitHub. Commits go straight to main; GitHub only tests and reviews, it never schedules or deploys. The web app deploy is drawn as a hand-off only: the build site flow covers it.",
+    "output": "rosa.advanced.ship-code.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    {
+      "id": "human",
+      "label": "Human"
+    },
+    {
+      "id": "machine",
+      "label": "Your machine"
+    },
+    {
+      "id": "machineFail",
+      "label": "Your machine - failures",
+      "variant": "exception"
+    },
+    {
+      "id": "github",
+      "label": "GitHub"
+    },
+    {
+      "id": "githubFail",
+      "label": "GitHub - failures",
+      "variant": "exception"
+    },
+    {
+      "id": "server",
+      "label": "Oracle server"
+    },
+    {
+      "id": "serverFail",
+      "label": "Oracle server - failures",
+      "variant": "exception"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gatePush",
+      "lane": "human",
+      "col": 2,
+      "type": "external",
+      "icon": "person",
+      "label": "◆ Gate · Decide to push",
+      "sublabel": "the push is what ships",
+      "tag": "human",
+      "explanation": "Nothing leaves the machine until a person runs git push. Rosa commits straight to main, so the push is the release decision: the next server cycle picks it up. The pre-push hook can be bypassed in an emergency with git push --no-verify.",
+      "sources": [
+        {
+          "path": ".githooks/pre-push",
+          "line": 1,
+          "end_line": 6,
+          "label": "push to main, bypass"
+        }
+      ]
+    },
+    {
+      "id": "gateFindings",
+      "lane": "human",
+      "col": 4,
+      "type": "external",
+      "icon": "person",
+      "label": "◆ Gate · Read review findings",
+      "sublabel": "fix, or ask Claude",
+      "tag": "human",
+      "explanation": "The Claude code review posts inline comments and a summary on the pull request (/code-review:code-review --comment; Dependabot bumps get a direct prompt that ends with \"No issues found\" when clean). A person reads them and either fixes the code (back to commit) or mentions @claude to have the responder act.",
+      "sources": [
+        {
+          "path": ".github/workflows/claude-code-review.yml",
+          "line": 50,
+          "end_line": 55,
+          "label": "review posts comments"
+        }
+      ]
+    },
+    {
+      "id": "dream",
+      "lane": "machine",
+      "col": 0,
+      "type": "backend",
+      "label": "Check Dream overnight fixes",
+      "sublabel": "its tests, run on this repo",
+      "tag": "bash · run-report-tests.sh",
+      "explanation": "tools/dream-review/run-report-tests.sh runs the Dream codebase reviewer's shipped red-to-green tests against this repo with pipeline/.venv's Python (PYTHONPATH=pipeline/src). It prints whether each proposed diff is pending, applied or conflicting, runs the report's test_*.py files (latest report or a given date), and with --suite also the committed pipeline suite. It leaves no caches in the Dream report tree.",
+      "sources": [
+        {
+          "path": "tools/dream-review/run-report-tests.sh",
+          "line": 1,
+          "end_line": 22,
+          "label": "purpose and usage"
+        },
+        {
+          "path": "tools/dream-review/run-report-tests.sh",
+          "line": 59,
+          "end_line": 70,
+          "label": "diff status"
+        },
+        {
+          "path": "tools/dream-review/run-report-tests.sh",
+          "line": 99,
+          "end_line": 112,
+          "label": "committed suite"
+        }
+      ]
+    },
+    {
+      "id": "commit",
+      "lane": "machine",
+      "col": 1,
+      "type": "backend",
+      "label": "Commit on main, run tests",
+      "sublabel": "lint check is one of the tests",
+      "tag": "git + pytest · test_lint.py",
+      "explanation": "The change is committed straight to main (no branch). Running pytest also runs pipeline/tests/test_lint.py, which runs ruff format --check and ruff check -q inside the suite so a lint failure shows before the push. It skips itself when ruff is not installed.",
+      "sources": [
+        {
+          "path": "pipeline/tests/test_lint.py",
+          "line": 1,
+          "end_line": 3,
+          "label": "why lint is in pytest"
+        },
+        {
+          "path": "pipeline/tests/test_lint.py",
+          "line": 28,
+          "end_line": 38,
+          "label": "ruff format and check"
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "lane": "machine",
+      "col": 2,
+      "type": "security",
+      "label": "Lint check before the push",
+      "sublabel": "pipeline format and lint, ruff",
+      "tag": "git hook · pre-push",
+      "explanation": ".githooks/pre-push runs uv run --locked ruff format --check and ruff check -q in pipeline/. Only the pipeline is checked; web and the workers are not. Enabled once per clone with git config core.hooksPath .githooks.",
+      "sources": [
+        {
+          "path": ".githooks/pre-push",
+          "line": 7,
+          "end_line": 13,
+          "label": "ruff format and check"
+        }
+      ]
+    },
+    {
+      "id": "push",
+      "lane": "machine",
+      "col": 3,
+      "type": "backend",
+      "label": "Push to GitHub main",
+      "sublabel": "no branch, no pull request",
+      "tag": "git push",
+      "explanation": "Commits go straight to main, so the checks workflow runs on the push to main, after the commit is already there. A change can also go through a pull request, which is the only path that gets the Claude code review.",
+      "sources": [
+        {
+          "path": ".githooks/pre-push",
+          "line": 2,
+          "end_line": 4,
+          "label": "commits straight to main"
+        },
+        {
+          "path": ".github/workflows/checks.yml",
+          "line": 6,
+          "end_line": 9,
+          "label": "runs on push to main"
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "lane": "machine",
+      "col": 4,
+      "type": "frontend",
+      "label": "Deploy the web app to Vercel",
+      "sublabel": "by hand - see the build site flow",
+      "tag": "npm run deploy · see build-site",
+      "explanation": "Hand-off only. web/package.json's deploy script builds, prepares a prebuilt output, runs vercel deploy --prebuilt --prod and submits new pages to IndexNow. The forecast server also runs it every cycle. The build-site flow draws it in full.",
+      "sources": [
+        {
+          "path": "web/package.json",
+          "line": 14,
+          "label": "deploy script"
+        }
+      ]
+    },
+    {
+      "id": "dreamFail",
+      "lane": "machineFail",
+      "col": 0,
+      "type": "external",
+      "icon": "failure",
+      "label": "A report test is red",
+      "sublabel": "expected for a declined fix",
+      "tag": "exit 1",
+      "explanation": "run-report-tests.sh exits 1 when any selected test file fails. A finding you declined stays red by design, so scope the run to the tests of what you applied by naming those files.",
+      "sources": [
+        {
+          "path": "tools/dream-review/run-report-tests.sh",
+          "line": 17,
+          "end_line": 19,
+          "label": "exit 1 and declined findings"
+        },
+        {
+          "path": "tools/dream-review/run-report-tests.sh",
+          "line": 117,
+          "end_line": 119,
+          "label": "RED message"
+        }
+      ]
+    },
+    {
+      "id": "hookFail",
+      "lane": "machineFail",
+      "col": 2,
+      "type": "external",
+      "icon": "failure",
+      "label": "Push refused",
+      "sublabel": "format, commit, push again",
+      "tag": "exit 1",
+      "explanation": "When ruff format --check or ruff check fails, the hook prints \"pre-push: pipeline lint failed - run 'uv run ruff format' in pipeline/ and commit\" and exits 1, so git aborts the push.",
+      "sources": [
+        {
+          "path": ".githooks/pre-push",
+          "line": 10,
+          "end_line": 13,
+          "label": "refuse and exit 1"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "lane": "github",
+      "col": 3,
+      "type": "cloud",
+      "label": "Run the checks on GitHub",
+      "sublabel": "pipeline, web, two APIs - 15 min cap",
+      "tag": "GitHub Actions · checks.yml",
+      "explanation": "On every pull request and push to main. Four jobs, 15 minute timeout each: pipeline (uv sync, ruff check, ruff format --check, pytest), web (npm ci, npm test with vitest, npm run build), user-api (npm test, tsc --noEmit) and push-api (every route module loads, npm test). A newer run on the same ref cancels the older one. Read-only permissions; nothing here schedules or deploys.",
+      "sources": [
+        {
+          "path": ".github/workflows/checks.yml",
+          "line": 1,
+          "end_line": 16,
+          "label": "triggers, CI only"
+        },
+        {
+          "path": ".github/workflows/checks.yml",
+          "line": 18,
+          "end_line": 58,
+          "label": "pipeline and web jobs"
+        },
+        {
+          "path": ".github/workflows/checks.yml",
+          "line": 60,
+          "end_line": 97,
+          "label": "user and push API jobs"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "lane": "github",
+      "col": 4,
+      "type": "cloud",
+      "label": "Claude code review",
+      "sublabel": "pull requests only, Dependabot included",
+      "tag": "GitHub Actions · claude-code-review.yml",
+      "explanation": "Runs when a pull request is opened, updated, reopened or marked ready. Uses anthropics/claude-code-action with the code-review plugin and CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 so the headless run waits for its sub-agents. Dependabot bumps get a direct prompt to check each bumped package. A direct push to main gets no review.",
+      "sources": [
+        {
+          "path": ".github/workflows/claude-code-review.yml",
+          "line": 1,
+          "end_line": 5,
+          "label": "pull request triggers"
+        },
+        {
+          "path": ".github/workflows/claude-code-review.yml",
+          "line": 35,
+          "end_line": 49,
+          "label": "action and plugin"
+        }
+      ]
+    },
+    {
+      "id": "responder",
+      "lane": "github",
+      "col": 5,
+      "type": "cloud",
+      "label": "Claude answers a mention",
+      "sublabel": "when a comment says @claude",
+      "tag": "GitHub Actions · claude.yml",
+      "explanation": "Runs on an issue comment, pull request review comment, review or issue whose text contains @claude, and does what the comment asks. It can read CI results (actions: read). Read-only repository permissions.",
+      "sources": [
+        {
+          "path": ".github/workflows/claude.yml",
+          "line": 3,
+          "end_line": 26,
+          "label": "mention triggers"
+        },
+        {
+          "path": ".github/workflows/claude.yml",
+          "line": 41,
+          "end_line": 49,
+          "label": "action"
+        }
+      ]
+    },
+    {
+      "id": "checksFail",
+      "lane": "githubFail",
+      "col": 3,
+      "type": "external",
+      "icon": "failure",
+      "label": "Checks red on main",
+      "sublabel": "already shipped - fix forward",
+      "tag": "failed job",
+      "explanation": "Because commits go straight to main, a red check reports after the bad commit is already on main and the server will pull it next cycle (2026-09-26: an unformatted sdb.py kept every check red for five commits). The pre-push hook exists to catch the lint part before the push.",
+      "sources": [
+        {
+          "path": ".githooks/pre-push",
+          "line": 2,
+          "end_line": 4,
+          "label": "CI reports after the fact"
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "lane": "server",
+      "col": 4,
+      "type": "backend",
+      "icon": "calendar",
+      "label": "Wait for the next cycle",
+      "sublabel": "4 times a day, one cycle at a time",
+      "tag": "cron · publish.sh",
+      "explanation": "Cron on rosa-arm runs publish.sh at 20 2,8,14,20 * * * (02:20/08:20/14:20/20:20 UTC, 04:20/10:20/16:20/22:20 Israel winter time). The first thing it does is take a non-blocking flock on ~/.rosa-publish.lock so only one cycle runs at a time.",
+      "sources": [
+        {
+          "path": "deploy/oracle/setup.sh",
+          "line": 24,
+          "end_line": 26,
+          "label": "cron line"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 16,
+          "end_line": 29,
+          "label": "single-instance lock"
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "lane": "server",
+      "col": 5,
+      "type": "backend",
+      "label": "Pull main and sync",
+      "sublabel": "fast-forward only, then the forecast run",
+      "tag": "bash · publish.sh",
+      "explanation": "In ~/rosa: git checkout -- data/spots (drops the cycle's own cam-id edits), git pull --ff-only origin main, uv sync --project pipeline. Pipeline code is current at once; a change to publish.sh itself takes effect a cycle later. The rest of the cycle is the forecast flow.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 115,
+          "end_line": 122,
+          "label": "git pull and uv sync"
+        }
+      ]
+    },
+    {
+      "id": "waitFail",
+      "lane": "serverFail",
+      "col": 4,
+      "type": "external",
+      "icon": "failure",
+      "label": "Cycle skipped",
+      "sublabel": "another cycle still running",
+      "tag": "flock · exit 0",
+      "explanation": "If the lock is held the new cycle logs \"skipped - a cycle already holds\" and exits 0 at once. It sits above the error trap, so a skip never sends an ops alert. The change ships on the next cycle that gets the lock.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 24,
+          "end_line": 29,
+          "label": "skip and exit 0"
+        }
+      ]
+    },
+    {
+      "id": "pullFail",
+      "lane": "serverFail",
+      "col": 5,
+      "type": "external",
+      "icon": "failure",
+      "label": "Pull skipped",
+      "sublabel": "the old code runs this cycle",
+      "tag": "warn, cycle continues",
+      "explanation": "If git pull --ff-only fails, publish.sh echoes \"warn: git pull skipped - running local code\" and the cycle continues on the code already on the box. No alert is sent for this.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 121,
+          "label": "warn and continue"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "dream",
+      "to": "commit",
+      "label": "applied fixes",
+      "role": "branch"
+    },
+    {
+      "from": "dream",
+      "to": "dreamFail",
+      "label": "exit 1",
+      "role": "error"
+    },
+    {
+      "from": "commit",
+      "to": "hook",
+      "label": "green suite",
+      "role": "main"
+    },
+    {
+      "from": "gatePush",
+      "to": "hook",
+      "label": "git push",
+      "role": "branch"
+    },
+    {
+      "from": "hook",
+      "to": "push",
+      "label": "lint clean",
+      "role": "main"
+    },
+    {
+      "from": "hook",
+      "to": "hookFail",
+      "label": "lint fails",
+      "role": "error"
+    },
+    {
+      "from": "push",
+      "to": "checks",
+      "label": "new commit on main",
+      "role": "branch"
+    },
+    {
+      "from": "push",
+      "to": "review",
+      "label": "pull request",
+      "role": "branch"
+    },
+    {
+      "from": "push",
+      "to": "web",
+      "label": "web changes",
+      "role": "branch"
+    },
+    {
+      "from": "push",
+      "to": "wait",
+      "label": "main",
+      "role": "main"
+    },
+    {
+      "from": "checks",
+      "to": "checksFail",
+      "label": "a job fails",
+      "role": "error"
+    },
+    {
+      "from": "review",
+      "to": "gateFindings",
+      "label": "review comments",
+      "role": "branch"
+    },
+    {
+      "from": "gateFindings",
+      "to": "responder",
+      "label": "@claude mention",
+      "role": "branch"
+    },
+    {
+      "from": "gateFindings",
+      "to": "commit",
+      "label": "fix",
+      "role": "return"
+    },
+    {
+      "from": "wait",
+      "to": "pull",
+      "label": "lock taken",
+      "role": "main"
+    },
+    {
+      "from": "wait",
+      "to": "waitFail",
+      "label": "lock held",
+      "role": "error"
+    },
+    {
+      "from": "pull",
+      "to": "pullFail",
+      "label": "pull fails",
+      "role": "error"
+    }
+  ],
+  "mainPath": [
+    "commit",
+    "hook",
+    "push",
+    "wait",
+    "pull"
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Lint is checked before the push",
+      "items": [
+        "The pre-push hook refuses a push whose pipeline code fails ruff format or lint",
+        "The same two checks also run inside the test suite"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "GitHub tests, it never deploys",
+      "items": [
+        "The checks run on every pull request and every push to main",
+        "The server pulls main itself at the top of each forecast cycle"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Claude review is for pull requests",
+      "items": [
+        "It runs when a pull request opens, updates, reopens or is ready",
+        "A direct push to main gets the checks but no review"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "The server pull never blocks a cycle",
+      "items": [
+        "Fast-forward only: a failed pull keeps the old code and the cycle runs",
+        "One cycle at a time: a second start exits at once"
+      ]
+    }
+  ]
+}

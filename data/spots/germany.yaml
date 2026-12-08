@@ -38,8 +38,8 @@ spots:
   - { id: fehmarn-suedstrand, name: "Fehmarn Südstrand", town: "Burg auf Fehmarn", lat: 54.4096, lon: 11.2043, offshore_direction: 336, swell_window: [91, 221], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: staberhuk, name: "Staberhuk", town: "Fehmarn", lat: 54.4079, lon: 11.3119, offshore_direction: 225, swell_window: [340, 110], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: binz, name: "Binz", town: "Binz", lat: 54.3988, lon: 13.6240, offshore_direction: 203, swell_window: [318, 88], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: wustrow, name: "Wustrow", town: "Wustrow", lat: 54.3537, lon: 12.3877, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: st-peter-ording, name: "St. Peter-Ording", town: "Sankt Peter-Ording", lat: 54.3329, lon: 8.5892, offshore_direction: 109, swell_window: [224, 354], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: wustrow, name: "Wustrow", town: "Wustrow", lat: 54.3537, lon: 12.3877, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, level: [intermediate, expert], hazards: "Heavy shorebreak", <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: st-peter-ording, name: "St. Peter-Ording", town: "Sankt Peter-Ording", lat: 54.3329, lon: 8.5892, offshore_direction: 109, swell_window: [224, 354], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: hohwacht, name: "Hohwacht", town: "Hohwacht", lat: 54.3244, lon: 10.6664, offshore_direction: 208, swell_window: [323, 93], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: weissenhaeuser-strand, name: "Weißenhäuser Strand", town: "Wangels", lat: 54.3145, lon: 10.7945, offshore_direction: 147, swell_window: [262, 32], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: neuhaus-dierhagen, name: "Neuhaus", town: "Dierhagen", lat: 54.2860, lon: 12.3157, offshore_direction: 141, swell_window: [256, 26], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
@@ -52,6 +52,14 @@ spots:
   - { id: zinnowitz, name: "Zinnowitz", town: "Zinnowitz", lat: 54.0818, lon: 13.9161, offshore_direction: 213, swell_window: [328, 98], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: timmendorfer-strand, name: "Timmendorfer Strand", town: "Timmendorfer Strand", lat: 53.9974, lon: 10.7869, offshore_direction: 219, swell_window: [334, 104], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: barendorf, name: "Barendorf", town: "Barendorf", lat: 53.9755, lon: 10.9554, offshore_direction: 197, swell_window: [312, 82], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: the NW ray reaches Fehmarn/Holstein at 18 km; aimed NNE out of Luebeck Bay]
-  - { id: weisse-duene, name: "Weiße Düne", town: "Norderney", lat: 53.7215, lon: 7.2010, offshore_direction: 184, swell_window: [299, 69], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: norderney-nordstrand, name: "Norderney Nordstrand", town: "Norderney", lat: 53.7149, lon: 7.1566, offshore_direction: 158, swell_window: [273, 43], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: borkum-nordstrand, name: "Borkum Nordstrand", town: "Borkum", lat: 53.5896, lon: 6.6566, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: the Wadden flats read as land at 8-18 km on the seeded bearing]
+  - { id: weisse-duene, name: "Weiße Düne", town: "Norderney", lat: 53.7215, lon: 7.2010, offshore_direction: 184, swell_window: [299, 69], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: norderney-nordstrand, name: "Norderney Nordstrand", town: "Norderney", lat: 53.7149, lon: 7.1566, offshore_direction: 158, swell_window: [273, 43], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: borkum-nordstrand, name: "Borkum Nordstrand", town: "Borkum", lat: 53.5896, lon: 6.6566, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *de }  # sat-verified 2026-09-29 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: the Wadden flats read as land at 8-18 km on the seeded bearing]
+
+  # ==== SEEDED 2026-12-01 - germany, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: rescue-tower-3, name: "Rescue Tower 3", town: "Juist", lat: 53.6831, lon: 6.9941, offshore_direction: 171, swell_window: [286, 56], offshore_km: 5.0, break_type: beach, <<: *de }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

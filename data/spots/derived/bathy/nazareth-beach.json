@@ -1,0 +1,72 @@
+{
+  "spot": "nazareth-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.9456,
+    76.2413
+  ],
+  "bearing_seaward_deg": 245.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 1.58,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.94465,
+      "lon": 76.23923,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.9437,
+      "lon": 76.23716,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.9418,
+      "lon": 76.23303,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.938,
+      "lon": 76.22475,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.9342,
+      "lon": 76.21648,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.92659,
+      "lon": 76.19993,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.91519,
+      "lon": 76.17511,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.89998,
+      "lon": 76.14201,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.87715,
+      "lon": 76.09238,
+      "depth_m": 30.0
+    }
+  ]
+}

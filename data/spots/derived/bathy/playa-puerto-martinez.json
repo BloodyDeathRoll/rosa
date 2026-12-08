@@ -1,0 +1,72 @@
+{
+  "spot": "playa-puerto-martinez",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.6791,
+    -63.3587
+  ],
+  "bearing_seaward_deg": 30.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 54.0,
+  "mean_slope_m_per_km": 3.44,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.68105,
+      "lon": -63.35756,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.68299,
+      "lon": -63.35641,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.68689,
+      "lon": -63.35412,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.69468,
+      "lon": -63.34955,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.70246,
+      "lon": -63.34497,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.71804,
+      "lon": -63.33582,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.7414,
+      "lon": -63.32209,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.77256,
+      "lon": -63.30377,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.81928,
+      "lon": -63.2763,
+      "depth_m": 54.0
+    }
+  ]
+}

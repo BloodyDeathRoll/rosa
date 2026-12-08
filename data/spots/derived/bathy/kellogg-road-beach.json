@@ -1,0 +1,72 @@
+{
+  "spot": "kellogg-road-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.8693,
+    -124.2126
+  ],
+  "bearing_seaward_deg": 280.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 86.0,
+  "mean_slope_m_per_km": 5.07,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.86969,
+      "lon": -124.21557,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.87008,
+      "lon": -124.21855,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.87086,
+      "lon": -124.22449,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.87242,
+      "lon": -124.23639,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.87398,
+      "lon": -124.24828,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.87709,
+      "lon": -124.27207,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.88175,
+      "lon": -124.30776,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.88795,
+      "lon": -124.35536,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.89721,
+      "lon": -124.42677,
+      "depth_m": 86.0
+    }
+  ]
+}

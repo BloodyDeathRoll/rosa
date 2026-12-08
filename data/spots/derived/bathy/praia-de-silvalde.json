@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-silvalde",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.9877,
+    -8.6475
+  ],
+  "bearing_seaward_deg": 282.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 49.0,
+  "mean_slope_m_per_km": 2.48,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.98817,
+      "lon": -8.65041,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.98863,
+      "lon": -8.65333,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.98957,
+      "lon": -8.65915,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.99144,
+      "lon": -8.67081,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.9933,
+      "lon": -8.68246,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.99703,
+      "lon": -8.70578,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.00262,
+      "lon": -8.74075,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.01005,
+      "lon": -8.78739,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.02117,
+      "lon": -8.85737,
+      "depth_m": 49.0
+    }
+  ]
+}

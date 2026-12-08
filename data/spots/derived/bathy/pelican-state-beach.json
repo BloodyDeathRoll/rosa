@@ -1,0 +1,72 @@
+{
+  "spot": "pelican-state-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.9935,
+    -124.2098
+  ],
+  "bearing_seaward_deg": 270.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 85.0,
+  "mean_slope_m_per_km": 4.56,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.9935,
+      "lon": -124.21283,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.9935,
+      "lon": -124.21585,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.9935,
+      "lon": -124.2219,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.9935,
+      "lon": -124.234,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.99349,
+      "lon": -124.2461,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.99348,
+      "lon": -124.2703,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.99346,
+      "lon": -124.3066,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.99341,
+      "lon": -124.355,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.99329,
+      "lon": -124.42761,
+      "depth_m": 85.0
+    }
+  ]
+}

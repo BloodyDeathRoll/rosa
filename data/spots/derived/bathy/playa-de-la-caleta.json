@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-la-caleta",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.7476,
+    -4.0606
+  ],
+  "bearing_seaward_deg": 169.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 485.0,
+  "mean_slope_m_per_km": 27.04,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.74539,
+      "lon": -4.06006,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.74319,
+      "lon": -4.05953,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.73877,
+      "lon": -4.05846,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.72994,
+      "lon": -4.05632,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.72112,
+      "lon": -4.05418,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.70346,
+      "lon": -4.0499,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.67697,
+      "lon": -4.04348,
+      "depth_m": 175.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.64166,
+      "lon": -4.03494,
+      "depth_m": 319.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.58869,
+      "lon": -4.02213,
+      "depth_m": 485.0
+    }
+  ]
+}

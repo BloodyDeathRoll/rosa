@@ -1,0 +1,72 @@
+{
+  "spot": "dry-creek-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -17.7859,
+    168.5572
+  ],
+  "bearing_seaward_deg": 123.0,
+  "nearshore_depth_m": 30.0,
+  "offshore_depth_m": 617.0,
+  "mean_slope_m_per_km": 33.07,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -17.78712,
+      "lon": 168.55918,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -17.78835,
+      "lon": 168.56116,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -17.7908,
+      "lon": 168.56512,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -17.7957,
+      "lon": 168.57304,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -17.80059,
+      "lon": 168.58096,
+      "depth_m": 125.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -17.81039,
+      "lon": 168.59681,
+      "depth_m": 239.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -17.82507,
+      "lon": 168.62058,
+      "depth_m": 299.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -17.84465,
+      "lon": 168.65228,
+      "depth_m": 816.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -17.87401,
+      "lon": 168.69985,
+      "depth_m": 617.0
+    }
+  ]
+}

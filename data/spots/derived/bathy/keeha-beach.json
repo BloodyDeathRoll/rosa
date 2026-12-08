@@ -1,0 +1,72 @@
+{
+  "spot": "keeha-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    48.7853,
+    -125.1728
+  ],
+  "bearing_seaward_deg": 210.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 104.0,
+  "mean_slope_m_per_km": 6.37,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 48.78335,
+      "lon": -125.17451,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 48.78141,
+      "lon": -125.17621,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 48.77751,
+      "lon": -125.17962,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 48.76972,
+      "lon": -125.18644,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 48.76193,
+      "lon": -125.19326,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 48.74635,
+      "lon": -125.2069,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 48.72298,
+      "lon": -125.22733,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 48.69181,
+      "lon": -125.25454,
+      "depth_m": 96.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 48.64504,
+      "lon": -125.2953,
+      "depth_m": 104.0
+    }
+  ]
+}

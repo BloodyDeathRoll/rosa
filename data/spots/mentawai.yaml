@@ -24,18 +24,35 @@ spots:
   # tools/spot-seed/work/mentawai/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: rifles, name: "Rifles", town: "Playgrounds", lat: -1.7914, lon: 99.2546, offshore_direction: 60, swell_window: [175, 305], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: rifles, name: "Rifles", town: "Playgrounds", lat: -1.9211, lon: 99.3189, offshore_direction: 270, shore_normal: 90, swell_window: [175, 305], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-11-12: moved 14 km from Masokut's NW tip onto Karangmajat's E reef (Kandui Resort + 3 operators: same island as Kandui, opposite side; long right on the z16 tile)
   - { id: ebay, name: "Ebay", town: "Nyang Nyang", lat: -1.8260, lon: 99.2574, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: Playgrounds channel / Sipora shelf]
   - { id: bengbengs, name: "Bengbengs", town: "Nyang Nyang", lat: -1.8295, lon: 99.2533, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: Playgrounds channel / Sipora shelf]
   - { id: pitstops, name: "Pitstops", town: "Nyang Nyang", lat: -1.8321, lon: 99.2527, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: Playgrounds channel / Sipora shelf]
-  - { id: bank-vaults, name: "Bank Vaults", town: "Karangmajat", lat: -1.8443, lon: 99.2424, offshore_direction: 36, swell_window: [151, 281], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: Playgrounds channel / Sipora shelf]
-  - { id: kandui-left, name: "Kandui Left", town: "Karangmajat", lat: -1.8999, lon: 99.2923, offshore_direction: 42, swell_window: [157, 287], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: Playgrounds channel / Sipora shelf]
+  - { id: bank-vaults, name: "Bank Vaults", town: "Karangmajat", lat: -1.8443, lon: 99.2424, offshore_direction: 36, swell_window: [151, 281], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, big waves, strong currents", <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: Playgrounds channel / Sipora shelf]
+  - { id: kandui-left, name: "Kandui Left", town: "Karangmajat", lat: -1.8999, lon: 99.2923, offshore_direction: 42, swell_window: [157, 287], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, strong currents", <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: Playgrounds channel / Sipora shelf]
   - { id: awera-right, name: "Awera Right", town: "Tua Pejat", lat: -2.0238, lon: 99.5672, offshore_direction: 56, swell_window: [171, 301], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: scarecrows, name: "Scarecrows", town: "Sipora", lat: -2.1241, lon: 99.5198, offshore_direction: 59, swell_window: [174, 304], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: lances-left, name: "Lances Left", town: "Katiet", lat: -2.3732, lon: 99.8567, offshore_direction: 255, swell_window: [10, 140], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: lances-right-hts, name: "Lances Right (HTs)", town: "Katiet", lat: -2.3782, lon: 99.8607, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: Playgrounds channel / Sipora shelf]
-  - { id: bintangs, name: "Bintangs", town: "Katiet", lat: -2.3821, lon: 99.8645, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: macaronis, name: "Macaronis", town: "Silabu", lat: -2.7763, lon: 99.9832, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: lances-left, name: "Lances Left", town: "Katiet", lat: -2.3732, lon: 99.8567, offshore_direction: 255, swell_window: [10, 140], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: lances-right-hts, name: "Lances Right (HTs)", town: "Katiet", lat: -2.3782, lon: 99.8607, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: Playgrounds channel / Sipora shelf]
+  - { id: bintangs, name: "Bintangs", town: "Katiet", lat: -2.3821, lon: 99.8645, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: macaronis, name: "Macaronis", town: "Silabu", lat: -2.7763, lon: 99.9832, offshore_direction: 40, swell_window: [155, 285], offshore_km: 5.0, level: [intermediate, pro], hazards: "Rocks", <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: greenbush, name: "Greenbush", town: "Silabu", lat: -2.8213, lon: 100.0608, offshore_direction: 66, swell_window: [181, 311], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: roxies-right, name: "Roxies Right", town: "South Pagai", lat: -2.9474, lon: 100.1919, offshore_direction: 68, swell_window: [183, 313], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: thunders, name: "Thunders", town: "South Pagai", lat: -3.0563, lon: 100.1838, offshore_direction: 120, swell_window: [235, 5], offshore_km: 5.0, <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: roxies-right, name: "Roxies Right", town: "South Pagai", lat: -2.9474, lon: 100.1919, offshore_direction: 68, swell_window: [183, 313], offshore_km: 5.0, level: [expert, pro], hazards: "Big waves", <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: thunders, name: "Thunders", town: "South Pagai", lat: -3.0563, lon: 100.1838, offshore_direction: 120, swell_window: [235, 5], offshore_km: 5.0, level: [intermediate, pro], hazards: "Rocks", <<: *mtw }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-04 - famous-break gap pass (web flow; OSM name search + ESRI z14/z16 render, every pin judged on the tile)
+  - { id: telescopes, name: "Telescopes", town: "Tuapejat", lat: -2.0665, lon: 99.5430, offshore_direction: 90, swell_window: [205, 335], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, strong currents", <<: *mtw }  # sat-verified 2026-11-04 (websearch-seeded; NW Sipora, long left peeling up the reef into the channel)
+
+  # ==== SEEDED 2026-11-12 - gap batch 4, 1 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/gap4-mentawai/). North to south.
+  - { id: burgerworld, name: "Burgerworld", town: "Katurai", lat: -1.7957, lon: 99.2320, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: point, <<: *mtw }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-12-01 - mentawai, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pantai-air-manis, name: "Pantai Air Manis", town: "Airmanis", lat: -0.9920, lon: 100.3614, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, break_type: beach, <<: *mtw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

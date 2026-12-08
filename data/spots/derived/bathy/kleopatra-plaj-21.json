@@ -1,0 +1,72 @@
+{
+  "spot": "kleopatra-plaj-21",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.5537,
+    31.9724
+  ],
+  "bearing_seaward_deg": 220.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 1324.0,
+  "mean_slope_m_per_km": 74.99,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.55198,
+      "lon": 31.9706,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.55026,
+      "lon": 31.9688,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.54681,
+      "lon": 31.9652,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.53992,
+      "lon": 31.95801,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.53303,
+      "lon": 31.95082,
+      "depth_m": 114.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.51925,
+      "lon": 31.93643,
+      "depth_m": 135.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.49857,
+      "lon": 31.91487,
+      "depth_m": 317.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.471,
+      "lon": 31.88614,
+      "depth_m": 529.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.42962,
+      "lon": 31.84308,
+      "depth_m": 1324.0
+    }
+  ]
+}

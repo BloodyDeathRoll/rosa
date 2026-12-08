@@ -1,0 +1,72 @@
+{
+  "spot": "el-huaro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -9.6242,
+    -78.3618
+  ],
+  "bearing_seaward_deg": 182.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 98.0,
+  "mean_slope_m_per_km": 5.69,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -9.62645,
+      "lon": -78.36188,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -9.62869,
+      "lon": -78.36196,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -9.63319,
+      "lon": -78.36212,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -9.64218,
+      "lon": -78.36244,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -9.65116,
+      "lon": -78.36276,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -9.66914,
+      "lon": -78.36339,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -9.6961,
+      "lon": -78.36435,
+      "depth_m": 80.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -9.73205,
+      "lon": -78.36562,
+      "depth_m": 83.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -9.78598,
+      "lon": -78.36753,
+      "depth_m": 98.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-comporta",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.3811,
+    -8.8034
+  ],
+  "bearing_seaward_deg": 250.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 122.0,
+  "mean_slope_m_per_km": 6.59,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.38033,
+      "lon": -8.8061,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.37956,
+      "lon": -8.80879,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.37802,
+      "lon": -8.81418,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.37495,
+      "lon": -8.82496,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.37187,
+      "lon": -8.83574,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.36571,
+      "lon": -8.85729,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.35646,
+      "lon": -8.88961,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.34412,
+      "lon": -8.9327,
+      "depth_m": 97.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.32557,
+      "lon": -8.9973,
+      "depth_m": 122.0
+    }
+  ]
+}

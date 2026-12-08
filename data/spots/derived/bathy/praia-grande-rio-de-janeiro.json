@@ -1,0 +1,72 @@
+{
+  "spot": "praia-grande-rio-de-janeiro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -22.9466,
+    -42.1721
+  ],
+  "bearing_seaward_deg": 177.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 107.0,
+  "mean_slope_m_per_km": 6.42,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -22.94885,
+      "lon": -42.17197,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -22.95109,
+      "lon": -42.17184,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -22.95558,
+      "lon": -42.17159,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -22.96456,
+      "lon": -42.17108,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -22.97354,
+      "lon": -42.17057,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -22.9915,
+      "lon": -42.16954,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -23.01845,
+      "lon": -42.16801,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -23.05437,
+      "lon": -42.16596,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -23.10826,
+      "lon": -42.16289,
+      "depth_m": 107.0
+    }
+  ]
+}

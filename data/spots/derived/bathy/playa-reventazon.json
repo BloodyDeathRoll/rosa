@@ -1,0 +1,72 @@
+{
+  "spot": "playa-reventazon",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -6.1472,
+    -80.9827
+  ],
+  "bearing_seaward_deg": 209.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 200.0,
+  "mean_slope_m_per_km": 11.27,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -6.14917,
+      "lon": -80.9838,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -6.15113,
+      "lon": -80.98489,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -6.15507,
+      "lon": -80.98709,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -6.16293,
+      "lon": -80.99147,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -6.1708,
+      "lon": -80.99586,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -6.18653,
+      "lon": -81.00463,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -6.21012,
+      "lon": -81.01779,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -6.24159,
+      "lon": -81.03533,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -6.28878,
+      "lon": -81.06165,
+      "depth_m": 200.0
+    }
+  ]
+}

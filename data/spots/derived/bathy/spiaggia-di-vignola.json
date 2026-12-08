@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-vignola",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.1276,
+    9.0652
+  ],
+  "bearing_seaward_deg": 27.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 64.0,
+  "mean_slope_m_per_km": 3.32,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.1296,
+      "lon": 9.06656,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.13161,
+      "lon": 9.06791,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.13561,
+      "lon": 9.07062,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.14363,
+      "lon": 9.07604,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.15164,
+      "lon": 9.08147,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.16766,
+      "lon": 9.09232,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.1917,
+      "lon": 9.1086,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.22374,
+      "lon": 9.13034,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.27179,
+      "lon": 9.16298,
+      "depth_m": 64.0
+    }
+  ]
+}

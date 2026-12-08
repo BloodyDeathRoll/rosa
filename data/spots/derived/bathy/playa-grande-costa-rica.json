@@ -1,0 +1,72 @@
+{
+  "spot": "playa-grande-costa-rica",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.7563,
+    -82.8659
+  ],
+  "bearing_seaward_deg": 54.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 863.0,
+  "mean_slope_m_per_km": 49.18,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.75762,
+      "lon": -82.86405,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.75894,
+      "lon": -82.86221,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.76159,
+      "lon": -82.85852,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.76687,
+      "lon": -82.85113,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.77216,
+      "lon": -82.84375,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.78273,
+      "lon": -82.82898,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.79858,
+      "lon": -82.80683,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.81972,
+      "lon": -82.77729,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.85142,
+      "lon": -82.73298,
+      "depth_m": 863.0
+    }
+  ]
+}

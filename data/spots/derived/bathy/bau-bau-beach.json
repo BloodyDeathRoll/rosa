@@ -1,0 +1,72 @@
+{
+  "spot": "bau-bau-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.8228,
+    8.5179
+  ],
+  "bearing_seaward_deg": 351.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 51.0,
+  "mean_slope_m_per_km": 2.82,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.82502,
+      "lon": 8.51744,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.82724,
+      "lon": 8.51697,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.83168,
+      "lon": 8.51604,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.84056,
+      "lon": 8.51418,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.84945,
+      "lon": 8.51232,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.86721,
+      "lon": 8.5086,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.89386,
+      "lon": 8.50301,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.92939,
+      "lon": 8.49555,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.98268,
+      "lon": 8.48436,
+      "depth_m": 51.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "akurala-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    6.1909,
+    80.0637
+  ],
+  "bearing_seaward_deg": 246.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 63.0,
+  "mean_slope_m_per_km": 4.11,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 6.18999,
+      "lon": 80.06163,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 6.18907,
+      "lon": 80.05957,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 6.18724,
+      "lon": 80.05544,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 6.18358,
+      "lon": 80.04717,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 6.17993,
+      "lon": 80.03891,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 6.17261,
+      "lon": 80.02238,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 6.16163,
+      "lon": 79.99759,
+      "depth_m": 74.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 6.147,
+      "lon": 79.96454,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 6.12504,
+      "lon": 79.91497,
+      "depth_m": 63.0
+    }
+  ]
+}

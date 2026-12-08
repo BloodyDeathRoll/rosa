@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-mimizan",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    44.2546,
+    -1.2909
+  ],
+  "bearing_seaward_deg": 281.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 70.0,
+  "mean_slope_m_per_km": 3.77,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 44.25503,
+      "lon": -1.29398,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 44.25546,
+      "lon": -1.29706,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 44.25632,
+      "lon": -1.30323,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 44.25803,
+      "lon": -1.31555,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 44.25974,
+      "lon": -1.32788,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 44.26316,
+      "lon": -1.35254,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 44.26829,
+      "lon": -1.38953,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 44.2751,
+      "lon": -1.43886,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 44.28527,
+      "lon": -1.51287,
+      "depth_m": 70.0
+    }
+  ]
+}

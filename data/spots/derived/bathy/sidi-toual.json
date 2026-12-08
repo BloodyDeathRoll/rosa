@@ -1,0 +1,72 @@
+{
+  "spot": "sidi-toual",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    30.2603,
+    -9.6276
+  ],
+  "bearing_seaward_deg": 301.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 83.0,
+  "mean_slope_m_per_km": 4.56,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 30.26146,
+      "lon": -9.62983,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 30.26262,
+      "lon": -9.63206,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 30.26493,
+      "lon": -9.63653,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 30.26956,
+      "lon": -9.64545,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 30.27419,
+      "lon": -9.65438,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 30.28345,
+      "lon": -9.67223,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 30.29734,
+      "lon": -9.69902,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 30.31584,
+      "lon": -9.73476,
+      "depth_m": 74.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 30.34357,
+      "lon": -9.78838,
+      "depth_m": 83.0
+    }
+  ]
+}

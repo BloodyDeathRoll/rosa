@@ -1,0 +1,72 @@
+{
+  "spot": "playa-punta-astilleros",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.7966,
+    -75.2232
+  ],
+  "bearing_seaward_deg": 346.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 40.0,
+  "mean_slope_m_per_km": 2.31,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.79878,
+      "lon": -75.22375,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.80096,
+      "lon": -75.22431,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.80533,
+      "lon": -75.22541,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.81405,
+      "lon": -75.22763,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.82278,
+      "lon": -75.22985,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.84023,
+      "lon": -75.23428,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.86641,
+      "lon": -75.24092,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.90131,
+      "lon": -75.24979,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.95367,
+      "lon": -75.26309,
+      "depth_m": 40.0
+    }
+  ]
+}

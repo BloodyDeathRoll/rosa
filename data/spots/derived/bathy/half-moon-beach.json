@@ -1,0 +1,72 @@
+{
+  "spot": "half-moon-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    48.9774,
+    -125.6145
+  ],
+  "bearing_seaward_deg": 246.0,
+  "nearshore_depth_m": -20.0,
+  "offshore_depth_m": 47.0,
+  "mean_slope_m_per_km": 3.77,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 48.97649,
+      "lon": -125.61763,
+      "depth_m": -20.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 48.97557,
+      "lon": -125.62076,
+      "depth_m": -20.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 48.97374,
+      "lon": -125.62702,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 48.97008,
+      "lon": -125.63953,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 48.96642,
+      "lon": -125.65204,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 48.95909,
+      "lon": -125.67706,
+      "depth_m": 73.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 48.94809,
+      "lon": -125.71458,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 48.93341,
+      "lon": -125.76457,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 48.91134,
+      "lon": -125.83951,
+      "depth_m": 47.0
+    }
+  ]
+}

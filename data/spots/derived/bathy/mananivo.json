@@ -1,0 +1,72 @@
+{
+  "spot": "mananivo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -24.7952,
+    47.1811
+  ],
+  "bearing_seaward_deg": 160.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 60.0,
+  "mean_slope_m_per_km": 3.1,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -24.79731,
+      "lon": 47.18195,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -24.79943,
+      "lon": 47.18279,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -24.80365,
+      "lon": 47.18449,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -24.8121,
+      "lon": 47.18788,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -24.82055,
+      "lon": 47.19127,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -24.83745,
+      "lon": 47.19805,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -24.8628,
+      "lon": 47.20822,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -24.8966,
+      "lon": 47.22179,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -24.9473,
+      "lon": 47.24216,
+      "depth_m": 60.0
+    }
+  ]
+}

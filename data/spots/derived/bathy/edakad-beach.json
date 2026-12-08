@@ -1,0 +1,72 @@
+{
+  "spot": "edakad-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.8239,
+    75.4159
+  ],
+  "bearing_seaward_deg": 226.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 33.0,
+  "mean_slope_m_per_km": 1.8,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.82234,
+      "lon": 75.41425,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.82078,
+      "lon": 75.4126,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.81765,
+      "lon": 75.40929,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.81141,
+      "lon": 75.40268,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.80516,
+      "lon": 75.39607,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.79266,
+      "lon": 75.38286,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.77392,
+      "lon": 75.36303,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.74892,
+      "lon": 75.33661,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.71143,
+      "lon": 75.29698,
+      "depth_m": 33.0
+    }
+  ]
+}

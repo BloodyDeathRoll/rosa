@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-pedrogao",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.9224,
+    -8.9519
+  ],
+  "bearing_seaward_deg": 293.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 83.0,
+  "mean_slope_m_per_km": 4.45,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.92328,
+      "lon": -8.9546,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.92416,
+      "lon": -8.9573,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.92591,
+      "lon": -8.96269,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.92943,
+      "lon": -8.97349,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.93294,
+      "lon": -8.98429,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.93996,
+      "lon": -9.00589,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.95048,
+      "lon": -9.03829,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.96449,
+      "lon": -9.08151,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.98549,
+      "lon": -9.14638,
+      "depth_m": 83.0
+    }
+  ]
+}

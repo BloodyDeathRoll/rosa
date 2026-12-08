@@ -1,0 +1,72 @@
+{
+  "spot": "black-point-beach-nova-scotia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.7008,
+    -65.0536
+  ],
+  "bearing_seaward_deg": 179.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 69.0,
+  "mean_slope_m_per_km": 3.83,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.69855,
+      "lon": -65.05355,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.6963,
+      "lon": -65.05349,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.69181,
+      "lon": -65.05338,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.68282,
+      "lon": -65.05317,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.67382,
+      "lon": -65.05295,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.65584,
+      "lon": -65.05252,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.62887,
+      "lon": -65.05187,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.5929,
+      "lon": -65.051,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.53895,
+      "lon": -65.0497,
+      "depth_m": 69.0
+    }
+  ]
+}

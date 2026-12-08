@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-bevava",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -25.0686,
+    46.9445
+  ],
+  "bearing_seaward_deg": 199.0,
+  "nearshore_depth_m": -13.0,
+  "offshore_depth_m": 65.0,
+  "mean_slope_m_per_km": 4.39,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -25.07073,
+      "lon": 46.94369,
+      "depth_m": -13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -25.07285,
+      "lon": 46.94288,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -25.0771,
+      "lon": 46.94127,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -25.08561,
+      "lon": 46.93803,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -25.09411,
+      "lon": 46.9348,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -25.11112,
+      "lon": 46.92833,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -25.13662,
+      "lon": 46.91863,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -25.17063,
+      "lon": 46.90568,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -25.22165,
+      "lon": 46.88624,
+      "depth_m": 65.0
+    }
+  ]
+}

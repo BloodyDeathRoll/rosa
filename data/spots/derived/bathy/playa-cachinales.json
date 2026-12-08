@@ -1,0 +1,72 @@
+{
+  "spot": "playa-cachinales",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -25.1733,
+    -70.4467
+  ],
+  "bearing_seaward_deg": 236.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 545.0,
+  "mean_slope_m_per_km": 30.87,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -25.17456,
+      "lon": -70.44876,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -25.17581,
+      "lon": -70.45082,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -25.17833,
+      "lon": -70.45494,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -25.18336,
+      "lon": -70.46318,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -25.18838,
+      "lon": -70.47142,
+      "depth_m": 89.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -25.19844,
+      "lon": -70.4879,
+      "depth_m": 117.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -25.21352,
+      "lon": -70.51263,
+      "depth_m": 192.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -25.23361,
+      "lon": -70.54561,
+      "depth_m": 358.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -25.26375,
+      "lon": -70.5951,
+      "depth_m": 545.0
+    }
+  ]
+}

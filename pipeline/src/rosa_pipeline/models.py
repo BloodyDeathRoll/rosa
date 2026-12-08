@@ -37,6 +37,9 @@ class SpotCam:
     label: str | None = None  # angle name when a spot has several cams ("Panorâmica 1")
 
 
+LEVELS = ("beginner", "intermediate", "expert", "pro")
+
+
 @dataclass(frozen=True, slots=True)
 class Spot:
     id: str
@@ -69,6 +72,12 @@ class Spot:
     # every spot today (2026-09-28) - nothing derives it and nothing scores on it. rock/reef
     # makes swim mode say "not a swimming beach" instead of rating the water.
     shore: str | None = None
+    # The surfer the break asks for on its usual day: (lowest, highest) as indexes into
+    # LEVELS, and the hazards behind it. Local knowledge from sources that are not surf
+    # guides (lifeguards, councils, news), never derived and never a competitor's rating.
+    # Display only: the web's "Surfer level" card and the floor of its daily level.
+    level: tuple[int, int] | None = None
+    hazards: str | None = None
     # Live cams, only ever streams whose operator publishes them as embeddable (CLAUDE.md
     # legal red line: never scrape a cam, never touch a competitor's). Today that means
     # public YouTube live streams, embedded through YouTube's own player with the channel

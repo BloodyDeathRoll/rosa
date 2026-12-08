@@ -1,0 +1,72 @@
+{
+  "spot": "thottada-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.8363,
+    75.4055
+  ],
+  "bearing_seaward_deg": 226.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 33.0,
+  "mean_slope_m_per_km": 2.14,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.83474,
+      "lon": 75.40385,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.83318,
+      "lon": 75.4022,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.83005,
+      "lon": 75.39889,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.82381,
+      "lon": 75.39228,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.81756,
+      "lon": 75.38567,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.80506,
+      "lon": 75.37246,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.78632,
+      "lon": 75.35263,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.76132,
+      "lon": 75.32621,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.72383,
+      "lon": 75.28657,
+      "depth_m": 33.0
+    }
+  ]
+}

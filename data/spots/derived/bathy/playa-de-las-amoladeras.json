@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-las-amoladeras",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.8082,
+    -2.2761
+  ],
+  "bearing_seaward_deg": 230.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 228.0,
+  "mean_slope_m_per_km": 12.62,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.80675,
+      "lon": -2.27825,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.80531,
+      "lon": -2.2804,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.80242,
+      "lon": -2.2847,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.79664,
+      "lon": -2.29331,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.79086,
+      "lon": -2.30191,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.77929,
+      "lon": -2.31911,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.76193,
+      "lon": -2.34489,
+      "depth_m": 111.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.73879,
+      "lon": -2.37926,
+      "depth_m": 174.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.70405,
+      "lon": -2.43077,
+      "depth_m": 228.0
+    }
+  ]
+}

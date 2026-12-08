@@ -1,0 +1,58 @@
+# Rosa spot database - Vietnam (seeded 2026-11-12). Da Nang and Hoi An, Nha Trang, Mui Ne and Vung Tau:
+# NE monsoon wind swell and E typhoon swell off the South China Sea, Sep-Mar; mostly small beach breaks.
+# Every spot carries offshore_km along its own seaward normal; break_type per spot.
+# Defaults are TODO calibrate.
+
+country: "Vietnam"
+
+defaults: &vn
+  timezone: Asia/Ho_Chi_Minh
+  height_coeff: 1.0
+  break_type: beach
+  swell_window: [28, 158]
+  ideal:
+    wind_dir: [228, 318]
+    size_m: [0.5, 1.5]
+
+spots:
+
+  # ==== SEEDED 2026-11-12 - vietnam, 12 spots (web-search flow; coordinates from OSM /
+  # Nominatim / Photon, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: nam-o, name: "Nam O Point", town: "Da Nang", lat: 16.1165, lon: 108.1316, offshore_direction: 270, shore_normal: 40, swell_window: [335, 105], offshore_km: 5.0, break_type: point, <<: *vn }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: man-thai, name: "Man Thai", town: "Da Nang", lat: 16.0854, lon: 108.2488, offshore_direction: 285, swell_window: [40, 170], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: my-khe, name: "My Khe", town: "Da Nang", lat: 16.0526, lon: 108.2488, offshore_direction: 255, swell_window: [10, 140], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: non-nuoc, name: "Non Nuoc", town: "Da Nang", lat: 16.0054, lon: 108.2690, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: an-bang, name: "An Bang", town: "Hoi An", lat: 15.9146, lon: 108.3397, offshore_direction: 215, swell_window: [330, 100], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: hon-chong, name: "Hon Chong", town: "Nha Trang", lat: 12.2748, lon: 109.2029, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: reef, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: nha-trang-beach, name: "Nha Trang Beach", town: "Nha Trang", lat: 12.2203, lon: 109.2054, offshore_direction: 230, swell_window: [345, 115], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: bai-dai, name: "Bai Dai", town: "Cam Ranh", lat: 12.0796, lon: 109.1976, offshore_direction: 255, swell_window: [10, 140], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: suoi-nuoc, name: "Suoi Nuoc", town: "Mui Ne", lat: 10.9846, lon: 108.3434, offshore_direction: 280, swell_window: [35, 165], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: ham-tien, name: "Ham Tien (Mui Ne Main Beach)", town: "Mui Ne", lat: 10.9518, lon: 108.2141, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: little-buddha, name: "Little Buddha", town: "Phan Thiet", lat: 10.9360, lon: 108.1839, offshore_direction: 0, swell_window: [115, 245], offshore_km: 5.0, break_type: point, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: back-beach-vung-tau, name: "Back Beach (Bai Sau)", town: "Vung Tau", lat: 10.3373, lon: 107.0930, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-11-12 - vietnam coastline pass, 11 more (primary flow: named OSM beaches
+  # more than 400 m from a DB pin, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: my-an-beach, name: "My An Beach", town: "Da Nang", lat: 16.0260, lon: 108.2597, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: tan-tra-beach, name: "Tân Trà Beach", town: "Da Nang", lat: 15.9835, lon: 108.2804, offshore_direction: 243, swell_window: [358, 128], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: bai-bien-binh-minh, name: "Bãi biển Bình Minh", town: "Trà Đóa 2", lat: 15.7791, lon: 108.4309, offshore_direction: 241, swell_window: [356, 126], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: my-khe-beach, name: "My Khe Beach", town: "Cổ Luỹ", lat: 15.1911, lon: 108.8960, offshore_direction: 283, swell_window: [38, 168], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: cat-chanh-beach, name: "Cat Chanh beach", town: "Cát Tiến", lat: 13.9296, lon: 109.2486, offshore_direction: 247, swell_window: [2, 132], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: quy-nhon-beach, name: "Quy Nhon Beach", town: "Quy Nhon", lat: 13.7639, lon: 109.2266, offshore_direction: 320, swell_window: [75, 205], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: bai-suoi-o-song-lo, name: "Bãi Suối Ồ - Sông Lô", town: "Khu 1", lat: 10.5674, lon: 107.5704, offshore_direction: 323, swell_window: [78, 208], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: bai-tam-gio-bien, name: "Bãi tắm Gió Biển", town: "Hồ Tràm", lat: 10.4693, lon: 107.4302, offshore_direction: 349, swell_window: [104, 234], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: bai-tam-mo-ong, name: "Bãi tắm Mộ Ông", town: "Phước Hải", lat: 10.4303, lon: 107.3016, offshore_direction: 309, swell_window: [64, 194], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: long-hai-beach, name: "Long Hai Beach", town: "Long Hai", lat: 10.3858, lon: 107.2338, offshore_direction: 26, swell_window: [141, 271], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: bai-tam-long-cung, name: "Bãi tắm Long Cung", town: "Long Hai", lat: 10.3730, lon: 107.1276, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-12-01 - vietnam, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: vanessa-beach, name: "Vanessa Beach", town: "Hà Quảng Đông", lat: 15.9704, lon: 108.2874, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: cua-dai-beach, name: "Cua Dai Beach", town: "Hoi An", lat: 15.8981, lon: 108.3662, offshore_direction: 195, swell_window: [310, 80], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: zoclet-beach, name: "Zoclet Beach", town: "Ninh Hòa", lat: 12.5510, lon: 109.2304, offshore_direction: 276, swell_window: [31, 161], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: binh-tien-becn, name: "Binh Tien Becn", town: "Bình Tiên", lat: 11.8087, lon: 109.1860, offshore_direction: 298, swell_window: [53, 183], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: bai-tm-eo-nuc-ngt, name: "Bãi tm Đèo Nưc Ngt", town: "Long Hai", lat: 10.3816, lon: 107.2577, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: beach, <<: *vn }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

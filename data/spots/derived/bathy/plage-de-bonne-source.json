@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-bonne-source",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    47.2494,
+    -2.3298
+  ],
+  "bearing_seaward_deg": 219.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 33.0,
+  "mean_slope_m_per_km": 1.8,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 47.24765,
+      "lon": -2.33188,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 47.24591,
+      "lon": -2.33397,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 47.24241,
+      "lon": -2.33814,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 47.23542,
+      "lon": -2.34647,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 47.22843,
+      "lon": -2.3548,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 47.21445,
+      "lon": -2.37146,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 47.19347,
+      "lon": -2.39643,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 47.16549,
+      "lon": -2.42969,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 47.1235,
+      "lon": -2.47952,
+      "depth_m": 33.0
+    }
+  ]
+}

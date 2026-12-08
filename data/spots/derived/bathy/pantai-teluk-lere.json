@@ -1,0 +1,72 @@
+{
+  "spot": "pantai-teluk-lere",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -8.8476,
+    118.5625
+  ],
+  "bearing_seaward_deg": 179.0,
+  "nearshore_depth_m": -22.0,
+  "offshore_depth_m": 1190.0,
+  "mean_slope_m_per_km": 68.28,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -8.84985,
+      "lon": 118.56254,
+      "depth_m": -22.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -8.8521,
+      "lon": 118.56258,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -8.85659,
+      "lon": 118.56266,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -8.86558,
+      "lon": 118.56282,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -8.87458,
+      "lon": 118.56298,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -8.89256,
+      "lon": 118.56329,
+      "depth_m": 174.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -8.91953,
+      "lon": 118.56377,
+      "depth_m": 422.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -8.9555,
+      "lon": 118.56441,
+      "depth_m": 765.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -9.00945,
+      "lon": 118.56536,
+      "depth_m": 1190.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-pinhal",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -30.2489,
+    -50.2305
+  ],
+  "bearing_seaward_deg": 110.0,
+  "nearshore_depth_m": 14.0,
+  "offshore_depth_m": 26.0,
+  "mean_slope_m_per_km": 0.68,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -30.24967,
+      "lon": -50.22805,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -30.25044,
+      "lon": -50.22561,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -30.25198,
+      "lon": -50.22072,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -30.25505,
+      "lon": -50.21093,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -30.25812,
+      "lon": -50.20115,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -30.26427,
+      "lon": -50.18158,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -30.27348,
+      "lon": -50.15222,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -30.28576,
+      "lon": -50.11306,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -30.30415,
+      "lon": -50.05431,
+      "depth_m": 26.0
+    }
+  ]
+}

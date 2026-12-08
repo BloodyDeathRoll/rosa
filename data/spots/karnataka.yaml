@@ -36,3 +36,32 @@ spots:
   - { id: sasihithlu, name: "Sasihithlu", town: "Sasihitlu", lat: 13.0590, lon: 74.7785, offshore_direction: 79, swell_window: [194, 324], offshore_km: 5.0, <<: *ka }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: panambur, name: "Panambur", town: "Mangaluru", lat: 12.9373, lon: 74.8042, offshore_direction: 76, swell_window: [191, 321], offshore_km: 5.0, <<: *ka }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: tannirbhavi, name: "Tannirbhavi", town: "Mangaluru", lat: 12.9081, lon: 74.8102, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, <<: *ka }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - karnataka, 7 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: holanagadde-beach, name: "Holanagadde beach", town: "Holanagadde", lat: 14.4522, lon: 74.3786, offshore_direction: 74, swell_window: [189, 319], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: ramanagindi-beach, name: "Ramanagindi beach", town: "Bettageri", lat: 14.3631, lon: 74.4054, offshore_direction: 76, swell_window: [191, 321], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: kasarkod-eco-beach, name: "Kasarkod Eco Beach", town: "Tonka", lat: 14.2620, lon: 74.4320, offshore_direction: 72, swell_window: [187, 317], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: shiroor-beach, name: "Shiroor Beach", town: "Shiroor", lat: 13.9091, lon: 74.5899, offshore_direction: 71, swell_window: [186, 316], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: hoode-beach, name: "Hoode Beach", town: "Hoode", lat: 13.4073, lon: 74.6971, offshore_direction: 90, swell_window: [205, 335], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: aasare-beach, name: "Aasare Beach", town: "Badanidiyuru", lat: 13.3909, lon: 74.6966, offshore_direction: 98, swell_window: [213, 343], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: surathkal-beach, name: "Surathkal Beach", town: "Surathkal", lat: 13.0003, lon: 74.7908, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-11-30 - karnataka, 8 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: dhareshwar-beach, name: "Dhareshwar beach", town: "Kadekodi", lat: 14.3841, lon: 74.4024, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: apsara-konda-beach, name: "Apsara Konda Beach", town: "Apsarakonda", lat: 14.2313, lon: 74.4422, offshore_direction: 69, swell_window: [184, 314], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: delta-beach, name: "Delta Beach", town: "Kodibengre", lat: 13.4461, lon: 74.6939, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: mukka, name: "Mukka", town: "Pavanje", lat: 13.0348, lon: 74.7838, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: new-thannirbhavi-beach, name: "New Thannirbhavi Beach", town: "Tanniru Bavi", lat: 12.8861, lon: 74.8151, offshore_direction: 76, swell_window: [191, 321], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: north-bengre-beach, name: "North Bengre Beach", town: "Bengare", lat: 12.8629, lon: 74.8200, offshore_direction: 79, swell_window: [194, 324], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: ullal-beach, name: "Ullal Beach", town: "Ullal", lat: 12.8122, lon: 74.8408, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: kanwathirtha-beach, name: "Kanwathirtha beach", town: "Udyawara", lat: 12.7428, lon: 74.8705, offshore_direction: 71, swell_window: [186, 316], offshore_km: 5.0, break_type: beach, <<: *ka }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)

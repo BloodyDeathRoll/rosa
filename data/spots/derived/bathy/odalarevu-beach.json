@@ -1,0 +1,72 @@
+{
+  "spot": "odalarevu-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    16.4133,
+    81.9773
+  ],
+  "bearing_seaward_deg": 153.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 50.0,
+  "mean_slope_m_per_km": 3.27,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 16.4113,
+      "lon": 81.97836,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 16.40929,
+      "lon": 81.97943,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 16.40529,
+      "lon": 81.98156,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 16.39727,
+      "lon": 81.98581,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 16.38926,
+      "lon": 81.99007,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 16.37323,
+      "lon": 81.99858,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 16.34919,
+      "lon": 82.01134,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 16.31714,
+      "lon": 82.02835,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 16.26905,
+      "lon": 82.05386,
+      "depth_m": 50.0
+    }
+  ]
+}

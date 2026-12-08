@@ -1,0 +1,72 @@
+{
+  "spot": "praia-santa-rita",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -30.3834,
+    -50.2829
+  ],
+  "bearing_seaward_deg": 104.0,
+  "nearshore_depth_m": 11.0,
+  "offshore_depth_m": 25.0,
+  "mean_slope_m_per_km": 0.79,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -30.38394,
+      "lon": -50.28037,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -30.38449,
+      "lon": -50.27784,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -30.38558,
+      "lon": -50.27278,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -30.38775,
+      "lon": -50.26267,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -30.38992,
+      "lon": -50.25255,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -30.39427,
+      "lon": -50.23232,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -30.40078,
+      "lon": -50.20196,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -30.40945,
+      "lon": -50.16148,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -30.42244,
+      "lon": -50.10075,
+      "depth_m": 25.0
+    }
+  ]
+}

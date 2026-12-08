@@ -1,0 +1,72 @@
+{
+  "spot": "lucky-bay-wa-north",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -28.0481,
+    114.1614
+  ],
+  "bearing_seaward_deg": 219.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 33.0,
+  "mean_slope_m_per_km": 2.37,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -28.04985,
+      "lon": 114.1598,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -28.05159,
+      "lon": 114.15819,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -28.05509,
+      "lon": 114.15499,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -28.06208,
+      "lon": 114.14857,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -28.06907,
+      "lon": 114.14216,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -28.08304,
+      "lon": 114.12933,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -28.104,
+      "lon": 114.11007,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -28.13195,
+      "lon": 114.08439,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -28.17385,
+      "lon": 114.04583,
+      "depth_m": 33.0
+    }
+  ]
+}

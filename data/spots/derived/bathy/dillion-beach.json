@@ -1,0 +1,72 @@
+{
+  "spot": "dillion-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.4661,
+    119.2727
+  ],
+  "bearing_seaward_deg": 125.0,
+  "nearshore_depth_m": 47.0,
+  "offshore_depth_m": 66.0,
+  "mean_slope_m_per_km": 1.07,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.46739,
+      "lon": 119.27493,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.46868,
+      "lon": 119.27717,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.47126,
+      "lon": 119.28164,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.47642,
+      "lon": 119.29057,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.48157,
+      "lon": 119.29951,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.49188,
+      "lon": 119.31739,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.50735,
+      "lon": 119.34422,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.52795,
+      "lon": 119.38,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.55884,
+      "lon": 119.43371,
+      "depth_m": 66.0
+    }
+  ]
+}

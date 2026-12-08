@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-marianello",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0983,
+    13.9227
+  ],
+  "bearing_seaward_deg": 181.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 299.0,
+  "mean_slope_m_per_km": 16.79,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.09605,
+      "lon": 13.92265,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.0938,
+      "lon": 13.9226,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.08931,
+      "lon": 13.9225,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.08032,
+      "lon": 13.92231,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.07132,
+      "lon": 13.92211,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.05334,
+      "lon": 13.92172,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.02637,
+      "lon": 13.92113,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.9904,
+      "lon": 13.92034,
+      "depth_m": 83.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.93645,
+      "lon": 13.91917,
+      "depth_m": 299.0
+    }
+  ]
+}

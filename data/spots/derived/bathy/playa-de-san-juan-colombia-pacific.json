@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-san-juan-colombia-pacific",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    2.3563,
+    -78.6256
+  ],
+  "bearing_seaward_deg": 276.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 451.0,
+  "mean_slope_m_per_km": 25.35,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 2.35654,
+      "lon": -78.62784,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 2.35677,
+      "lon": -78.63008,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 2.35724,
+      "lon": -78.63455,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 2.35818,
+      "lon": -78.6435,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 2.35912,
+      "lon": -78.65245,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 2.361,
+      "lon": -78.67036,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 2.36382,
+      "lon": -78.69721,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 2.36758,
+      "lon": -78.73302,
+      "depth_m": 161.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 2.37321,
+      "lon": -78.78673,
+      "depth_m": 451.0
+    }
+  ]
+}

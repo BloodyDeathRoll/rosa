@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-libera-dai-surf",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    44.3887,
+    8.6461
+  ],
+  "bearing_seaward_deg": 134.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 993.0,
+  "mean_slope_m_per_km": 55.89,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 44.38714,
+      "lon": 8.64836,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 44.38558,
+      "lon": 8.65063,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 44.38245,
+      "lon": 8.65515,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 44.3762,
+      "lon": 8.6642,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 44.36996,
+      "lon": 8.67325,
+      "depth_m": 72.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 44.35746,
+      "lon": 8.69134,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 44.3387,
+      "lon": 8.71846,
+      "depth_m": 138.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 44.31368,
+      "lon": 8.75459,
+      "depth_m": 331.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 44.27613,
+      "lon": 8.80874,
+      "depth_m": 993.0
+    }
+  ]
+}

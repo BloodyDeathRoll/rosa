@@ -1,0 +1,72 @@
+{
+  "spot": "apsara-konda-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    14.2313,
+    74.4422
+  ],
+  "bearing_seaward_deg": 249.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 34.0,
+  "mean_slope_m_per_km": 1.63,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 14.23049,
+      "lon": 74.44003,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 14.22969,
+      "lon": 74.43787,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 14.22808,
+      "lon": 74.43354,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 14.22485,
+      "lon": 74.42488,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 14.22163,
+      "lon": 74.41622,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 14.21518,
+      "lon": 74.39889,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 14.20551,
+      "lon": 74.37291,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 14.1926,
+      "lon": 74.33828,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 14.17324,
+      "lon": 74.28633,
+      "depth_m": 34.0
+    }
+  ]
+}

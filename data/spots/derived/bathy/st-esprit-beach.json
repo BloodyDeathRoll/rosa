@@ -1,0 +1,72 @@
+{
+  "spot": "st-esprit-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    45.6389,
+    -60.4871
+  ],
+  "bearing_seaward_deg": 158.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 172.0,
+  "mean_slope_m_per_km": 9.41,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 45.63682,
+      "lon": -60.4859,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 45.63473,
+      "lon": -60.48469,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 45.63056,
+      "lon": -60.48228,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 45.62222,
+      "lon": -60.47747,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 45.61388,
+      "lon": -60.47265,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 45.59721,
+      "lon": -60.46303,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 45.57219,
+      "lon": -60.4486,
+      "depth_m": 128.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 45.53883,
+      "lon": -60.42938,
+      "depth_m": 161.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 45.48878,
+      "lon": -60.4006,
+      "depth_m": 172.0
+    }
+  ]
+}

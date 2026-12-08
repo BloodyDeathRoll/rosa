@@ -1,0 +1,72 @@
+{
+  "spot": "vanessa-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    15.9704,
+    108.2874
+  ],
+  "bearing_seaward_deg": 60.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 2.08,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 15.97152,
+      "lon": 108.28943,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 15.97265,
+      "lon": 108.29145,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 15.9749,
+      "lon": 108.2955,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 15.97939,
+      "lon": 108.3036,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 15.98389,
+      "lon": 108.3117,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 15.99288,
+      "lon": 108.32791,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 16.00636,
+      "lon": 108.35222,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 16.02434,
+      "lon": 108.38464,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 16.05129,
+      "lon": 108.43328,
+      "depth_m": 30.0
+    }
+  ]
+}

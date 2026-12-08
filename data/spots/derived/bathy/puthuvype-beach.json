@@ -1,0 +1,72 @@
+{
+  "spot": "puthuvype-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.9987,
+    76.2184
+  ],
+  "bearing_seaward_deg": 270.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 29.0,
+  "mean_slope_m_per_km": 1.52,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.9987,
+      "lon": 76.21612,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.9987,
+      "lon": 76.21383,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.9987,
+      "lon": 76.20927,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.9987,
+      "lon": 76.20014,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.9987,
+      "lon": 76.191,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.9987,
+      "lon": 76.17274,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.99869,
+      "lon": 76.14534,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.99868,
+      "lon": 76.10882,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.99866,
+      "lon": 76.05403,
+      "depth_m": 29.0
+    }
+  ]
+}

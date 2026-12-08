@@ -1,0 +1,72 @@
+{
+  "spot": "odori-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.1557,
+    129.3987
+  ],
+  "bearing_seaward_deg": 80.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 94.0,
+  "mean_slope_m_per_km": 5.24,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.15609,
+      "lon": 129.40144,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.15648,
+      "lon": 129.40418,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.15726,
+      "lon": 129.40967,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.15882,
+      "lon": 129.42064,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.16038,
+      "lon": 129.43161,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.1635,
+      "lon": 129.45355,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.16816,
+      "lon": 129.48647,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.17437,
+      "lon": 129.53036,
+      "depth_m": 80.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.18365,
+      "lon": 129.59621,
+      "depth_m": 94.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "zalor-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    15.2007,
+    73.9345
+  ],
+  "bearing_seaward_deg": 258.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 30.0,
+  "mean_slope_m_per_km": 1.52,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 15.20023,
+      "lon": 73.93222,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 15.19977,
+      "lon": 73.92994,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 15.19883,
+      "lon": 73.92538,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 15.19696,
+      "lon": 73.91627,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 15.19509,
+      "lon": 73.90715,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 15.19135,
+      "lon": 73.88892,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 15.18573,
+      "lon": 73.86158,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 15.17824,
+      "lon": 73.82512,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 15.16698,
+      "lon": 73.77045,
+      "depth_m": 30.0
+    }
+  ]
+}

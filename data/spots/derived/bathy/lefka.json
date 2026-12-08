@@ -1,0 +1,72 @@
+{
+  "spot": "lefka",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.0908,
+    20.6735
+  ],
+  "bearing_seaward_deg": 200.0,
+  "nearshore_depth_m": -60.0,
+  "offshore_depth_m": 327.0,
+  "mean_slope_m_per_km": 21.8,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.08869,
+      "lon": 20.67252,
+      "depth_m": -60.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.08657,
+      "lon": 20.67155,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.08235,
+      "lon": 20.66959,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.0739,
+      "lon": 20.66569,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.06545,
+      "lon": 20.66178,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.04854,
+      "lon": 20.65397,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.02319,
+      "lon": 20.64226,
+      "depth_m": 90.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.98938,
+      "lon": 20.62667,
+      "depth_m": 136.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.93866,
+      "lon": 20.6033,
+      "depth_m": 327.0
+    }
+  ]
+}

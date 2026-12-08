@@ -1,0 +1,72 @@
+{
+  "spot": "playa-negra-costa-rica-2",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    9.6555,
+    -82.7658
+  ],
+  "bearing_seaward_deg": 21.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 1048.0,
+  "mean_slope_m_per_km": 59.49,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 9.6576,
+      "lon": -82.76498,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 9.6597,
+      "lon": -82.76417,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 9.6639,
+      "lon": -82.76253,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 9.67229,
+      "lon": -82.75926,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 9.68069,
+      "lon": -82.75599,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 9.69748,
+      "lon": -82.74945,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 9.72267,
+      "lon": -82.73964,
+      "depth_m": 91.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 9.75625,
+      "lon": -82.72656,
+      "depth_m": 392.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.80662,
+      "lon": -82.70693,
+      "depth_m": 1048.0
+    }
+  ]
+}

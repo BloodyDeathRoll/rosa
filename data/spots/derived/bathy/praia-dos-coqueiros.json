@@ -1,0 +1,72 @@
+{
+  "spot": "praia-dos-coqueiros",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -14.5612,
+    -39.0448
+  ],
+  "bearing_seaward_deg": 120.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 351.0,
+  "mean_slope_m_per_km": 20.34,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -14.56232,
+      "lon": -39.04279,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -14.56345,
+      "lon": -39.04078,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -14.5657,
+      "lon": -39.03675,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -14.57019,
+      "lon": -39.02871,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -14.57469,
+      "lon": -39.02066,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -14.58368,
+      "lon": -39.00456,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -14.59716,
+      "lon": -38.98042,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -14.61514,
+      "lon": -38.94821,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -14.64209,
+      "lon": -38.8999,
+      "depth_m": 351.0
+    }
+  ]
+}

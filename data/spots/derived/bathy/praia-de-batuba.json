@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-batuba",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -14.9429,
+    -39.0111
+  ],
+  "bearing_seaward_deg": 70.0,
+  "nearshore_depth_m": -13.0,
+  "offshore_depth_m": 496.0,
+  "mean_slope_m_per_km": 28.68,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -14.94213,
+      "lon": -39.00891,
+      "depth_m": -13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -14.94136,
+      "lon": -39.00673,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -14.93982,
+      "lon": -39.00235,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -14.93675,
+      "lon": -38.99361,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -14.93367,
+      "lon": -38.98486,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -14.92752,
+      "lon": -38.96737,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -14.91828,
+      "lon": -38.94113,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -14.90597,
+      "lon": -38.90616,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -14.88748,
+      "lon": -38.8537,
+      "depth_m": 496.0
+    }
+  ]
+}

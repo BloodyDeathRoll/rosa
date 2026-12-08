@@ -1,0 +1,72 @@
+{
+  "spot": "savinia-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -20.4901,
+    57.6459
+  ],
+  "bearing_seaward_deg": 181.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 2617.0,
+  "mean_slope_m_per_km": 147.38,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -20.49235,
+      "lon": 57.64586,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -20.4946,
+      "lon": 57.64582,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -20.49909,
+      "lon": 57.64573,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -20.50808,
+      "lon": 57.64556,
+      "depth_m": 350.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -20.51708,
+      "lon": 57.6454,
+      "depth_m": 813.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -20.53506,
+      "lon": 57.64506,
+      "depth_m": 1426.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -20.56203,
+      "lon": 57.64456,
+      "depth_m": 1505.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -20.598,
+      "lon": 57.64389,
+      "depth_m": 1929.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -20.65195,
+      "lon": 57.64288,
+      "depth_m": 2617.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-quintao",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -30.3404,
+    -50.267
+  ],
+  "bearing_seaward_deg": 108.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 25.0,
+  "mean_slope_m_per_km": 1.41,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -30.34109,
+      "lon": -50.26452,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -30.34179,
+      "lon": -50.26204,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -30.34318,
+      "lon": -50.25709,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -30.34596,
+      "lon": -50.24718,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -30.34873,
+      "lon": -50.23727,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -30.35429,
+      "lon": -50.21744,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -30.36261,
+      "lon": -50.1877,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -30.37369,
+      "lon": -50.14804,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -30.3903,
+      "lon": -50.08852,
+      "depth_m": 25.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-cabanas-velhas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0647,
+    -8.7927
+  ],
+  "bearing_seaward_deg": 201.0,
+  "nearshore_depth_m": -24.0,
+  "offshore_depth_m": 115.0,
+  "mean_slope_m_per_km": 7.83,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.0626,
+      "lon": -8.79371,
+      "depth_m": -24.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.0605,
+      "lon": -8.79472,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.0563,
+      "lon": -8.79674,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.04791,
+      "lon": -8.80078,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.03951,
+      "lon": -8.80481,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.02272,
+      "lon": -8.81288,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.99753,
+      "lon": -8.82498,
+      "depth_m": 71.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.96394,
+      "lon": -8.8411,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.91355,
+      "lon": -8.86526,
+      "depth_m": 115.0
+    }
+  ]
+}

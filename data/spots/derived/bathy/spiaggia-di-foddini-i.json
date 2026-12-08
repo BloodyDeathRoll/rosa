@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-foddini-i",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.7916,
+    9.6706
+  ],
+  "bearing_seaward_deg": 96.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 650.0,
+  "mean_slope_m_per_km": 36.56,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.79136,
+      "lon": 9.67351,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.79113,
+      "lon": 9.67642,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.79066,
+      "lon": 9.68224,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.78972,
+      "lon": 9.69388,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.78877,
+      "lon": 9.70552,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.78689,
+      "lon": 9.7288,
+      "depth_m": 63.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.78404,
+      "lon": 9.76371,
+      "depth_m": 335.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.78024,
+      "lon": 9.81026,
+      "depth_m": 381.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.77449,
+      "lon": 9.88007,
+      "depth_m": 650.0
+    }
+  ]
+}

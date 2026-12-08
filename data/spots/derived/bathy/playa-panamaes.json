@@ -1,0 +1,72 @@
+{
+  "spot": "playa-panamaes",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    7.4411,
+    -80.0761
+  ],
+  "bearing_seaward_deg": 165.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 448.0,
+  "mean_slope_m_per_km": 25.52,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 7.43893,
+      "lon": -80.07551,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 7.43676,
+      "lon": -80.07493,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 7.43241,
+      "lon": -80.07375,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 7.42373,
+      "lon": -80.07141,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 7.41504,
+      "lon": -80.06906,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 7.39767,
+      "lon": -80.06436,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 7.37161,
+      "lon": -80.05732,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 7.33686,
+      "lon": -80.04794,
+      "depth_m": 89.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 7.28474,
+      "lon": -80.03386,
+      "depth_m": 448.0
+    }
+  ]
+}

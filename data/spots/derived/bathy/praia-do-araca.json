@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-araca",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -24.7112,
+    -47.4787
+  ],
+  "bearing_seaward_deg": 151.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 22.0,
+  "mean_slope_m_per_km": 0.9,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -24.71317,
+      "lon": -47.4775,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -24.71513,
+      "lon": -47.4763,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -24.71907,
+      "lon": -47.4739,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -24.72693,
+      "lon": -47.4691,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -24.7348,
+      "lon": -47.4643,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -24.75053,
+      "lon": -47.45469,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -24.77412,
+      "lon": -47.44028,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -24.80558,
+      "lon": -47.42106,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -24.85276,
+      "lon": -47.39221,
+      "depth_m": 22.0
+    }
+  ]
+}

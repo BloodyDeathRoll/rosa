@@ -1,0 +1,72 @@
+{
+  "spot": "kumarakanda-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    6.109,
+    80.1245
+  ],
+  "bearing_seaward_deg": 248.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 67.0,
+  "mean_slope_m_per_km": 4.28,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 6.10816,
+      "lon": 80.1224,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 6.10732,
+      "lon": 80.12031,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 6.10563,
+      "lon": 80.11611,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 6.10226,
+      "lon": 80.10773,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 6.09889,
+      "lon": 80.09934,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 6.09215,
+      "lon": 80.08257,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 6.08204,
+      "lon": 80.05742,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 6.06856,
+      "lon": 80.02388,
+      "depth_m": 72.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 6.04834,
+      "lon": 79.97357,
+      "depth_m": 67.0
+    }
+  ]
+}

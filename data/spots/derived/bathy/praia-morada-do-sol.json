@@ -1,0 +1,72 @@
+{
+  "spot": "praia-morada-do-sol",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.956,
+    -50.1103
+  ],
+  "bearing_seaward_deg": 111.0,
+  "nearshore_depth_m": 12.0,
+  "offshore_depth_m": 31.0,
+  "mean_slope_m_per_km": 1.07,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.95681,
+      "lon": -50.10788,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.95761,
+      "lon": -50.10545,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.95922,
+      "lon": -50.10061,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.96244,
+      "lon": -50.09092,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.96567,
+      "lon": -50.08123,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.97211,
+      "lon": -50.06184,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.98176,
+      "lon": -50.03276,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.99462,
+      "lon": -49.99397,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -30.0139,
+      "lon": -49.93577,
+      "depth_m": 31.0
+    }
+  ]
+}

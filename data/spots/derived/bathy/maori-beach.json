@@ -1,0 +1,72 @@
+{
+  "spot": "maori-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -43.5978,
+    169.5969
+  ],
+  "bearing_seaward_deg": 322.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 97.0,
+  "mean_slope_m_per_km": 6.03,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -43.59603,
+      "lon": 169.59499,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -43.59426,
+      "lon": 169.59308,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -43.59071,
+      "lon": 169.58926,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -43.58363,
+      "lon": 169.58161,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -43.57654,
+      "lon": 169.57397,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -43.56236,
+      "lon": 169.5587,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -43.54109,
+      "lon": 169.53579,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -43.51272,
+      "lon": 169.50528,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -43.47016,
+      "lon": 169.45957,
+      "depth_m": 97.0
+    }
+  ]
+}

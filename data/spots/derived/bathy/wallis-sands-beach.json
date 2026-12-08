@@ -1,0 +1,72 @@
+{
+  "spot": "wallis-sands-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.0276,
+    -70.7282
+  ],
+  "bearing_seaward_deg": 115.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 79.0,
+  "mean_slope_m_per_km": 4.17,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.02665,
+      "lon": -70.72541,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.0257,
+      "lon": -70.72263,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.0238,
+      "lon": -70.71705,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.02,
+      "lon": -70.7059,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.01619,
+      "lon": -70.69476,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.00858,
+      "lon": -70.67247,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 42.99716,
+      "lon": -70.63905,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 42.98191,
+      "lon": -70.5945,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 42.95901,
+      "lon": -70.52773,
+      "depth_m": 79.0
+    }
+  ]
+}

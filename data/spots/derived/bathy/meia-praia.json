@@ -1,0 +1,72 @@
+{
+  "spot": "meia-praia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.1193,
+    -8.6375
+  ],
+  "bearing_seaward_deg": 166.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 71.0,
+  "mean_slope_m_per_km": 4.51,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.11712,
+      "lon": -8.63682,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.11494,
+      "lon": -8.63614,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.11057,
+      "lon": -8.63477,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.10185,
+      "lon": -8.63204,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.09312,
+      "lon": -8.62932,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.07567,
+      "lon": -8.62387,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.04949,
+      "lon": -8.61569,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.01458,
+      "lon": -8.6048,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.96222,
+      "lon": -8.58849,
+      "depth_m": 71.0
+    }
+  ]
+}

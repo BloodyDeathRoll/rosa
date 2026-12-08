@@ -1,0 +1,72 @@
+{
+  "spot": "agia-marina-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.7441,
+    21.3063
+  ],
+  "bearing_seaward_deg": 255.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 610.0,
+  "mean_slope_m_per_km": 34.08,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.74352,
+      "lon": 21.30355,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.74294,
+      "lon": 21.30081,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.74177,
+      "lon": 21.29531,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.73944,
+      "lon": 21.28433,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.73711,
+      "lon": 21.27335,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.73245,
+      "lon": 21.25138,
+      "depth_m": 90.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.72545,
+      "lon": 21.21844,
+      "depth_m": 172.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.7161,
+      "lon": 21.17452,
+      "depth_m": 334.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.70204,
+      "lon": 21.10867,
+      "depth_m": 610.0
+    }
+  ]
+}

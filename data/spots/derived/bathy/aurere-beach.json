@@ -1,0 +1,72 @@
+{
+  "spot": "aurere-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.9853,
+    173.4348
+  ],
+  "bearing_seaward_deg": 333.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 15.0,
+  "mean_slope_m_per_km": 0.62,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.9833,
+      "lon": 173.43355,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.98129,
+      "lon": 173.43231,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.97729,
+      "lon": 173.42982,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.96927,
+      "lon": 173.42484,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.96126,
+      "lon": 173.41985,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.94523,
+      "lon": 173.4099,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.92119,
+      "lon": 173.39496,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.88913,
+      "lon": 173.37507,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.84103,
+      "lon": 173.34526,
+      "depth_m": 15.0
+    }
+  ]
+}

@@ -59,3 +59,13 @@ spots:
   - { id: pease-bay, name: "Pease Bay", town: "Cockburnspath", lat: 55.9322, lon: -2.3330, offshore_direction: 209, swell_window: [324, 94], offshore_km: 5.0, <<: *sce }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: coldingham-bay, name: "Coldingham Bay", town: "Coldingham", lat: 55.8925, lon: -2.1339, offshore_direction: 238, swell_window: [353, 123], offshore_km: 5.0, <<: *sce }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: eyemouth, name: "Eyemouth", town: "Eyemouth", lat: 55.8734, lon: -2.0898, offshore_direction: 239, swell_window: [354, 124], offshore_km: 5.0, <<: *sce }  # sat-verified 2026-09-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-12-01 - scotland-east, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: west-beach-scotland-east, name: "West Beach", town: "Hopeman", lat: 57.7097, lon: -3.4396, offshore_direction: 190, swell_window: [305, 75], offshore_km: 5.0, break_type: beach, <<: *sce }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: new-aberdour-beach, name: "New Aberdour Beach", town: "New Aberdour", lat: 57.6719, lon: -2.1916, offshore_direction: 178, swell_window: [293, 63], offshore_km: 5.0, break_type: beach, <<: *sce }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: ravensheugh-sands, name: "Ravensheugh Sands", town: "Lochhouses", lat: 56.0252, lon: -2.5941, offshore_direction: 197, swell_window: [312, 82], offshore_km: 5.0, break_type: beach, <<: *sce }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)

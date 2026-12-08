@@ -1,0 +1,72 @@
+{
+  "spot": "kowhai-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.7799,
+    173.1481
+  ],
+  "bearing_seaward_deg": 70.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 64.0,
+  "mean_slope_m_per_km": 3.55,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.77913,
+      "lon": 173.15067,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.77836,
+      "lon": 173.15324,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.77682,
+      "lon": 173.15839,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.77375,
+      "lon": 173.16868,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.77067,
+      "lon": 173.17896,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.76451,
+      "lon": 173.19954,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.75527,
+      "lon": 173.23039,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.74293,
+      "lon": 173.27151,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.72439,
+      "lon": 173.33318,
+      "depth_m": 64.0
+    }
+  ]
+}

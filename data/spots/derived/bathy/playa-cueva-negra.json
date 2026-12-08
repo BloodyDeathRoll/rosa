@@ -1,0 +1,72 @@
+{
+  "spot": "playa-cueva-negra",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.3209,
+    -71.9773
+  ],
+  "bearing_seaward_deg": 220.0,
+  "nearshore_depth_m": -31.0,
+  "offshore_depth_m": 147.0,
+  "mean_slope_m_per_km": 10.03,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.32262,
+      "lon": -71.97905,
+      "depth_m": -31.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.32434,
+      "lon": -71.9808,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.32779,
+      "lon": -71.9843,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.33468,
+      "lon": -71.9913,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.34157,
+      "lon": -71.9983,
+      "depth_m": 116.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.35534,
+      "lon": -72.01231,
+      "depth_m": 121.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.376,
+      "lon": -72.03333,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.40354,
+      "lon": -72.06138,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.44484,
+      "lon": -72.10348,
+      "depth_m": 147.0
+    }
+  ]
+}

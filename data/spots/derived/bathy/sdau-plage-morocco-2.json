@@ -1,0 +1,72 @@
+{
+  "spot": "sdau-plage-morocco-2",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    32.8517,
+    -8.8906
+  ],
+  "bearing_seaward_deg": 335.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 105.0,
+  "mean_slope_m_per_km": 6.14,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 32.85374,
+      "lon": -8.89173,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 32.85578,
+      "lon": -8.89286,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 32.85985,
+      "lon": -8.89512,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 32.868,
+      "lon": -8.89965,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 32.87615,
+      "lon": -8.90418,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 32.89245,
+      "lon": -8.91323,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 32.9169,
+      "lon": -8.92682,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 32.9495,
+      "lon": -8.94495,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 32.99838,
+      "lon": -8.97217,
+      "depth_m": 105.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-costa-negra",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -12.2122,
+    -77.0187
+  ],
+  "bearing_seaward_deg": 197.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 107.0,
+  "mean_slope_m_per_km": 5.69,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -12.21435,
+      "lon": -77.01937,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -12.2165,
+      "lon": -77.02005,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -12.2208,
+      "lon": -77.02139,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -12.2294,
+      "lon": -77.02408,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -12.238,
+      "lon": -77.02677,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -12.2552,
+      "lon": -77.03215,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -12.281,
+      "lon": -77.04023,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -12.3154,
+      "lon": -77.051,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -12.367,
+      "lon": -77.06715,
+      "depth_m": 107.0
+    }
+  ]
+}

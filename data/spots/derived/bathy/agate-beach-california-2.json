@@ -1,0 +1,72 @@
+{
+  "spot": "agate-beach-california-2",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.1552,
+    -124.1371
+  ],
+  "bearing_seaward_deg": 296.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 125.0,
+  "mean_slope_m_per_km": 7.49,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.15619,
+      "lon": -124.13978,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.15717,
+      "lon": -124.14247,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.15914,
+      "lon": -124.14784,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.16308,
+      "lon": -124.15857,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.16702,
+      "lon": -124.16931,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.1749,
+      "lon": -124.19079,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.18671,
+      "lon": -124.22302,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.20244,
+      "lon": -124.26602,
+      "depth_m": 87.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.226,
+      "lon": -124.33055,
+      "depth_m": 125.0
+    }
+  ]
+}

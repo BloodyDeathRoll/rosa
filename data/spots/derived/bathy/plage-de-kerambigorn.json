@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-kerambigorn",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    47.8529,
+    -3.994
+  ],
+  "bearing_seaward_deg": 168.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 14.0,
+  "mean_slope_m_per_km": 0.96,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 47.8507,
+      "lon": -3.9933,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 47.8485,
+      "lon": -3.99261,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 47.8441,
+      "lon": -3.99121,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 47.83531,
+      "lon": -3.98843,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 47.82651,
+      "lon": -3.98564,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 47.80892,
+      "lon": -3.98008,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 47.78252,
+      "lon": -3.97174,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 47.74733,
+      "lon": -3.96063,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 47.69455,
+      "lon": -3.944,
+      "depth_m": 14.0
+    }
+  ]
+}

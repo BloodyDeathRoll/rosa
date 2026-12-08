@@ -1,0 +1,72 @@
+{
+  "spot": "las-aldas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -9.6678,
+    -78.3189
+  ],
+  "bearing_seaward_deg": 257.0,
+  "nearshore_depth_m": -123.0,
+  "offshore_depth_m": 109.0,
+  "mean_slope_m_per_km": 13.07,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -9.66831,
+      "lon": -78.32112,
+      "depth_m": -123.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -9.66881,
+      "lon": -78.32334,
+      "depth_m": -123.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -9.66982,
+      "lon": -78.32779,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -9.67185,
+      "lon": -78.33668,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -9.67387,
+      "lon": -78.34557,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -9.67791,
+      "lon": -78.36335,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -9.68398,
+      "lon": -78.39002,
+      "depth_m": 86.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -9.69206,
+      "lon": -78.42558,
+      "depth_m": 98.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -9.70418,
+      "lon": -78.47892,
+      "depth_m": 109.0
+    }
+  ]
+}

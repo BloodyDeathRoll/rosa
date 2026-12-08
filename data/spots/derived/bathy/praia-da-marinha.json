@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-marinha",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -20.9297,
+    -40.7964
+  ],
+  "bearing_seaward_deg": 124.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 17.0,
+  "mean_slope_m_per_km": 0.56,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -20.93096,
+      "lon": -40.7944,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -20.93221,
+      "lon": -40.79241,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -20.93473,
+      "lon": -40.78842,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -20.93976,
+      "lon": -40.78043,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -20.94479,
+      "lon": -40.77245,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -20.95484,
+      "lon": -40.75648,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -20.96992,
+      "lon": -40.73252,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -20.99002,
+      "lon": -40.70057,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -21.02016,
+      "lon": -40.65263,
+      "depth_m": 17.0
+    }
+  ]
+}

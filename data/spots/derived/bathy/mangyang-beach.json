@@ -1,0 +1,72 @@
+{
+  "spot": "mangyang-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.9688,
+    129.4127
+  ],
+  "bearing_seaward_deg": 65.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 203.0,
+  "mean_slope_m_per_km": 11.38,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.96975,
+      "lon": 129.41525,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.9707,
+      "lon": 129.4178,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.9726,
+      "lon": 129.4229,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.9764,
+      "lon": 129.43311,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.9802,
+      "lon": 129.44331,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.98779,
+      "lon": 129.46372,
+      "depth_m": 94.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.99918,
+      "lon": 129.49434,
+      "depth_m": 117.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.01435,
+      "lon": 129.53519,
+      "depth_m": 160.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.03707,
+      "lon": 129.59649,
+      "depth_m": 203.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-gralha",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.5253,
+    -9.1317
+  ],
+  "bearing_seaward_deg": 320.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 167.0,
+  "mean_slope_m_per_km": 8.9,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.52702,
+      "lon": -9.13357,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.52874,
+      "lon": -9.13545,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.53219,
+      "lon": -9.1392,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.53908,
+      "lon": -9.14669,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.54597,
+      "lon": -9.15419,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.55974,
+      "lon": -9.16919,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.5804,
+      "lon": -9.1917,
+      "depth_m": 118.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.60794,
+      "lon": -9.22174,
+      "depth_m": 388.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.64923,
+      "lon": -9.26684,
+      "depth_m": 167.0
+    }
+  ]
+}

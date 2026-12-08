@@ -1,0 +1,95 @@
+# Rosa spot database - Greece (seeded 2026-11-12). Crete's west and south coasts, the Ionian (Lefkada, Messinia),
+# Tinos and Ikaria in the Aegean, Karpathos and Attica: W-NW winter storm swell on the west-facing coasts,
+# N meltemi wind swell in the Aegean. Breaks face every way; swell_window is per spot.
+# Every spot carries offshore_km along its own seaward normal; break_type per spot.
+# Defaults are TODO calibrate.
+
+country: "Greece"
+
+defaults: &gr
+  timezone: Europe/Athens
+  height_coeff: 1.0
+  break_type: beach
+  swell_window: [220, 350]
+  ideal:
+    wind_dir: [60, 150]
+    size_m: [0.5, 1.8]
+
+spots:
+
+  # ==== SEEDED 2026-11-12 - greece, 17 spots (web-search flow; coordinates from OSM /
+  # Nominatim / Photon, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: kathisma, name: "Kathisma", town: "Agios Nikitas", lat: 38.7762, lon: 20.5997, offshore_direction: 95, swell_window: [210, 340], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: varkiza, name: "Varkiza", town: "Varkiza", lat: 37.8202, lon: 23.8096, offshore_direction: 5, swell_window: [120, 250], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: livadi-ikaria, name: "Livadi (Ikaria)", town: "Armenistis", lat: 37.6309, lon: 26.0914, offshore_direction: 190, swell_window: [305, 75], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: messakti, name: "Messakti", town: "Armenistis", lat: 37.6306, lon: 26.0976, offshore_direction: 180, swell_window: [295, 65], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: kolymbithra, name: "Kolymbithra", town: "Tinos", lat: 37.6304, lon: 25.1413, offshore_direction: 190, swell_window: [305, 75], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: livada-tinos, name: "Livada", town: "Steni", lat: 37.6102, lon: 25.2372, offshore_direction: 200, swell_window: [315, 85], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: lagouvardos, name: "Lagouvardos", town: "Marathopoli", lat: 37.0905, lon: 21.5823, offshore_direction: 90, swell_window: [205, 335], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: chrissi-akti-chania, name: "Chrissi Akti (Golden Beach)", town: "Chania", lat: 35.5125, lon: 23.9900, offshore_direction: 210, swell_window: [325, 95], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: falasarna, name: "Falasarna", town: "Falasarna", lat: 35.4923, lon: 23.5798, offshore_direction: 90, swell_window: [205, 335], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: agios-nikolaos-arkasa, name: "Agios Nikolaos (Arkasa)", town: "Arkasa", lat: 35.4734, lon: 27.1123, offshore_direction: 55, shore_normal: 280, swell_window: [215, 345], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: sfinari, name: "Sfinari", town: "Sfinari", lat: 35.4186, lon: 23.5634, offshore_direction: 120, swell_window: [235, 5], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: arina, name: "Arina", town: "Kokkini Hani", lat: 35.3318, lon: 25.2406, offshore_direction: 165, swell_window: [280, 50], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: pachia-ammos-paleochora, name: "Pachia Ammos (Paleochora)", town: "Paleochora", lat: 35.2320, lon: 23.6784, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: agia-galini, name: "Agia Galini", town: "Agia Galini", lat: 35.0979, lon: 24.6931, offshore_direction: 355, swell_window: [110, 240], offshore_km: 5.0, break_type: rivermouth, <<: *gr }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: kokkinos-pyrgos, name: "Kokkinos Pyrgos", town: "Tympaki", lat: 35.0845, lon: 24.7341, offshore_direction: 50, swell_window: [165, 295], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: makrigialos, name: "Makrigialos", town: "Makrigialos", lat: 35.0377, lon: 25.9864, offshore_direction: 20, swell_window: [135, 265], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: kommos, name: "Kommos", town: "Pitsidia", lat: 35.0139, lon: 24.7600, offshore_direction: 90, swell_window: [205, 335], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-11-12 - greece coastline pass, 16 more (primary flow: named OSM beaches
+  # more than 400 m from a DB pin, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: pefkoulia, name: "Pefkoulia", town: "Kalavros", lat: 38.8071, lon: 20.6317, offshore_direction: 100, swell_window: [215, 345], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: gialos, name: "Gialos", town: "Athani", lat: 38.6650, lon: 20.5574, offshore_direction: 87, swell_window: [202, 332], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: egremni, name: "Egremni", town: "Athani", lat: 38.6376, lon: 20.5582, offshore_direction: 89, swell_window: [204, 334], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: myrtos-beach, name: "Myrtos Beach", town: "Divarata", lat: 38.3440, lon: 20.5364, offshore_direction: 122, swell_window: [237, 7], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: gianiskari-beach, name: "Gianiskari Beach", town: "Paralimni", lat: 38.1792, lon: 21.3651, offshore_direction: 79, swell_window: [194, 324], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: kalogria-beach, name: "Kalogria Beach", town: "Kalogria", lat: 38.1470, lon: 21.3681, offshore_direction: 87, swell_window: [202, 332], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: avithos-beach, name: "Avithos Beach", town: "Ntomata", lat: 38.1013, lon: 20.5394, offshore_direction: 42, swell_window: [157, 287], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: kounoupelaki, name: "Kounoupelaki", town: "Samaraiika", lat: 38.0948, lon: 21.3393, offshore_direction: 90, swell_window: [205, 335], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: falari, name: "Falari", town: "Megalo Pefko", lat: 38.0640, lon: 21.3287, offshore_direction: 120, swell_window: [235, 5], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: kourouta, name: "Kourouta", town: "Kouroutas", lat: 37.7676, lon: 21.2954, offshore_direction: 53, swell_window: [168, 298], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: vounaki, name: "Vounaki", town: "Vlassada", lat: 37.3314, lon: 21.6967, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: kartela, name: "Kartela", town: "Kyparissia", lat: 37.2668, lon: 21.6765, offshore_direction: 109, swell_window: [224, 354], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: romanos, name: "Romanos", town: "Petrochori", lat: 36.9844, lon: 21.6537, offshore_direction: 69, swell_window: [184, 314], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: tavronitis, name: "Tavronitis", town: "Kamisiana", lat: 35.5352, lon: 23.8113, offshore_direction: 194, swell_window: [309, 79], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: platanias-beach, name: "Platanias beach", town: "Plataniás", lat: 35.5200, lon: 23.8983, offshore_direction: 186, swell_window: [301, 71], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: korfalonas-beach, name: "Korfalonas Beach", town: "Korfalonas", lat: 35.4992, lon: 23.6775, offshore_direction: 171, swell_window: [286, 56], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-12-01 - greece, 31 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: agios-ioannis, name: "Agios Ioannis", town: "Lefkada", lat: 38.8426, lon: 20.6821, offshore_direction: 127, swell_window: [242, 12], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: unnamed-beach, name: "Unnamed Beach", town: "Komilio", lat: 38.7140, lon: 20.5760, offshore_direction: 106, swell_window: [221, 351], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: korasida, name: "Korasida", town: "Κορασίδα", lat: 38.4810, lon: 24.1878, offshore_direction: 273, swell_window: [28, 158], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: managros-beach, name: "Managros Beach", town: "Managros", lat: 38.4617, lon: 25.9395, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: lourdas-beach, name: "Lourdas Beach", town: "Lourdata", lat: 38.1117, lon: 20.6369, offshore_direction: 27, swell_window: [142, 272], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.86)
+  - { id: sissia-beach, name: "Sissia beach", town: "Simotata", lat: 38.0986, lon: 20.6541, offshore_direction: 42, swell_window: [157, 287], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: lefka, name: "Lefka", town: "Platies", lat: 38.0908, lon: 20.6735, offshore_direction: 20, swell_window: [135, 265], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: mouda-nudist-beach, name: "Mouda nudist beach", town: "Skala", lat: 38.0596, lon: 20.7845, offshore_direction: 53, swell_window: [168, 298], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: melissa, name: "Melissa", town: "Kalamia", lat: 37.8819, lon: 21.1091, offshore_direction: 101, swell_window: [216, 346], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: megalo-seitani, name: "Megalo Seitani", town: "Drakei", lat: 37.7697, lon: 26.6346, offshore_direction: 160, swell_window: [275, 45], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: agia-marina-beach, name: "Agia Marina Beach", town: "Agia Marina", lat: 37.7441, lon: 21.3063, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: spiaggia, name: "Spiaggia", town: "Pyrgos", lat: 37.6380, lon: 21.4168, offshore_direction: 43, swell_window: [158, 288], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: mikri-vigla, name: "Mikri Vigla", town: "Mikri Vivla", lat: 37.0275, lon: 25.3704, offshore_direction: 26, swell_window: [141, 271], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: glyfada-beach, name: "Glyfada Beach", town: "Kastraki", lat: 36.9930, lon: 25.3907, offshore_direction: 77, swell_window: [192, 322], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: agiasos-beach, name: "Agiasos Beach", town: "Agiassos", lat: 36.9660, lon: 25.4254, offshore_direction: 66, swell_window: [181, 311], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: marmari-beach, name: "Marmari Beach", town: "Marmari", lat: 36.8826, lon: 27.1518, offshore_direction: 152, swell_window: [267, 37], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: tam-tam-beach, name: "Tam Tam Beach", town: "Troulos", lat: 36.8576, lon: 27.1056, offshore_direction: 93, swell_window: [208, 338], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: mastichari-bay, name: "Mastichari Bay", town: "Mastichari", lat: 36.8445, lon: 27.0714, offshore_direction: 127, swell_window: [242, 12], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: malibu-beach, name: "Malibu Beach", town: "Kardamena", lat: 36.7942, lon: 27.1547, offshore_direction: 335, swell_window: [90, 220], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: kochilari, name: "Kochilari", town: "Onia", lat: 36.7720, lon: 26.9950, offshore_direction: 140, swell_window: [255, 25], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: polemi-beach, name: "Polemi Beach", town: "Antimachia", lat: 36.7678, lon: 27.0471, offshore_direction: 358, swell_window: [113, 243], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: kata-beach, name: "Kata beach", town: "Kefalos", lat: 36.7234, lon: 26.9188, offshore_direction: 113, swell_window: [228, 358], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: paradise-beach-greece, name: "Paradise Beach", town: "Kefalos", lat: 36.6840, lon: 26.9489, offshore_direction: 34, swell_window: [149, 279], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: paralia-drapanias, name: "Paralia Drapanias", town: "Drapanias", lat: 35.5015, lon: 23.6948, offshore_direction: 166, swell_window: [281, 51], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: rethymnon-beach, name: "Rethymnon Beach", town: "Rethymno", lat: 35.3684, lon: 24.5017, offshore_direction: 169, swell_window: [284, 54], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: kavros-peristeras-dune-beach, name: "Kavros/Peristeras Dune Beach", town: "Georgioupoli", lat: 35.3551, lon: 24.2843, offshore_direction: 180, swell_window: [295, 65], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: episkopi-beach, name: "Episkopi beach", town: "Episkopi", lat: 35.3512, lon: 24.3411, offshore_direction: 182, swell_window: [297, 67], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: ammoudara-beach, name: "Ammoudara Beach", town: "Amoudara", lat: 35.3375, lon: 25.0885, offshore_direction: 182, swell_window: [297, 67], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: plakias, name: "Plakias", town: "Plakias", lat: 35.1858, lon: 24.3987, offshore_direction: 59, swell_window: [174, 304], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: podare-beach, name: "Podare Beach", town: "Agia Fotini", lat: 35.1444, lon: 24.5180, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: ligres-beach, name: "Ligres Beach", town: "Agia Paraskevi", lat: 35.1322, lon: 24.5336, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, break_type: beach, <<: *gr }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-la-bocana",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -7.782,
+    -79.4007
+  ],
+  "bearing_seaward_deg": 227.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 54.0,
+  "mean_slope_m_per_km": 3.1,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -7.78353,
+      "lon": -79.40236,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -7.78507,
+      "lon": -79.40402,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -7.78813,
+      "lon": -79.40734,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -7.79427,
+      "lon": -79.41398,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -7.8004,
+      "lon": -79.42062,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -7.81267,
+      "lon": -79.43389,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -7.83106,
+      "lon": -79.45381,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -7.85559,
+      "lon": -79.48037,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -7.89238,
+      "lon": -79.52022,
+      "depth_m": 54.0
+    }
+  ]
+}

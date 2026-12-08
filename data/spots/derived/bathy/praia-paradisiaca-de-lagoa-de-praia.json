@@ -1,0 +1,72 @@
+{
+  "spot": "praia-paradisiaca-de-lagoa-de-praia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -6.7958,
+    -34.9143
+  ],
+  "bearing_seaward_deg": 88.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 23.0,
+  "mean_slope_m_per_km": 1.18,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -6.79572,
+      "lon": -34.91204,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -6.79564,
+      "lon": -34.90977,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -6.79549,
+      "lon": -34.90525,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -6.79517,
+      "lon": -34.8962,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -6.79486,
+      "lon": -34.88715,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -6.79423,
+      "lon": -34.86904,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -6.79328,
+      "lon": -34.84189,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -6.79202,
+      "lon": -34.80569,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -6.79012,
+      "lon": -34.75138,
+      "depth_m": 23.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "campu-sali",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.5988,
+    8.4707
+  ],
+  "bearing_seaward_deg": 302.0,
+  "nearshore_depth_m": -25.0,
+  "offshore_depth_m": 76.0,
+  "mean_slope_m_per_km": 5.69,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.59999,
+      "lon": 8.46823,
+      "depth_m": -25.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.60118,
+      "lon": 8.46575,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.60357,
+      "lon": 8.4608,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.60833,
+      "lon": 8.4509,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.61309,
+      "lon": 8.441,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.62262,
+      "lon": 8.42119,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.6369,
+      "lon": 8.39147,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.65593,
+      "lon": 8.35183,
+      "depth_m": 72.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.68445,
+      "lon": 8.29232,
+      "depth_m": 76.0
+    }
+  ]
+}

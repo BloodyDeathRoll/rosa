@@ -1,0 +1,72 @@
+{
+  "spot": "la-caletta",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.5981,
+    9.7525
+  ],
+  "bearing_seaward_deg": 64.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 243.0,
+  "mean_slope_m_per_km": 13.63,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.59909,
+      "lon": 9.75516,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.60007,
+      "lon": 9.75782,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.60204,
+      "lon": 9.76315,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.60598,
+      "lon": 9.77379,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.60992,
+      "lon": 9.78444,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.6178,
+      "lon": 9.80574,
+      "depth_m": 71.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.62961,
+      "lon": 9.8377,
+      "depth_m": 335.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.64534,
+      "lon": 9.88034,
+      "depth_m": 311.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.6689,
+      "lon": 9.94432,
+      "depth_m": 243.0
+    }
+  ]
+}

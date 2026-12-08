@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-ninons",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.2944,
+    -8.9048
+  ],
+  "bearing_seaward_deg": 300.0,
+  "nearshore_depth_m": -23.0,
+  "offshore_depth_m": 162.0,
+  "mean_slope_m_per_km": 10.42,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.29552,
+      "lon": -8.90748,
+      "depth_m": -23.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.29665,
+      "lon": -8.91015,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.2989,
+      "lon": -8.9155,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.30339,
+      "lon": -8.9262,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.30789,
+      "lon": -8.93691,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.31687,
+      "lon": -8.95832,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.33034,
+      "lon": -8.99046,
+      "depth_m": 101.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.34829,
+      "lon": -9.03332,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.37518,
+      "lon": -9.09767,
+      "depth_m": 162.0
+    }
+  ]
+}

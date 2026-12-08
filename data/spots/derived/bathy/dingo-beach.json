@@ -1,0 +1,72 @@
+{
+  "spot": "dingo-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.0873,
+    117.6403
+  ],
+  "bearing_seaward_deg": 142.0,
+  "nearshore_depth_m": 11.0,
+  "offshore_depth_m": 68.0,
+  "mean_slope_m_per_km": 3.21,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.08907,
+      "lon": 117.64199,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.09084,
+      "lon": 117.64368,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.09439,
+      "lon": 117.64707,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.10147,
+      "lon": 117.65384,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.10856,
+      "lon": 117.6606,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.12273,
+      "lon": 117.67415,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.14398,
+      "lon": 117.69447,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.17231,
+      "lon": 117.72158,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.2148,
+      "lon": 117.76229,
+      "depth_m": 68.0
+    }
+  ]
+}

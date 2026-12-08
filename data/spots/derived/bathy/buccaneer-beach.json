@@ -1,0 +1,72 @@
+{
+  "spot": "buccaneer-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.1808,
+    -117.3728
+  ],
+  "bearing_seaward_deg": 234.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 640.0,
+  "mean_slope_m_per_km": 36.62,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.17948,
+      "lon": -117.37497,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.17816,
+      "lon": -117.37715,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.17551,
+      "lon": -117.38149,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.17023,
+      "lon": -117.39018,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.16494,
+      "lon": -117.39887,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.15436,
+      "lon": -117.41625,
+      "depth_m": 150.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.13849,
+      "lon": -117.44231,
+      "depth_m": 313.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.11732,
+      "lon": -117.47704,
+      "depth_m": 474.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.08555,
+      "lon": -117.52911,
+      "depth_m": 640.0
+    }
+  ]
+}

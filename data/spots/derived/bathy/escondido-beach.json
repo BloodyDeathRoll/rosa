@@ -1,0 +1,72 @@
+{
+  "spot": "escondido-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.0248,
+    -118.7694
+  ],
+  "bearing_seaward_deg": 166.0,
+  "nearshore_depth_m": -20.0,
+  "offshore_depth_m": 615.0,
+  "mean_slope_m_per_km": 35.77,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.02262,
+      "lon": -118.76874,
+      "depth_m": -20.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.02044,
+      "lon": -118.76809,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.01607,
+      "lon": -118.76678,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.00735,
+      "lon": -118.76415,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.99862,
+      "lon": -118.76153,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.98117,
+      "lon": -118.75628,
+      "depth_m": 149.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.95499,
+      "lon": -118.74842,
+      "depth_m": 482.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.92008,
+      "lon": -118.73794,
+      "depth_m": 545.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.86772,
+      "lon": -118.72224,
+      "depth_m": 615.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "binh-tien-becn",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.8087,
+    109.186
+  ],
+  "bearing_seaward_deg": 118.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 89.0,
+  "mean_slope_m_per_km": 5.35,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.80764,
+      "lon": 109.18803,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.80659,
+      "lon": 109.19006,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.80448,
+      "lon": 109.19411,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.80026,
+      "lon": 109.20222,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.79603,
+      "lon": 109.21034,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.78759,
+      "lon": 109.22656,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.77492,
+      "lon": 109.25089,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.75802,
+      "lon": 109.28333,
+      "depth_m": 80.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.73267,
+      "lon": 109.33198,
+      "depth_m": 89.0
+    }
+  ]
+}

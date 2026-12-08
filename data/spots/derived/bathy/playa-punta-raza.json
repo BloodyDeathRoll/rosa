@@ -1,0 +1,72 @@
+{
+  "spot": "playa-punta-raza",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    21.0241,
+    -105.3144
+  ],
+  "bearing_seaward_deg": 279.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 106.0,
+  "mean_slope_m_per_km": 6.54,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 21.02445,
+      "lon": -105.31678,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 21.0248,
+      "lon": -105.31916,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 21.02551,
+      "lon": -105.32392,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 21.02691,
+      "lon": -105.33343,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 21.02832,
+      "lon": -105.34295,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 21.03113,
+      "lon": -105.36198,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 21.03534,
+      "lon": -105.39053,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 21.04094,
+      "lon": -105.4286,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 21.04934,
+      "lon": -105.48572,
+      "depth_m": 106.0
+    }
+  ]
+}

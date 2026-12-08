@@ -1,0 +1,72 @@
+{
+  "spot": "playa-lechuguillas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    20.0114,
+    -96.5817
+  ],
+  "bearing_seaward_deg": 67.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 104.0,
+  "mean_slope_m_per_km": 6.31,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 20.01228,
+      "lon": -96.5795,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 20.01316,
+      "lon": -96.57729,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 20.01491,
+      "lon": -96.57289,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 20.01843,
+      "lon": -96.56408,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 20.02194,
+      "lon": -96.55527,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 20.02896,
+      "lon": -96.53764,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 20.0395,
+      "lon": -96.51121,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 20.05354,
+      "lon": -96.47595,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 20.07458,
+      "lon": -96.42305,
+      "depth_m": 104.0
+    }
+  ]
+}

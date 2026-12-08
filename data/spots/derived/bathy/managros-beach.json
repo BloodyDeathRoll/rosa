@@ -1,0 +1,72 @@
+{
+  "spot": "managros-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.4617,
+    25.9395
+  ],
+  "bearing_seaward_deg": 215.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 153.0,
+  "mean_slope_m_per_km": 8.23,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.45986,
+      "lon": 25.93785,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.45802,
+      "lon": 25.93621,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.45433,
+      "lon": 25.93291,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.44697,
+      "lon": 25.92633,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.4396,
+      "lon": 25.91974,
+      "depth_m": 82.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.42486,
+      "lon": 25.90658,
+      "depth_m": 227.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.40275,
+      "lon": 25.88684,
+      "depth_m": 339.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.37327,
+      "lon": 25.86054,
+      "depth_m": 341.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.32904,
+      "lon": 25.82114,
+      "depth_m": 153.0
+    }
+  ]
+}

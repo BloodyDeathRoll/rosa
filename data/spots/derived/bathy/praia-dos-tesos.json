@@ -1,0 +1,72 @@
+{
+  "spot": "praia-dos-tesos",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.096,
+    -8.6592
+  ],
+  "bearing_seaward_deg": 252.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 52.0,
+  "mean_slope_m_per_km": 2.54,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.09531,
+      "lon": -8.66204,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.09461,
+      "lon": -8.66487,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.09322,
+      "lon": -8.67055,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.09044,
+      "lon": -8.6819,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.08766,
+      "lon": -8.69324,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.08209,
+      "lon": -8.71594,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.07373,
+      "lon": -8.74996,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.06257,
+      "lon": -8.79532,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.0458,
+      "lon": -8.86333,
+      "depth_m": 52.0
+    }
+  ]
+}

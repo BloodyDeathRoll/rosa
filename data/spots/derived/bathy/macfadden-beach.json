@@ -1,0 +1,72 @@
+{
+  "spot": "macfadden-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    29.6629,
+    -94.0876
+  ],
+  "bearing_seaward_deg": 161.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 9.0,
+  "mean_slope_m_per_km": 0.45,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 29.66077,
+      "lon": -94.08676,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 29.65865,
+      "lon": -94.08592,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 29.6544,
+      "lon": -94.08423,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 29.64589,
+      "lon": -94.08086,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 29.63739,
+      "lon": -94.07749,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 29.62038,
+      "lon": -94.07076,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 29.59487,
+      "lon": -94.06066,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 29.56085,
+      "lon": -94.04721,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 29.50983,
+      "lon": -94.02704,
+      "depth_m": 9.0
+    }
+  ]
+}

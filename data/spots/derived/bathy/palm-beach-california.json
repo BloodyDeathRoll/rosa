@@ -1,0 +1,72 @@
+{
+  "spot": "palm-beach-california",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.8685,
+    -121.8211
+  ],
+  "bearing_seaward_deg": 245.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 554.0,
+  "mean_slope_m_per_km": 31.61,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.86755,
+      "lon": -121.82365,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.8666,
+      "lon": -121.82619,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.8647,
+      "lon": -121.83129,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.8609,
+      "lon": -121.84147,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.85709,
+      "lon": -121.85166,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.84949,
+      "lon": -121.87203,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.83807,
+      "lon": -121.90257,
+      "depth_m": 72.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.82283,
+      "lon": -121.94328,
+      "depth_m": 83.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.79995,
+      "lon": -122.00432,
+      "depth_m": 554.0
+    }
+  ]
+}

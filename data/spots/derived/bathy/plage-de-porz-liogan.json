@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-porz-liogan",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    48.3473,
+    -4.7705
+  ],
+  "bearing_seaward_deg": 227.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 67.0,
+  "mean_slope_m_per_km": 3.72,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 48.34577,
+      "lon": -4.77297,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 48.34423,
+      "lon": -4.77545,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 48.34117,
+      "lon": -4.7804,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 48.33503,
+      "lon": -4.79029,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 48.3289,
+      "lon": -4.80018,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 48.31662,
+      "lon": -4.81995,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 48.29821,
+      "lon": -4.84959,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 48.27364,
+      "lon": -4.88908,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 48.23676,
+      "lon": -4.94825,
+      "depth_m": 67.0
+    }
+  ]
+}

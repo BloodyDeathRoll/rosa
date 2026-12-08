@@ -1,0 +1,72 @@
+{
+  "spot": "silver-beach-devanampattanam",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.7365,
+    79.7862
+  ],
+  "bearing_seaward_deg": 103.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 45.0,
+  "mean_slope_m_per_km": 2.37,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.73599,
+      "lon": 79.78844,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.73549,
+      "lon": 79.79067,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.73448,
+      "lon": 79.79515,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.73245,
+      "lon": 79.8041,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.73043,
+      "lon": 79.81305,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.72638,
+      "lon": 79.83095,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.72031,
+      "lon": 79.85779,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.7122,
+      "lon": 79.89359,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.70004,
+      "lon": 79.94728,
+      "depth_m": 45.0
+    }
+  ]
+}

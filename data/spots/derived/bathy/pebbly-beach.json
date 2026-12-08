@@ -1,0 +1,72 @@
+{
+  "spot": "pebbly-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -36.3737,
+    150.0816
+  ],
+  "bearing_seaward_deg": 45.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 3.0,
+  "mean_slope_m_per_km": 0.11,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -36.37211,
+      "lon": 150.08357,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -36.37052,
+      "lon": 150.08555,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -36.36734,
+      "lon": 150.0895,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -36.36098,
+      "lon": 150.09739,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -36.35462,
+      "lon": 150.10529,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -36.3419,
+      "lon": 150.12107,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -36.32281,
+      "lon": 150.14474,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -36.29735,
+      "lon": 150.17628,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -36.25915,
+      "lon": 150.22355,
+      "depth_m": 3.0
+    }
+  ]
+}

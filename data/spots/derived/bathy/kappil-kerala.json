@@ -1,0 +1,72 @@
+{
+  "spot": "kappil-kerala",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    12.4259,
+    75.0113
+  ],
+  "bearing_seaward_deg": 249.0,
+  "nearshore_depth_m": -14.0,
+  "offshore_depth_m": 36.0,
+  "mean_slope_m_per_km": 2.82,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 12.42509,
+      "lon": 75.00915,
+      "depth_m": -14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 12.42429,
+      "lon": 75.007,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 12.42268,
+      "lon": 75.0027,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 12.41945,
+      "lon": 74.99411,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 12.41623,
+      "lon": 74.98551,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 12.40978,
+      "lon": 74.96832,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 12.40011,
+      "lon": 74.94253,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 12.38721,
+      "lon": 74.90815,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 12.36784,
+      "lon": 74.85658,
+      "depth_m": 36.0
+    }
+  ]
+}

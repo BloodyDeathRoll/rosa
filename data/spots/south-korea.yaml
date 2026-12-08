@@ -59,3 +59,44 @@ spots:
   - { id: haeundae, name: "Haeundae", town: "Busan", lat: 35.1578, lon: 129.1590, offshore_direction: 333, swell_window: [88, 218], offshore_km: 5.0, <<: *kr }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: dadaepo, name: "Dadaepo", town: "Busan", lat: 35.0457, lon: 128.9625, offshore_direction: 26, swell_window: [141, 271], offshore_km: 5.0, <<: *kr }  # sat-verified 2026-10-29 (websearch-seeded)
   - { id: namyeol, name: "Namyeol", town: "Goheung", lat: 34.5804, lon: 127.4871, offshore_direction: 298, swell_window: [53, 183], offshore_km: 5.0, <<: *kr }  # sat-verified 2026-10-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - south-korea, 7 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: yeomjeon-beach, name: "Yeomjeon Beach", town: "Hasidong-ri", lat: 37.7504, lon: 128.9729, offshore_direction: 219, swell_window: [334, 104], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: dongmyung-beach, name: "DongMyung Beach", town: "Jeongdongjin-ri", lat: 37.7041, lon: 129.0176, offshore_direction: 226, swell_window: [341, 111], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: dojak-beach, name: "DoJak Beach", town: "Dojik-ri", lat: 37.6096, lon: 129.0685, offshore_direction: 210, swell_window: [325, 95], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: daecheon-beach, name: "Daecheon beach", town: "Samhyeon-ri", lat: 36.3089, lon: 126.5135, offshore_direction: 60, swell_window: [175, 305], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+  - { id: hwajin-beach, name: "Hwajin Beach", town: "Hwajin-ri", lat: 36.2492, lon: 129.3758, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: oryu-beach, name: "Oryu Beach", town: "창바우", lat: 35.8213, lon: 129.5100, offshore_direction: 257, swell_window: [12, 142], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: gwanseong-beach, name: "Gwanseong Beach", town: "관성", lat: 35.6604, lon: 129.4522, offshore_direction: 279, swell_window: [34, 164], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - south-korea, 20 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: hwajinpo-beach, name: "Hwajinpo Beach", town: "Chodo-ri", lat: 38.4778, lon: 128.4394, offshore_direction: 243, swell_window: [358, 128], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: gonghyeonjin-beach, name: "Gonghyeonjin Beach", town: "Gonghyeonjin-ri", lat: 38.3581, lon: 128.5093, offshore_direction: 244, swell_window: [359, 129], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: ayajin-beach, name: "Ayajin Beach", town: "Cheonggan-ri", lat: 38.2765, lon: 128.5535, offshore_direction: 183, swell_window: [298, 68], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: dongho-beach, name: "Dongho Beach", town: "Dongho-ri", lat: 38.0576, lon: 128.6839, offshore_direction: 233, swell_window: [348, 118], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: namhangjin-beach, name: "Namhangjin Beach", town: "Hasidong-ri", lat: 37.7646, lon: 128.9553, offshore_direction: 243, swell_window: [358, 128], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: hanseom-beach, name: "Hanseom Beach", town: "Donghae", lat: 37.5195, lon: 129.1229, offshore_direction: 252, swell_window: [7, 137], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: chuam-beach, name: "Chuam Beach", town: "Samcheok", lat: 37.4782, lon: 129.1596, offshore_direction: 275, swell_window: [30, 160], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: maengbang-beach, name: "MaengBang Beach", town: "Geundeong", lat: 37.3889, lon: 129.2349, offshore_direction: 201, swell_window: [316, 86], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: nagok-beach, name: "Nagok Beach", town: "Nagok-ri", lat: 37.1266, lon: 129.3713, offshore_direction: 303, swell_window: [58, 188], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: mangyang-beach, name: "Mangyang Beach", town: "Susan-ri", lat: 36.9688, lon: 129.4127, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: dukchun-beach, name: "DukChun Beach", town: "Deokcheon-ri", lat: 36.5690, lon: 129.4226, offshore_direction: 217, swell_window: [332, 102], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: namho-beach, name: "Namho Beach", town: "Namho-ri", lat: 36.3276, lon: 129.3801, offshore_direction: 264, swell_window: [19, 149], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: jangsa-beach, name: "Jangsa Beach", town: "Jangsa-ri", lat: 36.2824, lon: 129.3764, offshore_direction: 243, swell_window: [358, 128], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: josari-beach, name: "Josari Beach", town: "Bangseok-ri", lat: 36.2284, lon: 129.3816, offshore_direction: 252, swell_window: [7, 137], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: odori-beach, name: "Odori Beach", town: "Odo-ri", lat: 36.1557, lon: 129.3987, offshore_direction: 260, swell_window: [15, 145], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: chilpo-beach, name: "Chilpo Beach", town: "Heung-an-ri", lat: 36.1308, lon: 129.4013, offshore_direction: 226, swell_window: [341, 111], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: guryongpo-beach, name: "Guryongpo Beach", town: "Guryongpo-ri", lat: 35.9972, lon: 129.5665, offshore_direction: 318, swell_window: [73, 203], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: najeong-sandy-beach, name: "Najeong Sandy Beach", town: "고라섬", lat: 35.7832, lon: 129.4915, offshore_direction: 273, swell_window: [28, 158], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: bonggil-daewangam-beach, name: "Bonggil Daewangam Beach", town: "Bonggil-ri", lat: 35.7409, lon: 129.4837, offshore_direction: 257, swell_window: [12, 142], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: na-a-beach, name: "Na-a Beach", town: "Naa-ri", lat: 35.7039, lon: 129.4734, offshore_direction: 267, swell_window: [22, 152], offshore_km: 5.0, break_type: beach, <<: *kr }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

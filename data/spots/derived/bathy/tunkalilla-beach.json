@@ -1,0 +1,72 @@
+{
+  "spot": "tunkalilla-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.639,
+    138.3259
+  ],
+  "bearing_seaward_deg": 189.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 35.0,
+  "mean_slope_m_per_km": 1.52,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.64122,
+      "lon": 138.32547,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.64344,
+      "lon": 138.32503,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.64788,
+      "lon": 138.32417,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.65676,
+      "lon": 138.32244,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.66565,
+      "lon": 138.32071,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.68341,
+      "lon": 138.31724,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.71006,
+      "lon": 138.31204,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.74559,
+      "lon": 138.3051,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.79888,
+      "lon": 138.29468,
+      "depth_m": 35.0
+    }
+  ]
+}

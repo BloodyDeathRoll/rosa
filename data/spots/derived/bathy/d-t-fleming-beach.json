@@ -1,0 +1,72 @@
+{
+  "spot": "d-t-fleming-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    21.0048,
+    -156.6516
+  ],
+  "bearing_seaward_deg": 343.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 35.0,
+  "mean_slope_m_per_km": 1.58,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 21.00695,
+      "lon": -156.6523,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 21.0091,
+      "lon": -156.65301,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 21.0134,
+      "lon": -156.65442,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 21.022,
+      "lon": -156.65723,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 21.0306,
+      "lon": -156.66005,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 21.0478,
+      "lon": -156.66569,
+      "depth_m": 139.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 21.0736,
+      "lon": -156.67414,
+      "depth_m": 237.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 21.108,
+      "lon": -156.68542,
+      "depth_m": 173.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 21.1596,
+      "lon": -156.70235,
+      "depth_m": 35.0
+    }
+  ]
+}

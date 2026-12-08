@@ -1,0 +1,72 @@
+{
+  "spot": "bead-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -32.727,
+    28.3059
+  ],
+  "bearing_seaward_deg": 167.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 92.0,
+  "mean_slope_m_per_km": 5.13,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -32.72919,
+      "lon": 28.3065,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -32.73138,
+      "lon": 28.3071,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -32.73576,
+      "lon": 28.30831,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -32.74453,
+      "lon": 28.31071,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -32.75329,
+      "lon": 28.31312,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -32.77081,
+      "lon": 28.31793,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -32.7971,
+      "lon": 28.32515,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -32.83215,
+      "lon": 28.33479,
+      "depth_m": 85.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -32.88472,
+      "lon": 28.34926,
+      "depth_m": 92.0
+    }
+  ]
+}

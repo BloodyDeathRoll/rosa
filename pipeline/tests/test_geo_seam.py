@@ -139,8 +139,10 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
     since 2026-09-03 the Yorkshire coast (Saltburn to Cayton Bay, 0.97 W to 0.36 W) and
     Ghana's Accra pair (Kokrobite and Labadi, 0.36 W to 0.14 W) sit inside it, since
     2026-09-11 Algeria's Oran pair (Ain El Turk 0.79 W, Cap Ivi 0.22 E) and since 2026-10-29
-    the Valencian and Murcian coasts (Castellon to Cartagena) too, and the old
-    code clipped those windows at column 0 and lost the cells across the seam. They are
+    the Valencian and Murcian coasts (Castellon to Cartagena), since 2026-11-30 five more
+    beaches on those same coasts (Les Andalouses, La Macta, Dachria; La Devesa, Carabassi),
+    since 2026-12-01 four in Sussex and Normandy (Saltdean, Duke's Mound, Selsey, Antifer),
+    and the old code clipped those windows at column 0 and lost the cells across the seam. They are
     asserted separately: same centre cell, full-width window, and it must actually wrap.
     """
     from pathlib import Path
@@ -151,7 +153,7 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
     lons = np.arange(0.125, 360.0, 0.25)
     reach = int(NEAREST_MAX_DEG / 0.25)
     spots = load_spots(Path(__file__).resolve().parents[2] / "data" / "spots")
-    assert len(spots) == 3593
+    assert len(spots) == 6819
 
     near_seam = []
     for s in spots.values():
@@ -179,14 +181,19 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
         "birling-gap",
         "brighton",
         "cala-cantalar",
+        "cala-d-oques",
         "cala-finestrat",
         "calblanque",
         "camber-sands",
         "cap-ivi",
+        "cattersty-sands",
         "cayton-bay",
+        "coconut-beach-bortianor",
         "courseulles-sur-mer",
+        "crook-ness",
         "deauville",
         "derecha-de-la-cala",
+        "duke-s-mound-naturist-beach",
         "east-wittering",
         "el-arenal",
         "el-cantal-roig",
@@ -197,10 +204,13 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
         "etretat",
         "fairlight",
         "fecamp",
+        "glefe-beach",
         "hastings",
         "hayling-island",
         "hot-pipe",
+        "indiiana-s-sandpit",
         "kokrobite",
+        "korle-gorhno-beach",
         "la-calita",
         "la-manga",
         "la-mata",
@@ -209,22 +219,43 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
         "la-zenia",
         "labadi",
         "le-havre",
+        "les-andalouses",
+        "les-bovetes",
         "les-petites-dalles",
         "les-rotes",
+        "les-sablettes-algeria",
         "littlehampton",
         "luc-sur-mer",
         "malva-rosa",
         "miami-platja",
+        "nighty-beach",
         "oliva-beach",
         "pico-madrid",
+        "plage-ain-brahim",
+        "plage-d-antifer",
+        "plage-dachria",
+        "plage-la-macta",
+        "plage-oureah",
+        "platja-de-la-devesa",
+        "platja-de-la-malva-rosa-de-corinto",
+        "platja-de-la-pedra-roja",
         "platja-de-lampolla",
         "platja-de-lauir",
+        "platja-de-les-ortigues",
         "platja-de-miramar",
         "platja-de-xeraco",
+        "platja-del-carabassi",
+        "platja-del-gurugu",
+        "platja-del-paradis",
+        "platja-del-puig",
+        "platja-dels-molins",
+        "platja-dels-vivers",
         "playa-de-bellreguard",
         "playa-de-entremares",
         "playa-de-la-albufereta",
         "playa-de-las-arenas",
+        "playa-de-perros",
+        "playa-de-punta-de-algas",
         "playa-de-san-juan",
         "playa-del-bol",
         "playa-del-cura",
@@ -245,8 +276,10 @@ def test_every_committed_spot_picks_the_same_oisst_cell_as_before():
         "sagunto",
         "sainte-adresse",
         "saltburn",
+        "saltdean-beach",
         "sandsend",
         "scarborough-north-bay",
+        "senya-beraku",
         "shoreham",
         "sierra-de-irta",
         "south-lancing",

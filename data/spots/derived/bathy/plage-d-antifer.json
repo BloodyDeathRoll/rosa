@@ -1,0 +1,72 @@
+{
+  "spot": "plage-d-antifer",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    49.6479,
+    0.1533
+  ],
+  "bearing_seaward_deg": 264.0,
+  "nearshore_depth_m": -12.0,
+  "offshore_depth_m": 27.0,
+  "mean_slope_m_per_km": 2.2,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 49.64766,
+      "lon": 0.14985,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 49.64743,
+      "lon": 0.14639,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 49.64696,
+      "lon": 0.13949,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 49.64602,
+      "lon": 0.12567,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 49.64507,
+      "lon": 0.11186,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 49.64318,
+      "lon": 0.08424,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 49.64033,
+      "lon": 0.04281,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 49.6365,
+      "lon": -0.01242,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 49.63071,
+      "lon": -0.09525,
+      "depth_m": 27.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "silver-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.5273,
+    79.7659
+  ],
+  "bearing_seaward_deg": 65.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 88.0,
+  "mean_slope_m_per_km": 4.68,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.52825,
+      "lon": 79.76798,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.5292,
+      "lon": 79.77006,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.5311,
+      "lon": 79.77422,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.5349,
+      "lon": 79.78254,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.5387,
+      "lon": 79.79086,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.5463,
+      "lon": 79.80749,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.5577,
+      "lon": 79.83245,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.57289,
+      "lon": 79.86574,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.59567,
+      "lon": 79.91567,
+      "depth_m": 88.0
+    }
+  ]
+}

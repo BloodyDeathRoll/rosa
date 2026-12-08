@@ -1,0 +1,72 @@
+{
+  "spot": "breakers-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    32.6868,
+    -117.21
+  ],
+  "bearing_seaward_deg": 180.0,
+  "nearshore_depth_m": 18.0,
+  "offshore_depth_m": 39.0,
+  "mean_slope_m_per_km": 1.18,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 32.68455,
+      "lon": -117.21,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 32.6823,
+      "lon": -117.21,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 32.67781,
+      "lon": -117.21,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 32.66881,
+      "lon": -117.21,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 32.65982,
+      "lon": -117.21,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 32.64183,
+      "lon": -117.21,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 32.61485,
+      "lon": -117.21,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 32.57888,
+      "lon": -117.21,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 32.52492,
+      "lon": -117.21,
+      "depth_m": 39.0
+    }
+  ]
+}

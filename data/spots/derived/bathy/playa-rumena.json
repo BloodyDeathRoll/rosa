@@ -1,0 +1,72 @@
+{
+  "spot": "playa-rumena",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -37.1751,
+    -73.615
+  ],
+  "bearing_seaward_deg": 293.0,
+  "nearshore_depth_m": -24.0,
+  "offshore_depth_m": 725.0,
+  "mean_slope_m_per_km": 42.2,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -37.17422,
+      "lon": -73.6176,
+      "depth_m": -24.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -37.17334,
+      "lon": -73.62019,
+      "depth_m": -24.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -37.17159,
+      "lon": -73.62539,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -37.16807,
+      "lon": -73.63578,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -37.16455,
+      "lon": -73.64616,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -37.15752,
+      "lon": -73.66694,
+      "depth_m": 63.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -37.14696,
+      "lon": -73.69809,
+      "depth_m": 128.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -37.13287,
+      "lon": -73.7396,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -37.1117,
+      "lon": -73.80185,
+      "depth_m": 725.0
+    }
+  ]
+}

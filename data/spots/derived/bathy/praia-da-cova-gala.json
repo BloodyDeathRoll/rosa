@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-cova-gala",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.1242,
+    -8.864
+  ],
+  "bearing_seaward_deg": 285.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 67.0,
+  "mean_slope_m_per_km": 3.49,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.12478,
+      "lon": -8.86684,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.12536,
+      "lon": -8.86968,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.12653,
+      "lon": -8.87536,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.12885,
+      "lon": -8.88672,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.13118,
+      "lon": -8.89808,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.13582,
+      "lon": -8.92081,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.14279,
+      "lon": -8.95491,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.15205,
+      "lon": -9.00038,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.16592,
+      "lon": -9.06861,
+      "depth_m": 67.0
+    }
+  ]
+}

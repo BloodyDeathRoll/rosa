@@ -156,6 +156,24 @@ def moment(freqs: tuple[float, ...], energy: tuple[float, ...], n: int) -> float
     return m
 
 
+def band_height(spec: SpectrumObs, period_lo_s: float, period_hi_s: float) -> float:
+    """Measured significant height of the waves with periods in [lo, hi] s:
+    4 * sqrt(∫ E(f) df) over that band, E(f) linear between the reported bins. What
+    ECMWF's h1012..h2530 (``spectral.BANDS``) are the model of."""
+    a, b = 1.0 / period_hi_s, 1.0 / period_lo_s
+    m0 = 0.0
+    for i in range(len(spec.freqs) - 1):
+        f0, f1 = spec.freqs[i], spec.freqs[i + 1]
+        lo, hi = max(f0, a), min(f1, b)
+        if hi <= lo:
+            continue
+        slope = (spec.energy[i + 1] - spec.energy[i]) / (f1 - f0)
+        e_lo = spec.energy[i] + slope * (lo - f0)
+        e_hi = spec.energy[i] + slope * (hi - f0)
+        m0 += 0.5 * (e_lo + e_hi) * (hi - lo)
+    return 4.0 * math.sqrt(max(0.0, m0))
+
+
 @dataclass(frozen=True, slots=True)
 class SpectrumMeasures:
     time: datetime

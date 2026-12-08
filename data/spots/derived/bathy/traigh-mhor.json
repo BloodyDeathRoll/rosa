@@ -1,0 +1,72 @@
+{
+  "spot": "traigh-mhor",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    55.6984,
+    -6.2865
+  ],
+  "bearing_seaward_deg": 230.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 73.0,
+  "mean_slope_m_per_km": 3.83,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 55.69695,
+      "lon": -6.28956,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 55.69551,
+      "lon": -6.29261,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 55.69262,
+      "lon": -6.29872,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 55.68684,
+      "lon": -6.31094,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 55.68105,
+      "lon": -6.32316,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 55.66948,
+      "lon": -6.34758,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 55.65212,
+      "lon": -6.38418,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 55.62894,
+      "lon": -6.43294,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 55.59415,
+      "lon": -6.50596,
+      "depth_m": 73.0
+    }
+  ]
+}

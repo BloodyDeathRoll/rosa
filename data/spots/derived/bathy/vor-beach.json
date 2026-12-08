@@ -1,0 +1,72 @@
+{
+  "spot": "vor-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    20.9095,
+    -156.4239
+  ],
+  "bearing_seaward_deg": 343.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 353.0,
+  "mean_slope_m_per_km": 19.77,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 20.91165,
+      "lon": -156.4246,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 20.9138,
+      "lon": -156.42531,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 20.9181,
+      "lon": -156.42671,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 20.9267,
+      "lon": -156.42953,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 20.9353,
+      "lon": -156.43235,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 20.9525,
+      "lon": -156.43798,
+      "depth_m": 85.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 20.9783,
+      "lon": -156.44643,
+      "depth_m": 105.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 21.0127,
+      "lon": -156.4577,
+      "depth_m": 198.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 21.0643,
+      "lon": -156.47462,
+      "depth_m": 353.0
+    }
+  ]
+}

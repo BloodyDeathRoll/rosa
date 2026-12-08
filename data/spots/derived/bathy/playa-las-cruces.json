@@ -1,0 +1,72 @@
+{
+  "spot": "playa-las-cruces",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.574,
+    -72.048
+  ],
+  "bearing_seaward_deg": 252.0,
+  "nearshore_depth_m": -17.0,
+  "offshore_depth_m": 514.0,
+  "mean_slope_m_per_km": 29.92,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.57469,
+      "lon": -72.0506,
+      "depth_m": -17.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.57539,
+      "lon": -72.05319,
+      "depth_m": -12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.57678,
+      "lon": -72.05839,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.57956,
+      "lon": -72.06878,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.58233,
+      "lon": -72.07917,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.58788,
+      "lon": -72.09995,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.5962,
+      "lon": -72.13112,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.60729,
+      "lon": -72.1727,
+      "depth_m": 151.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.62388,
+      "lon": -72.23509,
+      "depth_m": 514.0
+    }
+  ]
+}

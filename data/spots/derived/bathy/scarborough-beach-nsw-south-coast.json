@@ -1,0 +1,72 @@
+{
+  "spot": "scarborough-beach-nsw-south-coast",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.2742,
+    150.959
+  ],
+  "bearing_seaward_deg": 136.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 106.0,
+  "mean_slope_m_per_km": 6.59,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.27582,
+      "lon": 150.96089,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.27743,
+      "lon": 150.96278,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.28067,
+      "lon": 150.96656,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.28714,
+      "lon": 150.97412,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.29361,
+      "lon": 150.98169,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.30654,
+      "lon": 150.99681,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.32594,
+      "lon": 151.01952,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.3518,
+      "lon": 151.0498,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.39057,
+      "lon": 151.09527,
+      "depth_m": 106.0
+    }
+  ]
+}

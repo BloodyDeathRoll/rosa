@@ -1,0 +1,72 @@
+{
+  "spot": "sardinera-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    18.4731,
+    -66.2827
+  ],
+  "bearing_seaward_deg": 351.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 1313.0,
+  "mean_slope_m_per_km": 73.86,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 18.47532,
+      "lon": -66.28307,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 18.47754,
+      "lon": -66.28344,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 18.48198,
+      "lon": -66.28418,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 18.49086,
+      "lon": -66.28567,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 18.49975,
+      "lon": -66.28715,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 18.51751,
+      "lon": -66.29012,
+      "depth_m": 290.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 18.54416,
+      "lon": -66.29457,
+      "depth_m": 674.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 18.57969,
+      "lon": -66.30051,
+      "depth_m": 1096.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 18.63298,
+      "lon": -66.30942,
+      "depth_m": 1313.0
+    }
+  ]
+}

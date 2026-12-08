@@ -1,0 +1,72 @@
+{
+  "spot": "playa-lapa-lapa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -12.5576,
+    -76.7293
+  ],
+  "bearing_seaward_deg": 215.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 123.0,
+  "mean_slope_m_per_km": 7.21,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -12.55944,
+      "lon": -76.73062,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -12.56128,
+      "lon": -76.73194,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -12.56497,
+      "lon": -76.73458,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -12.57233,
+      "lon": -76.73987,
+      "depth_m": 52.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -12.5797,
+      "lon": -76.74516,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -12.59443,
+      "lon": -76.75573,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -12.61653,
+      "lon": -76.77159,
+      "depth_m": 95.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -12.64599,
+      "lon": -76.79274,
+      "depth_m": 105.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -12.69019,
+      "lon": -76.82447,
+      "depth_m": 123.0
+    }
+  ]
+}

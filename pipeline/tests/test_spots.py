@@ -10,7 +10,7 @@ SPOTS_DIR = Path(__file__).resolve().parents[2] / "data" / "spots"
 
 def test_loads_israel_seed():
     spots = load_spots_file(SPOTS_DIR / "israel.yaml")
-    assert len(spots) == 42
+    assert len(spots) == 47
 
 
 def test_beit_yanai_fields():
@@ -232,4 +232,38 @@ spots:
     assert reefy.shore == "reef"
     (tmp_path / "bad.yaml").write_text(yaml_ok.replace("shore: reef", "shore: pebbles"))
     with pytest.raises(ValueError, match="shore must be"):
+        load_spots_file(tmp_path / "bad.yaml")
+
+
+def test_level_is_optional_ordered_and_named(tmp_path):
+    """`level: [lowest, highest]` + `hazards:` feed the web's Surfer level card. Local
+    knowledge only, so both are unset unless a spot file sets them."""
+    yaml_ok = """
+spots:
+  - id: rippy
+    name: Rippy
+    lat: 32.0
+    lon: 34.7
+    timezone: Asia/Jerusalem
+    offshore_direction: 90
+    swell_window: [250, 340]
+    height_coeff: 1.0
+    break_type: beach
+    level: [intermediate, expert]
+    hazards: "Dangerous rip currents"
+    ideal: {wind_dir: [45, 135], size_m: [0.6, 1.5]}
+"""
+    (tmp_path / "t.yaml").write_text(yaml_ok)
+    (rippy,) = load_spots_file(tmp_path / "t.yaml")
+    assert rippy.level == (1, 2)
+    assert rippy.hazards == "Dangerous rip currents"
+    for bad, match in [
+        ("level: [expert, intermediate]", "lowest to highest"),
+        ("level: [intermediate, legend]", "level must be"),
+    ]:
+        (tmp_path / "bad.yaml").write_text(yaml_ok.replace("level: [intermediate, expert]", bad))
+        with pytest.raises(ValueError, match=match):
+            load_spots_file(tmp_path / "bad.yaml")
+    (tmp_path / "bad.yaml").write_text(yaml_ok.replace("    level: [intermediate, expert]\n", ""))
+    with pytest.raises(ValueError, match="hazards needs a level"):
         load_spots_file(tmp_path / "bad.yaml")

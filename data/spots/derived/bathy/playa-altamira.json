@@ -1,0 +1,72 @@
+{
+  "spot": "playa-altamira",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    28.5431,
+    -114.0936
+  ],
+  "bearing_seaward_deg": 238.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 70.0,
+  "mean_slope_m_per_km": 4.17,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 28.54191,
+      "lon": -114.09577,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 28.54072,
+      "lon": -114.09794,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 28.53833,
+      "lon": -114.10228,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 28.53357,
+      "lon": -114.11096,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 28.5288,
+      "lon": -114.11964,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 28.51926,
+      "lon": -114.137,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 28.50496,
+      "lon": -114.16303,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 28.48587,
+      "lon": -114.19773,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 28.45723,
+      "lon": -114.24975,
+      "depth_m": 70.0
+    }
+  ]
+}

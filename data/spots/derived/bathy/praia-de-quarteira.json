@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-quarteira",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0654,
+    -8.0992
+  ],
+  "bearing_seaward_deg": 217.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 70.0,
+  "mean_slope_m_per_km": 3.77,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.0636,
+      "lon": -8.1009,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.06181,
+      "lon": -8.10259,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.05822,
+      "lon": -8.10598,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.05103,
+      "lon": -8.11276,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.04385,
+      "lon": -8.11954,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.02948,
+      "lon": -8.1331,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.00793,
+      "lon": -8.15342,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.97918,
+      "lon": -8.1805,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.93606,
+      "lon": -8.22108,
+      "depth_m": 70.0
+    }
+  ]
+}

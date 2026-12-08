@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-lido-di-noto",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.8554,
+    15.115
+  ],
+  "bearing_seaward_deg": 119.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 417.0,
+  "mean_slope_m_per_km": 23.94,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.85431,
+      "lon": 15.11746,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.85322,
+      "lon": 15.11991,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.85104,
+      "lon": 15.12483,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.84668,
+      "lon": 15.13466,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.84232,
+      "lon": 15.14449,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.83359,
+      "lon": 15.16414,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.82049,
+      "lon": 15.19361,
+      "depth_m": 98.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.80302,
+      "lon": 15.23288,
+      "depth_m": 191.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.77679,
+      "lon": 15.29176,
+      "depth_m": 417.0
+    }
+  ]
+}

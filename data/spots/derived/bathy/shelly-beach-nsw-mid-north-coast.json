@@ -1,0 +1,72 @@
+{
+  "spot": "shelly-beach-nsw-mid-north-coast",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -31.4557,
+    152.9326
+  ],
+  "bearing_seaward_deg": 83.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 112.0,
+  "mean_slope_m_per_km": 6.25,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -31.45543,
+      "lon": 152.93522,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -31.45515,
+      "lon": 152.93783,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -31.4546,
+      "lon": 152.94306,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -31.45351,
+      "lon": 152.95353,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -31.45241,
+      "lon": 152.96399,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -31.45021,
+      "lon": 152.98492,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -31.4469,
+      "lon": 153.0163,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -31.44249,
+      "lon": 153.05815,
+      "depth_m": 83.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -31.43583,
+      "lon": 153.12091,
+      "depth_m": 112.0
+    }
+  ]
+}

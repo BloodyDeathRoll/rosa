@@ -1,0 +1,779 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Measure accuracy - every step and failure",
+    "subtitle": "How Rosa learns from results. Four times a day the Oracle VM records the forecast at every buoy and coastal wind station, scores the shipped blend against buoys to set the published confidence, pulls surfer thumbs, records satellite wave heights against the forecast, and runs the SWAN pilot. By hand: read the scorecards and verdicts, run same-input side-by-side tests, then decide. The buoy skill pass runs automatically each cycle, not by hand.",
+    "output": "rosa.advanced.measure-accuracy.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
+      "provider": "github"
+    },
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "crowd",
+      "label": "Surfers in the app"
+    },
+    {
+      "id": "crowdErr",
+      "label": "Refused",
+      "variant": "exception"
+    },
+    {
+      "id": "cycle",
+      "label": "Every cycle on the Oracle VM"
+    },
+    {
+      "id": "cycleErr",
+      "label": "Failures",
+      "variant": "exception"
+    },
+    {
+      "id": "hand",
+      "label": "By hand on the workstation"
+    },
+    {
+      "id": "hand2",
+      "label": "By hand: model checks"
+    },
+    {
+      "id": "human",
+      "label": "Human"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "crowdRate",
+      "lane": "crowd",
+      "col": 1,
+      "type": "frontend",
+      "label": "Surfers rate the forecast",
+      "sublabel": "thumbs up or down, Cloudflare Worker to Vercel Blob",
+      "tag": "browser · Preact + Vercel function · feedback.js",
+      "explanation": "The app (web/src/feedback.ts resolvePrompt) and the lock-screen push post one row {spot, at, verdict, predicted, source} to the user-api Worker's /push/feedback relay, which rate-limits per client IP (FEEDBACK_LIMIT, 20 a minute in wrangler.toml) and forwards with x-relay-secret to rosa-push /api/feedback. The route validates the row (spot id pattern, verdict up or down, at under 40 chars, predicted under 2000 chars) and stores it as a private blob under feedback/. Admin GET lists rows, admin DELETE prunes them.",
+      "sources": [
+        {
+          "path": "web/src/feedback.ts",
+          "line": 139,
+          "label": "app posts the verdict"
+        },
+        {
+          "path": "deploy/user-api/src/relay.ts",
+          "line": 30,
+          "label": "relay route"
+        },
+        {
+          "path": "deploy/push-api/api/feedback.js",
+          "line": 39,
+          "end_line": 70,
+          "label": "POST stores a blob"
+        }
+      ]
+    },
+    {
+      "id": "crowdRejected",
+      "lane": "crowdErr",
+      "col": 1,
+      "type": "frontend",
+      "label": "Post refused",
+      "sublabel": "429 over the rate, 403 no relay secret, 400 bad row",
+      "tag": "HTTP status",
+      "explanation": "relay.ts answers 429 when FEEDBACK_LIMIT is spent and 413 above 8192 bytes. feedback.js answers 403 when relayOk fails (no x-relay-secret after GRACE_UNTIL) and 400 on a malformed row. The app's fetch is best effort (.catch), so the surfer sees nothing and the verdict is lost.",
+      "sources": [
+        {
+          "path": "deploy/user-api/src/relay.ts",
+          "line": 57,
+          "end_line": 61,
+          "label": "429 rate"
+        },
+        {
+          "path": "deploy/push-api/api/feedback.js",
+          "line": 42,
+          "end_line": 54,
+          "label": "403 and 400"
+        }
+      ]
+    },
+    {
+      "id": "archiveBuoys",
+      "lane": "cycle",
+      "col": 0,
+      "type": "backend",
+      "label": "Record forecasts at buoys",
+      "sublabel": "Open-Meteo, NOAA GFS-Wave and ECMWF, append-only",
+      "tag": "bash · publish.sh → python · cli.py archive",
+      "explanation": "Step 1 of publish.sh, before run --all: `archive --stations skip`. Default --wave-source all archives three members at every registered buoy (data/buoys, ISRAMAR included as a forecast point): om (one batched Open-Meteo marine request plus a GFS 10 m wind join), gfswave (NOAA GFS-Wave GRIBs) and ecmwf (ECMWF open data). Rows go to data/verify/archive/<buoy>[.gfswave|.ecmwf].jsonl. The archive is append-only and cannot be back-filled. A member that fetched nothing warns once (_warn_member_empty).",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 440,
+          "end_line": 453,
+          "label": "archive subcommand"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 162,
+          "end_line": 163,
+          "label": "cycle step 1"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1958,
+          "label": "handler"
+        }
+      ]
+    },
+    {
+      "id": "archiveFailed",
+      "lane": "cycleErr",
+      "col": 0,
+      "type": "backend",
+      "label": "Archive hour lost",
+      "sublabel": "admin push alert, cycle goes on to publish",
+      "tag": "trap on_fail · exit 1",
+      "explanation": "_cmd_archive returns 1 when any buoy failed (after archiving every buoy and member it could). publish.sh calls on_fail \"archive (non-fatal - cycle continues)\": rosa-pipeline alert pushes to the admin devices and the healthcheck /fail URL is pinged, then the cycle continues to run --all. The lost hours are gone for good.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 35,
+          "end_line": 43,
+          "label": "on_fail"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2136,
+          "end_line": 2146,
+          "label": "exit 1"
+        }
+      ]
+    },
+    {
+      "id": "pullThumbs",
+      "lane": "cycle",
+      "col": 1,
+      "type": "backend",
+      "label": "Collect surfer thumbs",
+      "sublabel": "pulled from Vercel Blob, deduplicated, then pruned",
+      "tag": "python · cli.py notify",
+      "explanation": "Step 4 of publish.sh, after the deploy, only when PUSH_SUBS_URL is set: `notify` sends swell pushes, then pull_feedback GETs /api/feedback with x-admin-secret, appends rows whose id is new to data/verify/feedback/feedback.jsonl (FEEDBACK_DIR), and DELETEs the pulled ids on the server.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 764,
+          "end_line": 793,
+          "label": "pull_feedback"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 262,
+          "end_line": 265,
+          "label": "cycle step 4"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 172,
+          "label": "feedback store"
+        }
+      ]
+    },
+    {
+      "id": "pullFailed",
+      "lane": "cycleErr",
+      "col": 1,
+      "type": "backend",
+      "label": "Feedback pull failed",
+      "sublabel": "warning only, rows wait in Vercel Blob",
+      "tag": "exception caught · warn",
+      "explanation": "Any exception in pull_feedback prints `warn: feedback pull failed` and never sinks the send cycle. The DELETE only runs after a successful append, so unpulled rows stay on the server for the next cycle.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 581,
+          "end_line": 588,
+          "label": "guarded pull"
+        }
+      ]
+    },
+    {
+      "id": "scoreBuoys",
+      "lane": "cycle",
+      "col": 2,
+      "type": "backend",
+      "label": "Score the blend against buoys",
+      "sublabel": "7 lead buckets, sets the published confidence",
+      "tag": "python · cli.py verify",
+      "explanation": "Step 4b: `verify --all-buoys --archive --source blend --write-skill`. blend_archive_rows rebuilds the shipped 50/50 blend from the gfswave and ecmwf archives and lead_time_scorecard pairs it with the buoy observations in buckets 0-1d .. 9d+. ISRAMAR buoys are skipped. The Hs card is written to data/verify/skill.json (tmp+replace). The NEXT run --all reads it (load_skill_ceilings): a tier needs 100 compared hours (SKILL_N_FLOOR), otherwise the static ceilings 1.0 / 0.85 / 0.4 apply. By hand the same command scores --source om, gfswave, ecmwf or swan without --write-skill.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 355,
+          "end_line": 403,
+          "label": "verify subcommand"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 276,
+          "label": "cycle step 4b"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/publish.py",
+          "line": 40,
+          "end_line": 49,
+          "label": "ceiling tiers"
+        }
+      ]
+    },
+    {
+      "id": "scoreFailed",
+      "lane": "cycleErr",
+      "col": 2,
+      "type": "backend",
+      "label": "Skill pass failed",
+      "sublabel": "published ceilings stay as they are",
+      "tag": "exit 1 · warn",
+      "explanation": "A dead buoy is dropped from the pass and the rest still score. Only a pass that scored nothing exits 1, and publish.sh logs `warn: skill measurement failed - published ceilings stay as-is`. skill.json is left untouched.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1841,
+          "end_line": 1848,
+          "label": "exit rule"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 276,
+          "end_line": 277,
+          "label": "warn"
+        }
+      ]
+    },
+    {
+      "id": "stationWind",
+      "lane": "cycle",
+      "col": 3,
+      "type": "backend",
+      "label": "Check wind at coastal stations",
+      "sublabel": "Open-Meteo GFS wind vs METAR and IMS stations",
+      "tag": "python · cli.py archive + verify",
+      "explanation": "Evidence legs 4c and 4d in run_evidence, after the deploy (also fired by the EXIT trap so a crashed cycle still records). `archive --stations only` archives the published model's 10 m wind (WEATHER_MODEL, GFS via Open-Meteo, one batched request) at every station in data/stations. `verify --stations --archive` scores it by lead against aviationweather.gov METARs and IMS stations (IMS_API_TOKEN). The registry is built by hand with `stations --discover metar|ims` (25 km radius by default).",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 62,
+          "end_line": 73,
+          "label": "cycle steps 4c and 4d"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1529,
+          "label": "station scorecard"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 486,
+          "end_line": 497,
+          "label": "stations registry tool"
+        }
+      ]
+    },
+    {
+      "id": "stationFailed",
+      "lane": "cycleErr",
+      "col": 3,
+      "type": "backend",
+      "label": "Station arm skipped",
+      "sublabel": "warning only, never fails the cycle",
+      "tag": "exit 0 · warn",
+      "explanation": "`archive --stations only` catches everything and always returns 0 (a failed batch prints `warn: station wind batch failed`). The station verify returns 1 only when no station scored, and publish.sh logs `warn: station wind measurement failed`.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1959,
+          "end_line": 1966,
+          "label": "always exit 0"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1932,
+          "end_line": 1934,
+          "label": "batch failed"
+        }
+      ]
+    },
+    {
+      "id": "swanPilot",
+      "lane": "cycle",
+      "col": 5,
+      "type": "backend",
+      "label": "Run the SWAN nearshore pilot",
+      "sublabel": "Southern California, days 0 to 7, test only",
+      "tag": "python · cli.py swan → bash · run.sh",
+      "explanation": "Evidence leg 4e, last in the cycle, for each region with committed grids (only socal in the loop) and the swan-omp.exe binary: `swan --region socal --steps 0-168 --nests --chain` rebuilds boundary spectra from NOAA GFS-Wave partitions plus GFS wind per step (every 3 h), writes INPUT files and run.sh; run.sh runs SWAN under `timeout 4800`; `swan-archive` appends SWAN's sea at the tabled buoys as <buoy>.swan rows. Recording only: the published forecast does not use it. Scored by hand with `verify --archive --source swan`.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 525,
+          "end_line": 550,
+          "label": "swan subcommand"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 552,
+          "end_line": 557,
+          "label": "swan-archive subcommand"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 99,
+          "end_line": 106,
+          "label": "cycle step 4e"
+        }
+      ]
+    },
+    {
+      "id": "swanFailed",
+      "lane": "cycleErr",
+      "col": 5,
+      "type": "backend",
+      "label": "SWAN pilot failed or timed out",
+      "sublabel": "log line only, the forecast is unaffected",
+      "tag": "timeout 4800 · warn",
+      "explanation": "Any failure in the three-command chain, or run.sh passing the 80 minute timeout, logs `warn: swan socal failed - cycle continues on the march`. No alert. `swan` itself exits 1 when no step got a wave GRIB.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 101,
+          "end_line": 104,
+          "label": "guarded chain"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2899,
+          "label": "exit 1 on no steps"
+        }
+      ]
+    },
+    {
+      "id": "sideBySide",
+      "lane": "hand",
+      "col": 0,
+      "type": "backend",
+      "label": "Same-input side-by-side tests",
+      "sublabel": "blend weight, grid nodes, seabed source",
+      "tag": "python · a4-gate, ab-nodes, bathy-ab",
+      "explanation": "tools/a4-gate pools the om, gfswave, ecmwf and blend buoy cards and fits the blend weight on the archive (never --write-skill). tools/ab-nodes samples one global NOAA GFS-Wave and ECMWF field under a base and a candidate commit and diffs which grid node each spot reads. tools/bathy-ab holds weather fixed and compares heights over every spot between two seabed cuts (GEBCO), plus friction sweeps. None of them publish anything.",
+      "sources": [
+        {
+          "path": "tools/a4-gate/README.md",
+          "line": 1,
+          "label": "a4-gate"
+        },
+        {
+          "path": "tools/ab-nodes/ab_nodes.py",
+          "line": 1,
+          "label": "ab-nodes"
+        },
+        {
+          "path": "tools/bathy-ab/README.md",
+          "line": 1,
+          "label": "bathy-ab"
+        }
+      ]
+    },
+    {
+      "id": "gradeFrames",
+      "lane": "hand",
+      "col": 1,
+      "type": "backend",
+      "label": "Grade breaker candidates",
+      "sublabel": "against the eye frames from the calibration log",
+      "tag": "python · cli.py experiment",
+      "explanation": "`experiment` loads data/calibration/frames.yaml (eye observations distilled from docs/CALIBRATION.md), resolves each frame's spot and committed bathy profile once, and grades every DEFAULT_CANDIDATES rideability transform with breaker_height_from_profile. It prints a table with PASS ALL per candidate. Report only: the shipping default does not change.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 738,
+          "end_line": 749,
+          "label": "experiment subcommand"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/experiment.py",
+          "line": 178,
+          "label": "run_experiment"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2983,
+          "label": "handler"
+        }
+      ]
+    },
+    {
+      "id": "readVerdicts",
+      "lane": "hand",
+      "col": 2,
+      "type": "backend",
+      "label": "Read surfer verdicts",
+      "sublabel": "thumbs vs the published rating, fit needs 12",
+      "tag": "python · cli.py feedback",
+      "explanation": "`feedback --report` summarises data/verify/feedback/feedback.jsonl and prints a wind fit (WIND_FIT_MIN_N = 12 and |c| > 2 stderr before it means anything); --markdown emits CALIBRATION rows. Adding a session by hand needs --spot and --verdict; an --at with no UTC offset, or outside the published hours, is refused (exit 2).",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 507,
+          "end_line": 523,
+          "label": "feedback subcommand"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/feedback.py",
+          "line": 218,
+          "label": "wind fit floor"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2258,
+          "label": "handler"
+        }
+      ]
+    },
+    {
+      "id": "windFit",
+      "lane": "hand",
+      "col": 3,
+      "type": "backend",
+      "label": "Fit coastal wind corrections",
+      "sublabel": "3 candidates, scored on held-out hours",
+      "tag": "python · fit_variants.py",
+      "explanation": "Reads the station archive (data/verify/stations, rsynced from the VM) and live METARs, pairs them with the shipped verify._station_pairs, fits each correction on the earlier two thirds of each station's hours and scores it on the later third. Starts after `verify --stations --archive --bias-profile`.",
+      "sources": [
+        {
+          "path": "tools/wind-bias/fit_variants.py",
+          "line": 1,
+          "end_line": 5,
+          "label": "fit_variants"
+        },
+        {
+          "path": "tools/wind-bias/README.md",
+          "line": 1,
+          "label": "README"
+        }
+      ]
+    },
+    {
+      "id": "swanGrids",
+      "lane": "hand",
+      "col": 4,
+      "type": "backend",
+      "label": "Build SWAN seabed grids",
+      "sublabel": "NCEI relief or GEBCO, per cell",
+      "tag": "python · build_grid.py",
+      "explanation": "tools/swan-grid/build_grid.py reads a region YAML (regions/socal.yaml, regions/israel.yaml) and writes data/swan/<region>/<grid>/bot.grd and meta.json plus points.loc and points.json (one handoff point per spot). The cycle's SWAN leg runs only where outer/meta.json exists.",
+      "sources": [
+        {
+          "path": "tools/swan-grid/build_grid.py",
+          "line": 1,
+          "end_line": 33,
+          "label": "build_grid"
+        },
+        {
+          "path": "tools/swan-grid/regions/socal.yaml",
+          "line": 1,
+          "label": "region"
+        }
+      ]
+    },
+    {
+      "id": "appUsage",
+      "lane": "hand",
+      "col": 5,
+      "type": "external",
+      "label": "Read app usage",
+      "sublabel": "Google Analytics 4, last 28 days by default",
+      "tag": "python · report.py",
+      "explanation": "tools/ga-report/report.py signs a service-account JWT (GA_SA_KEY) and queries the GA4 Data API: countries, cities, screens, spots opened, regions, favorites, events, installs and user preferences. Prints tables, or --json. Exit 2 without a key.",
+      "sources": [
+        {
+          "path": "tools/ga-report/report.py",
+          "line": 118,
+          "end_line": 160,
+          "label": "queries"
+        }
+      ]
+    },
+    {
+      "id": "gateTune",
+      "lane": "human",
+      "col": 2,
+      "type": "security",
+      "icon": "person",
+      "label": "◆ Gate · Tune only on evidence",
+      "sublabel": "calibration log plus the buoy scorecard",
+      "tag": "human",
+      "explanation": "docs/CALIBRATION.md: adjust height_coeff and score weights only from accumulated evidence, never a single session; score candidates with the shipped harness; fleet impact only as a same-input A/B. A change is committed to main and reaches the VM at the next cycle's git pull.",
+      "sources": [
+        {
+          "path": "docs/CALIBRATION.md",
+          "line": 3,
+          "end_line": 12,
+          "label": "method rules"
+        }
+      ],
+      "width": 240
+    },
+    {
+      "id": "satWaves",
+      "lane": "cycle",
+      "col": 4,
+      "type": "backend",
+      "label": "Record satellite wave heights",
+      "sublabel": "every pass within 150 km of a spot, records only",
+      "tag": "python · cli.py altimeter · altimeter.py",
+      "explanation": "Evidence leg 4h, before SWAN. rosa-pipeline altimeter reads Copernicus Marine along-track wave heights (public, no credentials) for the 3 h windows that settled a day ago, pairs every reading within 150 km of a spot with the GFS-Wave and ECMWF heights forecast for that hour, and appends one row per region and pass to data/verify/altimeter/<region>.jsonl. Nothing published reads it; a correction learned from it needs its own A/B first. By hand, altimeter --report prints bias per region over the last days.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 75,
+          "end_line": 83,
+          "label": "cycle step 4h"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 769,
+          "end_line": 783,
+          "label": "altimeter parser"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/altimeter.py",
+          "line": 1,
+          "end_line": 22,
+          "label": "what it records"
+        }
+      ]
+    },
+    {
+      "id": "satFailed",
+      "lane": "cycleErr",
+      "col": 4,
+      "type": "backend",
+      "label": "Satellite record failed",
+      "sublabel": "warning only, 15 minute limit",
+      "tag": "timeout 900 · warn",
+      "explanation": "A failed or hung altimeter run logs `warn: satellite wave record failed` and the cycle goes on to SWAN. No alert.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 82,
+          "end_line": 83,
+          "label": "guarded call"
+        }
+      ]
+    },
+    {
+      "id": "swellBands",
+      "lane": "hand2",
+      "col": 0,
+      "type": "backend",
+      "label": "Test the swell check at buoys",
+      "sublabel": "measured buoy spectra vs both models, per period band",
+      "tag": "python · ab_bands.py",
+      "explanation": "tools/swell-band-ab: fetch pulls NDBC measured spectra (about 45 days kept) and both models from their public archives; score prints bias, MAE and RMSE per period band for what ships, ECMWF's own bands and each candidate weight; footprint samples every spot for one valid time and prints how far each candidate moves its biggest partition. No Open-Meteo quota. Used for the swell check decision (CALIBRATION 2026-12-07).",
+      "sources": [
+        {
+          "path": "tools/swell-band-ab/README.md",
+          "line": 1,
+          "label": "swell-band-ab"
+        },
+        {
+          "path": "tools/swell-band-ab/ab_bands.py",
+          "line": 1,
+          "label": "ab_bands"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "archiveBuoys",
+      "to": "pullThumbs",
+      "label": "after the deploy",
+      "role": "main"
+    },
+    {
+      "id": "e2",
+      "from": "pullThumbs",
+      "to": "scoreBuoys",
+      "label": "next step",
+      "role": "main"
+    },
+    {
+      "id": "e3",
+      "from": "scoreBuoys",
+      "to": "stationWind",
+      "label": "confidence ceilings saved",
+      "role": "main"
+    },
+    {
+      "id": "e5",
+      "from": "crowdRate",
+      "to": "pullThumbs",
+      "label": "thumbs rows",
+      "role": "branch"
+    },
+    {
+      "id": "e6",
+      "from": "crowdRate",
+      "to": "crowdRejected",
+      "label": "refused post",
+      "role": "error"
+    },
+    {
+      "id": "e7",
+      "from": "archiveBuoys",
+      "to": "archiveFailed",
+      "label": "exit 1",
+      "role": "error"
+    },
+    {
+      "id": "e8",
+      "from": "pullThumbs",
+      "to": "pullFailed",
+      "label": "request error",
+      "role": "error"
+    },
+    {
+      "id": "e9",
+      "from": "scoreBuoys",
+      "to": "scoreFailed",
+      "label": "nothing scored",
+      "role": "error"
+    },
+    {
+      "id": "e10",
+      "from": "stationWind",
+      "to": "stationFailed",
+      "label": "batch failed",
+      "role": "error"
+    },
+    {
+      "id": "e11",
+      "from": "swanPilot",
+      "to": "swanFailed",
+      "label": "failed or timed out",
+      "role": "error"
+    },
+    {
+      "id": "e12",
+      "from": "swanGrids",
+      "to": "swanPilot",
+      "label": "seabed grids",
+      "role": "branch"
+    },
+    {
+      "id": "e13",
+      "from": "sideBySide",
+      "to": "gateTune",
+      "label": "measured footprint",
+      "role": "branch"
+    },
+    {
+      "id": "e14",
+      "from": "gradeFrames",
+      "to": "gateTune",
+      "label": "frame grades",
+      "role": "branch"
+    },
+    {
+      "id": "e15",
+      "from": "readVerdicts",
+      "to": "gateTune",
+      "label": "verdict summary",
+      "role": "branch"
+    },
+    {
+      "id": "e16",
+      "from": "windFit",
+      "to": "gateTune",
+      "label": "held-out scores",
+      "role": "branch"
+    },
+    {
+      "id": "e17",
+      "from": "gateTune",
+      "to": "archiveBuoys",
+      "label": "tuned constant, next cycle",
+      "role": "return"
+    },
+    {
+      "from": "stationWind",
+      "to": "satWaves",
+      "role": "main",
+      "label": "wind scorecard"
+    },
+    {
+      "from": "satWaves",
+      "to": "swanPilot",
+      "role": "main",
+      "label": "satellite rows"
+    },
+    {
+      "from": "satWaves",
+      "to": "satFailed",
+      "role": "error",
+      "label": "failed or timed out"
+    },
+    {
+      "from": "swellBands",
+      "to": "gateTune",
+      "role": "branch",
+      "label": "band scores"
+    }
+  ],
+  "mainPath": [
+    "archiveBuoys",
+    "pullThumbs",
+    "scoreBuoys",
+    "stationWind",
+    "satWaves",
+    "swanPilot"
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "The record cannot be back-filled",
+      "items": [
+        "Every cycle appends forecasts at each registered buoy and station",
+        "A missed hour is gone, so a failure alerts and the cycle goes on"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Confidence is measured, not set",
+      "items": [
+        "Published ceilings come from the blend scored against buoys",
+        "A tier needs 100 compared hours, otherwise fixed ceilings apply"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evidence never holds back the forecast",
+      "items": [
+        "Buoy skill, station wind and SWAN run after the deploy and never fail it",
+        "The SWAN model run is cut off at 80 minutes so the next cycle keeps its slot"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Only honest truth is scored",
+      "items": [
+        "ISRAMAR buoys are skipped in the automatic pass",
+        "A surfer session without a time zone or outside the forecast is refused"
+      ]
+    }
+  ]
+}

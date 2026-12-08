@@ -26,6 +26,23 @@ spots:
   - { id: west-beach, name: "West Beach", town: "Esperance", lat: -33.8777, lon: 121.8785, offshore_direction: 10, swell_window: [125, 255], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: fourth-beach, name: "Fourth Beach", town: "Esperance", lat: -33.8874, lon: 121.8418, offshore_direction: 4, swell_window: [119, 249], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: twilight-beach, name: "Twilight Beach", town: "Esperance", lat: -33.8881, lon: 121.8352, offshore_direction: 349, swell_window: [104, 234], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: nine-mile-beach, name: "Nine Mile Beach", town: "Esperance", lat: -33.9025, lon: 121.7796, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: nine-mile-beach, name: "Nine Mile Beach", town: "Esperance", lat: -33.9025, lon: 121.7796, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, rip currents", <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: observatory-beach, name: "Observatory Beach", town: "Esperance", lat: -33.9027, lon: 121.7805, offshore_direction: 58, swell_window: [173, 303], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: lucky-bay, name: "Lucky Bay", town: "Cape Le Grand", lat: -33.9882, lon: 122.2316, offshore_direction: 18, swell_window: [133, 263], offshore_km: 5.0, <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: lucky-bay, name: "Lucky Bay", town: "Cape Le Grand", lat: -33.9882, lon: 122.2316, offshore_direction: 18, swell_window: [133, 263], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks, rip currents", <<: *esp }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - esperance, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: roses-beach, name: "Roses Beach", town: "Esperance", lat: -33.8535, lon: 121.5951, offshore_direction: 15, swell_window: [130, 260], offshore_km: 5.0, break_type: beach, <<: *esp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: free-beach, name: "Free Beach", town: "Esperance", lat: -33.8834, lon: 121.7529, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *esp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - esperance, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: wylie-head-beach, name: "Wylie Head beach", town: "Esperance", lat: -33.8358, lon: 121.9639, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, break_type: beach, <<: *esp }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)

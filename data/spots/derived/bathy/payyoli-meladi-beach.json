@@ -1,0 +1,72 @@
+{
+  "spot": "payyoli-meladi-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.5127,
+    75.6088
+  ],
+  "bearing_seaward_deg": 250.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 35.0,
+  "mean_slope_m_per_km": 1.8,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.51193,
+      "lon": 75.60664,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.51116,
+      "lon": 75.60449,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.50962,
+      "lon": 75.60018,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.50655,
+      "lon": 75.59155,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.50347,
+      "lon": 75.58293,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.49732,
+      "lon": 75.56568,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.48809,
+      "lon": 75.53981,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.47577,
+      "lon": 75.50532,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.45729,
+      "lon": 75.45359,
+      "depth_m": 35.0
+    }
+  ]
+}

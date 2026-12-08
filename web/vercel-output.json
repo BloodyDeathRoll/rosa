@@ -65,12 +65,17 @@
       "check": true
     },
     {
+      "src": "/region/([\\w-]+)/?",
+      "dest": "/region/$1.html",
+      "check": true
+    },
+    {
       "src": "/about/(how|reading|terms|privacy|contact)/?",
       "dest": "/about/$1.html",
       "check": true
     },
     {
-      "src": "/(map|charts|spots|search|settings)/?",
+      "src": "/(map|charts|spots|search|settings|regions)/?",
       "dest": "/$1.html",
       "check": true
     },

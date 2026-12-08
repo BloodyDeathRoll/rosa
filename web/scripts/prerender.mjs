@@ -7,8 +7,11 @@
 //
 // Spot facts come from the published index (name, region, town, lat, lon),
 // fetched from the data CDN so the shells match what the app shows; the local
-// copy in public/data is the fallback. The forecast itself is never baked in:
-// it changes four times a day and the app renders it live.
+// copy in public/data is the fallback. Since 2026-12-02 a spot shell also carries
+// that cycle's forecast as text (today, the week, the break's facts, a short Q&A)
+// when PRERENDER_FORECAST names a folder of published payloads - the VM rebuilds
+// the shells after every cycle (deploy/oracle/publish.sh 3b), so the text is as
+// fresh as the data. Without it (a workstation deploy) the shells carry no forecast.
 //
 // Keep the title/description wording in step with src/head.ts (spotHead) and
 // src/seo.ts - the app sets the same values when it navigates.
@@ -18,7 +21,7 @@ import { dirname, join } from "node:path";
 const SITE = "https://rosa.surf";
 const DIST = "dist";
 const DEFAULT_DESCRIPTION =
-  "Free 15-day surf forecast, worldwide. Waves, wind and tide, updated four times a day.";
+  "Free 16-day surf forecast, worldwide. Waves, wind and tide, updated four times a day.";
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -101,11 +104,52 @@ const km = (a, b) => {
   return Math.sqrt(x * x + y * y) * 6371;
 };
 
+const M = { height: "m", temp: "c" };
+const FT = { height: "ft", temp: "f" };
+const surf = (h) => `${E.fmtRange(h, M)} (${E.fmtRange(h, FT)})`;
+const rated = (r, b) => `${r}/100, ${E.WORD[b]}`;
+
+/** Today's forecast and the week ahead (crawler-only text: the app shows the forecast
+    itself), then the break's facts and the Q&A the spot page also shows
+    (src/spotFacts.ts). Built from the spot's published payload. */
+function forecastText(sp, fc) {
+  const s = fc.spot;
+  const cur = fc.current;
+  const today = cur.t.slice(0, 10);
+  const updated = new Date(fc.generated_at).toLocaleString("en-GB", {
+    weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: s.timezone,
+  }).replace(",", "");
+  const sw = cur.swells.find((x) => x.in_window) ?? cur.swells[0];
+  const swellLine = sw ? ` Swell ${E.fmtRange([sw.h, sw.h], M)} at ${Math.round(sw.peak_period ?? sw.period)} s from ${E.cardinal(sw.dir)}.` : "";
+  const water = cur.sst != null ? ` Water ${E.fmtTemp(cur.sst, M)} (${E.fmtTemp(cur.sst, FT)})${cur.wetsuit ? `, ${esc(cur.wetsuit)}` : ""}.` : "";
+  const sessions = E.bestSessions(fc, today).filter((h) => h.t >= cur.t);
+  const week = fc.days.slice(0, 7);
+  const facts = E.breakFacts(s);
+  const qa = E.spotQA(fc, today, null);
+  return `<h2>${esc(s.name)} surf report</h2>
+        <p>Updated ${updated}, ${esc(s.name)} local time.</p>
+        <p>At ${cur.t.slice(11, 16)}: ${surf(cur.h)}, ${esc(cur.phrase)}, rated ${rated(cur.rating, cur.bucket)}. Wind ${E.cardinal(cur.wind.dir)} ${E.fmtWind(cur.wind.kph, M)} km/h, ${cur.wind.class}.${swellLine}${water}</p>
+        <p>${sessions.length ? `Best sessions left today: ${sessions.map((h) => `${h.t.slice(11, 16)} (${surf(h.h)}, ${rated(h.rating, h.bucket)})`).join(", ")}.` : "No Good-or-better session left in daylight today."}</p>
+        <h2>${esc(s.name)} surf forecast, next 7 days</h2>
+        <table>
+          <thead><tr><th>Day</th><th>Surf</th><th>Best rating</th></tr></thead>
+          <tbody>
+          ${week.map((d) => `<tr><td>${E.dayName(d.date)}</td><td>${surf(d.h_max)}</td><td>${rated(d.rating_max, d.bucket)}</td></tr>`).join("\n          ")}
+          </tbody>
+        </table>
+        ${facts ? `<h2>About the break</h2>
+        <dl>
+          ${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("\n          ")}
+        </dl>` : ""}
+        <h2>${esc(s.name)} surf questions</h2>
+        ${qa.map(([q, a]) => `<h3>${esc(q)}</h3>\n        <p>${esc(a)}</p>`).join("\n        ")}`;
+}
+
 /** src/head.ts spotHead, in build-time form. */
-function spotPage(id, sp, nearby) {
+function spotPage(id, sp, nearby, fc = null) {
   const where = [sp.town, sp.region].filter((s) => s && s !== sp.name).join(", ");
   const title = `${sp.name} surf forecast${where ? ` - ${where}` : ""} | Rosa`;
-  const description = `Free 15-day surf forecast for ${sp.name}: waves, wind and tide, updated four times a day.`;
+  const description = `Free 16-day surf forecast for ${sp.name}${where ? `, ${where}` : ""}: surf height, swell, wind, tide and water temperature, hour by hour, updated four times a day.`;
   const jsonLd = {
     "@type": "Place",
     name: sp.name,
@@ -117,8 +161,9 @@ function spotPage(id, sp, nearby) {
   };
   const body = `<main class="page seo-static">
         <h1>${esc(sp.name)} surf forecast</h1>
-        <p>${esc(where ? `${sp.name}, ${where}.` : `${sp.name}.`)} ${sp.lat.toFixed(4)}, ${sp.lon.toFixed(4)}.</p>
-        <p>Free 15-day surf forecast for ${esc(sp.name)}: wave height, swell size, period and direction, wind speed and direction, tide and water temperature for every hour, updated four times a day from the NOAA GFS-Wave and ECMWF wave models. The rating formula is public - see <a href="/about/how">how it works</a> and <a href="/about/reading">reading the forecast</a>.</p>
+        <p>${esc(where ? `${sp.name}, ${where}.` : `${sp.name}.`)} ${sp.lat.toFixed(4)}, ${sp.lon.toFixed(4)}.${sp.region ? ` More spots in <a href="/region/${regionSlug(sp.region)}">${esc(sp.region)}</a>.` : ""}</p>
+        <p>Free 16-day surf forecast for ${esc(sp.name)}: wave height, swell size, period and direction, wind speed and direction, tide and water temperature for every hour, updated four times a day from the NOAA GFS-Wave and ECMWF wave models. The rating formula is public - see <a href="/about/how">how it works</a> and <a href="/about/reading">reading the forecast</a>.</p>
+        ${fc ? forecastText(sp, fc) : ""}
         ${
           nearby.length
             ? `<h2>Other surf spots near ${esc(sp.name)}</h2>
@@ -127,7 +172,7 @@ function spotPage(id, sp, nearby) {
         </ul>`
             : ""
         }
-        <p><a href="/">Rosa - free surf forecast</a> · <a href="/map">Surf map</a></p>
+        <p><a href="/">Rosa - free surf forecast</a> · <a href="/map">Surf map</a> · <a href="/regions">All regions</a></p>
       </main>`;
   const image = { url: `${SITE}/og/spot/${id}.jpg`, alt: `${sp.name} surf forecast on Rosa` };
   return shell({ title, description, path: `/spot/${id}`, jsonLd, body, image });
@@ -142,8 +187,8 @@ const ABOUT = {
 };
 
 const SCREENS = {
-  map: ["Surf map - every spot, rated right now | Rosa", "Live surf map, worldwide. Tap a spot for its 15-day forecast.", false],
-  charts: ["Swell charts - animated wave height and period | Rosa", "Animated swell charts for every ocean, 15 days out.", false],
+  map: ["Surf map - every spot, rated right now | Rosa", "Live surf map, worldwide. Tap a spot for its 16-day forecast.", false],
+  charts: ["Swell charts - animated wave height and period | Rosa", "Animated swell charts for every ocean, 16 days out.", false],
   spots: ["Your spots | Rosa", DEFAULT_DESCRIPTION, true],
   search: ["Search spots | Rosa", DEFAULT_DESCRIPTION, true],
   settings: ["Profile | Rosa", DEFAULT_DESCRIPTION, true],
@@ -153,18 +198,57 @@ const spots = await loadIndex();
 const ids = Object.keys(spots).sort();
 if (ids.length < 100) throw new Error(`prerender: only ${ids.length} spots in the index`);
 
-const { renderAbout } = await import("../dist-ssr/prerender-entry.js");
+const E = await import("../dist-ssr/prerender-entry.js");
+const { renderAbout, regionSlug } = E;
+
+// PRERENDER_FORECAST: a folder of published spot payloads ({id}.json - data/out/spots
+// on the VM). Each spot shell then carries that cycle's forecast as text.
+const FORECAST = process.env.PRERENDER_FORECAST;
+// A forecast older than this is not baked in: a spot that keeps failing its cycle
+// would otherwise show search engines an old "today".
+const FORECAST_MAX_AGE_H = 12;
+let withForecast = 0;
+// sitemap <lastmod> per spot: the baked-in forecast's time, the only part of a shell that changes
+const lastmod = {};
+const payload = (id) => {
+  const p = FORECAST && join(FORECAST, `${id}.json`);
+  if (!p || !existsSync(p)) return null;
+  try {
+    const fc = JSON.parse(readFileSync(p, "utf8"));
+    return Date.now() - Date.parse(fc.generated_at) < FORECAST_MAX_AGE_H * 3600e3 ? fc : null;
+  } catch {
+    return null; // a torn payload costs this spot its forecast text, never the build
+  }
+};
+// PRERENDER_ONLY: comma list of spot ids - write just those shells and stop (preview)
+const ONLY = process.env.PRERENDER_ONLY?.split(",");
 
 // spot shells, each linking its 8 nearest neighbours (crawl paths between spots)
 const entries = ids.map((id) => [id, spots[id]]);
 for (const [id, sp] of entries) {
+  if (ONLY && !ONLY.includes(id)) continue;
   const nearby = entries
     .filter(([nid]) => nid !== id)
     .map(([nid, n]) => [nid, n, km(sp, n)])
     .sort((a, b) => a[2] - b[2])
     .slice(0, 8);
-  write(`spot/${id}.html`, spotPage(id, sp, nearby));
+  let html;
+  const fc = payload(id);
+  try {
+    html = spotPage(id, sp, nearby, fc);
+    if (fc) {
+      withForecast++;
+      lastmod[`/spot/${id}`] = fc.generated_at;
+    }
+  } catch (e) {
+    // an unexpected payload shape: ship the spot's plain shell and say so
+    console.warn(`prerender: forecast text failed for ${id} (${e.message})`);
+    html = spotPage(id, sp, nearby);
+  }
+  write(`spot/${id}.html`, html);
 }
+if (FORECAST) console.log(`prerender: forecast text on ${withForecast} of ${ONLY ? ONLY.length : ids.length} spot pages`);
+if (ONLY) process.exit(0);
 
 for (const [doc, [title, description]] of Object.entries(ABOUT)) {
   // the contact form reads the browser at render time and has no text worth
@@ -186,18 +270,76 @@ for (const [screen, [title, description, noindex]] of Object.entries(SCREENS)) {
   }));
 }
 
+// region shells (2026-11-30): /regions lists every region by country, /region/{slug}
+// every spot in it north to south - so each spot page is a few links from the root
+// (src/pages/RegionsPage.tsx renders the same lists in the app)
+const regions = new Map(); // slug -> { name, country, spots: [id, entry][] }
+for (const [id, sp] of entries) {
+  if (!sp.region) continue;
+  const slug = regionSlug(sp.region);
+  const r = regions.get(slug) ?? { name: sp.region, country: sp.country ?? sp.region, spots: [] };
+  r.spots.push([id, sp]);
+  regions.set(slug, r);
+}
+const plural = (n) => `${n} spot${n === 1 ? "" : "s"}`;
+for (const [slug, r] of regions) {
+  r.spots.sort((a, b) => b[1].lat - a[1].lat);
+  const n = r.spots.length;
+  write(`region/${slug}.html`, shell({
+    title: `${r.name} surf spots - forecasts for ${n} breaks | Rosa`,
+    description: `Free 16-day surf forecasts for ${plural(n)} in ${r.name}: waves, wind and tide, updated four times a day.`,
+    path: `/region/${slug}`,
+    body: `<main class="page seo-static">
+        <h1>${esc(r.name)} surf spots</h1>
+        <p>Free 16-day surf forecasts for ${plural(n)} in ${esc(r.name)}, north to south.</p>
+        <ul>
+          ${r.spots.map(([id, sp]) => `<li><a href="/spot/${id}">${esc(sp.name)}</a>${sp.town && sp.town !== sp.name ? ` - ${esc(sp.town)}` : ""}</li>`).join("\n          ")}
+        </ul>
+        <p><a href="/regions">All regions</a> · <a href="/">Rosa - free surf forecast</a></p>
+      </main>`,
+  }));
+}
+const byCountry = new Map();
+for (const [slug, r] of [...regions].sort((a, b) => a[1].name.localeCompare(b[1].name))) {
+  byCountry.set(r.country, [...(byCountry.get(r.country) ?? []), [slug, r]]);
+}
+write("regions.html", shell({
+  title: "Surf spots by region | Rosa",
+  description: "Every surf spot Rosa forecasts, by country and region. Free 16-day forecasts: waves, wind and tide.",
+  path: "/regions",
+  body: `<main class="page seo-static">
+        <h1>Surf spots by region</h1>
+        ${[...byCountry].sort(([a], [b]) => a.localeCompare(b)).map(([country, rs]) => `<h2>${esc(country)}</h2>
+        <ul>
+          ${rs.map(([slug, r]) => `<li><a href="/region/${slug}">${esc(r.name)}</a> - ${plural(r.spots.length)}</li>`).join("\n          ")}
+        </ul>`).join("\n        ")}
+        <p><a href="/">Rosa - free surf forecast</a></p>
+      </main>`,
+}));
+
 // sitemap: the public screens; personal ones (spots, search, settings) are noindex
-const urls = ["/", "/map", "/charts", ...Object.keys(ABOUT).map((d) => `/about/${d}`), ...ids.map((id) => `/spot/${id}`)];
+const urls = [
+  "/", "/map", "/charts", "/regions",
+  ...Object.keys(ABOUT).map((d) => `/about/${d}`),
+  ...[...regions.keys()].sort().map((s) => `/region/${s}`),
+  ...ids.map((id) => `/spot/${id}`),
+];
 write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${esc(SITE + u)}</loc></url>`)
+    .map((u) => `  <url><loc>${esc(SITE + u)}</loc>${lastmod[u] ? `<lastmod>${esc(lastmod[u])}</lastmod>` : ""}</url>`)
     .join("\n")}\n</urlset>\n`,
 );
 
-const { writeCards } = await import("./og-cards.mjs");
-const og = await writeCards(entries, DIST);
-console.log(
-  `prerender: ${og.cards} share cards (${og.rendered} rendered, ${og.cards - og.rendered} cached) in ${(og.ms / 1000).toFixed(1)} s, ${(og.bytes / 1e6).toFixed(1)} MB`,
-);
-console.log(`prerender: ${ids.length} spot pages, ${Object.keys(ABOUT).length} about pages, ${Object.keys(SCREENS).length} screens, sitemap ${urls.length} urls`);
+// PRERENDER_SKIP_OG_CARDS=1: no share cards (CI - a cold fleet is ~16 min of Esri requests,
+// past the job's timeout; the shells still point at /og/spot/{id}.jpg)
+if (process.env.PRERENDER_SKIP_OG_CARDS) {
+  console.log("prerender: share cards skipped (PRERENDER_SKIP_OG_CARDS)");
+} else {
+  const { writeCards } = await import("./og-cards.mjs");
+  const og = await writeCards(entries, DIST);
+  console.log(
+    `prerender: ${og.cards} share cards (${og.rendered} rendered, ${og.cards - og.rendered} cached, ${og.plain} without imagery) in ${(og.ms / 1000).toFixed(1)} s, ${(og.bytes / 1e6).toFixed(1)} MB`,
+  );
+}
+console.log(`prerender: ${ids.length} spot pages, ${regions.size} region pages, ${Object.keys(ABOUT).length} about pages, ${Object.keys(SCREENS).length} screens, sitemap ${urls.length} urls`);

@@ -1,0 +1,72 @@
+{
+  "spot": "hippo-pools",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.4781,
+    20.5122
+  ],
+  "bearing_seaward_deg": 214.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 17.0,
+  "mean_slope_m_per_km": 1.13,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.47996,
+      "lon": 20.51067,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.48183,
+      "lon": 20.50915,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.48556,
+      "lon": 20.5061,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.49301,
+      "lon": 20.5,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.50047,
+      "lon": 20.49389,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.51537,
+      "lon": 20.48168,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.53774,
+      "lon": 20.46336,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.56755,
+      "lon": 20.43891,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.61225,
+      "lon": 20.40221,
+      "depth_m": 17.0
+    }
+  ]
+}

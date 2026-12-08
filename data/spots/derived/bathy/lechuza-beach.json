@@ -1,0 +1,72 @@
+{
+  "spot": "lechuza-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.0362,
+    -118.8667
+  ],
+  "bearing_seaward_deg": 199.0,
+  "nearshore_depth_m": -26.0,
+  "offshore_depth_m": 888.0,
+  "mean_slope_m_per_km": 51.49,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.03407,
+      "lon": -118.86758,
+      "depth_m": -26.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.03195,
+      "lon": -118.86847,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.0277,
+      "lon": -118.87023,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.01919,
+      "lon": -118.87376,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.01069,
+      "lon": -118.8773,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.99368,
+      "lon": -118.88436,
+      "depth_m": 230.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.96817,
+      "lon": -118.89494,
+      "depth_m": 505.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.93415,
+      "lon": -118.90905,
+      "depth_m": 855.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.88313,
+      "lon": -118.93018,
+      "depth_m": 888.0
+    }
+  ]
+}

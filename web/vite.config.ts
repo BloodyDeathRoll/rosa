@@ -19,6 +19,7 @@ export default defineConfig({
         theme_color: "#032afa",
         background_color: "#032afa",
         display: "standalone",
+        orientation: "portrait", // the app is phone-first and always upright
         // The Play app (android/, a TWA on this origin). Declared so Chrome answers
         // getInstalledRelatedApps() (install.ts). `prefer_related_applications`
         // stays OFF until the Play listing is public: it silences Chrome's PWA

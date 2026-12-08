@@ -10,6 +10,7 @@ import {
   saveGroup,
   savedGroup,
 } from "../components/GroupChips";
+import { BestWeek } from "../components/BestWeek";
 import { SatMap } from "../components/MiniMap";
 import { CamIcon, SearchIcon, ShirtIcon, ThermometerIcon, WavesIcon } from "../components/icons";
 import { AppHeader, Pill, ShareButton, SpotTitle, SwimPill } from "../components/parts";
@@ -400,20 +401,24 @@ export function TodayPage() {
   const [recents] = useState(getRecents);
   const [homeSpot] = useState(() => getHome()?.spot ?? null);
 
-  // Index + position first (both small); payloads follow per selected region.
+  // The index and the position load side by side. Today never waits on the fix:
+  // a location prompt left open has no time limit, and held the splash to its
+  // 10 s cap on a first visit (2026-12-07).
   useEffect(() => {
     let disposed = false;
-    (async () => {
-      try {
-        const [idx, at] = await Promise.all([fetchIndex(), getPosition()]);
-        if (disposed) return;
-        setIndex(idx.spots);
-        setPos(at);
-      } catch (e) {
-        if (!disposed) setError((e as Error).message);
+    fetchIndex().then(
+      (idx) => {
+        if (!disposed) setIndex(idx.spots);
+      },
+      (e: Error) => {
+        if (!disposed) setError(e.message);
         signalReady();
-      }
-    })();
+      },
+    );
+    void getPosition().then((at) => {
+      if (disposed) return;
+      setPos(at);
+    });
     return () => {
       disposed = true;
     };
@@ -422,6 +427,9 @@ export function TodayPage() {
   // What Today is about: which regions you can flip between, and which spots
   // each one shows. Pure index arithmetic - no payloads needed, so the chips
   // and the ordering are settled before a single forecast has downloaded.
+  // Until the fix answers, plan from what is already known about you (an earlier
+  // fix's spot, favorites, the last spot opened), or from nothing; the fix
+  // re-plans when it lands.
   const plan = useMemo(
     () => (index ? planToday({ index, pos, favs, recents, group, homeSpot }) : null),
     [index, pos, favs, recents, group, homeSpot],
@@ -513,6 +521,8 @@ export function TodayPage() {
   return (
     <main class="page">
       <AppHeader lead={hello} right={search} />
+      {/* surf ratings: no place in swim mode */}
+      {mode === "surf" && <BestWeek />}
       <div class="home">
         {/* "Surfed it yesterday?" grades a surf call - not asked in swim mode */}
         {prompt && mode === "surf" && <FeedbackRow p={prompt} onDone={() => setPrompt(null)} />}

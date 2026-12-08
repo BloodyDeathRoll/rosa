@@ -1,0 +1,72 @@
+{
+  "spot": "preston-beach-massachusetts",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    42.4785,
+    -70.8796
+  ],
+  "bearing_seaward_deg": 133.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 47.0,
+  "mean_slope_m_per_km": 2.25,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 42.47697,
+      "lon": -70.87737,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 42.47543,
+      "lon": -70.87514,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 42.47237,
+      "lon": -70.87068,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 42.46623,
+      "lon": -70.86177,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 42.4601,
+      "lon": -70.85285,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 42.44782,
+      "lon": -70.83503,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 42.42941,
+      "lon": -70.80831,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 42.40485,
+      "lon": -70.77271,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 42.36799,
+      "lon": -70.71936,
+      "depth_m": 47.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "north-beach-california",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.4305,
+    -117.6317
+  ],
+  "bearing_seaward_deg": 209.0,
+  "nearshore_depth_m": -13.0,
+  "offshore_depth_m": 750.0,
+  "mean_slope_m_per_km": 42.99,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.42853,
+      "lon": -117.63301,
+      "depth_m": -13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.42657,
+      "lon": -117.63431,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.42263,
+      "lon": -117.63692,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.41477,
+      "lon": -117.64215,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.4069,
+      "lon": -117.64737,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.39117,
+      "lon": -117.65781,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.36757,
+      "lon": -117.67346,
+      "depth_m": 267.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.3361,
+      "lon": -117.69432,
+      "depth_m": 547.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.28888,
+      "lon": -117.72559,
+      "depth_m": 750.0
+    }
+  ]
+}

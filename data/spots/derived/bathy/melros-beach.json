@@ -1,0 +1,72 @@
+{
+  "spot": "melros-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -32.634,
+    115.6191
+  ],
+  "bearing_seaward_deg": 282.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 32.0,
+  "mean_slope_m_per_km": 1.41,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -32.63353,
+      "lon": 115.61649,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -32.63306,
+      "lon": 115.61388,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -32.63213,
+      "lon": 115.60865,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -32.63026,
+      "lon": 115.59821,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -32.62839,
+      "lon": 115.58776,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -32.62464,
+      "lon": 115.56688,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -32.61901,
+      "lon": 115.53555,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -32.6115,
+      "lon": 115.49378,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -32.6002,
+      "lon": 115.43115,
+      "depth_m": 32.0
+    }
+  ]
+}

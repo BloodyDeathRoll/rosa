@@ -1,0 +1,72 @@
+{
+  "spot": "saltdean-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.7999,
+    -0.0417
+  ],
+  "bearing_seaward_deg": 177.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 35.0,
+  "mean_slope_m_per_km": 2.59,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.79765,
+      "lon": -0.04151,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.79541,
+      "lon": -0.04133,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.79092,
+      "lon": -0.04096,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.78194,
+      "lon": -0.04021,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.77296,
+      "lon": -0.03947,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.755,
+      "lon": -0.03798,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.72805,
+      "lon": -0.03575,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.69213,
+      "lon": -0.03278,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 50.63824,
+      "lon": -0.02834,
+      "depth_m": 35.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "jangsa-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.2824,
+    129.3764
+  ],
+  "bearing_seaward_deg": 63.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 138.0,
+  "mean_slope_m_per_km": 7.44,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.28342,
+      "lon": 129.37889,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.28444,
+      "lon": 129.38137,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.28648,
+      "lon": 129.38634,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.29056,
+      "lon": 129.39628,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.29464,
+      "lon": 129.40623,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.3028,
+      "lon": 129.42611,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.31504,
+      "lon": 129.45596,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.33133,
+      "lon": 129.49576,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.35576,
+      "lon": 129.55549,
+      "depth_m": 138.0
+    }
+  ]
+}

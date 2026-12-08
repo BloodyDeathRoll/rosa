@@ -1,0 +1,72 @@
+{
+  "spot": "playa-cuajiniquil",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.047,
+    -85.7492
+  ],
+  "bearing_seaward_deg": 245.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 680.0,
+  "mean_slope_m_per_km": 38.37,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.04605,
+      "lon": -85.75127,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.0451,
+      "lon": -85.75334,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.0432,
+      "lon": -85.75748,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.0394,
+      "lon": -85.76575,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.0356,
+      "lon": -85.77403,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.02799,
+      "lon": -85.79059,
+      "depth_m": 72.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.01659,
+      "lon": -85.81541,
+      "depth_m": 140.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.00138,
+      "lon": -85.84852,
+      "depth_m": 423.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 9.97855,
+      "lon": -85.89816,
+      "depth_m": 680.0
+    }
+  ]
+}

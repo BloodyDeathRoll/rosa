@@ -1,0 +1,841 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Seed new surf spots",
+    "subtitle": "How a region's surf spots are found, checked on satellite and written to the spot database. It runs by hand on a workstation, one region at a time, never in the forecast cycle. Not drawn: the GFS-Wave sea-cell check (no seeding tool does it; the forecast run refuses a point with no wet GFS-Wave node within 0.6 deg), cam discovery (the YouTube cam scan, run by hand; only its per-cycle repair is drawn, in the forecast flow), and the early one-off proof scripts. The satellite page is a tile viewer; the judging itself is a person or a Claude session reading the tiles.",
+    "output": "rosa.advanced.seed-spots.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    {
+      "id": "people_names",
+      "label": "Human: names"
+    },
+    {
+      "id": "find",
+      "label": "Find candidate spots"
+    },
+    {
+      "id": "find_fail",
+      "label": "Held back",
+      "variant": "exception"
+    },
+    {
+      "id": "people",
+      "label": "Human: judge, adopt, commit"
+    },
+    {
+      "id": "write",
+      "label": "Write and check each spot"
+    },
+    {
+      "id": "research",
+      "label": "Research each spot"
+    },
+    {
+      "id": "write_fail",
+      "label": "Stopped or flagged",
+      "variant": "exception"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "g_names",
+      "lane": "people_names",
+      "col": 4,
+      "type": "frontend",
+      "label": "◆ Gate · Collect spot names from surf guides",
+      "sublabel": "web search per country, then per area",
+      "tag": "human",
+      "icon": "person",
+      "explanation": "The secondary flow starts with a person (or a Claude session) searching the web for surf guides per country and per area, and saving the names by area into work/<region>/web_names.json. Weather sites and surf guides are name sources only; coordinates never come from them. ca_queue.py reads that file.",
+      "sources": [
+        {
+          "path": "docs/spot-db-scraping-playbook.md",
+          "line": 90,
+          "label": "secondary flow"
+        },
+        {
+          "path": "tools/spot-seed/ca_queue.py",
+          "line": 26,
+          "label": "reads web_names.json"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "f_data",
+      "lane": "find",
+      "col": 0,
+      "type": "database",
+      "label": "Read the map data from disk",
+      "sublabel": "GEBCO 2024 seabed grid, OpenStreetMap extracts",
+      "tag": "python · local_bathy.py + osm_local.py",
+      "explanation": "Two big datasets are downloaded once by hand and gitignored: data/bathy/GEBCO_2024.nc (about 7.5 GB) and one Geofabrik data/osm/<region>.osm.pbf per country. LocalGebco samples the grid offline; extract_region (pyosmium) pulls natural=coastline ways and surf beacons. When either file is missing seed.py falls back to the OpenTopoData API (1000 a day cap) or the Overpass API.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/local_bathy.py",
+          "line": 21,
+          "label": "LocalGebco"
+        },
+        {
+          "path": "tools/spot-seed/osm_local.py",
+          "line": 53,
+          "label": "extract_region"
+        },
+        {
+          "path": "docs/spot-db-scraping-playbook.md",
+          "line": 21,
+          "label": "one-time foundations"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "f_walk",
+      "lane": "find",
+      "col": 1,
+      "type": "backend",
+      "label": "Walk the coast every 400 m",
+      "sublabel": "shore normal from the coastline, points 400 m apart",
+      "tag": "python · seed.py generate",
+      "explanation": "seed.py <region> resamples every coastline way every --spacing metres (default 400). OSM coastlines keep water on the right, so the seaward bearing is the way direction plus 90 deg and offshore_direction is its opposite. A spatial grid keeps only points more than --cluster (400 m) apart. Each stage caches to tools/spot-seed/work/<region>/ and reruns resume.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/seed.py",
+          "line": 807,
+          "end_line": 840,
+          "label": "generate"
+        },
+        {
+          "path": "tools/spot-seed/seed.py",
+          "line": 906,
+          "label": "spacing 400"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "f_seabed",
+      "lane": "find",
+      "col": 2,
+      "type": "backend",
+      "label": "Drop points the seabed rules out",
+      "sublabel": "land on the ray, or under 2 m deep out to 3 km",
+      "tag": "python · seed.py + bathy_gate.py",
+      "explanation": "bathy_prune samples a seaward ray at 0.25, 0.5, 1, 2 and 3 km on the GEBCO grid but judges only the 1 km and further samples (near-shore GEBCO is noisy). classify drops a point with land on the ray, no data, or less than 2 m of water out to 3 km (mudflat or lagoon).",
+      "sources": [
+        {
+          "path": "tools/spot-seed/seed.py",
+          "line": 842,
+          "label": "bathy_prune"
+        },
+        {
+          "path": "tools/spot-seed/bathy_gate.py",
+          "line": 78,
+          "label": "classify"
+        },
+        {
+          "path": "tools/spot-seed/bathy_gate.py",
+          "line": 37,
+          "label": "ray distances"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "f_osm",
+      "lane": "find",
+      "col": 3,
+      "type": "backend",
+      "label": "Name them from OpenStreetMap",
+      "sublabel": "surf spot within 450 m, shops and schools filtered out",
+      "tag": "python · seed.py tier + review",
+      "explanation": "tier() names a kept point from the nearest OSM surf feature within --name-match (450 m): Tier A. A named beach gives Tier A-, nothing gives Tier B; those two are only counted. Business names (shops, schools, hostels) never name a spot (is_business, BIZ_NAME_RE). Review against the region file: same name or under 400 m is already have; same name 0.6 to 5 km away is a correction; the rest are new and go to work/<region>/result.json.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/seed.py",
+          "line": 885,
+          "label": "tier"
+        },
+        {
+          "path": "tools/spot-seed/seed.py",
+          "line": 1011,
+          "label": "have / correction / new"
+        },
+        {
+          "path": "tools/spot-seed/osm_seed.py",
+          "line": 90,
+          "label": "is_business"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "f_geo",
+      "lane": "find",
+      "col": 4,
+      "type": "external",
+      "label": "Find each guide name on the map",
+      "sublabel": "Google Places, Nominatim, Photon, then checked against OpenStreetMap",
+      "tag": "python · ca_queue.py, multi_geocode.py, ca_xref.py",
+      "explanation": "ca_queue.py drops guide names the coastline pass or the region file already has (token match) and writes a queue. multi_geocode.py asks Google Places (GOOGLE_MAPS_API_KEY), Nominatim and Photon, 1.1 s apart, and records the spread between them; Google wins when present. ca_xref.py snaps to an OSM feature with a shared name within 1.5 km of any provider, and writes render_in.json.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/ca_queue.py",
+          "line": 26,
+          "label": "queue"
+        },
+        {
+          "path": "tools/spot-seed/multi_geocode.py",
+          "line": 87,
+          "label": "provider spread"
+        },
+        {
+          "path": "tools/spot-seed/ca_xref.py",
+          "line": 66,
+          "label": "OSM snap 1.5 km"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "f_render",
+      "lane": "find",
+      "col": 5,
+      "type": "frontend",
+      "label": "Photograph every pin from satellite",
+      "sublabel": "ESRI World Imagery, red crosshair, zoom 16",
+      "tag": "python + node · render.py, shoot.mjs",
+      "explanation": "render.py starts a local http.server for satverify.html and a headless Chrome on free ports, then shoot.mjs opens one page per pin and saves <id>.png. Input is the region's result.json new list or any --file list. The same tiles serve the re-check loop for older pins: tools/spot-verify/queue.py builds a weakest-first batch and --mark records it in .state/judged.txt. ESRI imagery is build-time checking only, never redistributed.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/render.py",
+          "line": 75,
+          "label": "render_tiles"
+        },
+        {
+          "path": "tools/spot-verify/shoot.mjs",
+          "line": 45,
+          "label": "screenshot"
+        },
+        {
+          "path": "tools/spot-verify/satverify.html",
+          "line": 38,
+          "label": "ESRI tiles"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "x_corr",
+      "lane": "find_fail",
+      "col": 3,
+      "type": "security",
+      "label": "Pin correction proposed",
+      "sublabel": "same name 0.6 to 5 km off; printed, never applied",
+      "tag": "printed list · result.json corrections",
+      "explanation": "A Tier-A name matching an existing spot 600 m to 5 km away is printed as a correction and saved under corrections in result.json. render.py skips corrections and nothing moves an existing pin from here: the playbook treats them as guilty until a person proves them.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/seed.py",
+          "line": 1011,
+          "end_line": 1012,
+          "label": "correction rule"
+        },
+        {
+          "path": "tools/spot-seed/render.py",
+          "line": 141,
+          "label": "corrections skipped"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "x_flag",
+      "lane": "find_fail",
+      "col": 4,
+      "type": "security",
+      "label": "Flagged for a wide render",
+      "sublabel": "providers disagree by over 5 km, or only one answered",
+      "tag": "flag list · xref_flags.json",
+      "explanation": "ca_xref.py writes xref_flags.json: no geocode and no OSM match (skipped), providers more than 5 km apart (render wide), or a single provider (the render decides). The pin is still rendered unless nothing was found.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/ca_xref.py",
+          "line": 78,
+          "end_line": 81,
+          "label": "flags"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "g_judge",
+      "lane": "people",
+      "col": 5,
+      "type": "frontend",
+      "label": "◆ Gate · Judge each tile: keep, move or flag",
+      "sublabel": "a moved pin is rendered again before it counts",
+      "tag": "human",
+      "icon": "person",
+      "explanation": "A person or a Claude session reads every PNG per tools/spot-verify/JUDGING.md: keep (on the break within about 50 m), move (read the offset off the 640 px tile, re-render at zoom 16 to confirm) or flag (cannot tell, never invent). Verdicts go to work/<region>/judge.json and rejected Tier-A ids to skip.json. The table is shown for approval before any region file is edited.",
+      "sources": [
+        {
+          "path": "tools/spot-verify/JUDGING.md",
+          "line": 44,
+          "end_line": 55,
+          "label": "keep / move / flag"
+        },
+        {
+          "path": "tools/spot-verify/JUDGING.md",
+          "line": 62,
+          "label": "present, then apply"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "g_adopt",
+      "lane": "people",
+      "col": 1,
+      "type": "frontend",
+      "label": "◆ Gate · Re-aim or adopt a window by hand",
+      "sublabel": "the checks only report; a person edits the region file",
+      "tag": "human",
+      "icon": "person",
+      "explanation": "aim_normal.py prints a bearing table and never edits a YAML; horizon ends with 'edit the YAML by hand to adopt'; sdb writes nothing without --apply, which needs a same-input A/B first. The playbook rules: re-aim only for offshore depth at or below 0 or land past 0.25 km, pick the middle of the open arc (never the argmax), and render the pin before re-aiming.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2625,
+          "label": "horizon: adopt by hand"
+        },
+        {
+          "path": "tools/spot-seed/aim_normal.py",
+          "line": 10,
+          "label": "reports only"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2466,
+          "label": "sdb: nothing written"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "g_commit",
+      "lane": "people",
+      "col": 0,
+      "type": "frontend",
+      "label": "◆ Gate · Run the tests and commit the region",
+      "sublabel": "one commit per region",
+      "tag": "human",
+      "icon": "person",
+      "explanation": "After each region: load_spots must parse, then cd pipeline && uv run pytest -q, then one data(spots) commit with the region file, its profiles, tide constants and the bathing sites file. The tests refuse a missing or orphan profile or tide file and a spot without a town. The bathing command says the operator reviews the diff before committing.",
+      "sources": [
+        {
+          "path": "docs/spot-db-scraping-playbook.md",
+          "line": 228,
+          "end_line": 232,
+          "label": "chunked workflow"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2360,
+          "label": "review the diff"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "w_final",
+      "lane": "write",
+      "col": 5,
+      "type": "backend",
+      "label": "Build the final list with towns",
+      "sublabel": "nearest OpenStreetMap town within 12 km by default, north to south",
+      "tag": "python · ca_final.py + towns.py",
+      "explanation": "ca_final.py merges the Tier-A new list (minus skip.json) with the web keeps and moves from judge.json, takes each pin's offshore_direction from the nearest coastline candidate, drops ids that clash with the region file, sorts north to south and writes final.json and spots.json. towns.py picks the nearest OSM place within 12 km, a town or city beating a hamlet inside 1.6 times its distance.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/ca_final.py",
+          "line": 61,
+          "label": "judge log"
+        },
+        {
+          "path": "tools/spot-seed/ca_final.py",
+          "line": 92,
+          "label": "north to south"
+        },
+        {
+          "path": "tools/spot-seed/towns.py",
+          "line": 331,
+          "label": "12 km"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "w_emit",
+      "lane": "write",
+      "col": 4,
+      "type": "database",
+      "label": "Append the spots to the region file",
+      "sublabel": "tagged sat-verified with the date; window seaward plus or minus 65 deg",
+      "tag": "python · emit_region.py",
+      "explanation": "emit_region.py <region> <anchor> appends one block to data/spots/<region>.yaml: id, name, town (town_overrides.json wins), lat, lon, offshore_direction, swell_window seaward +/-65 deg, offshore_km 5.0 and the region anchor, each line tagged sat-verified <date> (osm-seeded or websearch-seeded). The older emit_spots.py writes Tier-A only, tagged osm-seeded TODO verify, with no town.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/emit_region.py",
+          "line": 41,
+          "label": "sat-verified tag"
+        },
+        {
+          "path": "tools/spot-seed/emit_spots.py",
+          "line": 254,
+          "label": "older osm-seeded path"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "w_bathy",
+      "lane": "write",
+      "col": 3,
+      "type": "backend",
+      "label": "Cut the seabed profile and tide",
+      "sublabel": "GEBCO 2024 ray 0.25 to 18 km; EOT20, 17 tide parts",
+      "tag": "python · cli.py bathy + tide",
+      "explanation": "rosa-pipeline bathy --spot <id> samples the shore-normal ray at 0.25 to 18 km from the local GEBCO 2024 grid (default source since 2026-09-11) and writes data/spots/derived/bathy/<id>.json, warning on land, missing or non-monotone samples. rosa-pipeline tide --spot <id> samples the 17 EOT20 constituents at the offshore point (nearest wet cell within 0.5 deg) into data/spots/derived/tide/<id>.json. Both are committed.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 559,
+          "label": "bathy"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 656,
+          "label": "tide"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/bathymetry.py",
+          "line": 52,
+          "label": "ray distances"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "w_grade",
+      "lane": "write",
+      "col": 2,
+      "type": "external",
+      "label": "Grade the seabed (optional)",
+      "sublabel": "Copernicus satellite depth, NASA ICESat-2 lidar",
+      "tag": "python · cli.py sdb + atl24",
+      "explanation": "Hand-run, report only. rosa-pipeline sdb samples CMEMS coastal satellite-derived bathymetry (100 m, quality flag 2 or better) along each committed ray and prints where it disagrees with GEBCO by more than 1 m. rosa-pipeline atl24 grades the profiles (and SDB with --sdb) against ICESat-2 ATL24 seafloor photons within 150 m, via SlideRule; no lidar track in the box is a normal outcome.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 606,
+          "label": "sdb"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 636,
+          "label": "atl24"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/sdb.py",
+          "line": 68,
+          "label": "quality gate"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "w_aim",
+      "lane": "write",
+      "col": 1,
+      "type": "backend",
+      "label": "Check the shore aim and swell window",
+      "sublabel": "seaward sweep every 2 deg; horizon scan every 5 deg",
+      "tag": "python · aim_normal.py + cli.py horizon",
+      "explanation": "aim_normal.py --yaml data/spots/<region>.yaml scores every 2 deg bearing's 0.25 to 18 km ray on the local GEBCO grid. rosa-pipeline horizon --spot <id> fans 72 rays out to 40 km over GEBCO 2020 via OpenTopoData (1 s between spots) and prints the open-ocean arc next to the region file's swell_window, clipped to 90 deg either side of the shore normal.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/aim_normal.py",
+          "line": 56,
+          "label": "2 deg sweep"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 677,
+          "label": "horizon"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/horizon.py",
+          "line": 59,
+          "end_line": 60,
+          "label": "5 deg, 40 km"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "w_water",
+      "lane": "write",
+      "col": 0,
+      "type": "external",
+      "label": "Match official bathing water sites",
+      "sublabel": "European Environment Agency, NSW Beachwatch; within 2 km",
+      "tag": "python · cli.py bathing",
+      "explanation": "rosa-pipeline bathing --match nsw reads the live NSW Beachwatch GeoJSON; --match eea --xlsx <workbook> reads the EEA bathing water workbook. Each spot takes its nearest site within --radius-km (2.0) and the result is merged into data/water/bathing.yaml. A spot with no site nearby reads no data.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 593,
+          "label": "bathing"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/bathing.py",
+          "line": 178,
+          "label": "match"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "y_rerender",
+      "lane": "write_fail",
+      "col": 5,
+      "type": "security",
+      "label": "Stopped: moved pin never rendered again",
+      "sublabel": "the whole list is refused until it is",
+      "tag": "SystemExit · ca_final.py",
+      "explanation": "A judge.json move without confirmed: true stops ca_final.py before final.json is written. A web pin with no coastline candidate in reach is skipped with a warning, and a duplicate id is skipped.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/ca_final.py",
+          "line": 64,
+          "end_line": 65,
+          "label": "moved but never re-rendered"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "y_town",
+      "lane": "write_fail",
+      "col": 4,
+      "type": "security",
+      "label": "Stopped: spot has no town",
+      "sublabel": "add a hand override, then run again",
+      "tag": "SystemExit · emit_region.py",
+      "explanation": "emit_region.py refuses to write any line when a spot has neither a towns.json town nor an entry in town_overrides.json. Nothing is appended.",
+      "sources": [
+        {
+          "path": "tools/spot-seed/emit_region.py",
+          "line": 32,
+          "label": "no town"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "y_sweep",
+      "lane": "write_fail",
+      "col": 3,
+      "type": "security",
+      "label": "Spot left out of the sweep",
+      "sublabel": "the rest are still written; exit 1",
+      "tag": "per-spot guard · cli.py",
+      "explanation": "With --all, a spot whose profile or tide extraction raises is printed and left out, and the command exits 1 at the end. A single --spot run raises instead. tide also exits 2 when the EOT20 grids are not on disk.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2940,
+          "label": "bathy guard"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2660,
+          "label": "tide guard"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2643,
+          "label": "no EOT20 grids"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "y_sdb",
+      "lane": "write_fail",
+      "col": 2,
+      "type": "security",
+      "label": "Spot not read",
+      "sublabel": "Copernicus read failed; listed, exit 1",
+      "tag": "per-spot guard · cli.py sdb",
+      "explanation": "In an sdb --all sweep one CMEMS read failure is printed, the spot is listed as not read and the run exits 1 after the rest. A single-spot run raises.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2430,
+          "label": "SDB read failed"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "y_narrow",
+      "lane": "write_fail",
+      "col": 1,
+      "type": "security",
+      "label": "Flagged: narrow window",
+      "sublabel": "under 90 deg wide; review before adopting",
+      "tag": "printed flag · cli.py horizon",
+      "explanation": "horizon marks a derived window that differs from the region file, and adds a NARROW warning when it is under 90 deg wide, which is almost always an artifact. A geometry error on one spot is printed and the sweep moves on.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 2618,
+          "label": "NARROW flag"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "w_level",
+      "lane": "research",
+      "col": 0,
+      "type": "backend",
+      "label": "Research the surfer level",
+      "sublabel": "web hazards, every quote checked again",
+      "tag": "python · level.py · Gemini, then Claude",
+      "explanation": "Part of every add since 2026-12-06. tools/spot-level/level.py research --region runs one fixed web search per spot, in English and the local language (langs.py): Gemini's free search first, then Claude until --budget is spent, or research agents writing the same files. verify re-fetches every cited page and keeps a finding only if its sentence is there; apply sets level and hazards in data/spots/*.yaml and notes each spot in data/levels/research.json. A spot with no usable source is still done and keeps the break-type level.",
+      "sources": [
+        {
+          "path": "tools/spot-level/level.py",
+          "line": 1,
+          "end_line": 18,
+          "label": "commands"
+        },
+        {
+          "path": "tools/spot-level/langs.py",
+          "line": 1,
+          "label": "local languages"
+        },
+        {
+          "path": "docs/spot-db-scraping-playbook.md",
+          "line": 180,
+          "end_line": 188,
+          "label": "playbook step 5"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "f_data",
+      "to": "f_walk",
+      "label": "coastline",
+      "role": "main"
+    },
+    {
+      "from": "f_walk",
+      "to": "f_seabed",
+      "label": "candidates",
+      "role": "main"
+    },
+    {
+      "from": "f_seabed",
+      "to": "f_osm",
+      "label": "kept points",
+      "role": "main"
+    },
+    {
+      "from": "f_osm",
+      "to": "f_geo",
+      "label": "names already found",
+      "role": "main"
+    },
+    {
+      "from": "f_geo",
+      "to": "f_render",
+      "label": "pins to render",
+      "role": "main"
+    },
+    {
+      "from": "g_names",
+      "to": "f_geo",
+      "label": "guide names",
+      "role": "branch"
+    },
+    {
+      "from": "f_osm",
+      "to": "x_corr",
+      "label": "corrections",
+      "role": "error"
+    },
+    {
+      "from": "f_geo",
+      "to": "x_flag",
+      "label": "flags",
+      "role": "error"
+    },
+    {
+      "from": "f_render",
+      "to": "g_judge",
+      "label": "tiles",
+      "role": "main"
+    },
+    {
+      "from": "g_judge",
+      "to": "w_final",
+      "label": "judge log",
+      "role": "main"
+    },
+    {
+      "from": "w_final",
+      "to": "w_emit",
+      "label": "final list",
+      "role": "main"
+    },
+    {
+      "from": "w_emit",
+      "to": "w_bathy",
+      "label": "region file",
+      "role": "main"
+    },
+    {
+      "from": "w_bathy",
+      "to": "w_grade",
+      "label": "profiles",
+      "role": "main"
+    },
+    {
+      "from": "w_grade",
+      "to": "w_aim",
+      "label": "disagreements",
+      "role": "main"
+    },
+    {
+      "from": "w_aim",
+      "to": "w_water",
+      "label": "aim and window",
+      "role": "main"
+    },
+    {
+      "from": "w_aim",
+      "to": "g_adopt",
+      "label": "report",
+      "role": "branch"
+    },
+    {
+      "from": "g_adopt",
+      "to": "g_commit",
+      "label": "edited region file",
+      "role": "branch"
+    },
+    {
+      "from": "g_commit",
+      "to": "f_data",
+      "label": "next region",
+      "role": "return"
+    },
+    {
+      "from": "w_final",
+      "to": "y_rerender",
+      "label": "move not confirmed",
+      "role": "error"
+    },
+    {
+      "from": "w_emit",
+      "to": "y_town",
+      "label": "no town",
+      "role": "error"
+    },
+    {
+      "from": "w_bathy",
+      "to": "y_sweep",
+      "label": "error, exit 1",
+      "role": "error"
+    },
+    {
+      "from": "w_grade",
+      "to": "y_sdb",
+      "label": "read failed",
+      "role": "error"
+    },
+    {
+      "from": "w_aim",
+      "to": "y_narrow",
+      "label": "narrow",
+      "role": "error"
+    },
+    {
+      "from": "w_water",
+      "to": "w_level",
+      "role": "main",
+      "label": "bathing sites"
+    },
+    {
+      "from": "w_level",
+      "to": "g_commit",
+      "role": "main",
+      "label": "level and hazards"
+    }
+  ],
+  "mainPath": [
+    "f_data",
+    "f_walk",
+    "f_seabed",
+    "f_osm",
+    "f_geo",
+    "f_render"
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "No unseen moves",
+      "items": [
+        "Web-found pins enter only as a keep or a move from the judge log",
+        "A moved pin that was not rendered again stops the whole list"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Checks report, people apply",
+      "items": [
+        "Shore aim, swell window and lidar grade only print a report",
+        "Satellite seabed depth patches profiles only when told to apply"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "One profile and one tide file per spot",
+      "items": [
+        "Tests fail on a missing or orphan seabed profile or tide file",
+        "Tests fail on a profile cut from where the pin used to be"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "One bad spot never ends a sweep",
+      "items": [
+        "Seabed, tide and satellite depth sweeps skip a failing spot and exit 1 at the end",
+        "A single-spot run stops on the error instead"
+      ]
+    }
+  ]
+}

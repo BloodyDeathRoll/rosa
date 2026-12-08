@@ -1,0 +1,72 @@
+{
+  "spot": "osala-su-petrosu-su-barone",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.3459,
+    9.6923
+  ],
+  "bearing_seaward_deg": 134.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 633.0,
+  "mean_slope_m_per_km": 35.55,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.34434,
+      "lon": 9.69442,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.34278,
+      "lon": 9.69654,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.33965,
+      "lon": 9.70079,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.3334,
+      "lon": 9.70927,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.32716,
+      "lon": 9.71776,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.31466,
+      "lon": 9.73472,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.2959,
+      "lon": 9.76015,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.27089,
+      "lon": 9.79404,
+      "depth_m": 153.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.23335,
+      "lon": 9.84483,
+      "depth_m": 633.0
+    }
+  ]
+}

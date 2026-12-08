@@ -1,0 +1,72 @@
+{
+  "spot": "beesands",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.2551,
+    -3.6558
+  ],
+  "bearing_seaward_deg": 107.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 59.0,
+  "mean_slope_m_per_km": 3.1,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.25444,
+      "lon": -3.65244,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.25379,
+      "lon": -3.64907,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.25247,
+      "lon": -3.64235,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.24984,
+      "lon": -3.6289,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.2472,
+      "lon": -3.61545,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.24193,
+      "lon": -3.58856,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.23402,
+      "lon": -3.54824,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.22344,
+      "lon": -3.49449,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 50.20752,
+      "lon": -3.41392,
+      "depth_m": 59.0
+    }
+  ]
+}

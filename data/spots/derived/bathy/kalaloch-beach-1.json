@@ -1,0 +1,72 @@
+{
+  "spot": "kalaloch-beach-1",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    47.5776,
+    -124.3654
+  ],
+  "bearing_seaward_deg": 261.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 48.0,
+  "mean_slope_m_per_km": 2.65,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 47.57725,
+      "lon": -124.36869,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 47.5769,
+      "lon": -124.37198,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 47.57619,
+      "lon": -124.37857,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 47.57478,
+      "lon": -124.39173,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 47.57337,
+      "lon": -124.4049,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 47.57055,
+      "lon": -124.43123,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 47.5663,
+      "lon": -124.47071,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 47.56061,
+      "lon": -124.52336,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 47.55203,
+      "lon": -124.60229,
+      "depth_m": 48.0
+    }
+  ]
+}

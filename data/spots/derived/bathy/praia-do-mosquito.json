@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-mosquito",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    16.1091,
+    -22.6734
+  ],
+  "bearing_seaward_deg": 86.0,
+  "nearshore_depth_m": 21.0,
+  "offshore_depth_m": 1093.0,
+  "mean_slope_m_per_km": 60.39,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 16.10926,
+      "lon": -22.67107,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 16.10941,
+      "lon": -22.66873,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 16.10973,
+      "lon": -22.66406,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 16.11035,
+      "lon": -22.65472,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 16.11098,
+      "lon": -22.64539,
+      "depth_m": 84.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 16.11223,
+      "lon": -22.62671,
+      "depth_m": 119.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 16.11411,
+      "lon": -22.59869,
+      "depth_m": 525.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 16.1166,
+      "lon": -22.56134,
+      "depth_m": 924.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 16.12033,
+      "lon": -22.50531,
+      "depth_m": 1093.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "le-solette",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.5773,
+    12.8946
+  ],
+  "bearing_seaward_deg": 182.0,
+  "nearshore_depth_m": -20.0,
+  "offshore_depth_m": 95.0,
+  "mean_slope_m_per_km": 6.48,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.57505,
+      "lon": 12.8945,
+      "depth_m": -20.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.57281,
+      "lon": 12.8944,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.56831,
+      "lon": 12.8942,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.55932,
+      "lon": 12.89381,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.55034,
+      "lon": 12.89341,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.53236,
+      "lon": 12.89262,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.5054,
+      "lon": 12.89143,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.46945,
+      "lon": 12.88985,
+      "depth_m": 63.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.41552,
+      "lon": 12.88749,
+      "depth_m": 95.0
+    }
+  ]
+}

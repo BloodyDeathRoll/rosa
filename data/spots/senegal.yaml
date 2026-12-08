@@ -29,3 +29,16 @@ spots:
   - { id: ouakam, name: "Ouakam", town: "Ouakam", lat: 14.7145, lon: -17.4918, offshore_direction: 61, swell_window: [176, 306], offshore_km: 5.0, <<: *sen }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: la-somone, name: "La Somone", town: "Somone", lat: 14.4918, lon: -17.0879, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, <<: *sen }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: cap-skirring, name: "Cap Skirring", town: "Cap Skirring", lat: 12.3822, lon: -16.7445, offshore_direction: 55, swell_window: [170, 300], offshore_km: 5.0, <<: *sen }  # sat-verified 2026-09-03 (websearch-seeded) normal re-aimed 2026-09-17 to seaward 235 (far end of the old ray sat on a reef/another coast - OPEN-ITEMS 15)
+
+  # ==== SEEDED 2026-11-12 - senegal coastline pass, 1 more (primary flow: named OSM beaches
+  # more than 400 m from a DB pin, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: plage-des-mamelles, name: "Plage des mamelles", town: "Dakar", lat: 14.7238, lon: -17.5036, offshore_direction: 88, swell_window: [203, 333], offshore_km: 5.0, break_type: reef, <<: *sen }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-11-30 - senegal, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-ab-gokh, name: "Plage Ab-Gokh", town: "Mbao", lat: 14.7299, lon: -17.3276, offshore_direction: 23, swell_window: [138, 268], offshore_km: 5.0, break_type: beach, <<: *sen }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: plage-de-fann, name: "Plage de Fann", town: "Dakar", lat: 14.6837, lon: -17.4691, offshore_direction: 99, swell_window: [214, 344], offshore_km: 5.0, break_type: beach, <<: *sen }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

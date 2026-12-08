@@ -1,0 +1,72 @@
+{
+  "spot": "whisky-run-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.2118,
+    -124.3951
+  ],
+  "bearing_seaward_deg": 277.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 111.0,
+  "mean_slope_m_per_km": 6.25,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.21207,
+      "lon": -124.39816,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.21235,
+      "lon": -124.40122,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.2129,
+      "lon": -124.40735,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.21399,
+      "lon": -124.4196,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.21508,
+      "lon": -124.43184,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.21726,
+      "lon": -124.45634,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.22053,
+      "lon": -124.49309,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.22486,
+      "lon": -124.5421,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.23132,
+      "lon": -124.61562,
+      "depth_m": 111.0
+    }
+  ]
+}

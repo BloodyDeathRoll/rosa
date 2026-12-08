@@ -22,17 +22,59 @@ spots:
   # tools/spot-seed/work/rio-grande-do-sul/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: molhes-torres, name: "Molhes (Torres)", town: "Torres", lat: -29.3268, lon: -49.7120, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
-  - { id: praia-grande-torres, name: "Praia Grande (Torres)", town: "Torres", lat: -29.3377, lon: -49.7216, offshore_direction: 302, swell_window: [57, 187], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
-  - { id: prainha-torres, name: "Prainha (Torres)", town: "Torres", lat: -29.3435, lon: -49.7261, offshore_direction: 310, swell_window: [65, 195], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
+  - { id: molhes-torres, name: "Molhes (Torres)", town: "Torres", lat: -29.3268, lon: -49.7120, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents, strong currents", <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
+  - { id: praia-grande-torres, name: "Praia Grande (Torres)", town: "Torres", lat: -29.3377, lon: -49.7216, offshore_direction: 302, swell_window: [57, 187], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
+  - { id: prainha-torres, name: "Prainha (Torres)", town: "Torres", lat: -29.3435, lon: -49.7261, offshore_direction: 310, swell_window: [65, 195], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks", <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: praia-da-cal, name: "Praia da Cal", town: "Torres", lat: -29.3491, lon: -49.7306, offshore_direction: 304, swell_window: [59, 189], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
-  - { id: guarita, name: "Guarita", town: "Torres", lat: -29.3607, lon: -49.7351, offshore_direction: 312, swell_window: [67, 197], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
+  - { id: guarita, name: "Guarita", town: "Torres", lat: -29.3607, lon: -49.7351, offshore_direction: 312, swell_window: [67, 197], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks, strong currents", <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: itapeva, name: "Itapeva", town: "Torres", lat: -29.3670, lon: -49.7431, offshore_direction: 306, swell_window: [61, 191], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
-  - { id: capao-da-canoa, name: "Capão da Canoa", town: "Capão da Canoa", lat: -29.7636, lon: -50.0138, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
-  - { id: atlantida-pier, name: "Atlântida Pier", town: "Atlântida", lat: -29.7853, lon: -50.0239, offshore_direction: 296, swell_window: [51, 181], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
+  - { id: capao-da-canoa, name: "Capão da Canoa", town: "Capão da Canoa", lat: -29.7636, lon: -50.0138, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
+  - { id: atlantida-pier, name: "Atlântida Pier", town: "Atlântida", lat: -29.7853, lon: -50.0239, offshore_direction: 296, swell_window: [51, 181], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks", <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: xangri-la, name: "Xangri-lá", town: "Xangri-lá", lat: -29.8062, lon: -50.0365, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: imbe, name: "Imbé", town: "Imbé", lat: -29.9693, lon: -50.1160, offshore_direction: 293, swell_window: [48, 178], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
-  - { id: tramandai, name: "Tramandaí", town: "Tramandaí", lat: -29.9909, lon: -50.1258, offshore_direction: 292, swell_window: [47, 177], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
-  - { id: plataforma-de-tramandai, name: "Plataforma de Tramandaí", town: "Tramandaí", lat: -30.0054, lon: -50.1319, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
+  - { id: tramandai, name: "Tramandaí", town: "Tramandaí", lat: -29.9909, lon: -50.1258, offshore_direction: 292, swell_window: [47, 177], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
+  - { id: plataforma-de-tramandai, name: "Plataforma de Tramandaí", town: "Tramandaí", lat: -30.0054, lon: -50.1319, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: plataforma-de-cidreira, name: "Plataforma de Cidreira", town: "Cidreira", lat: -30.1484, lon: -50.1906, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
   - { id: cidreira, name: "Cidreira", town: "Cidreira", lat: -30.1543, lon: -50.1940, offshore_direction: 291, swell_window: [46, 176], offshore_km: 5.0, <<: *rs }  # sat-verified 2026-09-11 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - rio-grande-do-sul, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-das-cabras, name: "Praia das Cabras", town: "Oásis Sul", lat: -30.0884, lon: -50.1665, offshore_direction: 292, swell_window: [47, 177], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: praia-costa-do-sol, name: "Praia Costa do Sol", town: "Costa do Sol", lat: -30.2258, lon: -50.2208, offshore_direction: 289, swell_window: [44, 174], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-11-30 - rio-grande-do-sul, 17 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-gaucha, name: "Praia Gaúcha", town: "Praia Gaúcha", lat: -29.4084, lon: -49.7768, offshore_direction: 304, swell_window: [59, 189], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-weber, name: "Praia Weber", town: "Praia Weber", lat: -29.4204, lon: -49.7862, offshore_direction: 306, swell_window: [61, 191], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-real, name: "Praia Real", town: "Praia Real", lat: -29.4337, lon: -49.7968, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-rondinha-nova, name: "Praia Rondinha Nova", town: "Balneário Atlântico", lat: -29.5017, lon: -49.8485, offshore_direction: 303, swell_window: [58, 188], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-camboim, name: "Praia Camboim", town: "Arroio do Sal", lat: -29.5342, lon: -49.8722, offshore_direction: 303, swell_window: [58, 188], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-arroio-do-sal, name: "Praia Arroio do Sal", town: "Arroio do Sal", lat: -29.5519, lon: -49.8853, offshore_direction: 302, swell_window: [57, 187], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: guarita-100-praia-noiva-do-mar, name: "Guarita 100;Praia Noiva do Mar", town: "Noiva do Mar", lat: -29.8436, lon: -50.0564, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-atlantida-sul, name: "Praia Atlântida Sul", town: "Atlântida-Sul", lat: -29.8706, lon: -50.0691, offshore_direction: 294, swell_window: [49, 179], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+  - { id: praia-morada-do-sol, name: "Praia Morada do Sol", town: "Imbé", lat: -29.9560, lon: -50.1103, offshore_direction: 291, swell_window: [46, 176], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-oasis-sul, name: "Praia Oásis Sul", town: "Oásis Sul", lat: -30.0571, lon: -50.1545, offshore_direction: 289, swell_window: [44, 174], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-jardim-do-eden, name: "Praia Jardim do Éden", town: "Oásis Sul", lat: -30.0703, lon: -50.1602, offshore_direction: 291, swell_window: [46, 176], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-do-pinhal, name: "Praia do Pinhal", town: "Balneário Pinhal", lat: -30.2489, lon: -50.2305, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-de-magisterio, name: "Praia de Magistério", town: "Magistério", lat: -30.2859, lon: -50.2450, offshore_direction: 291, swell_window: [46, 176], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-de-quintao, name: "Praia de Quintão", town: "Quintão", lat: -30.3404, lon: -50.2670, offshore_direction: 288, swell_window: [43, 173], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: praia-do-peixe, name: "Praia do Peixe", town: "Quintão", lat: -30.3567, lon: -50.2729, offshore_direction: 287, swell_window: [42, 172], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: praia-santa-rita, name: "Praia Santa Rita", town: "Dunas Altas", lat: -30.3834, lon: -50.2829, offshore_direction: 284, swell_window: [39, 169], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: praia-dunas-altas, name: "Praia Dunas Altas", town: "Dunas Altas", lat: -30.3972, lon: -50.2876, offshore_direction: 306, swell_window: [61, 191], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+
+  # ==== SEEDED 2026-12-01 - rio-grande-do-sul, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: praia-menina, name: "Praia Menina", town: "Praia Paraíso", lat: -29.4460, lon: -49.8066, offshore_direction: 304, swell_window: [59, 189], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: jardim-beira-mar, name: "Jardim Beira Mar", town: "Praia do Barco", lat: -29.7224, lon: -49.9914, offshore_direction: 297, swell_window: [52, 182], offshore_km: 5.0, break_type: beach, <<: *rs }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)

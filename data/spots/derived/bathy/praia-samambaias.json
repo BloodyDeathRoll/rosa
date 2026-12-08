@@ -1,0 +1,72 @@
+{
+  "spot": "praia-samambaias",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -24.8178,
+    -47.65
+  ],
+  "bearing_seaward_deg": 141.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 20.0,
+  "mean_slope_m_per_km": 1.13,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -24.81955,
+      "lon": -47.64844,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -24.82129,
+      "lon": -47.64688,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -24.82479,
+      "lon": -47.64376,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -24.83178,
+      "lon": -47.63753,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -24.83877,
+      "lon": -47.63129,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -24.85274,
+      "lon": -47.61881,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -24.8737,
+      "lon": -47.60009,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -24.90165,
+      "lon": -47.57512,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -24.94356,
+      "lon": -47.53765,
+      "depth_m": 20.0
+    }
+  ]
+}

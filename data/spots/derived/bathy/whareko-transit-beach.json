@@ -1,0 +1,72 @@
+{
+  "spot": "whareko-transit-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -44.599,
+    167.7431
+  ],
+  "bearing_seaward_deg": 301.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 1721.0,
+  "mean_slope_m_per_km": 96.51,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -44.59784,
+      "lon": 167.74039,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -44.59668,
+      "lon": 167.73769,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -44.59437,
+      "lon": 167.73227,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -44.58973,
+      "lon": 167.72145,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -44.5851,
+      "lon": 167.71063,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -44.57583,
+      "lon": 167.68899,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -44.56191,
+      "lon": 167.65655,
+      "depth_m": 612.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -44.54334,
+      "lon": 167.61331,
+      "depth_m": 1262.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -44.51546,
+      "lon": 167.54851,
+      "depth_m": 1721.0
+    }
+  ]
+}

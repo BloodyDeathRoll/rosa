@@ -1,0 +1,72 @@
+{
+  "spot": "aranga-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.7857,
+    173.588
+  ],
+  "bearing_seaward_deg": 229.0,
+  "nearshore_depth_m": -29.0,
+  "offshore_depth_m": 171.0,
+  "mean_slope_m_per_km": 11.27,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.78717,
+      "lon": 173.58591,
+      "depth_m": -29.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.78865,
+      "lon": 173.58382,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.7916,
+      "lon": 173.57963,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.7975,
+      "lon": 173.57126,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.8034,
+      "lon": 173.56289,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.81519,
+      "lon": 173.54615,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.83288,
+      "lon": 173.52103,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.85646,
+      "lon": 173.48751,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.89181,
+      "lon": 173.4372,
+      "depth_m": 171.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "platja-de-la-malva-rosa-de-corinto",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.7184,
+    -0.1906
+  ],
+  "bearing_seaward_deg": 106.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 70.0,
+  "mean_slope_m_per_km": 4.0,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.71778,
+      "lon": -0.18779,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.71716,
+      "lon": -0.18498,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.71592,
+      "lon": -0.17936,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.71344,
+      "lon": -0.16812,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.71096,
+      "lon": -0.15689,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.70599,
+      "lon": -0.13442,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.69853,
+      "lon": -0.10072,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.68858,
+      "lon": -0.05579,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.67361,
+      "lon": 0.01157,
+      "depth_m": 70.0
+    }
+  ]
+}

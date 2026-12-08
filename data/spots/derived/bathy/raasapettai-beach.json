@@ -1,0 +1,72 @@
+{
+  "spot": "raasapettai-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.6818,
+    79.7725
+  ],
+  "bearing_seaward_deg": 104.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 133.0,
+  "mean_slope_m_per_km": 7.32,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.68126,
+      "lon": 79.77473,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.68071,
+      "lon": 79.77696,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.67962,
+      "lon": 79.78141,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.67745,
+      "lon": 79.79032,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.67527,
+      "lon": 79.79923,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.67092,
+      "lon": 79.81705,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.66439,
+      "lon": 79.84378,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.65567,
+      "lon": 79.87942,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.64259,
+      "lon": 79.93287,
+      "depth_m": 133.0
+    }
+  ]
+}

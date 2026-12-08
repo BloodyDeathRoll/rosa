@@ -1,0 +1,72 @@
+{
+  "spot": "wilsons-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.8262,
+    153.2908
+  ],
+  "bearing_seaward_deg": 119.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 73.0,
+  "mean_slope_m_per_km": 4.06,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.82729,
+      "lon": 153.29307,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.82838,
+      "lon": 153.29533,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.83056,
+      "lon": 153.29987,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.83492,
+      "lon": 153.30893,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.83928,
+      "lon": 153.318,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.84799,
+      "lon": 153.33614,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.86106,
+      "lon": 153.36336,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.87848,
+      "lon": 153.39966,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.90458,
+      "lon": 153.45413,
+      "depth_m": 73.0
+    }
+  ]
+}

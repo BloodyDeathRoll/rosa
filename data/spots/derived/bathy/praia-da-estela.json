@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-estela",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.454,
+    -8.778
+  ],
+  "bearing_seaward_deg": 274.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 82.0,
+  "mean_slope_m_per_km": 4.51,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.45416,
+      "lon": -8.78099,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.45431,
+      "lon": -8.78398,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.45463,
+      "lon": -8.78997,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.45525,
+      "lon": -8.80194,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.45588,
+      "lon": -8.81391,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.45712,
+      "lon": -8.83785,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.45898,
+      "lon": -8.87377,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.46144,
+      "lon": -8.92166,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.46509,
+      "lon": -8.9935,
+      "depth_m": 82.0
+    }
+  ]
+}

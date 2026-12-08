@@ -3,7 +3,7 @@
 
 The publish VM alerts when a cycle fails (publish.sh ERR trap), but can't alert
 when it is down or cron never fires. This watchdog is the second, independent
-eye: it reads a published spot payload's fetched_at from rosa-data and pushes an
+eye: it reads when a published spot payload was last deployed to rosa-data and pushes an
 admin alert when no fresh cycle has landed in MAX_AGE_H hours (or the CDN is
 unreadable). Re-alerts at most every REALERT_H hours while the problem persists.
 
@@ -21,14 +21,17 @@ import os
 import time
 import urllib.request
 from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 DATA_URL = "https://rosa-data-opal.vercel.app/data/spots/beit-yanai.json"
 INDEX_URL = "https://rosa-data-opal.vercel.app/data/index.json"
-# Cycles run every 6 h, but `fetched_at` is stamped when a cycle STARTS and the data only
-# reaches the CDN 60-90 min later, so served age peaks near 6.9 h just before each publish
-# lands. At the old 7.0 that left ~6 min of headroom and any slow cycle paged a false alarm.
-# 8.0 keeps a genuinely missed cycle (>12 h) firmly in range.
+# Age is measured from the DEPLOY (the CDN's Last-Modified), not from `fetched_at`. Cycles run
+# every 6 h, so a healthy deploy is never more than ~6 h old; 8.0 leaves 2 h of slack and still
+# pages ~2 h after a missed cycle. Until 2026-12-01 it was measured from `fetched_at`, which is
+# stamped when a cycle STARTS: served age was 6 h + the start-to-deploy time, and that time
+# grows with the spot count. Past ~2 h of compute (4750 spots, 2026-11-13) every cycle paged
+# falsely, and each seeding batch made it worse. The deploy time does not move with the fleet.
 MAX_AGE_H = 8.0
 # ...but one spot cannot answer for the fleet. Since 2026-08-28 `run --all` returns exit 4
 # on a PARTIAL run - a small share of spots failed, the rest published - and publish.sh
@@ -59,7 +62,7 @@ def stale_message(fetched_at: datetime, now: datetime, max_age_h: float = MAX_AG
     if age_h <= max_age_h:
         return None
     return (
-        f"Forecast data is STALE: last good cycle {age_h:.1f} h ago "
+        f"Forecast data is STALE: last deploy {age_h:.1f} h ago "
         f"(limit {max_age_h:g} h). Check rosa-arm + publish.log."
     )
 
@@ -127,13 +130,23 @@ def push(message: str) -> int:
     return sent
 
 
-def fetch(url: str) -> dict:
-    """Cache-busted read of a published JSON file."""
+def deployed_at(last_modified: str | None, fetched_at: str) -> datetime:
+    """When the payload reached the CDN: its Last-Modified header, else (header missing or
+    unparseable) the cycle-start `fetched_at`, which can only read older and so errs toward
+    paging, never toward silence."""
+    try:
+        return parsedate_to_datetime(last_modified)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return datetime.fromisoformat(fetched_at)
+
+
+def fetch(url: str) -> tuple[dict, str | None]:
+    """Cache-busted read of a published JSON file, with its Last-Modified header."""
     req = urllib.request.Request(
         f"{url}?cb={int(time.time())}", headers={"cache-control": "no-cache"}
     )
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+        return json.load(r), r.headers.get("last-modified")
 
 
 def main() -> int:
@@ -143,12 +156,12 @@ def main() -> int:
     # index answers that). Collected rather than short-circuited so one push carries both.
     problems = []
     try:
-        payload = fetch(DATA_URL)
-        problems.append(stale_message(datetime.fromisoformat(payload["fetched_at"]), now))
+        payload, last_modified = fetch(DATA_URL)
+        problems.append(stale_message(deployed_at(last_modified, payload["fetched_at"]), now))
     except Exception as exc:  # unreadable CDN is page-worthy too
         problems.append(f"Can't read rosa-data ({type(exc).__name__}) - CDN or publish problem.")
     try:
-        index = fetch(INDEX_URL)
+        index, _ = fetch(INDEX_URL)
         spots = index.get("spots") or {}
         rotting = rotting_spots(index, now)
         if rotting:

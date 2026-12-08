@@ -1,0 +1,72 @@
+{
+  "spot": "fondaco-parrino-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.8971,
+    15.3274
+  ],
+  "bearing_seaward_deg": 116.0,
+  "nearshore_depth_m": -70.0,
+  "offshore_depth_m": 1433.0,
+  "mean_slope_m_per_km": 84.68,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.89611,
+      "lon": 15.32996,
+      "depth_m": -70.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.89513,
+      "lon": 15.33252,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.89316,
+      "lon": 15.33764,
+      "depth_m": 152.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.88921,
+      "lon": 15.34788,
+      "depth_m": 382.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.88527,
+      "lon": 15.35812,
+      "depth_m": 561.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.87738,
+      "lon": 15.3786,
+      "depth_m": 781.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.86553,
+      "lon": 15.40931,
+      "depth_m": 1104.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.84973,
+      "lon": 15.45024,
+      "depth_m": 1309.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.82599,
+      "lon": 15.5116,
+      "depth_m": 1433.0
+    }
+  ]
+}

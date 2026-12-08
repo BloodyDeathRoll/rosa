@@ -1,0 +1,72 @@
+{
+  "spot": "drakes-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.0258,
+    -122.9638
+  ],
+  "bearing_seaward_deg": 150.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 51.0,
+  "mean_slope_m_per_km": 2.37,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.02385,
+      "lon": -122.96237,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.02191,
+      "lon": -122.96095,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.01801,
+      "lon": -122.95809,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.01022,
+      "lon": -122.95239,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.00243,
+      "lon": -122.94668,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.98685,
+      "lon": -122.93527,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.96348,
+      "lon": -122.91817,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.93232,
+      "lon": -122.89539,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.88557,
+      "lon": -122.86125,
+      "depth_m": 51.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "praia-janaina",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -24.7992,
+    -47.6253
+  ],
+  "bearing_seaward_deg": 138.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 20.0,
+  "mean_slope_m_per_km": 1.13,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -24.80087,
+      "lon": -47.62364,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -24.80254,
+      "lon": -47.62199,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -24.80588,
+      "lon": -47.61867,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -24.81257,
+      "lon": -47.61204,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -24.81925,
+      "lon": -47.60541,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -24.83261,
+      "lon": -47.59215,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -24.85266,
+      "lon": -47.57225,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -24.87938,
+      "lon": -47.5457,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -24.91945,
+      "lon": -47.50586,
+      "depth_m": 20.0
+    }
+  ]
+}

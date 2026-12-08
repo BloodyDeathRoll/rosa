@@ -1,0 +1,72 @@
+{
+  "spot": "dunes-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.4837,
+    -122.4534
+  ],
+  "bearing_seaward_deg": 246.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 69.0,
+  "mean_slope_m_per_km": 3.72,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.48279,
+      "lon": -122.45599,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.48187,
+      "lon": -122.45858,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.48004,
+      "lon": -122.46375,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.47638,
+      "lon": -122.4741,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.47272,
+      "lon": -122.48446,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.4654,
+      "lon": -122.50515,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.45441,
+      "lon": -122.53619,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.43974,
+      "lon": -122.57757,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.41771,
+      "lon": -122.6396,
+      "depth_m": 69.0
+    }
+  ]
+}

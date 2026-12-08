@@ -1,0 +1,72 @@
+{
+  "spot": "playa-guaylandia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -33.4733,
+    -71.6494
+  ],
+  "bearing_seaward_deg": 228.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 239.0,
+  "mean_slope_m_per_km": 13.75,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -33.4748,
+      "lon": -71.6514,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -33.47631,
+      "lon": -71.65341,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -33.47932,
+      "lon": -71.65741,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -33.48533,
+      "lon": -71.66543,
+      "depth_m": 74.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -33.49135,
+      "lon": -71.67344,
+      "depth_m": 92.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -33.50338,
+      "lon": -71.68947,
+      "depth_m": 135.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -33.52142,
+      "lon": -71.71353,
+      "depth_m": 273.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -33.54547,
+      "lon": -71.74563,
+      "depth_m": 425.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -33.58153,
+      "lon": -71.7938,
+      "depth_m": 239.0
+    }
+  ]
+}

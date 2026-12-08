@@ -21,11 +21,17 @@ spots:
   # tools/spot-seed/work/north-scotland/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: brims-ness, name: "Brims Ness", town: "Thurso", lat: 58.6709, lon: -3.3684, offshore_direction: 118, swell_window: [233, 3], offshore_km: 5.0, <<: *nsc }  # sat-verified 2026-09-03 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: the N ray hits Hoy at 18 km]
+  - { id: brims-ness, name: "Brims Ness", town: "Thurso", lat: 58.6709, lon: -3.3684, offshore_direction: 118, swell_window: [233, 3], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, big waves, rocks", <<: *nsc }  # sat-verified 2026-09-03 (websearch-seeded)  [normal re-aimed by GEBCO arc sweep: the N ray hits Hoy at 18 km]
   - { id: dunnet-bay, name: "Dunnet Bay", town: "Dunnet", lat: 58.6038, lon: -3.3578, offshore_direction: 150, swell_window: [265, 35], offshore_km: 5.0, <<: *nsc }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: thurso-east, name: "Thurso East", town: "Thurso", lat: 58.6011, lon: -3.5085, offshore_direction: 143, swell_window: [258, 28], offshore_km: 5.0, <<: *nsc }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: thurso-east, name: "Thurso East", town: "Thurso", lat: 58.6011, lon: -3.5085, offshore_direction: 143, swell_window: [258, 28], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, big waves", <<: *nsc }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: strathy, name: "Strathy", town: "Strathy", lat: 58.5677, lon: -4.0007, offshore_direction: 163, swell_window: [278, 48], offshore_km: 5.0, <<: *nsc }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: sandside-bay, name: "Sandside Bay", town: "Reay", lat: 58.5653, lon: -3.7935, offshore_direction: 209, swell_window: [324, 94], offshore_km: 5.0, <<: *nsc }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: sandside-bay, name: "Sandside Bay", town: "Reay", lat: 58.5653, lon: -3.7935, offshore_direction: 209, swell_window: [324, 94], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *nsc }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: melvich, name: "Melvich", town: "Melvich", lat: 58.5592, lon: -3.9142, offshore_direction: 173, swell_window: [288, 58], offshore_km: 5.0, <<: *nsc }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: farr-bay, name: "Farr Bay", town: "Bettyhill", lat: 58.5321, lon: -4.2119, offshore_direction: 235, swell_window: [350, 120], offshore_km: 5.0, <<: *nsc }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: torrisdale, name: "Torrisdale", town: "Bettyhill", lat: 58.5276, lon: -4.2419, offshore_direction: 166, swell_window: [281, 51], offshore_km: 5.0, <<: *nsc }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - gap batch 3, 1 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/gap3-nordic/). North to south.
+  - { id: sinclairs-bay, name: "Sinclair's Bay", town: "Wick", lat: 58.4824, lon: -3.1226, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, break_type: beach, <<: *nsc }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)

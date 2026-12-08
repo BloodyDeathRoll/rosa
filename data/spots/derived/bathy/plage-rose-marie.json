@@ -1,0 +1,72 @@
+{
+  "spot": "plage-rose-marie",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.8886,
+    -7.0154
+  ],
+  "bearing_seaward_deg": 304.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 102.0,
+  "mean_slope_m_per_km": 5.86,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.88986,
+      "lon": -7.01765,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.89111,
+      "lon": -7.01989,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.89363,
+      "lon": -7.02438,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.89866,
+      "lon": -7.03337,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.90368,
+      "lon": -7.04235,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.91374,
+      "lon": -7.06032,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.92881,
+      "lon": -7.08729,
+      "depth_m": 61.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.9489,
+      "lon": -7.12325,
+      "depth_m": 80.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.97902,
+      "lon": -7.17724,
+      "depth_m": 102.0
+    }
+  ]
+}

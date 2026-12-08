@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-atlanterra",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.1147,
+    -5.8324
+  ],
+  "bearing_seaward_deg": 241.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 124.0,
+  "mean_slope_m_per_km": 6.59,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.11361,
+      "lon": -5.83483,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.11252,
+      "lon": -5.83727,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.11034,
+      "lon": -5.84214,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.10598,
+      "lon": -5.85187,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.10162,
+      "lon": -5.86161,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.09289,
+      "lon": -5.88107,
+      "depth_m": 71.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.07979,
+      "lon": -5.91026,
+      "depth_m": 82.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.06232,
+      "lon": -5.94916,
+      "depth_m": 96.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.03609,
+      "lon": -6.00748,
+      "depth_m": 124.0
+    }
+  ]
+}

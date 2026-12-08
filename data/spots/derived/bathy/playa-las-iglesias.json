@@ -1,0 +1,72 @@
+{
+  "spot": "playa-las-iglesias",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -41.274,
+    -73.8549
+  ],
+  "bearing_seaward_deg": 254.0,
+  "nearshore_depth_m": -35.0,
+  "offshore_depth_m": 164.0,
+  "mean_slope_m_per_km": 11.21,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -41.27462,
+      "lon": -73.85778,
+      "depth_m": -35.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -41.27524,
+      "lon": -73.86065,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -41.27648,
+      "lon": -73.8664,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -41.27896,
+      "lon": -73.87791,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -41.28143,
+      "lon": -73.88941,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -41.28638,
+      "lon": -73.91242,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -41.29379,
+      "lon": -73.94695,
+      "depth_m": 87.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -41.30366,
+      "lon": -73.99299,
+      "depth_m": 129.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -41.31843,
+      "lon": -74.06209,
+      "depth_m": 164.0
+    }
+  ]
+}

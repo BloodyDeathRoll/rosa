@@ -1,0 +1,72 @@
+{
+  "spot": "juhu-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    19.108,
+    72.823
+  ],
+  "bearing_seaward_deg": 262.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 25.0,
+  "mean_slope_m_per_km": 1.3,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 19.10769,
+      "lon": 72.82064,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 19.10737,
+      "lon": 72.81829,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 19.10675,
+      "lon": 72.81358,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 19.1055,
+      "lon": 72.80415,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 19.10424,
+      "lon": 72.79473,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 19.10174,
+      "lon": 72.77588,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 19.09797,
+      "lon": 72.7476,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 19.09295,
+      "lon": 72.70991,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 19.08539,
+      "lon": 72.65337,
+      "depth_m": 25.0
+    }
+  ]
+}

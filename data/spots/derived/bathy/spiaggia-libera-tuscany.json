@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-libera-tuscany",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.99,
+    10.1247
+  ],
+  "bearing_seaward_deg": 227.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 35.0,
+  "mean_slope_m_per_km": 1.92,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.98847,
+      "lon": 10.12241,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.98693,
+      "lon": 10.12013,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.98387,
+      "lon": 10.11556,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.97773,
+      "lon": 10.10642,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.9716,
+      "lon": 10.09728,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.95932,
+      "lon": 10.07901,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.94091,
+      "lon": 10.05163,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.91635,
+      "lon": 10.01513,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.87948,
+      "lon": 9.96045,
+      "depth_m": 35.0
+    }
+  ]
+}

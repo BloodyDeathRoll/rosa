@@ -1,0 +1,72 @@
+{
+  "spot": "kohioawa-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -37.8737,
+    176.7184
+  ],
+  "bearing_seaward_deg": 16.0,
+  "nearshore_depth_m": -59.0,
+  "offshore_depth_m": 79.0,
+  "mean_slope_m_per_km": 7.77,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -37.87154,
+      "lon": 176.71919,
+      "depth_m": -59.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -37.86938,
+      "lon": 176.71997,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -37.86506,
+      "lon": 176.72154,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -37.85641,
+      "lon": 176.72468,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -37.84777,
+      "lon": 176.72782,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -37.83047,
+      "lon": 176.73409,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -37.80454,
+      "lon": 176.7435,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -37.76996,
+      "lon": 176.75603,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -37.71808,
+      "lon": 176.77481,
+      "depth_m": 79.0
+    }
+  ]
+}

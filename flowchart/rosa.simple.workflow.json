@@ -1,0 +1,296 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Rosa - how the product runs",
+    "subtitle": "Rosa is a free, worldwide surf forecast app for phones. Four times a day a server downloads the wave and weather models, rates every spot 0-100 hour by hour and publishes the results as static files; the app only reads them. Open a box to see that flow step by step.",
+    "output": "rosa.simple.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    {
+      "id": "owner",
+      "label": "Behind the scenes"
+    },
+    {
+      "id": "server",
+      "label": "The server, four times a day"
+    },
+    {
+      "id": "surfer",
+      "label": "Surfers"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "forecastCycle",
+      "lane": "server",
+      "col": 2,
+      "type": "backend",
+      "icon": "clock",
+      "label": "Make the forecast",
+      "sublabel": "NOAA GFS-Wave + ECMWF, rated, published",
+      "explanation": "The scheduled run on the Oracle VM rosa-arm: cron fires deploy/oracle/publish.sh four times a day, it pulls main, archives buoys, runs rosa-pipeline run --all (GFS-Wave and ECMWF blended 50/50, weather from a self-hosted Open-Meteo, sea temperature from OISST, tides from EOT20 constants), then deploys data/out to the rosa-data Vercel project.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 181,
+          "label": "run --all"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 239,
+          "label": "vercel deploy"
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "rosa.simple.forecast-cycle.html",
+          "label": "Make the forecast"
+        }
+      ]
+    },
+    {
+      "id": "checkForecast",
+      "lane": "surfer",
+      "col": 3,
+      "type": "frontend",
+      "icon": "person",
+      "label": "Check the forecast",
+      "sublabel": "web app and Android app",
+      "explanation": "The Preact PWA at rosa.surf (and the Android Trusted Web Activity around it) reads index.json and per-spot JSON from the data CDN and renders them; it never computes a forecast.",
+      "sources": [
+        {
+          "path": "web/src/api.ts",
+          "line": 10,
+          "label": "spot JSON"
+        },
+        {
+          "path": "web/src/main.tsx",
+          "line": 1
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "rosa.simple.check-forecast.html",
+          "label": "Check the forecast"
+        }
+      ]
+    },
+    {
+      "id": "swellPush",
+      "lane": "surfer",
+      "col": 2,
+      "type": "messagebus",
+      "label": "Get a swell alert",
+      "sublabel": "one push per swell",
+      "explanation": "After each publish, rosa-pipeline notify finds new swell events and sends grouped Web Pushes to the devices that opted in; subscriptions live behind the push API on Vercel.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 264,
+          "label": "notify"
+        },
+        {
+          "path": "deploy/push-api/api/sub.js",
+          "line": 1
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "rosa.simple.swell-push.html",
+          "label": "Get a swell alert"
+        }
+      ]
+    },
+    {
+      "id": "signIn",
+      "lane": "surfer",
+      "col": 4,
+      "type": "security",
+      "label": "Sign in and save favorites",
+      "sublabel": "Google sign-in, Cloudflare D1",
+      "explanation": "The rosa-user-api Cloudflare Worker verifies the Google ID token and keeps one D1 row per user with their favorites. The forecast never needs sign-in.",
+      "sources": [
+        {
+          "path": "deploy/user-api/wrangler.toml",
+          "line": 3
+        },
+        {
+          "path": "web/src/favorites.ts",
+          "line": 1
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "rosa.simple.sign-in.html",
+          "label": "Sign in and save favorites"
+        }
+      ]
+    },
+    {
+      "id": "seedSpots",
+      "lane": "owner",
+      "col": 0,
+      "type": "database",
+      "icon": "person",
+      "label": "Add surf spots",
+      "sublabel": "pin, check by satellite, cut the seabed",
+      "explanation": "The spot database (data/spots/*.yaml) is built region by region following docs/spot-db-scraping-playbook.md with the tools in tools/spot-seed and tools/spot-verify and the bathy / horizon commands.",
+      "sources": [
+        {
+          "path": "docs/spot-db-scraping-playbook.md",
+          "line": 1
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "rosa.simple.seed-spots.html",
+          "label": "Add surf spots"
+        }
+      ]
+    },
+    {
+      "id": "shipCode",
+      "lane": "owner",
+      "col": 1,
+      "type": "cloud",
+      "icon": "person",
+      "label": "Ship a code change",
+      "sublabel": "push to main, lint and checks",
+      "explanation": "Commits go straight to main; the pre-push hook runs the pipeline lint gates, GitHub Actions reports checks after the push (the Claude review runs on pull requests only), and the VM pulls main at the start of the next cycle.",
+      "sources": [
+        {
+          "path": ".githooks/pre-push",
+          "line": 1
+        },
+        {
+          "path": ".github/workflows/checks.yml",
+          "line": 1
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "rosa.simple.ship-code.html",
+          "label": "Ship a code change"
+        }
+      ]
+    },
+    {
+      "id": "buildSite",
+      "lane": "server",
+      "col": 3,
+      "type": "cloud",
+      "label": "Build and deploy the site",
+      "sublabel": "Vercel, rosa.surf",
+      "explanation": "web/package.json deploy: vite build, prerender of spot pages (with the latest forecast as text), share cards, CSP headers and the edge function, then vercel deploy --prebuilt to the rosa project and an IndexNow submit. Run by hand, and by publish.sh every cycle.",
+      "sources": [
+        {
+          "path": "web/package.json",
+          "line": 14,
+          "label": "deploy"
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "rosa.simple.build-site.html",
+          "label": "Build and deploy the site"
+        }
+      ]
+    },
+    {
+      "id": "measureAccuracy",
+      "lane": "owner",
+      "col": 3,
+      "type": "backend",
+      "icon": "person",
+      "label": "Check accuracy and tune",
+      "sublabel": "buoys, weather stations, surfer votes",
+      "explanation": "Every cycle the archive command records the forecast at each buoy and verify scores the blend against them, writing skill.json (the published confidence ceilings the next run reads). By hand: feedback, experiment and the A/B tools in tools/ decide whether a constant changes.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1620,
+          "label": "verify"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1958,
+          "label": "archive"
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "rosa.simple.measure-accuracy.html",
+          "label": "Check accuracy and tune"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "seedSpots",
+      "to": "forecastCycle",
+      "label": "spot list and seabed",
+      "role": "branch"
+    },
+    {
+      "from": "shipCode",
+      "to": "forecastCycle",
+      "label": "code on main",
+      "role": "branch"
+    },
+    {
+      "from": "forecastCycle",
+      "to": "buildSite",
+      "label": "every cycle",
+      "role": "main"
+    },
+    {
+      "from": "forecastCycle",
+      "to": "checkForecast",
+      "label": "forecast files",
+      "role": "main"
+    },
+    {
+      "from": "buildSite",
+      "to": "checkForecast",
+      "label": "the app",
+      "role": "main"
+    },
+    {
+      "from": "forecastCycle",
+      "to": "swellPush",
+      "label": "new swells",
+      "role": "main"
+    },
+    {
+      "from": "swellPush",
+      "to": "checkForecast",
+      "label": "tap opens the spot",
+      "role": "main"
+    },
+    {
+      "from": "checkForecast",
+      "to": "signIn",
+      "label": "favorites",
+      "role": "branch"
+    },
+    {
+      "from": "forecastCycle",
+      "to": "measureAccuracy",
+      "label": "forecast at buoys",
+      "role": "branch"
+    },
+    {
+      "from": "measureAccuracy",
+      "to": "forecastCycle",
+      "label": "confidence ceilings",
+      "role": "return"
+    }
+  ]
+}

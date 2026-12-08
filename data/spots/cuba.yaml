@@ -1,0 +1,45 @@
+# Rosa spot database - Cuba (seeded 2026-11-12). Havana's north coast (La Setenta, Guanabo) on winter NE swell from
+# US East Coast storms; Boca de Yumuri near Baracoa on NE groundswell Dec-Mar; Mar Verde by Santiago on SE-S
+# hurricane swell Aug-Nov.
+# Every spot carries offshore_km along its own seaward normal; break_type per spot.
+# Defaults are TODO calibrate.
+
+country: "Cuba"
+
+defaults: &cu
+  timezone: America/Havana
+  height_coeff: 1.0
+  break_type: beach
+  swell_window: [249, 19]
+  ideal:
+    wind_dir: [89, 179]
+    size_m: [0.6, 2.0]
+
+spots:
+
+  # ==== SEEDED 2026-11-12 - cuba, 4 spots (web-search flow; coordinates from OSM /
+  # Nominatim / Photon, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: guanabo, name: "Guanabo", town: "Guanabo", lat: 23.1716, lon: -82.1343, offshore_direction: 160, swell_window: [275, 45], offshore_km: 5.0, break_type: beach, <<: *cu }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: la-setenta, name: "La Setenta (Calle 70)", town: "Havana", lat: 23.1153, lon: -82.4392, offshore_direction: 140, swell_window: [255, 25], offshore_km: 5.0, break_type: reef, <<: *cu }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: boca-de-yumuri, name: "Boca de Yumuri", town: "Boca de Yumuri", lat: 20.3020, lon: -74.2974, offshore_direction: 140, swell_window: [255, 25], offshore_km: 5.0, break_type: point, <<: *cu }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: mar-verde, name: "Playa Mar Verde", town: "Santiago de Cuba", lat: 19.9657, lon: -75.9431, offshore_direction: 355, swell_window: [110, 240], offshore_km: 5.0, break_type: beach, <<: *cu }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-11-26 - candidates batch 3, 2 spots (web flow: names from tourism boards,
+  # councils, news, prose guides and OSM sport=surfing tags, never competitor listings; pins on named
+  # OSM features (© OpenStreetMap contributors, ODbL) or Nominatim / Photon, every pin rendered and
+  # judged at z16, re-read by the coordinator on contact sheets; tools/spot-seed/work/c3-caribbean/).
+  # North to south.
+  - { id: santa-maria-del-mar-cuba, name: "Santa Maria del Mar", town: "Guanabo", lat: 23.1770, lon: -82.1867, offshore_direction: 185, swell_window: [300, 70], offshore_km: 5.0, break_type: beach, <<: *cu }  # sat-verified 2026-11-26 (osm-seeded, conf 0.65)
+  - { id: playa-verraco, name: "Playa Verraco", town: "El Verraco", lat: 19.8928, lon: -75.5782, offshore_direction: 0, swell_window: [115, 245], offshore_km: 5.0, break_type: reef, <<: *cu }  # sat-verified 2026-11-26 (osm-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-12-01 - cuba, 5 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: varadero, name: "VARADERO", town: "Varadero", lat: 23.1526, lon: -81.2568, offshore_direction: 151, swell_window: [266, 36], offshore_km: 5.0, break_type: beach, <<: *cu }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playa-de-nibujon, name: "Playa De Nibujon", town: "Nibujòn", lat: 20.5039, lon: -74.6312, offshore_direction: 220, swell_window: [335, 105], offshore_km: 5.0, break_type: beach, <<: *cu }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: playuela, name: "Playuela", town: "Paso de Toa", lat: 20.3994, lon: -74.5333, offshore_direction: 246, swell_window: [1, 131], offshore_km: 5.0, break_type: beach, <<: *cu }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: playa-toa, name: "Playa Toa", town: "El Pino", lat: 20.3858, lon: -74.5263, offshore_direction: 242, swell_window: [357, 127], offshore_km: 5.0, break_type: beach, <<: *cu }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: playa-uvero, name: "Playa Uvero", town: "Punta Mal Año", lat: 19.9184, lon: -74.9949, offshore_direction: 47, swell_window: [162, 292], offshore_km: 5.0, break_type: beach, <<: *cu }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

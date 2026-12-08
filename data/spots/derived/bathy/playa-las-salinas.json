@@ -1,0 +1,72 @@
+{
+  "spot": "playa-las-salinas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -27.2904,
+    -70.9381
+  ],
+  "bearing_seaward_deg": 252.0,
+  "nearshore_depth_m": 14.0,
+  "offshore_depth_m": 1086.0,
+  "mean_slope_m_per_km": 60.39,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -27.29109,
+      "lon": -70.94051,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -27.29179,
+      "lon": -70.94291,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -27.29318,
+      "lon": -70.94772,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -27.29596,
+      "lon": -70.95735,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -27.29873,
+      "lon": -70.96698,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -27.30429,
+      "lon": -70.98623,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -27.31261,
+      "lon": -71.01511,
+      "depth_m": 170.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -27.3237,
+      "lon": -71.05363,
+      "depth_m": 571.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -27.34032,
+      "lon": -71.11142,
+      "depth_m": 1086.0
+    }
+  ]
+}

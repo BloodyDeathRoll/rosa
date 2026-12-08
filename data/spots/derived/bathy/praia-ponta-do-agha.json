@@ -1,0 +1,72 @@
+{
+  "spot": "praia-ponta-do-agha",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -20.8582,
+    -40.7533
+  ],
+  "bearing_seaward_deg": 121.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 24.0,
+  "mean_slope_m_per_km": 1.13,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -20.85936,
+      "lon": -40.75124,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -20.86052,
+      "lon": -40.74918,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -20.86283,
+      "lon": -40.74505,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -20.86746,
+      "lon": -40.7368,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -20.87209,
+      "lon": -40.72855,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -20.88135,
+      "lon": -40.71205,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -20.89524,
+      "lon": -40.68729,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -20.91375,
+      "lon": -40.65427,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -20.94151,
+      "lon": -40.60473,
+      "depth_m": 24.0
+    }
+  ]
+}

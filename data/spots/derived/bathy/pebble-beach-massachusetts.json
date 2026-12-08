@@ -1,0 +1,72 @@
+{
+  "spot": "pebble-beach-massachusetts",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.2418,
+    -69.9931
+  ],
+  "bearing_seaward_deg": 164.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 17.0,
+  "mean_slope_m_per_km": 0.73,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.23964,
+      "lon": -69.99228,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.23748,
+      "lon": -69.99145,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.23316,
+      "lon": -69.9898,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.22451,
+      "lon": -69.98651,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.21587,
+      "lon": -69.98321,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.19857,
+      "lon": -69.97663,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.17264,
+      "lon": -69.96675,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.13806,
+      "lon": -69.9536,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.08618,
+      "lon": -69.9339,
+      "depth_m": 17.0
+    }
+  ]
+}

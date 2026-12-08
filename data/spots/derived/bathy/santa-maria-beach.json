@@ -1,0 +1,72 @@
+{
+  "spot": "santa-maria-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.0152,
+    -122.8536
+  ],
+  "bearing_seaward_deg": 213.0,
+  "nearshore_depth_m": 11.0,
+  "offshore_depth_m": 70.0,
+  "mean_slope_m_per_km": 3.32,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.01331,
+      "lon": -122.85515,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.01143,
+      "lon": -122.85671,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.00766,
+      "lon": -122.85982,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.00011,
+      "lon": -122.86603,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.99257,
+      "lon": -122.87225,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.97748,
+      "lon": -122.88467,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.95485,
+      "lon": -122.9033,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.92467,
+      "lon": -122.92811,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.87939,
+      "lon": -122.9653,
+      "depth_m": 70.0
+    }
+  ]
+}

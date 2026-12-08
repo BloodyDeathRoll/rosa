@@ -1,0 +1,72 @@
+{
+  "spot": "westdale-bay",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    51.7082,
+    -5.1889
+  ],
+  "bearing_seaward_deg": 270.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 52.0,
+  "mean_slope_m_per_km": 2.42,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 51.7082,
+      "lon": -5.19253,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 51.7082,
+      "lon": -5.19616,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 51.7082,
+      "lon": -5.20341,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 51.7082,
+      "lon": -5.21793,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 51.70819,
+      "lon": -5.23244,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 51.70818,
+      "lon": -5.26146,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 51.70814,
+      "lon": -5.305,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 51.70807,
+      "lon": -5.36306,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 51.70791,
+      "lon": -5.45013,
+      "depth_m": 52.0
+    }
+  ]
+}

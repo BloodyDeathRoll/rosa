@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-kerouriec",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    47.621,
+    -3.189
+  ],
+  "bearing_seaward_deg": 227.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 39.0,
+  "mean_slope_m_per_km": 2.14,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 47.61947,
+      "lon": -3.19144,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 47.61793,
+      "lon": -3.19388,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 47.61487,
+      "lon": -3.19876,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 47.60873,
+      "lon": -3.20851,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 47.6026,
+      "lon": -3.21826,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 47.59032,
+      "lon": -3.23776,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 47.57191,
+      "lon": -3.26699,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 47.54734,
+      "lon": -3.30593,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 47.51047,
+      "lon": -3.36427,
+      "depth_m": 39.0
+    }
+  ]
+}

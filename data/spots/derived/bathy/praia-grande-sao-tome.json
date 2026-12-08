@@ -1,0 +1,72 @@
+{
+  "spot": "praia-grande-sao-tome",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    0.0852,
+    6.5708
+  ],
+  "bearing_seaward_deg": 163.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 1859.0,
+  "mean_slope_m_per_km": 104.9,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 0.08305,
+      "lon": 6.57146,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 0.0809,
+      "lon": 6.57211,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 0.0766,
+      "lon": 6.57343,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 0.068,
+      "lon": 6.57606,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 0.0594,
+      "lon": 6.57869,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 0.0422,
+      "lon": 6.58395,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 0.0164,
+      "lon": 6.59183,
+      "depth_m": 506.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -0.018,
+      "lon": 6.60235,
+      "depth_m": 866.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -0.0696,
+      "lon": 6.61813,
+      "depth_m": 1859.0
+    }
+  ]
+}

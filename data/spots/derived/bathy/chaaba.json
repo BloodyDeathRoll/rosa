@@ -1,0 +1,72 @@
+{
+  "spot": "chaaba",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    32.0588,
+    -9.3358
+  ],
+  "bearing_seaward_deg": 309.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 45.0,
+  "mean_slope_m_per_km": 2.82,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 32.06021,
+      "lon": -9.33786,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 32.06163,
+      "lon": -9.33992,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 32.06446,
+      "lon": -9.34405,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 32.07012,
+      "lon": -9.3523,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 32.07578,
+      "lon": -9.36054,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 32.08709,
+      "lon": -9.37705,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 32.10406,
+      "lon": -9.40181,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 32.12668,
+      "lon": -9.43483,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 32.16059,
+      "lon": -9.4844,
+      "depth_m": 45.0
+    }
+  ]
+}

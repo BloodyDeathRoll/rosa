@@ -1,0 +1,72 @@
+{
+  "spot": "panjal-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    8.1586,
+    77.6593
+  ],
+  "bearing_seaward_deg": 164.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 29.0,
+  "mean_slope_m_per_km": 1.13,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 8.15644,
+      "lon": 77.65993,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 8.15428,
+      "lon": 77.66055,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 8.14996,
+      "lon": 77.6618,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 8.14131,
+      "lon": 77.66431,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 8.13267,
+      "lon": 77.66681,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 8.11538,
+      "lon": 77.67182,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 8.08944,
+      "lon": 77.67933,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 8.05486,
+      "lon": 77.68934,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 8.00299,
+      "lon": 77.70436,
+      "depth_m": 29.0
+    }
+  ]
+}

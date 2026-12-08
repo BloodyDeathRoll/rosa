@@ -1,0 +1,72 @@
+{
+  "spot": "playa-las-coloradas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    19.0479,
+    -104.3296
+  ],
+  "bearing_seaward_deg": 260.0,
+  "nearshore_depth_m": -31.0,
+  "offshore_depth_m": 241.0,
+  "mean_slope_m_per_km": 15.32,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 19.04751,
+      "lon": -104.33194,
+      "depth_m": -31.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 19.04712,
+      "lon": -104.33428,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 19.04634,
+      "lon": -104.33897,
+      "depth_m": 63.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 19.04478,
+      "lon": -104.34834,
+      "depth_m": 72.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 19.04321,
+      "lon": -104.35771,
+      "depth_m": 79.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 19.04009,
+      "lon": -104.37645,
+      "depth_m": 98.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 19.03539,
+      "lon": -104.40455,
+      "depth_m": 109.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 19.02913,
+      "lon": -104.44202,
+      "depth_m": 156.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 19.01971,
+      "lon": -104.49822,
+      "depth_m": 241.0
+    }
+  ]
+}

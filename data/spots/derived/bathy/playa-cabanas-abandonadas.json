@@ -1,0 +1,72 @@
+{
+  "spot": "playa-cabanas-abandonadas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    15.689,
+    -96.3902
+  ],
+  "bearing_seaward_deg": 198.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 1699.0,
+  "mean_slope_m_per_km": 96.0,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 15.68686,
+      "lon": -96.39092,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 15.68472,
+      "lon": -96.39164,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 15.68045,
+      "lon": -96.39309,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 15.67189,
+      "lon": -96.39597,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 15.66334,
+      "lon": -96.39886,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 15.64623,
+      "lon": -96.40463,
+      "depth_m": 79.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 15.62057,
+      "lon": -96.41329,
+      "depth_m": 244.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 15.58636,
+      "lon": -96.42482,
+      "depth_m": 1199.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 15.53504,
+      "lon": -96.44212,
+      "depth_m": 1699.0
+    }
+  ]
+}

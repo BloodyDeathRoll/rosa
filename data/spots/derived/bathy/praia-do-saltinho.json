@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-saltinho",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.7944,
+    -8.8018
+  ],
+  "bearing_seaward_deg": 266.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 160.0,
+  "mean_slope_m_per_km": 8.51,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.79424,
+      "lon": -8.80464,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.79409,
+      "lon": -8.80748,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.79377,
+      "lon": -8.81315,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.79314,
+      "lon": -8.82451,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.79251,
+      "lon": -8.83586,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.79125,
+      "lon": -8.85856,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.78935,
+      "lon": -8.89262,
+      "depth_m": 95.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.78679,
+      "lon": -8.93802,
+      "depth_m": 133.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.78293,
+      "lon": -9.00612,
+      "depth_m": 160.0
+    }
+  ]
+}

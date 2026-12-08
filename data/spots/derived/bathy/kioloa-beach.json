@@ -1,0 +1,72 @@
+{
+  "spot": "kioloa-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.5499,
+    150.3828
+  ],
+  "bearing_seaward_deg": 94.0,
+  "nearshore_depth_m": -8.0,
+  "offshore_depth_m": 130.0,
+  "mean_slope_m_per_km": 7.77,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.55006,
+      "lon": 150.38556,
+      "depth_m": -8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.55021,
+      "lon": 150.38831,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.55053,
+      "lon": 150.39383,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.55115,
+      "lon": 150.40485,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.55178,
+      "lon": 150.41588,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.55302,
+      "lon": 150.43793,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.55489,
+      "lon": 150.47102,
+      "depth_m": 110.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.55736,
+      "lon": 150.51513,
+      "depth_m": 120.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.56103,
+      "lon": 150.58131,
+      "depth_m": 130.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-toro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -37.69,
+    -73.655
+  ],
+  "bearing_seaward_deg": 288.0,
+  "nearshore_depth_m": -31.0,
+  "offshore_depth_m": 437.0,
+  "mean_slope_m_per_km": 26.37,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -37.68931,
+      "lon": -73.6577,
+      "depth_m": -31.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -37.68861,
+      "lon": -73.6604,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -37.68722,
+      "lon": -73.66581,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -37.68444,
+      "lon": -73.67662,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -37.68166,
+      "lon": -73.68742,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -37.67609,
+      "lon": -73.70903,
+      "depth_m": 88.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -37.66774,
+      "lon": -73.74144,
+      "depth_m": 169.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -37.65658,
+      "lon": -73.78464,
+      "depth_m": 252.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -37.63982,
+      "lon": -73.84942,
+      "depth_m": 437.0
+    }
+  ]
+}

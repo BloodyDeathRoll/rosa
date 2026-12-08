@@ -1,0 +1,72 @@
+{
+  "spot": "rethymnon-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    35.3684,
+    24.5017
+  ],
+  "bearing_seaward_deg": 349.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 568.0,
+  "mean_slope_m_per_km": 31.72,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 35.37061,
+      "lon": 24.50117,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 35.37281,
+      "lon": 24.50065,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 35.37723,
+      "lon": 24.4996,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 35.38606,
+      "lon": 24.49749,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 35.39488,
+      "lon": 24.49538,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 35.41254,
+      "lon": 24.49117,
+      "depth_m": 119.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 35.43902,
+      "lon": 24.48485,
+      "depth_m": 206.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 35.47433,
+      "lon": 24.47641,
+      "depth_m": 365.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 35.5273,
+      "lon": 24.46375,
+      "depth_m": 568.0
+    }
+  ]
+}

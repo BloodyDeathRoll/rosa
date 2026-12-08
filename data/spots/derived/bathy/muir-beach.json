@@ -1,0 +1,72 @@
+{
+  "spot": "muir-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.8597,
+    -122.5771
+  ],
+  "bearing_seaward_deg": 183.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 26.0,
+  "mean_slope_m_per_km": 0.96,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.85745,
+      "lon": -122.57725,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.85521,
+      "lon": -122.5774,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.85072,
+      "lon": -122.5777,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.84174,
+      "lon": -122.57829,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.83276,
+      "lon": -122.57889,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.8148,
+      "lon": -122.58008,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.78785,
+      "lon": -122.58186,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.75193,
+      "lon": -122.58424,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.69804,
+      "lon": -122.58781,
+      "depth_m": 26.0
+    }
+  ]
+}

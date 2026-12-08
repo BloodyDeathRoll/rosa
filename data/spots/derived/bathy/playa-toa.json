@@ -1,0 +1,72 @@
+{
+  "spot": "playa-toa",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    20.3858,
+    -74.5263
+  ],
+  "bearing_seaward_deg": 62.0,
+  "nearshore_depth_m": 27.0,
+  "offshore_depth_m": 988.0,
+  "mean_slope_m_per_km": 54.14,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 20.38686,
+      "lon": -74.52418,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 20.38791,
+      "lon": -74.52206,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 20.39002,
+      "lon": -74.51783,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 20.39424,
+      "lon": -74.50936,
+      "depth_m": 143.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 20.39846,
+      "lon": -74.50088,
+      "depth_m": 233.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 20.40691,
+      "lon": -74.48394,
+      "depth_m": 464.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 20.41956,
+      "lon": -74.45852,
+      "depth_m": 754.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 20.43644,
+      "lon": -74.42461,
+      "depth_m": 817.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 20.46173,
+      "lon": -74.37375,
+      "depth_m": 988.0
+    }
+  ]
+}

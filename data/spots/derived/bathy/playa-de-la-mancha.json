@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-la-mancha",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    19.5932,
+    -96.3783
+  ],
+  "bearing_seaward_deg": 100.0,
+  "nearshore_depth_m": -13.0,
+  "offshore_depth_m": 66.0,
+  "mean_slope_m_per_km": 4.45,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 19.59281,
+      "lon": -96.37595,
+      "depth_m": -13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 19.59242,
+      "lon": -96.3736,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 19.59164,
+      "lon": -96.3689,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 19.59008,
+      "lon": -96.3595,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 19.58851,
+      "lon": -96.3501,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 19.58539,
+      "lon": -96.3313,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 19.58069,
+      "lon": -96.3031,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 19.57443,
+      "lon": -96.2655,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 19.56501,
+      "lon": -96.20911,
+      "depth_m": 66.0
+    }
+  ]
+}

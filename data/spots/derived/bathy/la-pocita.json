@@ -1,0 +1,72 @@
+{
+  "spot": "la-pocita",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    18.5129,
+    -67.0368
+  ],
+  "bearing_seaward_deg": 24.0,
+  "nearshore_depth_m": -5.0,
+  "offshore_depth_m": 1283.0,
+  "mean_slope_m_per_km": 72.56,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 18.51495,
+      "lon": -67.03584,
+      "depth_m": -5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 18.51701,
+      "lon": -67.03487,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 18.52112,
+      "lon": -67.03294,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 18.52933,
+      "lon": -67.02908,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 18.53755,
+      "lon": -67.02523,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 18.55398,
+      "lon": -67.01751,
+      "depth_m": 95.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 18.57862,
+      "lon": -67.00593,
+      "depth_m": 487.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 18.61148,
+      "lon": -66.99048,
+      "depth_m": 929.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 18.66077,
+      "lon": -66.96731,
+      "depth_m": 1283.0
+    }
+  ]
+}

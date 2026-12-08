@@ -1,0 +1,72 @@
+{
+  "spot": "royal-palms-county-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.7195,
+    -118.326
+  ],
+  "bearing_seaward_deg": 216.0,
+  "nearshore_depth_m": -32.0,
+  "offshore_depth_m": 885.0,
+  "mean_slope_m_per_km": 51.66,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.71768,
+      "lon": -118.32759,
+      "depth_m": -32.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.71586,
+      "lon": -118.32918,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.71222,
+      "lon": -118.33235,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.70495,
+      "lon": -118.33871,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.69767,
+      "lon": -118.34506,
+      "depth_m": 62.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.68312,
+      "lon": -118.35776,
+      "depth_m": 596.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.66128,
+      "lon": -118.37681,
+      "depth_m": 785.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.63217,
+      "lon": -118.40219,
+      "depth_m": 843.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.58849,
+      "lon": -118.44022,
+      "depth_m": 885.0
+    }
+  ]
+}

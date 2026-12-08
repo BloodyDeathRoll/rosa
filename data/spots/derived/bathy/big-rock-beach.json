@@ -1,0 +1,72 @@
+{
+  "spot": "big-rock-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -41.0754,
+    172.1031
+  ],
+  "bearing_seaward_deg": 253.0,
+  "nearshore_depth_m": -85.0,
+  "offshore_depth_m": 101.0,
+  "mean_slope_m_per_km": 10.48,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -41.07606,
+      "lon": 172.10025,
+      "depth_m": -85.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -41.07671,
+      "lon": 172.0974,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -41.07803,
+      "lon": 172.09169,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -41.08066,
+      "lon": 172.08028,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -41.08328,
+      "lon": 172.06887,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -41.08853,
+      "lon": 172.04605,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -41.0964,
+      "lon": 172.0118,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -41.10687,
+      "lon": 171.96613,
+      "depth_m": 82.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -41.12255,
+      "lon": 171.8976,
+      "depth_m": 101.0
+    }
+  ]
+}

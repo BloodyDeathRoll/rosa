@@ -1,0 +1,72 @@
+{
+  "spot": "playa-los-rubios",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.7115,
+    -4.2416
+  ],
+  "bearing_seaward_deg": 180.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 376.0,
+  "mean_slope_m_per_km": 21.52,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.70925,
+      "lon": -4.2416,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.707,
+      "lon": -4.2416,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.70251,
+      "lon": -4.2416,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.69351,
+      "lon": -4.2416,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.68452,
+      "lon": -4.2416,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.66653,
+      "lon": -4.2416,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.63955,
+      "lon": -4.2416,
+      "depth_m": 204.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.60358,
+      "lon": -4.2416,
+      "depth_m": 274.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.54962,
+      "lon": -4.2416,
+      "depth_m": 376.0
+    }
+  ]
+}

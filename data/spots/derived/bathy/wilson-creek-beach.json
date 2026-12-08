@@ -1,0 +1,72 @@
+{
+  "spot": "wilson-creek-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.6021,
+    -124.1004
+  ],
+  "bearing_seaward_deg": 267.0,
+  "nearshore_depth_m": -33.0,
+  "offshore_depth_m": 66.0,
+  "mean_slope_m_per_km": 5.58,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.60198,
+      "lon": -124.1034,
+      "depth_m": -33.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.60186,
+      "lon": -124.10641,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.60163,
+      "lon": -124.11241,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.60116,
+      "lon": -124.12442,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.60068,
+      "lon": -124.13643,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.59973,
+      "lon": -124.16045,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.59829,
+      "lon": -124.19648,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.59636,
+      "lon": -124.24451,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.59343,
+      "lon": -124.31655,
+      "depth_m": 66.0
+    }
+  ]
+}

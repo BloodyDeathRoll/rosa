@@ -1,0 +1,72 @@
+{
+  "spot": "hwajin-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.2492,
+    129.3758
+  ],
+  "bearing_seaward_deg": 60.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 123.0,
+  "mean_slope_m_per_km": 6.54,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.25032,
+      "lon": 129.37821,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.25145,
+      "lon": 129.38063,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.2537,
+      "lon": 129.38546,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.25819,
+      "lon": 129.39512,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.26269,
+      "lon": 129.40478,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.27167,
+      "lon": 129.4241,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.28515,
+      "lon": 129.4531,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.3031,
+      "lon": 129.49177,
+      "depth_m": 87.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.33001,
+      "lon": 129.54982,
+      "depth_m": 123.0
+    }
+  ]
+}

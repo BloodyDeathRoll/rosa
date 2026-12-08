@@ -1,0 +1,72 @@
+{
+  "spot": "wright-s-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.4024,
+    -123.0976
+  ],
+  "bearing_seaward_deg": 237.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 100.0,
+  "mean_slope_m_per_km": 5.13,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.40118,
+      "lon": -123.10001,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.39995,
+      "lon": -123.10241,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.3975,
+      "lon": -123.10722,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.3926,
+      "lon": -123.11685,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.3877,
+      "lon": -123.12647,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.3779,
+      "lon": -123.14571,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.36319,
+      "lon": -123.17455,
+      "depth_m": 79.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.34357,
+      "lon": -123.213,
+      "depth_m": 90.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.31411,
+      "lon": -123.27063,
+      "depth_m": 100.0
+    }
+  ]
+}

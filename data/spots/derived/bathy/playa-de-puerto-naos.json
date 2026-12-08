@@ -1,0 +1,72 @@
+{
+  "spot": "playa-de-puerto-naos",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    28.5853,
+    -17.9102
+  ],
+  "bearing_seaward_deg": 191.0,
+  "nearshore_depth_m": -56.0,
+  "offshore_depth_m": 2468.0,
+  "mean_slope_m_per_km": 142.2,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 28.58309,
+      "lon": -17.91069,
+      "depth_m": -56.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 28.58089,
+      "lon": -17.91118,
+      "depth_m": -56.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 28.57647,
+      "lon": -17.91215,
+      "depth_m": 142.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 28.56764,
+      "lon": -17.91411,
+      "depth_m": 517.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 28.55882,
+      "lon": -17.91606,
+      "depth_m": 714.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 28.54116,
+      "lon": -17.91997,
+      "depth_m": 979.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 28.51468,
+      "lon": -17.92582,
+      "depth_m": 1391.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 28.47936,
+      "lon": -17.93363,
+      "depth_m": 1816.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 28.42639,
+      "lon": -17.94532,
+      "depth_m": 2468.0
+    }
+  ]
+}

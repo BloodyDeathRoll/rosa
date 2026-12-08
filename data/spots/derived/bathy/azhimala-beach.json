@@ -1,0 +1,72 @@
+{
+  "spot": "azhimala-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    8.352,
+    77.0193
+  ],
+  "bearing_seaward_deg": 213.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 54.0,
+  "mean_slope_m_per_km": 2.48,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 8.35011,
+      "lon": 77.01806,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 8.34823,
+      "lon": 77.01682,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 8.34446,
+      "lon": 77.01435,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 8.33692,
+      "lon": 77.0094,
+      "depth_m": 23.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 8.32937,
+      "lon": 77.00445,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 8.31429,
+      "lon": 76.99455,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 8.29166,
+      "lon": 76.9797,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 8.26149,
+      "lon": 76.95991,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 8.21623,
+      "lon": 76.93022,
+      "depth_m": 54.0
+    }
+  ]
+}

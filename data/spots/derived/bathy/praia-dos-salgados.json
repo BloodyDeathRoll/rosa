@@ -1,0 +1,72 @@
+{
+  "spot": "praia-dos-salgados",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0857,
+    -8.3239
+  ],
+  "bearing_seaward_deg": 216.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 81.0,
+  "mean_slope_m_per_km": 4.62,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.08388,
+      "lon": -8.32556,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.08206,
+      "lon": -8.32721,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.07842,
+      "lon": -8.33053,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.07115,
+      "lon": -8.33715,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.06387,
+      "lon": -8.34377,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.04932,
+      "lon": -8.35702,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.02748,
+      "lon": -8.37687,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.99837,
+      "lon": -8.40332,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.95468,
+      "lon": -8.44297,
+      "depth_m": 81.0
+    }
+  ]
+}

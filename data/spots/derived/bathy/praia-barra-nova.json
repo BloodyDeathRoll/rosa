@@ -1,0 +1,72 @@
+{
+  "spot": "praia-barra-nova",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -18.9978,
+    -39.7328
+  ],
+  "bearing_seaward_deg": 81.0,
+  "nearshore_depth_m": 19.0,
+  "offshore_depth_m": 23.0,
+  "mean_slope_m_per_km": 0.23,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -18.99745,
+      "lon": -39.73045,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -18.9971,
+      "lon": -39.7281,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -18.99639,
+      "lon": -39.72341,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -18.99499,
+      "lon": -39.71401,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -18.99358,
+      "lon": -39.70462,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -18.99076,
+      "lon": -39.68583,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -18.98653,
+      "lon": -39.65765,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -18.98088,
+      "lon": -39.62008,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -18.9724,
+      "lon": -39.56373,
+      "depth_m": 23.0
+    }
+  ]
+}

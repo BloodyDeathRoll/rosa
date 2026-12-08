@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-barra-do-ribeira",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -24.6545,
+    -47.3829
+  ],
+  "bearing_seaward_deg": 155.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 23.0,
+  "mean_slope_m_per_km": 1.01,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -24.65654,
+      "lon": -47.38185,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -24.65858,
+      "lon": -47.38081,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -24.66265,
+      "lon": -47.37872,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -24.6708,
+      "lon": -47.37454,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -24.67895,
+      "lon": -47.37035,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -24.69525,
+      "lon": -47.36198,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -24.7197,
+      "lon": -47.34943,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -24.7523,
+      "lon": -47.33268,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -24.80119,
+      "lon": -47.30754,
+      "depth_m": 23.0
+    }
+  ]
+}

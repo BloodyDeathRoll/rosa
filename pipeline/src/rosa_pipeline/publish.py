@@ -340,6 +340,16 @@ def _blend_attribution(has_spectral: bool, has_peak_periods: bool) -> str:
     return " · ".join(parts)
 
 
+# the break type as the "Surfer level" card names it
+_BREAK_LABEL = {
+    "beach": "Beach break",
+    "reef": "Reef break",
+    "point": "Point break",
+    "rivermouth": "Rivermouth",
+    "jetty": "Jetty break",
+}
+
+
 def build_payload(
     spot: Spot,
     scored: list[ScoredHour],
@@ -475,6 +485,23 @@ def build_payload(
             # search-only: the town a break is often known by. Key omitted when unset.
             **({"town": spot.town} if spot.town else {}),
             "tide_best": spot.tide_best,
+            # break geometry for the spot page's "About the break" card and the
+            # prerendered spot text (web/src/spotFacts.ts): which way the break faces,
+            # the swell window, where offshore wind blows from. Display only.
+            "shore_normal": spot.shore_normal,
+            "swell_window": list(spot.swell_window),
+            "offshore_direction": spot.offshore_direction,
+            # the surfer level (web/src/spotFacts.ts), on every spot: the break's own where
+            # the spot DB holds one (researched hazards), else the break type's - a beach
+            # break Beginner to Expert, any other Intermediate to Pro. Display only.
+            "break_type": spot.break_type,
+            "level": {
+                "range": list(spot.level or ((0, 2) if spot.break_type == "beach" else (1, 3))),
+                "why": [
+                    ["Break", _BREAK_LABEL.get(spot.break_type, spot.break_type.capitalize())],
+                    *([["Hazards", spot.hazards]] if spot.hazards else []),
+                ],
+            },
             # swim mode's shore type; key omitted when unset, so today's output is unchanged
             **({"shore": spot.shore} if spot.shore else {}),
             "lat": spot.lat,

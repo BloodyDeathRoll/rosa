@@ -1,0 +1,72 @@
+{
+  "spot": "praia-jale",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    0.0419,
+    6.5116
+  ],
+  "bearing_seaward_deg": 261.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 2342.0,
+  "mean_slope_m_per_km": 132.0,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 0.04155,
+      "lon": 6.50938,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 0.0412,
+      "lon": 6.50716,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 0.04049,
+      "lon": 6.50272,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 0.03909,
+      "lon": 6.49384,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 0.03768,
+      "lon": 6.48495,
+      "depth_m": 60.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 0.03487,
+      "lon": 6.46719,
+      "depth_m": 506.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 0.03065,
+      "lon": 6.44054,
+      "depth_m": 1362.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 0.02502,
+      "lon": 6.40501,
+      "depth_m": 1942.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 0.01658,
+      "lon": 6.35172,
+      "depth_m": 2342.0
+    }
+  ]
+}

@@ -24,9 +24,29 @@ spots:
   # tools/spot-seed/work/west-java/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: cimaja, name: "Cimaja", town: "Cimaja", lat: -6.9608, lon: 106.4871, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: karang-haji, name: "Karang Haji", town: "Cimaja", lat: -6.9632, lon: 106.4976, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: sawarna, name: "Sawarna", town: "Sawarna", lat: -6.9856, lon: 106.3071, offshore_direction: 51, swell_window: [166, 296], offshore_km: 5.0, <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: ombak-tujuh, name: "Ombak Tujuh", town: "Ujung Genteng", lat: -7.2768, lon: 106.3744, offshore_direction: 60, swell_window: [175, 305], offshore_km: 5.0, <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: turtles, name: "Turtles", town: "Ujung Genteng", lat: -7.3696, lon: 106.3963, offshore_direction: 95, swell_window: [210, 340], offshore_km: 5.0, <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
-  - { id: batu-karas, name: "Batu Karas", town: "Batu Karas", lat: -7.7497, lon: 108.5021, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: cimaja, name: "Cimaja", town: "Cimaja", lat: -6.9608, lon: 106.4871, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, level: [intermediate, pro], hazards: "Rocks", <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: karang-haji, name: "Karang Haji", town: "Cimaja", lat: -6.9632, lon: 106.4976, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, level: [intermediate, pro], hazards: "Rocks", <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: sawarna, name: "Sawarna", town: "Sawarna", lat: -6.9856, lon: 106.3071, offshore_direction: 51, swell_window: [166, 296], offshore_km: 5.0, level: [intermediate, pro], hazards: "Rocks", <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: ombak-tujuh, name: "Ombak Tujuh", town: "Ujung Genteng", lat: -7.2768, lon: 106.3744, offshore_direction: 60, swell_window: [175, 305], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, big waves, rocks", <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: turtles, name: "Turtles", town: "Ujung Genteng", lat: -7.3696, lon: 106.3963, offshore_direction: 95, swell_window: [210, 340], offshore_km: 5.0, level: [intermediate, pro], hazards: "Rocks", <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
+  - { id: batu-karas, name: "Batu Karas", town: "Batu Karas", lat: -7.7497, lon: 108.5021, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, level: [expert, pro], hazards: "Big waves, rocks", <<: *wjv }  # sat-verified 2026-09-02 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - west-java, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pantai-karangwahu, name: "Pantai Karangwahu", town: "Karangpapak", lat: -6.9567, lon: 106.4646, offshore_direction: 28, swell_window: [143, 273], offshore_km: 5.0, break_type: beach, level: [expert, pro], hazards: "Shallow reef, strong currents", <<: *wjv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+  - { id: pangandaran-beach, name: "Pangandaran Beach", town: "Pangandaran", lat: -7.6883, lon: 108.6417, offshore_direction: 27, swell_window: [142, 272], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Rocks, rip currents, strong currents", <<: *wjv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+
+  # ==== SEEDED 2026-11-30 - west-java, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: cibareno-beach-banten, name: "Cibareno Beach - Banten", town: "Cibareno", lat: -6.9795, lon: 106.3960, offshore_direction: 6, swell_window: [121, 251], offshore_km: 5.0, break_type: beach, <<: *wjv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: pantai-keusik-urug, name: "Pantai Keusik Urug", town: "Buniasih", lat: -7.4285, lon: 106.7199, offshore_direction: 5, swell_window: [120, 250], offshore_km: 5.0, break_type: beach, <<: *wjv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: pantai-apra, name: "Pantai Apra", town: "Sindangbarang", lat: -7.4614, lon: 107.1299, offshore_direction: 13, swell_window: [128, 258], offshore_km: 5.0, break_type: beach, <<: *wjv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: pantai-cemara-cipanglay, name: "Pantai Cemara Cipanglay", town: "Cidaun", lat: -7.4992, lon: 107.3530, offshore_direction: 3, swell_window: [118, 248], offshore_km: 5.0, break_type: beach, <<: *wjv }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

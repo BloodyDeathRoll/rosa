@@ -1,0 +1,72 @@
+{
+  "spot": "praia-torrao-do-lameiro",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.8288,
+    -8.6906
+  ],
+  "bearing_seaward_deg": 275.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 49.0,
+  "mean_slope_m_per_km": 2.7,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.829,
+      "lon": -8.69356,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.82919,
+      "lon": -8.69652,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.82958,
+      "lon": -8.70244,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.83037,
+      "lon": -8.71428,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.83115,
+      "lon": -8.72612,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.8327,
+      "lon": -8.7498,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.83503,
+      "lon": -8.78533,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.83812,
+      "lon": -8.8327,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.84271,
+      "lon": -8.90377,
+      "depth_m": 49.0
+    }
+  ]
+}

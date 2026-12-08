@@ -1,0 +1,72 @@
+{
+  "spot": "platja-de-la-pedra-roja",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    39.8055,
+    -0.126
+  ],
+  "bearing_seaward_deg": 128.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 70.0,
+  "mean_slope_m_per_km": 3.83,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 39.80412,
+      "lon": -0.12369,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 39.80273,
+      "lon": -0.12139,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 39.79996,
+      "lon": -0.11678,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 39.79443,
+      "lon": -0.10755,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 39.78889,
+      "lon": -0.09833,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 39.77781,
+      "lon": -0.07989,
+      "depth_m": 25.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 39.76118,
+      "lon": -0.05225,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 39.73901,
+      "lon": -0.01541,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 39.70572,
+      "lon": 0.03981,
+      "depth_m": 70.0
+    }
+  ]
+}

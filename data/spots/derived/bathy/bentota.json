@@ -1,0 +1,72 @@
+{
+  "spot": "bentota",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    6.4089,
+    79.9994
+  ],
+  "bearing_seaward_deg": 241.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 57.0,
+  "mean_slope_m_per_km": 3.38,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 6.40781,
+      "lon": 79.99742,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 6.40672,
+      "lon": 79.99544,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 6.40454,
+      "lon": 79.99148,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 6.40018,
+      "lon": 79.98357,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 6.39582,
+      "lon": 79.97566,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 6.3871,
+      "lon": 79.95983,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 6.37402,
+      "lon": 79.93608,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 6.35657,
+      "lon": 79.90443,
+      "depth_m": 59.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 6.3304,
+      "lon": 79.85695,
+      "depth_m": 57.0
+    }
+  ]
+}

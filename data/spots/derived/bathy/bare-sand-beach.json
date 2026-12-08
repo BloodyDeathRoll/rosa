@@ -1,0 +1,72 @@
+{
+  "spot": "bare-sand-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    34.6757,
+    -76.4844
+  ],
+  "bearing_seaward_deg": 125.0,
+  "nearshore_depth_m": 7.0,
+  "offshore_depth_m": 25.0,
+  "mean_slope_m_per_km": 1.01,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 34.67441,
+      "lon": -76.48216,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 34.67312,
+      "lon": -76.47992,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 34.67054,
+      "lon": -76.47544,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 34.66538,
+      "lon": -76.46649,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 34.66022,
+      "lon": -76.45753,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 34.6499,
+      "lon": -76.43962,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 34.63441,
+      "lon": -76.41277,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 34.61375,
+      "lon": -76.37699,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 34.58274,
+      "lon": -76.32334,
+      "depth_m": 25.0
+    }
+  ]
+}

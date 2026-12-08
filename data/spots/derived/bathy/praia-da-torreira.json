@@ -1,0 +1,72 @@
+{
+  "spot": "praia-da-torreira",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    40.7467,
+    -8.7194
+  ],
+  "bearing_seaward_deg": 297.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 48.0,
+  "mean_slope_m_per_km": 2.59,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 40.74772,
+      "lon": -8.72204,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 40.74874,
+      "lon": -8.72469,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 40.75078,
+      "lon": -8.72998,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 40.75486,
+      "lon": -8.74056,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 40.75894,
+      "lon": -8.75114,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 40.7671,
+      "lon": -8.7723,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 40.77933,
+      "lon": -8.80406,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 40.79562,
+      "lon": -8.84641,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.82003,
+      "lon": -8.90999,
+      "depth_m": 48.0
+    }
+  ]
+}

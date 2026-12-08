@@ -1,7 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { HomeIcon, MapIcon, StarIcon, UserIcon, WavesIcon } from "./components/icons";
 import { BottomGlow } from "./components/BottomGlow";
-import { DesktopBar } from "./components/DesktopBar";
+import { DesktopBar, DesktopFooter } from "./components/DesktopBar";
 import { DuplicateNote } from "./components/DuplicateNote";
 import { InstallPrompt } from "./components/InstallPrompt";
 import { ConsentBar } from "./components/ConsentBar";
@@ -15,6 +15,7 @@ import { SettingsPage } from "./pages/SettingsPage";
 import { SearchPage } from "./pages/SearchPage";
 import { SpotPage } from "./pages/SpotPage";
 import { SpotsPage } from "./pages/SpotsPage";
+import { RegionPage, RegionsPage } from "./pages/RegionsPage";
 import { scrollToTop } from "./scroller";
 import { TodayPage } from "./pages/TodayPage";
 import { applyTheme, initialTheme, saveTheme, type Theme } from "./theme";
@@ -77,7 +78,7 @@ export function App() {
 
   // the section a route belongs to: none on a spot page, Profile for About
   const active: Tab | null =
-    route.page === "spot" || route.page === "search"
+    route.page === "spot" || route.page === "search" || route.page === "regions" || route.page === "region"
       ? null
       : route.page === "about"
         ? "settings"
@@ -100,6 +101,10 @@ export function App() {
         <SearchPage />
       ) : route.page === "settings" ? (
         <SettingsPage theme={theme} onSetTheme={onSetTheme} />
+      ) : route.page === "regions" ? (
+        <RegionsPage />
+      ) : route.page === "region" ? (
+        <RegionPage slug={route.slug} />
       ) : route.page === "about" ? (
         <AboutPage doc={route.doc} />
       ) : (
@@ -108,6 +113,8 @@ export function App() {
       {/* Search stays focused (no nav). Spot pages show the nav but light no tab
           (you're deeper than any section). About lives under Profile. */}
       {route.page !== "search" && <TabBar active={active} />}
+      {/* wide screens only (CSS) */}
+      <DesktopFooter />
       <ConsentBar />
       <TangoNotice />
       <ReportNudge />

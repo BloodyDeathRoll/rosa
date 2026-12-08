@@ -1,0 +1,943 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Forecast cycle, every step and failure",
+    "subtitle": "The scheduled run on the Oracle VM rosa-arm, four times a day: pull code, log the forecast at buoys, download and blend the wave models, rate every spot, pick the best spots of the week once a day, deploy the files and rebuild the website on Vercel, then measure and report. Not in code, so not drawn: the cron lines for the weekly cam check and the nightly archive copy to rosa-backup (only the README names them), and the healthchecks.io check settings.",
+    "output": "rosa.advanced.forecast-cycle.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    {
+      "id": "always",
+      "label": "Always on beside the cycle"
+    },
+    {
+      "id": "human",
+      "label": "Human"
+    },
+    {
+      "id": "cycle",
+      "label": "Forecast cycle, part 1"
+    },
+    {
+      "id": "cycle_fail",
+      "label": "Part 1 failures",
+      "variant": "exception"
+    },
+    {
+      "id": "daily",
+      "label": "Once a day"
+    },
+    {
+      "id": "publish",
+      "label": "Forecast cycle, part 2"
+    },
+    {
+      "id": "publish_fail",
+      "label": "Part 2 failures",
+      "variant": "exception"
+    },
+    {
+      "id": "watch",
+      "label": "Watching from outside"
+    },
+    {
+      "id": "watch_fail",
+      "label": "Watchdog alerts",
+      "variant": "exception"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cam_watch",
+      "lane": "always",
+      "col": 0,
+      "type": "backend",
+      "label": "Weekly cam check",
+      "sublabel": "read-only, one admin push if a cam is dead",
+      "tag": "bash · cam-watch.sh",
+      "explanation": "deploy/oracle/cam-watch.sh runs tools/cam-scan/scan.py verify --resolve without --apply, so it never races the per-cycle repair over data/spots. It counts OK, DEAD, NEEDS A HUMAN and same-title lines and sends one rosa-pipeline alert naming the dead spots. A clean week costs about 1 YouTube API unit; each dead cam adds a 100-unit channel search. Its cron line is not in the repo (only the README names Mondays 05:40 UTC).",
+      "sources": [
+        {
+          "path": "deploy/oracle/cam-watch.sh",
+          "line": 2,
+          "label": "weekly rot check"
+        },
+        {
+          "path": "deploy/oracle/cam-watch.sh",
+          "line": 39,
+          "end_line": 64,
+          "label": "check and alert"
+        }
+      ]
+    },
+    {
+      "id": "om_self",
+      "lane": "always",
+      "col": 2,
+      "type": "backend",
+      "label": "Self-hosted Open-Meteo",
+      "sublabel": "API plus 2 sync containers, every 5 min from AWS",
+      "tag": "docker compose · open-meteo",
+      "explanation": "Three containers on rosa-arm from one self-built image (open-meteo-local:290493f). open-meteo serves the API on 127.0.0.1:8080 with a 40 GB cache. open-meteo-sync keeps GFS 0.11, GFS 0.25 and HRRR files for wind, gusts, pressure and temperature. open-meteo-sync-marine keeps the marine files the buoy archive reads. ROSA_WEATHER_URL and ROSA_MARINE_URL point the pipeline here first; any failure falls back to the public API.",
+      "sources": [
+        {
+          "path": "deploy/oracle/open-meteo/docker-compose.yml",
+          "line": 18,
+          "end_line": 56,
+          "label": "3 services"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/fetch.py",
+          "line": 32,
+          "label": "ROSA_WEATHER_URL"
+        }
+      ]
+    },
+    {
+      "id": "gate_cam",
+      "lane": "human",
+      "col": 0,
+      "type": "external",
+      "icon": "person",
+      "label": "◆ Gate · Commit the new cam id",
+      "sublabel": "from a clone that can push",
+      "tag": "human",
+      "explanation": "The VM holds a read-only deploy key and resets data/spots before every pull, so its cam repair lasts one cycle. The durable fix is a person running scan.py verify --resolve --apply from a clone that can push, and committing the new id to main. Cams with no title match print NEEDS A HUMAN and also wait here.",
+      "sources": [
+        {
+          "path": "deploy/oracle/cam-watch.sh",
+          "line": 9,
+          "end_line": 18,
+          "label": "durable repair is human"
+        }
+      ]
+    },
+    {
+      "id": "gate_om",
+      "lane": "human",
+      "col": 3,
+      "type": "external",
+      "icon": "person",
+      "label": "◆ Gate · Back to official image",
+      "sublabel": "Open-Meteo release with the wind fix",
+      "tag": "human",
+      "explanation": "The box runs a self-built Open-Meteo image because release 1.6.0 predates the HRRR wind-direction fix (#2157). publish.sh step 4g checks the latest GitHub release every cycle and pushes once per new tag; a person then decides whether to return to ghcr.io/open-meteo/open-meteo.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 299,
+          "end_line": 310,
+          "label": "release alert"
+        },
+        {
+          "path": "deploy/oracle/open-meteo/docker-compose.yml",
+          "line": 8,
+          "end_line": 12,
+          "label": "why self-built"
+        }
+      ],
+      "width": 230
+    },
+    {
+      "id": "start",
+      "lane": "cycle",
+      "col": 0,
+      "type": "backend",
+      "icon": "clock",
+      "label": "Start a cycle",
+      "sublabel": "4 times a day: lock, pull code, fix dead cams",
+      "tag": "cron · bash publish.sh",
+      "explanation": "setup.sh installs the cron 20 2,8,14,20 * * * (UTC): 04:20, 10:20, 16:20 and 22:20 Israel winter time, about 2 h after each NOAA run. setup.sh also installs uv, Node and the Vercel CLI. publish.sh takes a flock, loads ~/rosa/.env, resets data/spots, runs git pull --ff-only and uv sync, then step 1b: tools/cam-scan/scan.py verify --resolve --apply swaps a dead YouTube cam id only for a same-title replacement. Non-fatal.",
+      "sources": [
+        {
+          "path": "deploy/oracle/setup.sh",
+          "line": 26,
+          "label": "cron line"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 120,
+          "end_line": 150,
+          "label": "pull and cam repair"
+        },
+        {
+          "path": "tools/cam-scan/scan.py",
+          "line": 13,
+          "label": "verify --resolve --apply"
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "lane": "cycle",
+      "col": 1,
+      "type": "backend",
+      "label": "Log the forecast at every buoy",
+      "sublabel": "the calibration clock, cannot be back-filled",
+      "tag": "python · cli.py archive",
+      "explanation": "rosa-pipeline archive --stations skip appends the current forecast at every registered buoy to data/verify/archive on the VM disk, for the Open-Meteo, GFS-Wave and ECMWF members (default --wave-source all). Alert-and-continue: a failure fires on_fail but the cycle goes on. The station wind arm moved after the deploy (evidence legs).",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 162,
+          "end_line": 163,
+          "label": "step 1"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 440,
+          "end_line": 453,
+          "label": "archive parser"
+        }
+      ]
+    },
+    {
+      "id": "download",
+      "lane": "cycle",
+      "col": 2,
+      "type": "cloud",
+      "label": "Download and blend forecasts",
+      "sublabel": "NOAA GFS-Wave, ECMWF, DWD GWAM, Open-Meteo, OISST",
+      "tag": "python · blend.py",
+      "explanation": "run --all on the default blend arm: ECMWF open data once per run (0-240 h), NOAA GFS-Wave from the NOMADS grib filter per region box (3-hourly to 384 h, 4 requests in flight), blended with W_GFS = 0.5; past ECMWF's horizon GFS-Wave stands alone. Weather is asked FIRST: Open-Meteo gfs_seamless wind, gusts, pressure, temperature, from the self-hosted copy, then api.open-meteo.com, then a cached body under 24 h old. SST from NOAA OISST, peak periods from DWD GWAM; both are guarded and go blank on an outage. Each hour, GFS-Wave's long swell partitions are then scaled toward ECMWF's period bands (the swell check, spectral.reconcile_partitions); it does nothing past ECMWF's 240 h.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1089,
+          "end_line": 1133,
+          "label": "ECMWF then blend"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/blend.py",
+          "line": 120,
+          "label": "W_GFS = 0.5"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/extract.py",
+          "line": 223,
+          "end_line": 225,
+          "label": "swell check"
+        }
+      ],
+      "width": 230
+    },
+    {
+      "id": "rate",
+      "lane": "cycle",
+      "col": 3,
+      "type": "backend",
+      "label": "Work out the surf and rate it",
+      "sublabel": "tide, breaker physics, 0-100 per hour",
+      "tag": "python · cli.py run",
+      "explanation": "rosa-pipeline run --all groups spots by offshore point and scores each point in forked workers (up to 8). extract_hours merges the sources and synthesises tide from committed EOT20 constants; score_hour spreads each swell partition over the spot's window, marches the breaker over the committed bathymetry profile, and rates 0-100 into FLAT, POOR, FAIR, GOOD, FIRING. Measured confidence ceilings come from data/verify/skill.json. A failing spot is counted, never fatal to the batch.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 247,
+          "label": "run parser"
+        },
+        {
+          "path": "pipeline/pyproject.toml",
+          "line": 23,
+          "label": "rosa-pipeline entry"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/score.py",
+          "line": 88,
+          "end_line": 100,
+          "label": "bucket and score_hour"
+        }
+      ]
+    },
+    {
+      "id": "write",
+      "lane": "cycle",
+      "col": 4,
+      "type": "database",
+      "label": "Write spot files and index",
+      "sublabel": "per-spot JSON, spots gone from the database pruned",
+      "tag": "python · publish.py",
+      "explanation": "The parent process replays each point's events in order and writes data/out/spots/<id>.json plus index.json (write_spot_json, update_index), with water clarity and pollution attached. With --all, prune_index drops spots no longer in data/spots, keyed on the database so a skipped spot keeps its last file. The run then returns 0, 4 or 1.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1272,
+          "end_line": 1281,
+          "label": "write per spot"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/publish.py",
+          "line": 569,
+          "label": "write_spot_json"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/publish.py",
+          "line": 663,
+          "label": "prune_index"
+        }
+      ]
+    },
+    {
+      "id": "swellmap",
+      "lane": "cycle",
+      "col": 5,
+      "type": "backend",
+      "label": "Draw the swell maps",
+      "sublabel": "NOAA GFS-Wave fields per basin, non-fatal",
+      "tag": "python · cli.py swellmap",
+      "explanation": "rosa-pipeline swellmap runs run_swellmap_all: one global GFS-Wave download per step feeds both the basin frames and the world layer, written under data/out. On a NOMADS outage it prints a warning and the previous frames keep serving.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 751,
+          "label": "swellmap parser"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 214,
+          "label": "step 2b"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/swellmap.py",
+          "line": 1103,
+          "label": "run_swellmap_all"
+        }
+      ]
+    },
+    {
+      "id": "f_lock",
+      "lane": "cycle_fail",
+      "col": 0,
+      "type": "backend",
+      "icon": "stop",
+      "label": "Skipped · already running",
+      "sublabel": "exit 0, no alert, no healthcheck ping",
+      "tag": "flock",
+      "explanation": "flock -n on ~/.rosa-publish.lock. The loser logs a skip and exits 0 before the ERR trap is set, so no admin alert. It sends no healthcheck ping either, on purpose: an overrun is what the dead-man check is for.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 24,
+          "end_line": 29,
+          "label": "single-instance guard"
+        }
+      ]
+    },
+    {
+      "id": "f_archive",
+      "lane": "cycle_fail",
+      "col": 1,
+      "type": "backend",
+      "icon": "failure",
+      "label": "Archive failed",
+      "sublabel": "admin alert, cycle continues",
+      "tag": "trap on_fail",
+      "explanation": "archive || on_fail \"archive (non-fatal - cycle continues)\": pushes the admin alert and pings HEALTHCHECK_URL/fail, then the cycle carries on to the forecast run. That archive hour is lost either way.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 152,
+          "end_line": 163,
+          "label": "alert and continue"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 35,
+          "end_line": 44,
+          "label": "on_fail"
+        }
+      ]
+    },
+    {
+      "id": "f_quota",
+      "lane": "cycle_fail",
+      "col": 2,
+      "type": "backend",
+      "icon": "waiting",
+      "label": "Exit 3 · quota spent",
+      "sublabel": "alert, ping, old forecast serves",
+      "tag": "exit code 3",
+      "explanation": "Only the Open-Meteo fallback arm (run --wave-source om) can raise it: rosa_pipeline.quota refuses a fleet fetch that would cross the 9,400-unit daily marine budget. The default blend arm books nothing. publish.sh alerts, still pings the healthcheck, and exits 0 without deploying.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1080,
+          "end_line": 1086,
+          "label": "quota guard"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 182,
+          "end_line": 193,
+          "label": "exit 3 branch"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/quota.py",
+          "line": 71,
+          "end_line": 77,
+          "label": "budget and code"
+        }
+      ]
+    },
+    {
+      "id": "f_partial",
+      "lane": "cycle_fail",
+      "col": 3,
+      "type": "backend",
+      "icon": "waiting",
+      "label": "Exit 4 · partial run",
+      "sublabel": "up to 5% of spots failed: alert, deploy anyway",
+      "tag": "exit code 4",
+      "explanation": "PARTIAL_FAILURE_MAX_SHARE = 0.05. When failed spots are at most 5% of those attempted, run returns EXIT_PARTIAL = 4; publish.sh sends a PARTIAL alert and falls through to the deploy. The failed spots keep serving their previous file.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 213,
+          "end_line": 214,
+          "label": "4 and 5%"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1417,
+          "end_line": 1438,
+          "label": "failure summary"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 194,
+          "end_line": 205,
+          "label": "exit 4 branch"
+        }
+      ]
+    },
+    {
+      "id": "f_failed",
+      "lane": "cycle_fail",
+      "col": 4,
+      "type": "backend",
+      "icon": "failure",
+      "label": "Exit 1 · run failed",
+      "sublabel": "admin alert, healthcheck fail, old forecast serves",
+      "tag": "trap on_fail · exit code",
+      "explanation": "Nothing published, or more than 5% of spots failed: run returns 1. publish.sh calls on_fail by hand (rosa-pipeline alert to the admin devices in ~/rosa-push/admin-subs.json, never the public list, plus HEALTHCHECK_URL/fail) and exits. The EXIT trap still runs the evidence legs.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1333,
+          "end_line": 1335,
+          "label": "nothing published"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 206,
+          "end_line": 210,
+          "label": "other exit codes"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 718,
+          "label": "alert parser"
+        }
+      ]
+    },
+    {
+      "id": "deploy",
+      "lane": "publish",
+      "col": 5,
+      "type": "cloud",
+      "label": "Deploy the data to Vercel",
+      "sublabel": "rosa-data project, one tarball, 5 min cache",
+      "tag": "bash · publish.sh · vercel CLI",
+      "explanation": "Copies data/out into a Build Output API v3 tree under ~/rosa-data with /data/* served with access-control-allow-origin * and max-age 300, then vercel deploy --prebuilt --prod --yes --archive=tgz. One tarball instead of ~1500 file uploads keeps the cycle under Vercel's free 5000-uploads-a-day ceiling. VERCEL_TOKEN comes from ~/rosa/.env, never argv.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 223,
+          "end_line": 239,
+          "label": "step 3"
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "lane": "publish",
+      "col": 4,
+      "type": "frontend",
+      "label": "Rebuild website spot pages",
+      "sublabel": "every cycle, with this cycle's forecast as text",
+      "tag": "bash · publish.sh · npm run deploy",
+      "explanation": "Step 3b, every cycle since 2026-12-02: writes the web project link if missing, then npm ci and PRERENDER_FORECAST=data/out/spots npm run deploy in web/ (build, prerender with each spot's forecast as text, vercel deploy to the rosa project, IndexNow). New, renamed or moved spots get their pages the same way.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 241,
+          "end_line": 254,
+          "label": "step 3b"
+        },
+        {
+          "path": "web/package.json",
+          "line": 14,
+          "label": "deploy script"
+        }
+      ]
+    },
+    {
+      "id": "push",
+      "lane": "publish",
+      "col": 3,
+      "type": "messagebus",
+      "label": "Hand off to swell push",
+      "sublabel": "one swell, one notification; see the swell push flow",
+      "tag": "python · cli.py notify",
+      "explanation": "Runs only when PUSH_SUBS_URL is set in ~/rosa/.env: rosa-pipeline notify sends grouped swell-alert Web Pushes. Never fails the cycle. The swell-push flow draws it.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 260,
+          "end_line": 265,
+          "label": "step 4"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 694,
+          "label": "notify parser"
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "lane": "publish",
+      "col": 2,
+      "type": "backend",
+      "label": "Measure skill against buoys",
+      "sublabel": "measured ceilings for the next cycle, non-fatal",
+      "tag": "python · cli.py verify",
+      "explanation": "rosa-pipeline verify --all-buoys --archive --source blend --write-skill scores the shipped blend by lead time and writes data/verify/skill.json, which the NEXT cycle's run --all publishes as confidence ceilings. ISRAMAR buoys are skipped (legal red line). After the deploy so a buoy outage never delays publishing.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 267,
+          "end_line": 277,
+          "label": "step 4b"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 404,
+          "end_line": 411,
+          "label": "write skill flag"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 1037,
+          "label": "run reads it"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "lane": "publish",
+      "col": 1,
+      "type": "backend",
+      "label": "Record the evidence legs",
+      "sublabel": "wind, satellite waves, SWAN; see accuracy flow",
+      "tag": "bash · publish.sh run_evidence",
+      "explanation": "Folded here; the measure-accuracy flow draws it. run_evidence runs archive --stations only, verify --stations --archive, the satellite wave record (altimeter, under a 15 min timeout) and the SoCal SWAN pilot (swan, run.sh under an 80 min timeout, swan-archive), all non-fatal. Also fired from the EXIT trap so a cycle that dies still records. setup-arm.sh builds the SWAN binary it uses.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 54,
+          "end_line": 107,
+          "label": "run_evidence"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 75,
+          "end_line": 83,
+          "label": "satellite waves"
+        },
+        {
+          "path": "deploy/oracle/setup-arm.sh",
+          "line": 3,
+          "label": "SWAN toolchain"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "lane": "publish",
+      "col": 0,
+      "type": "backend",
+      "icon": "success",
+      "label": "Check weather, ping health",
+      "sublabel": "the ping means a cycle finished",
+      "tag": "bash · publish.sh",
+      "explanation": "Step 4f greps this cycle's log for self-hosted weather or marine failures. Step 4g alerts once per new Open-Meteo release. Step 5 pings HEALTHCHECK_URL (healthchecks.io): its absence is the alarm. Then the done marker.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 284,
+          "end_line": 297,
+          "label": "step 4f"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 312,
+          "end_line": 317,
+          "label": "step 5 ping"
+        }
+      ]
+    },
+    {
+      "id": "f_deploy",
+      "lane": "publish_fail",
+      "col": 5,
+      "type": "backend",
+      "icon": "failure",
+      "label": "Deploy failed",
+      "sublabel": "admin alert, healthcheck fail, old data serves",
+      "tag": "trap on_fail",
+      "explanation": "set -euo pipefail plus trap on_fail ERR: a failing vercel deploy (or uv sync) pushes the admin alert naming the command and line, pings HEALTHCHECK_URL/fail, and the script exits. The last good deploy keeps serving; the EXIT trap still runs the evidence legs.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 35,
+          "end_line": 44,
+          "label": "ERR trap"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 239,
+          "label": "vercel deploy"
+        }
+      ]
+    },
+    {
+      "id": "f_web",
+      "lane": "publish_fail",
+      "col": 4,
+      "type": "backend",
+      "icon": "failure",
+      "label": "Web rebuild failed",
+      "sublabel": "admin alert, live site keeps the last build",
+      "tag": "alert",
+      "explanation": "A failed npm ci or npm run deploy runs rosa-pipeline alert: rosa.surf keeps the previous build, so spot pages show the last cycle's forecast text and new or changed spots may 404. The forecast data already published; the next cycle rebuilds anyway.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 253,
+          "end_line": 258,
+          "label": "web deploy or alert"
+        }
+      ]
+    },
+    {
+      "id": "f_fallback",
+      "lane": "publish_fail",
+      "col": 0,
+      "type": "backend",
+      "icon": "waiting",
+      "label": "Fell back to public Open-Meteo",
+      "sublabel": "admin alert, forecast still published",
+      "tag": "log grep · alert",
+      "explanation": "When the self-hosted copy fails (HTTP, timeout, wrong location count) the rest of the run asks api.open-meteo.com and logs a warn line. Step 4f counts those lines with grep -c and pushes one alert with the docker commands to check.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 290,
+          "end_line": 297,
+          "label": "fallback alert"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/blend.py",
+          "line": 441,
+          "end_line": 461,
+          "label": "self-hosted ask"
+        }
+      ]
+    },
+    {
+      "id": "watchdog",
+      "lane": "watch",
+      "col": 3,
+      "type": "backend",
+      "icon": "clock",
+      "label": "Hourly freshness watchdog",
+      "sublabel": "on rosa-backup: fleet over 8 h, a spot over 24 h",
+      "tag": "cron · python freshness-watch.py",
+      "explanation": "Runs on the second VM, rosa-backup, at minute 17 of every hour. Reads beit-yanai.json and index.json from rosa-data over HTTPS (cache-busted): fetched_at older than MAX_AGE_H = 8 h, any spot's generated_at older than MAX_SPOT_AGE_H = 24 h, or an unreadable CDN is a problem. Stdlib plus pywebpush, no repo checkout.",
+      "sources": [
+        {
+          "path": "deploy/backup/freshness-watch.py",
+          "line": 15,
+          "label": "cron line"
+        },
+        {
+          "path": "deploy/backup/freshness-watch.py",
+          "line": 27,
+          "end_line": 49,
+          "label": "URLs and limits"
+        }
+      ]
+    },
+    {
+      "id": "f_stale",
+      "lane": "watch_fail",
+      "col": 3,
+      "type": "backend",
+      "icon": "failure",
+      "label": "Forecast stale",
+      "sublabel": "admin push, repeated every 12 h at most",
+      "tag": "web push",
+      "explanation": "One push to the admin devices carries every problem found. state.json records the last alert so a lasting outage re-alerts only after REALERT_H = 12 h.",
+      "sources": [
+        {
+          "path": "deploy/backup/freshness-watch.py",
+          "line": 175,
+          "end_line": 186,
+          "label": "alert once per 12 h"
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "lane": "daily",
+      "col": 5,
+      "type": "backend",
+      "label": "Pick the best spots this week",
+      "sublabel": "top 5 worldwide per surfer level, non-fatal",
+      "tag": "python · cli.py best · best.py",
+      "explanation": "Step 2c. Only when data/out/best.json is missing or older than 20 h (normally the 02:20 UTC cycle), rosa-pipeline best reads every published spot file and, for each surfer level, keeps the five spots whose best daylight slot in the next 7 days rates highest (Good or better), into best.json for the home page. One spot per region per list; Beginner takes only spots whose own row says beach break with no level or hazards set. A failure prints a warning and yesterday's file ships.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 216,
+          "end_line": 221,
+          "label": "step 2c"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 764,
+          "end_line": 768,
+          "label": "best parser"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/best.py",
+          "line": 93,
+          "label": "rank"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "archive",
+      "role": "main",
+      "label": "latest code"
+    },
+    {
+      "from": "archive",
+      "to": "download",
+      "role": "main",
+      "label": "buoy rows saved"
+    },
+    {
+      "from": "download",
+      "to": "rate",
+      "role": "main",
+      "label": "blended waves and wind"
+    },
+    {
+      "from": "rate",
+      "to": "write",
+      "role": "main",
+      "label": "rated hours"
+    },
+    {
+      "from": "write",
+      "to": "swellmap",
+      "role": "main",
+      "label": "spot files, index"
+    },
+    {
+      "from": "deploy",
+      "to": "web",
+      "role": "main",
+      "label": "published forecast"
+    },
+    {
+      "from": "web",
+      "to": "push",
+      "role": "main",
+      "label": "spot pages"
+    },
+    {
+      "from": "push",
+      "to": "skill",
+      "role": "main",
+      "label": "pushes sent"
+    },
+    {
+      "from": "skill",
+      "to": "evidence",
+      "role": "main",
+      "label": "skill scores"
+    },
+    {
+      "from": "evidence",
+      "to": "final",
+      "role": "main",
+      "label": "station and SWAN rows"
+    },
+    {
+      "from": "skill",
+      "to": "rate",
+      "role": "return",
+      "label": "measured ceilings, next cycle"
+    },
+    {
+      "from": "om_self",
+      "to": "download",
+      "role": "branch",
+      "label": "wind, gusts, pressure"
+    },
+    {
+      "from": "cam_watch",
+      "to": "gate_cam",
+      "role": "branch",
+      "label": "admin push: dead cams"
+    },
+    {
+      "from": "gate_cam",
+      "to": "start",
+      "role": "branch",
+      "label": "new cam id on main"
+    },
+    {
+      "from": "gate_om",
+      "to": "om_self",
+      "role": "branch",
+      "label": "official image"
+    },
+    {
+      "from": "deploy",
+      "to": "watchdog",
+      "role": "async",
+      "label": "published files, read hourly"
+    },
+    {
+      "from": "start",
+      "to": "f_lock",
+      "role": "error",
+      "label": "lock held"
+    },
+    {
+      "from": "archive",
+      "to": "f_archive",
+      "role": "error",
+      "label": "non-zero exit"
+    },
+    {
+      "from": "download",
+      "to": "f_quota",
+      "role": "error",
+      "label": "exit 3"
+    },
+    {
+      "from": "rate",
+      "to": "f_partial",
+      "role": "error",
+      "label": "exit 4"
+    },
+    {
+      "from": "write",
+      "to": "f_failed",
+      "role": "error",
+      "label": "exit 1"
+    },
+    {
+      "from": "deploy",
+      "to": "f_deploy",
+      "role": "error",
+      "label": "upload error"
+    },
+    {
+      "from": "web",
+      "to": "f_web",
+      "role": "error",
+      "label": "build error"
+    },
+    {
+      "from": "final",
+      "to": "f_fallback",
+      "role": "error",
+      "label": "fallback lines in log"
+    },
+    {
+      "from": "watchdog",
+      "to": "f_stale",
+      "role": "error",
+      "label": "too old or unreadable"
+    },
+    {
+      "from": "swellmap",
+      "to": "best",
+      "role": "main",
+      "label": "swell map frames"
+    },
+    {
+      "from": "best",
+      "to": "deploy",
+      "role": "main",
+      "label": "best spots list"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "archive",
+    "download",
+    "rate",
+    "write",
+    "swellmap"
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Old data keeps serving",
+      "items": [
+        "A failed run or deploy fires the trap: admin push plus a healthcheck fail ping",
+        "Spots that fail keep their last file; only spots gone from the database are pruned"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Partial runs still ship",
+      "items": [
+        "Up to 5% of spots may fail and the cycle still deploys (exit 4, with an alert)",
+        "Over 5%, or nothing published, the run returns 1 and the cycle stops before the deploy"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "One cycle at a time",
+      "items": [
+        "A non-blocking lock makes an overlapping cycle exit 0 at once",
+        "That skip sends no alert and no healthcheck ping, so an overrun still shows"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Three independent eyes",
+      "items": [
+        "The box pushes its own failures to the admin devices only, never the public list",
+        "rosa-backup checks the CDN hourly, and healthchecks.io alarms when the ping stops"
+      ]
+    }
+  ]
+}

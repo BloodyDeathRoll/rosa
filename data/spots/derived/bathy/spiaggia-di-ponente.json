@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-ponente",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.2619,
+    13.4235
+  ],
+  "bearing_seaward_deg": 210.0,
+  "nearshore_depth_m": -2.0,
+  "offshore_depth_m": 111.0,
+  "mean_slope_m_per_km": 6.37,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.25995,
+      "lon": 13.422,
+      "depth_m": -2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.25801,
+      "lon": 13.42051,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.25411,
+      "lon": 13.41752,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.24632,
+      "lon": 13.41154,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.23853,
+      "lon": 13.40556,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.22295,
+      "lon": 13.39361,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.19958,
+      "lon": 13.37569,
+      "depth_m": 90.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.16842,
+      "lon": 13.35182,
+      "depth_m": 96.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.12166,
+      "lon": 13.31606,
+      "depth_m": 111.0
+    }
+  ]
+}

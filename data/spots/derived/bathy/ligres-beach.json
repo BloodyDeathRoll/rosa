@@ -1,0 +1,72 @@
+{
+  "spot": "ligres-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    35.1322,
+    24.5336
+  ],
+  "bearing_seaward_deg": 245.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 1419.0,
+  "mean_slope_m_per_km": 79.38,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 35.13125,
+      "lon": 24.53111,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 35.1303,
+      "lon": 24.52862,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 35.1284,
+      "lon": 24.52363,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 35.1246,
+      "lon": 24.51367,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 35.12079,
+      "lon": 24.50371,
+      "depth_m": 220.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 35.11319,
+      "lon": 24.48378,
+      "depth_m": 554.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 35.10177,
+      "lon": 24.4539,
+      "depth_m": 1138.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 35.08653,
+      "lon": 24.41407,
+      "depth_m": 1349.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 35.06366,
+      "lon": 24.35436,
+      "depth_m": 1419.0
+    }
+  ]
+}

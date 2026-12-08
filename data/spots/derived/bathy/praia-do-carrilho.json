@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-carrilho",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -22.1582,
+    -41.2838
+  ],
+  "bearing_seaward_deg": 165.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 25.0,
+  "mean_slope_m_per_km": 0.96,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -22.16037,
+      "lon": -41.28317,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -22.16254,
+      "lon": -41.28254,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -22.16689,
+      "lon": -41.28129,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -22.17557,
+      "lon": -41.27877,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -22.18426,
+      "lon": -41.27626,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -22.20163,
+      "lon": -41.27123,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -22.22769,
+      "lon": -41.26368,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -22.26244,
+      "lon": -41.25362,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -22.31456,
+      "lon": -41.23851,
+      "depth_m": 25.0
+    }
+  ]
+}

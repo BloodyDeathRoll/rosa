@@ -1,0 +1,72 @@
+{
+  "spot": "trevaunance-cove",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    50.3207,
+    -5.2019
+  ],
+  "bearing_seaward_deg": 5.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 40.0,
+  "mean_slope_m_per_km": 1.92,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 50.32294,
+      "lon": -5.20159,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 50.32518,
+      "lon": -5.20129,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 50.32966,
+      "lon": -5.20067,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 50.33862,
+      "lon": -5.19944,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 50.34758,
+      "lon": -5.19822,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 50.36549,
+      "lon": -5.19576,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 50.39237,
+      "lon": -5.19206,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 50.42821,
+      "lon": -5.18714,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 50.48196,
+      "lon": -5.17973,
+      "depth_m": 40.0
+    }
+  ]
+}

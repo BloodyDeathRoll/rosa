@@ -1,0 +1,72 @@
+{
+  "spot": "plage-des-aresquiers",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.4592,
+    3.8187
+  ],
+  "bearing_seaward_deg": 125.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 64.0,
+  "mean_slope_m_per_km": 3.38,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.45791,
+      "lon": 3.82124,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.45662,
+      "lon": 3.82377,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.45404,
+      "lon": 3.82885,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.44888,
+      "lon": 3.83899,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.44372,
+      "lon": 3.84914,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.4334,
+      "lon": 3.86942,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.4179,
+      "lon": 3.89984,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.39724,
+      "lon": 3.94036,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.36621,
+      "lon": 4.0011,
+      "depth_m": 64.0
+    }
+  ]
+}

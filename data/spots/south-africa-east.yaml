@@ -42,3 +42,87 @@ spots:
   - { id: sandkasteel, name: "Sandkasteel", town: "Jeffreys Bay", lat: -34.0451, lon: 24.9284, offshore_direction: 267, swell_window: [22, 152], offshore_km: 5.0, <<: *sae }  # sat-verified 2026-09-03 (osm-seeded)
   - { id: kitchen-windows, name: "Kitchen Windows", town: "Jeffreys Bay", lat: -34.0604, lon: 24.9273, offshore_direction: 278, swell_window: [33, 163], offshore_km: 5.0, <<: *sae }  # sat-verified 2026-09-03 (osm-seeded)
   - { id: seal-point, name: "Seal Point", town: "Cape St Francis", lat: -34.2135, lon: 24.8345, offshore_direction: 53, swell_window: [168, 298], offshore_km: 5.0, <<: *sae }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-04 - east-london, 11 spots (web-search flow; coordinates from OSM / Photon,
+  # every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: nahoon-reef, name: "Nahoon Reef", town: "East London", lat: -32.9969, lon: 27.9532, offshore_direction: 295, swell_window: [50, 180], offshore_km: 5.0, break_type: reef, <<: *sae }  # sat-verified 2026-11-04 (websearch-seeded)
+  - { id: nahoon-corner, name: "Nahoon Corner", town: "East London", lat: -32.9934, lon: 27.9501, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-04 (websearch-seeded)
+  - { id: nahoon-beach, name: "Nahoon Beach", town: "East London", lat: -32.9881, lon: 27.9514, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-04 (websearch-seeded)
+  - { id: eastern-beach-el, name: "Eastern Beach", town: "East London", lat: -33.0070, lon: 27.9279, offshore_direction: 320, swell_window: [75, 205], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-04 (websearch-seeded)
+  - { id: orient-beach, name: "Orient Beach", town: "East London", lat: -33.0248, lon: 27.9163, offshore_direction: 260, swell_window: [15, 145], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-04 (websearch-seeded)
+  - { id: bonza-bay, name: "Bonza Bay", town: "East London", lat: -32.9761, lon: 27.9661, offshore_direction: 305, swell_window: [60, 190], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-04 (websearch-seeded)
+  - { id: gonubie-point, name: "Gonubie Point", town: "Gonubie", lat: -32.9415, lon: 28.0366, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, break_type: point, <<: *sae }  # sat-verified 2026-11-04 (websearch-seeded)
+  - { id: igoda, name: "Igoda River Mouth", town: "Winterstrand", lat: -33.1019, lon: 27.7763, offshore_direction: 340, swell_window: [95, 225], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-04 (websearch-seeded)
+  - { id: kidds-beach, name: "Kidd's Beach", town: "Kidd's Beach", lat: -33.1468, lon: 27.7029, offshore_direction: 310, swell_window: [65, 195], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-04 (websearch-seeded)
+  - { id: yellow-sands, name: "Yellow Sands", town: "Gonubie", lat: -32.9063, lon: 28.0782, offshore_direction: 278, swell_window: [33, 163], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-04 (websearch-seeded)
+  - { id: queensberry-bay, name: "Queensberry Bay", town: "Queensberry Bay", lat: -32.8830, lon: 28.1012, offshore_direction: 285, swell_window: [40, 170], offshore_km: 5.0, break_type: point, <<: *sae }  # sat-verified 2026-11-04 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - gap batch 2, 6 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/gap2-africa/). North to south.
+  - { id: second-beach-port-st-johns, name: "Second Beach", town: "Port St Johns", lat: -31.6503, lon: 29.5197, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.75)
+  - { id: mdumbi-point, name: "Mdumbi Point", town: "Umtata Mouth", lat: -31.9368, lon: 29.2178, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: point, <<: *sae }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
+  - { id: coffee-bay-point, name: "Coffee Bay Point", town: "Coffee Bay", lat: -31.9854, lon: 29.1528, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, break_type: point, <<: *sae }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.75)
+  - { id: bomvu-bay, name: "Bomvu Bay", town: "Coffee Bay", lat: -31.9883, lon: 29.1497, offshore_direction: 320, swell_window: [75, 205], offshore_km: 5.0, break_type: point, <<: *sae }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
+  - { id: morgan-bay, name: "Morgan Bay", town: "Morgan Bay", lat: -32.7118, lon: 28.3385, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, break_type: point, <<: *sae }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
+  - { id: cintsa-east, name: "Cintsa East", town: "Cintsa East", lat: -32.8301, lon: 28.1187, offshore_direction: 300, swell_window: [55, 185], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-11-12 - gap batch 4, 3 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/gap4-eafrica/). North to south.
+  - { id: addington-beach, name: "Addington Beach", town: "Durban", lat: -29.8603, lon: 31.0437, offshore_direction: 248, swell_window: [3, 133], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+  - { id: ushaka-beach, name: "uShaka Beach", town: "Durban", lat: -29.8650, lon: 31.0471, offshore_direction: 237, swell_window: [352, 122], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
+  - { id: brighton-beach-durban, name: "Brighton Beach", town: "Durban", lat: -29.9409, lon: 31.0060, offshore_direction: 312, swell_window: [67, 197], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-11-19 - candidates batch, 10 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/cand-kzn/). North to south.
+  - { id: sodwana-bay, name: "Sodwana Bay", town: "Sodwana Bay", lat: -27.5378, lon: 32.6762, offshore_direction: 251, swell_window: [6, 136], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.65)
+  - { id: alkantstrand, name: "Alkantstrand", town: "Richards Bay", lat: -28.7972, lon: 32.1020, offshore_direction: 317, swell_window: [72, 202], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.75)
+  - { id: westbrook, name: "Westbrook", town: "Westbrook", lat: -29.5925, lon: 31.1713, offshore_direction: 297, swell_window: [52, 182], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
+  - { id: garvies, name: "Garvies", town: "Durban", lat: -29.9128, lon: 31.0327, offshore_direction: 310, swell_window: [65, 195], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.65)
+  - { id: amanzimtoti, name: "Amanzimtoti", town: "Amanzimtoti", lat: -30.0499, lon: 30.8921, offshore_direction: 304, swell_window: [59, 189], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
+  - { id: warner-beach, name: "Warner Beach", town: "Warner Beach", lat: -30.0796, lon: 30.8722, offshore_direction: 298, swell_window: [53, 183], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.65)
+  - { id: happy-wanderers, name: "Happy Wanderers", town: "Kelso", lat: -30.3552, lon: 30.7195, offshore_direction: 299, swell_window: [54, 184], offshore_km: 5.0, break_type: reef, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.65)
+  - { id: uvongo, name: "Uvongo", town: "Uvongo", lat: -30.8344, lon: 30.3969, offshore_direction: 315, swell_window: [70, 200], offshore_km: 5.0, break_type: reef, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.65)
+  - { id: lucien-beach, name: "Lucien Beach", town: "Margate", lat: -30.8561, lon: 30.3795, offshore_direction: 315, swell_window: [70, 200], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
+  - { id: margate-za, name: "Margate", town: "Margate", lat: -30.8623, lon: 30.3726, offshore_direction: 304, swell_window: [59, 189], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-11-30 - south-africa-east, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: sheffield-beach, name: "Sheffield Beach", town: "Salt Rock", lat: -29.4912, lon: 31.2501, offshore_direction: 311, swell_window: [66, 196], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: glenmore-beach, name: "Glenmore Beach", town: "Glenmore Beach", lat: -31.0093, lon: 30.2589, offshore_direction: 238, swell_window: [353, 123], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+  - { id: ivy-beach, name: "Ivy Beach", town: "Ivy Beach", lat: -31.0322, lon: 30.2380, offshore_direction: 318, swell_window: [73, 203], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: bosbokstrand, name: "Bosbokstrand", town: "Khula Dharma", lat: -32.7927, lon: 28.1622, offshore_direction: 326, swell_window: [81, 211], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+
+  # ==== SEEDED 2026-11-30 - south-africa-east, 9 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: trafalgar-beach, name: "Trafalgar Beach", town: "Palm Beach", lat: -30.9517, lon: 30.3010, offshore_direction: 231, swell_window: [346, 116], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: port-edward-beach, name: "Port Edward Beach", town: "North Sand Bluff", lat: -31.0442, lon: 30.2283, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: rennies-beach, name: "Rennies Beach", town: "Rennies Beach", lat: -31.0856, lon: 30.1918, offshore_direction: 311, swell_window: [66, 196], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: mpame, name: "Mpame", town: "Nqileni", lat: -32.0973, lon: 29.0638, offshore_direction: 265, swell_window: [20, 150], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: bead-beach, name: "Bead Beach", town: "Marshstrand", lat: -32.7270, lon: 28.3059, offshore_direction: 347, swell_window: [102, 232], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: hamburg-beach, name: "Hamburg Beach", town: "Hamburg", lat: -33.2854, lon: 27.4844, offshore_direction: 301, swell_window: [56, 186], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: kelly-s-beach, name: "Kelly's beach", town: "Port Alfred", lat: -33.6103, lon: 26.8902, offshore_direction: 279, swell_window: [34, 164], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: shelley-bay, name: "Shelley Bay", town: "Bushman's River Mouth", lat: -33.6951, lon: 26.6671, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: kabeljous-beach, name: "Kabeljous Beach", town: "Jeffreys Bay", lat: -34.0049, lon: 24.9391, offshore_direction: 329, swell_window: [84, 214], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - south-africa-east, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: pollock-beach, name: "Pollock Beach", town: "Gqeberha", lat: -33.9865, lon: 25.6727, offshore_direction: 249, swell_window: [4, 134], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: the-tanks, name: "The Tanks", town: "Gqeberha", lat: -34.0412, lon: 25.5398, offshore_direction: 0, swell_window: [115, 245], offshore_km: 5.0, break_type: beach, <<: *sae }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

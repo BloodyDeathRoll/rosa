@@ -1,0 +1,50 @@
+# Rosa spot database - Maharashtra (seeded 2026-11-12). The Konkan coast, Virar to Devgad: SW monsoon
+# swell Jun-Sep is big and messy; the surfable shoulders are Sep-Nov and Mar-May.
+# Every spot carries offshore_km along its own seaward normal; break_type per spot.
+# Defaults are TODO calibrate.
+
+country: "India"
+
+defaults: &mh
+  timezone: Asia/Kolkata
+  height_coeff: 1.0
+  break_type: beach
+  swell_window: [182, 312]
+  ideal:
+    wind_dir: [22, 112]
+    size_m: [0.6, 1.8]
+
+spots:
+
+  # ==== SEEDED 2026-11-12 - maharashtra, 3 spots (web-search flow; coordinates from OSM /
+  # Nominatim / Photon, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: rajodi, name: "Rajodi Beach", town: "Virar", lat: 19.4355, lon: 72.7538, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: ganpatipule, name: "Ganpatipule", town: "Ganpatipule", lat: 17.1467, lon: 73.2654, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: devgad, name: "Devgad Beach", town: "Devgad", lat: 16.3737, lon: 73.3716, offshore_direction: 55, swell_window: [170, 300], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-11-12 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - gap batch 2, 2 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/gap2-africa/). North to south.
+  - { id: kashid, name: "Kashid", town: "Kashid", lat: 18.4460, lon: 72.9025, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+  - { id: murud-dapoli, name: "Murud (Dapoli)", town: "Murud", lat: 17.7745, lon: 73.1127, offshore_direction: 70, swell_window: [185, 315], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.65)
+
+  # ==== SEEDED 2026-12-01 - maharashtra, 13 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: juhu-beach, name: "Juhu Beach", town: "Sunder Wadi", lat: 19.1080, lon: 72.8230, offshore_direction: 82, swell_window: [197, 327], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: murud-beach, name: "Murud Beach", town: "Murud", lat: 18.3264, lon: 72.9557, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: diveagar, name: "Diveagar", town: "Diveagar", lat: 18.1696, lon: 72.9857, offshore_direction: 76, swell_window: [191, 321], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: guhagar-beach, name: "Guhagar Beach", town: "Guhagar", lat: 17.4854, lon: 73.1865, offshore_direction: 57, swell_window: [172, 302], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: malgund-beach, name: "Malgund Beach", town: "Malgund", lat: 17.1796, lon: 73.2558, offshore_direction: 71, swell_window: [186, 316], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: beach-near-vijaydurg, name: "Beach Near Vijaydurg", town: "Vijaydurg", lat: 16.5307, lon: 73.3160, offshore_direction: 83, swell_window: [198, 328], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: suruchi-beach, name: "SURUCHI BEACH", town: "Vijaydurg", lat: 16.4754, lon: 73.3416, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.90)
+  - { id: phanse-beach, name: "PHANSE BEACH", town: "Devgad", lat: 16.4344, lon: 73.3583, offshore_direction: 76, swell_window: [191, 321], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.92)
+  - { id: padavane-beach, name: "PADAVANE BEACH", town: "Devgad", lat: 16.4117, lon: 73.3655, offshore_direction: 78, swell_window: [193, 323], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: mith-mumbareey-beach, name: "MITH MUMBAREEY BEACH", town: "Devgad", lat: 16.3523, lon: 73.3884, offshore_direction: 65, swell_window: [180, 310], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)
+  - { id: kunkeshwar-beach, name: "KUNKESHWAR BEACH", town: "Kunkeshwar", lat: 16.3250, lon: 73.3951, offshore_direction: 79, swell_window: [194, 324], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: dagarewadi-beach, name: "Dagarewadi Beach", town: "Mithbaon", lat: 16.2950, lon: 73.4053, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.88)
+  - { id: tambaldegh-beach, name: "Tambaldegh Beach", town: "Mithbav Town", lat: 16.2788, lon: 73.4103, offshore_direction: 83, swell_window: [198, 328], offshore_km: 5.0, break_type: beach, <<: *mh }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

@@ -1,0 +1,72 @@
+{
+  "spot": "bean-hollow-state-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.2441,
+    -122.4187
+  ],
+  "bearing_seaward_deg": 266.0,
+  "nearshore_depth_m": -3.0,
+  "offshore_depth_m": 99.0,
+  "mean_slope_m_per_km": 5.75,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.24394,
+      "lon": -122.42152,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.24379,
+      "lon": -122.42433,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.24347,
+      "lon": -122.42997,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.24284,
+      "lon": -122.44124,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.24221,
+      "lon": -122.45251,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.24095,
+      "lon": -122.47505,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.23905,
+      "lon": -122.50885,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.2365,
+      "lon": -122.55392,
+      "depth_m": 93.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.23264,
+      "lon": -122.62152,
+      "depth_m": 99.0
+    }
+  ]
+}

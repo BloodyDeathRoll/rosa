@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-di-san-cataldo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    38.087,
+    13.0767
+  ],
+  "bearing_seaward_deg": 300.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 819.0,
+  "mean_slope_m_per_km": 46.76,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 38.08812,
+      "lon": 13.07423,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 38.08925,
+      "lon": 13.07175,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 38.0915,
+      "lon": 13.0668,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 38.09599,
+      "lon": 13.05691,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 38.10049,
+      "lon": 13.04701,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 38.10947,
+      "lon": 13.02721,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 38.12295,
+      "lon": 12.9975,
+      "depth_m": 140.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 38.1409,
+      "lon": 12.95787,
+      "depth_m": 600.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 38.1678,
+      "lon": 12.89839,
+      "depth_m": 819.0
+    }
+  ]
+}

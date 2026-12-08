@@ -1,0 +1,72 @@
+{
+  "spot": "mastichari-bay",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.8445,
+    27.0714
+  ],
+  "bearing_seaward_deg": 307.0,
+  "nearshore_depth_m": 8.0,
+  "offshore_depth_m": 50.0,
+  "mean_slope_m_per_km": 2.37,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.84585,
+      "lon": 27.06916,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.84721,
+      "lon": 27.06691,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.84991,
+      "lon": 27.06242,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.85532,
+      "lon": 27.05345,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.86073,
+      "lon": 27.04447,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.87155,
+      "lon": 27.02651,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.88778,
+      "lon": 26.99956,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.9094,
+      "lon": 26.96361,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.94181,
+      "lon": 26.90965,
+      "depth_m": 50.0
+    }
+  ]
+}

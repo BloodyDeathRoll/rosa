@@ -1,0 +1,72 @@
+{
+  "spot": "jones-beach-nsw-mid-north-coast",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.8912,
+    153.2713
+  ],
+  "bearing_seaward_deg": 46.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 55.0,
+  "mean_slope_m_per_km": 3.04,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.88964,
+      "lon": 153.27317,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.88808,
+      "lon": 153.27503,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.88495,
+      "lon": 153.27876,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.8787,
+      "lon": 153.28622,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.87246,
+      "lon": 153.29368,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.85996,
+      "lon": 153.3086,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.84121,
+      "lon": 153.33096,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.8162,
+      "lon": 153.36077,
+      "depth_m": 44.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.77868,
+      "lon": 153.40546,
+      "depth_m": 55.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "bingie-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -36.0359,
+    150.1472
+  ],
+  "bearing_seaward_deg": 108.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 111.0,
+  "mean_slope_m_per_km": 6.59,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -36.03659,
+      "lon": 150.14984,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -36.03729,
+      "lon": 150.15249,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -36.03868,
+      "lon": 150.15778,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -36.04146,
+      "lon": 150.16836,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -36.04423,
+      "lon": 150.17893,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -36.04978,
+      "lon": 150.20009,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -36.0581,
+      "lon": 150.23184,
+      "depth_m": 96.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -36.06918,
+      "lon": 150.27418,
+      "depth_m": 112.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -36.08577,
+      "lon": 150.33771,
+      "depth_m": 111.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "playa-bahia-cisnes",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -27.2357,
+    -70.9499
+  ],
+  "bearing_seaward_deg": 256.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 1166.0,
+  "mean_slope_m_per_km": 66.25,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -27.23624,
+      "lon": -70.95235,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -27.23679,
+      "lon": -70.95481,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -27.23788,
+      "lon": -70.95971,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -27.24005,
+      "lon": -70.96953,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -27.24222,
+      "lon": -70.97934,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -27.24657,
+      "lon": -70.99898,
+      "depth_m": 122.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -27.25308,
+      "lon": -71.02843,
+      "depth_m": 456.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -27.26176,
+      "lon": -71.0677,
+      "depth_m": 769.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -27.27475,
+      "lon": -71.12662,
+      "depth_m": 1166.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "taylors-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -41.1952,
+    148.2723
+  ],
+  "bearing_seaward_deg": 83.0,
+  "nearshore_depth_m": 9.0,
+  "offshore_depth_m": 111.0,
+  "mean_slope_m_per_km": 5.75,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -41.19493,
+      "lon": 148.27527,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -41.19465,
+      "lon": 148.27823,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -41.1941,
+      "lon": 148.28416,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -41.19301,
+      "lon": 148.29602,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -41.19191,
+      "lon": 148.30789,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -41.1897,
+      "lon": 148.33161,
+      "depth_m": 70.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -41.18639,
+      "lon": 148.36719,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -41.18196,
+      "lon": 148.41462,
+      "depth_m": 94.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -41.17527,
+      "lon": 148.48576,
+      "depth_m": 111.0
+    }
+  ]
+}

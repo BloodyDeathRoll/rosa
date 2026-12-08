@@ -7,8 +7,9 @@ Spec fixed points (CLAUDE.md):
 
 Where the spec is a curve description rather than a formula, the exact shape chosen here
 is published in-app ("why this rating") and tuned only via the calibration log:
-- size: linear ramp 0 -> ideal lo, flat 40 across [lo, hi], linear taper above hi with a
-  floor of 10 pts reached at 2x hi (oversize is degraded, never zeroed).
+- size: linear ramp 0 -> 20 at ideal lo, 20 -> 40 from lo to mid-band, flat 40 from
+  mid-band to hi, linear taper above hi with a floor of 10 pts reached at 2x hi (oversize
+  is degraded, never zeroed). Full points at lo until 2026-12-07.
 - wind: score = 40 x angle_factor x speed_factor. angle_factor is 1 up to 45 deg off
   offshore, then linear to 0 at 180 deg. speed_factor is 1 up to 15 kph, then linear to 0
   at a max speed that shrinks with angle: 40 kph when offshore, 25 kph when onshore.
@@ -54,8 +55,13 @@ def size_score(h_break_mid: float, ideal_size_m: tuple[float, float]) -> float:
     lo, hi = ideal_size_m
     if h_break_mid <= 0:
         return 0.0
+    mid = (lo + hi) / 2
     if h_break_mid < lo:
-        return SIZE_MAX * h_break_mid / lo
+        return SIZE_MAX / 2 * h_break_mid / lo
+    # the bottom of the band is surfable, not ideal: full points only from mid-band
+    # (docs/CALIBRATION.md 2026-12-07, Lazy Left 0.6 m read 93 "Epic" on a flat reef)
+    if h_break_mid < mid:
+        return SIZE_MAX / 2 * (1 + (h_break_mid - lo) / (mid - lo))
     if h_break_mid <= hi:
         return SIZE_MAX
     tapered = SIZE_MAX * (1 - 0.75 * (h_break_mid - hi) / hi)

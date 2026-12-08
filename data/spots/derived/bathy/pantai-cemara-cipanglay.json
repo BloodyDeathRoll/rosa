@@ -1,0 +1,72 @@
+{
+  "spot": "pantai-cemara-cipanglay",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -7.4992,
+    107.353
+  ],
+  "bearing_seaward_deg": 183.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 1516.0,
+  "mean_slope_m_per_km": 85.63,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -7.50145,
+      "lon": 107.35288,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -7.50369,
+      "lon": 107.35276,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -7.50818,
+      "lon": 107.35253,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -7.51716,
+      "lon": 107.35205,
+      "depth_m": 89.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -7.52614,
+      "lon": 107.35158,
+      "depth_m": 120.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -7.5441,
+      "lon": 107.35063,
+      "depth_m": 199.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -7.57105,
+      "lon": 107.3492,
+      "depth_m": 426.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -7.60697,
+      "lon": 107.3473,
+      "depth_m": 841.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -7.66086,
+      "lon": 107.34445,
+      "depth_m": 1516.0
+    }
+  ]
+}

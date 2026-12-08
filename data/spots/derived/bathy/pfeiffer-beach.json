@@ -1,0 +1,72 @@
+{
+  "spot": "pfeiffer-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    36.2394,
+    -121.8176
+  ],
+  "bearing_seaward_deg": 192.0,
+  "nearshore_depth_m": -17.0,
+  "offshore_depth_m": 986.0,
+  "mean_slope_m_per_km": 56.51,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 36.2372,
+      "lon": -121.81818,
+      "depth_m": -17.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 36.235,
+      "lon": -121.81876,
+      "depth_m": -17.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 36.2306,
+      "lon": -121.81992,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 36.22181,
+      "lon": -121.82224,
+      "depth_m": 82.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 36.21301,
+      "lon": -121.82455,
+      "depth_m": 146.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 36.19542,
+      "lon": -121.82918,
+      "depth_m": 475.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 36.16903,
+      "lon": -121.83613,
+      "depth_m": 630.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.13384,
+      "lon": -121.84538,
+      "depth_m": 703.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.08105,
+      "lon": -121.85924,
+      "depth_m": 986.0
+    }
+  ]
+}

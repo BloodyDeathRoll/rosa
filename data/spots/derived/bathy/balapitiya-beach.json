@@ -1,0 +1,72 @@
+{
+  "spot": "balapitiya-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    6.2871,
+    80.036
+  ],
+  "bearing_seaward_deg": 269.0,
+  "nearshore_depth_m": -11.0,
+  "offshore_depth_m": 66.0,
+  "mean_slope_m_per_km": 4.34,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 6.28706,
+      "lon": 80.03374,
+      "depth_m": -11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 6.28702,
+      "lon": 80.03148,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 6.28694,
+      "lon": 80.02695,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 6.28679,
+      "lon": 80.01791,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 6.28663,
+      "lon": 80.00886,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 6.28631,
+      "lon": 79.99077,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 6.28584,
+      "lon": 79.96363,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 6.28521,
+      "lon": 79.92745,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 6.28425,
+      "lon": 79.87317,
+      "depth_m": 66.0
+    }
+  ]
+}

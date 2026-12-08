@@ -1,0 +1,72 @@
+{
+  "spot": "plage-madame-choual",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.5686,
+    -7.7204
+  ],
+  "bearing_seaward_deg": 324.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 83.0,
+  "mean_slope_m_per_km": 5.24,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.57042,
+      "lon": -7.72199,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.57224,
+      "lon": -7.72357,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.57588,
+      "lon": -7.72674,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.58315,
+      "lon": -7.73309,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.59043,
+      "lon": -7.73944,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.60497,
+      "lon": -7.75213,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.62679,
+      "lon": -7.77119,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 33.65588,
+      "lon": -7.79661,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 33.69951,
+      "lon": -7.83477,
+      "depth_m": 83.0
+    }
+  ]
+}

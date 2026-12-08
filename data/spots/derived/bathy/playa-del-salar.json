@@ -1,0 +1,72 @@
+{
+  "spot": "playa-del-salar",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.5501,
+    -1.3557
+  ],
+  "bearing_seaward_deg": 137.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 1192.0,
+  "mean_slope_m_per_km": 66.93,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.54846,
+      "lon": -1.35377,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.54681,
+      "lon": -1.35183,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.54352,
+      "lon": -1.34796,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.53694,
+      "lon": -1.34023,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.53037,
+      "lon": -1.3325,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.51721,
+      "lon": -1.31704,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.49747,
+      "lon": -1.29385,
+      "depth_m": 158.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.47114,
+      "lon": -1.26296,
+      "depth_m": 564.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.43163,
+      "lon": -1.21667,
+      "depth_m": 1192.0
+    }
+  ]
+}

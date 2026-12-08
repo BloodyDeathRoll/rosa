@@ -1,0 +1,72 @@
+{
+  "spot": "denison-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -41.823,
+    148.267
+  ],
+  "bearing_seaward_deg": 77.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 83.0,
+  "mean_slope_m_per_km": 4.51,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -41.82249,
+      "lon": 148.26994,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -41.82199,
+      "lon": 148.27288,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -41.82098,
+      "lon": 148.27876,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -41.81895,
+      "lon": 148.29052,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -41.81693,
+      "lon": 148.30227,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -41.81287,
+      "lon": 148.32578,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -41.80678,
+      "lon": 148.36105,
+      "depth_m": 54.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -41.79864,
+      "lon": 148.40805,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -41.78639,
+      "lon": 148.47854,
+      "depth_m": 83.0
+    }
+  ]
+}

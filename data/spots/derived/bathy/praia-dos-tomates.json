@@ -1,0 +1,72 @@
+{
+  "spot": "praia-dos-tomates",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0786,
+    -8.1422
+  ],
+  "bearing_seaward_deg": 203.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 73.0,
+  "mean_slope_m_per_km": 4.0,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.07653,
+      "lon": -8.1433,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.07446,
+      "lon": -8.1444,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.07032,
+      "lon": -8.1466,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.06204,
+      "lon": -8.15101,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.05376,
+      "lon": -8.15541,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.03721,
+      "lon": -8.16421,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.01237,
+      "lon": -8.17741,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.97925,
+      "lon": -8.19498,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.92956,
+      "lon": -8.22133,
+      "depth_m": 73.0
+    }
+  ]
+}

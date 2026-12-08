@@ -27,8 +27,8 @@ spots:
   # tools/spot-seed/work/french-polynesia/judge.json). offshore_direction is the nearest coastline
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
-  - { id: avatoru-pass, name: "Avatoru Pass", town: "Rangiroa", lat: -14.9361, lon: -147.7101, offshore_direction: 202, swell_window: [317, 87], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
-  - { id: tuheiava-pass, name: "Tuheiava Pass", town: "Tikehau", lat: -15.0090, lon: -148.2800, offshore_direction: 85, swell_window: [200, 330], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
+  - { id: avatoru-pass, name: "Avatoru Pass", town: "Rangiroa", lat: -14.9361, lon: -147.7101, offshore_direction: 202, swell_window: [317, 87], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
+  - { id: tuheiava-pass, name: "Tuheiava Pass", town: "Tikehau", lat: -15.0090, lon: -148.2800, offshore_direction: 85, swell_window: [200, 330], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: fare-pass, name: "Fare Pass", town: "Fare", lat: -16.7073, lon: -151.0438, offshore_direction: 99, swell_window: [214, 344], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: miri-miri, name: "Miri Miri", town: "Raiatea", lat: -16.7570, lon: -151.5050, offshore_direction: 92, swell_window: [207, 337], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: paopao-pass, name: "Paopao Pass", town: "Paopao", lat: -17.4764, lon: -149.8238, offshore_direction: 172, swell_window: [287, 57], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
@@ -36,13 +36,13 @@ spots:
   - { id: point-venus, name: "Point Venus", town: "Mahina", lat: -17.4952, lon: -149.4957, offshore_direction: 141, swell_window: [256, 26], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: temae, name: "Temae", town: "Moorea", lat: -17.5000, lon: -149.7554, offshore_direction: 212, swell_window: [327, 97], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: ahonu, name: "Ahonu", town: "Mahina", lat: -17.5073, lon: -149.4669, offshore_direction: 170, swell_window: [285, 55], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
-  - { id: orofara, name: "Orofara", town: "Mahina", lat: -17.5078, lon: -149.4618, offshore_direction: 182, swell_window: [297, 67], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
+  - { id: orofara, name: "Orofara", town: "Mahina", lat: -17.5078, lon: -149.4618, offshore_direction: 182, swell_window: [297, 67], offshore_km: 5.0, level: [intermediate, pro], hazards: "Rocks", <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: papenoo, name: "Papenoo", town: "Papenoo", lat: -17.5117, lon: -149.4199, offshore_direction: 128, swell_window: [243, 13], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: haapiti, name: "Haapiti", town: "Haapiti", lat: -17.5737, lon: -149.8782, offshore_direction: 50, swell_window: [165, 295], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: taapuna, name: "Taapuna", town: "Punaauia", lat: -17.6032, lon: -149.6224, offshore_direction: 81, swell_window: [196, 326], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: sapinus, name: "Sapinus", town: "Punaauia", lat: -17.6228, lon: -149.6183, offshore_direction: 88, swell_window: [203, 333], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: maraa, name: "Maraa", town: "Paea", lat: -17.7523, lon: -149.5786, offshore_direction: 38, swell_window: [153, 283], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
-  - { id: papara, name: "Papara", town: "Papara", lat: -17.7762, lon: -149.4832, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
+  - { id: papara, name: "Papara", town: "Papara", lat: -17.7762, lon: -149.4832, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, big waves", <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
   - { id: teahupoo, name: "Teahupoo", town: "Teahupoo", lat: -17.8667, lon: -149.2537, offshore_direction: 24, swell_window: [139, 269], offshore_km: 5.0, <<: *pf }  # sat-verified 2026-08-31 (websearch-seeded)
 
   # ==== ADDED 2026-10-09 - operator-supplied coordinates (authority: user-verified), each rendered
@@ -50,3 +50,10 @@ spots:
   # offshore_direction = nearest coastline candidate's shore normal unless noted, checked by the 3c
   # gate on the cut profile. North to south.
   - { id: teavanui-pass, name: "Teavanui Pass", town: "Vaitape", lat: -16.4866, lon: -151.7757, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, <<: *pf }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked); normal set by hand to seaward 260 - the pass opens west to the open Pacific on the z13 tile; the candidate (seaward 200) ran along the outer reef
+
+  # ==== SEEDED 2026-11-26 - candidates batch 3, 1 spots (web flow: names from tourism boards,
+  # councils, news, prose guides and OSM sport=surfing tags, never competitor listings; pins on named
+  # OSM features (© OpenStreetMap contributors, ODbL) or Nominatim / Photon, every pin rendered and
+  # judged at z16, re-read by the coordinator on contact sheets; tools/spot-seed/work/c3-osm/).
+  # North to south.
+  - { id: mitirapa, name: "Mitirapa", town: "To’ahotu", lat: -17.7657, lon: -149.3317, offshore_direction: 26, swell_window: [141, 271], offshore_km: 5.0, break_type: reef, <<: *pf }  # sat-verified 2026-11-26 (osm-seeded, conf 0.7)

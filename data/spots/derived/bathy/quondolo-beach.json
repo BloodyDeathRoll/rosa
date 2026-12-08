@@ -1,0 +1,72 @@
+{
+  "spot": "quondolo-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -36.9759,
+    149.9284
+  ],
+  "bearing_seaward_deg": 90.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 88.0,
+  "mean_slope_m_per_km": 4.68,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -36.9759,
+      "lon": 149.93121,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -36.9759,
+      "lon": 149.93403,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -36.9759,
+      "lon": 149.93966,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -36.9759,
+      "lon": 149.95091,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -36.9759,
+      "lon": 149.96217,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -36.97589,
+      "lon": 149.98469,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -36.97587,
+      "lon": 150.01846,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -36.97582,
+      "lon": 150.06349,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -36.97573,
+      "lon": 150.13103,
+      "depth_m": 88.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-la-bergerie",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.4439,
+    3.8008
+  ],
+  "bearing_seaward_deg": 108.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 48.0,
+  "mean_slope_m_per_km": 2.54,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.44321,
+      "lon": 3.80375,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.44251,
+      "lon": 3.80669,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.44112,
+      "lon": 3.81258,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.43834,
+      "lon": 3.82436,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.43556,
+      "lon": 3.83614,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.42999,
+      "lon": 3.85969,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.42163,
+      "lon": 3.89501,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.41046,
+      "lon": 3.94209,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.39368,
+      "lon": 4.01267,
+      "depth_m": 48.0
+    }
+  ]
+}

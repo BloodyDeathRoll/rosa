@@ -1,0 +1,72 @@
+{
+  "spot": "crescent-beach-nova-scotia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    44.2338,
+    -64.403
+  ],
+  "bearing_seaward_deg": 191.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 46.0,
+  "mean_slope_m_per_km": 2.48,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 44.23159,
+      "lon": -64.4036,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 44.22939,
+      "lon": -64.4042,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 44.22497,
+      "lon": -64.40539,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 44.21614,
+      "lon": -64.40779,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 44.20732,
+      "lon": -64.41018,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 44.18966,
+      "lon": -64.41497,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 44.16317,
+      "lon": -64.42214,
+      "depth_m": 24.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 44.12786,
+      "lon": -64.43169,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 44.07489,
+      "lon": -64.44599,
+      "depth_m": 46.0
+    }
+  ]
+}

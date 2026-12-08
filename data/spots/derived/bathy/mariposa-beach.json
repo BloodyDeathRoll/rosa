@@ -1,0 +1,72 @@
+{
+  "spot": "mariposa-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -41.5215,
+    148.2803
+  ],
+  "bearing_seaward_deg": 91.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 106.0,
+  "mean_slope_m_per_km": 5.86,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -41.52154,
+      "lon": 148.2833,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -41.52158,
+      "lon": 148.2863,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -41.52166,
+      "lon": 148.29231,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -41.52181,
+      "lon": 148.30432,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -41.52197,
+      "lon": 148.31633,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -41.52227,
+      "lon": 148.34035,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -41.52272,
+      "lon": 148.37638,
+      "depth_m": 56.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -41.52329,
+      "lon": 148.42442,
+      "depth_m": 87.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -41.52412,
+      "lon": 148.49649,
+      "depth_m": 106.0
+    }
+  ]
+}

@@ -48,6 +48,7 @@ big datasets are gitignored (`data/bathy/`, `data/osm/`).
 | `osm_local.py` | local Geofabrik extractor (`--osm local`, default when pbf present); applies `is_business` |
 | `osm_seed.py` | `BIZ_NAME_RE` + `is_business()` (tag AND name business filter, multilingual) |
 | `render.py` | **sat-verify**: renders ESRI crosshair tiles for candidates → read+judge |
+| `bulk_judge.py` | **bulk sat-verify**: named OSM beacons fleet-wide → z16 tiles → Opus 5.5 via the Batch API → keep >= 0.9 → `prep` / `emit` YAML blocks (needs `ANTHROPIC_API_KEY`, `anthropic`, `pillow`) |
 | `multi_geocode.py` | secondary: Google Places + Nominatim + Photon, agreement-spread cross-check. `--file <queue.json>` takes `[[id, query, region], ...]`, `--out <path>` writes the result |
 | `emit_spots.py` | turn a region's reviewed `result.json` into DB YAML (offshore_point/swell derived) |
 | `aim_normal.py` | **post-emit gate**: sweeps seaward bearing every 2 deg on the GEBCO grid and scores the 0.25-18 km ray. **Reports only, never edits a YAML.** Run it after every emit - see 3c |
@@ -143,7 +144,8 @@ Add via a `websearch-seeded` block (provenance + `TODO verify`).
   `user-verified` > `sat-verified` > OSM > google-geocoded > approximation.
 - **Derived data is part of the add, not a follow-up.** Every new spot needs a committed
   bathy profile AND committed EOT20 tide constants (§3b step 4); both are test-enforced,
-  one file per spot, no gaps and no orphans.
+  one file per spot, no gaps and no orphans. It also gets its surfer-level research in the
+  same batch (§3b step 5).
 - **Every new spot needs a `town`** - the nearest OSM `place=city|town|village|hamlet` within
   12 km, which is what makes it findable by the name people actually search ("Puerto
   Escondido" holds three breaks, none of them named that). Test-enforced
@@ -175,6 +177,15 @@ Four things, in this order:
    enforced by tests (`test_committed_bathy_profiles_match_their_spots`,
    `test_committed_constants_match_the_spot_db`) - a region seeded without the tide step
    fails the suite. Then re-check the three angles with `rosa-pipeline horizon --spot <id>`.
+5. **Surfer level per new spot** (owner's call, 2026-12-06: part of every add, not a backlog
+   sweep) - research each new spot's hazards with the fixed spot-level procedure and set its
+   `level`/`hazards`: `tools/spot-level/level.py research --region "<Region>"` (Claude API,
+   about $0.50 a spot) or research agents that write `tools/spot-level/work/done/<id>.json`
+   in the same shape, then `level.py verify` (re-fetches every quote) and `level.py apply`,
+   which also notes each spot as researched in `data/levels/research.json` - commit that
+   file with the batch (`level.py ledger` alone after a spot is only removed or renamed).
+   A spot with no usable source is still done (`"findings": []`) and keeps the break-type
+   level. Rules and sources: `docs/SPOT-DB.md` (`level`), never Surfline or Magicseaweed.
 
 ## 3c. Check the shore normal after every emit (added 2026-09-03)
 
@@ -222,7 +233,494 @@ the fix on the committed profile, not on the sweep**.
 - Keep the primary and secondary flows **both** running on a region - they find different
   spots (primary = comprehensive coastline incl. unnamed Tier-B; secondary = famous named).
 
-## 5. Session log & queue (as of 2026-10-29, DB = 3593 spots, ALL sat-verified)
+## 5. Session log & queue (as of 2026-11-30, DB = 6342 spots, ALL sat-verified)
+
+**Famous-break gap pass, 3593 -> 3602 (2026-11-04).** A hand-written list of ~470 well-known breaks
+was matched against every DB name (accent-folded tokens), every miss geocoded with Nominatim and
+measured to the nearest committed spot (Google still `REQUEST_DENIED`). ~75 misses were the same
+break under another name (Hossegor = La Nord/La Sud, Byron Bay = The Pass/Clarkes, Noosa = First
+Point, Lower Trestles = `lowers`). Singles in existing regions were placed off a pyosmium name search
+of the local extract plus a z14 read and confirmed at z16: **Santa Rosalillita, Stoners Point,
+Chacala (mexico), Johanna (victoria), Dungeons (south-africa-west - the breaking ring is on the
+tile), Telescopes (mentawai, NW Sipora, the long left up the reef), Mandiri (krui), Habushiura
+(japan, Niijima), Salani (samoa, the right on the E side of the pass).** Santa Rosalillita carries a
+hand `shore_normal` 180 (its wind normal crosses the bay; 150-210 all reach open water).
+- **Then 11 operator-supplied pins, 3602 -> 3613** (user-verified, each rendered at z16): Cottons
+  (San Clemente), Gaviota Pier, and Hollister Ranch's Agua Caliente, Alegria, Sacate (lat sent as
+  4.464542, read as 34.464542; then moved 0.65 km N from the kelp onto the surf line at the operator's request), Drakes and San Augustine;
+  Las Islitas (Matanchen Bay - the pin on the SW point reaches open water at 204 deg, closing
+  OPEN-ITEMS 18) and Punta Blanca (Seven Sisters, id `seven-sisters` - `punta-blanca` is the
+  Canaries spot); Honky's (S tip of Thanburudhoo, 175 m from `sultans`, kept on the operator's call);
+  Safi. Moved: `lowers` 0.5 km SE onto the operator's Trestles pin (renamed Lower Trestles),
+  `hash-point` 0.4 km W (renamed Mysteries (Hash Point)).
+- Surf-guide coordinates (mondo.surf, surf-forecast) appeared in search results; they are
+  competitor spot data and were NOT used - pins come from OSM names and the tile.
+
+**Big Island 25, Puerto Rico 35, Vancouver Island 13, Nova Scotia 20, 3613 -> 3706 (2026-11-04).**
+Three parallel subagents (discovery + render + judge only, no repo edits) wrote final JSONs; the
+coordinator re-rendered all 93 pins on contact sheets, emitted the YAML, cut bathy + tide and
+re-aimed two Puerto Rico normals (Gas Chambers 226, El Cocal 158) inside the eye-read error.
+- **Extracts:** `north-america/us/puerto-rico` (the first download hung - check the size against
+  the server), `north-america/canada/{british-columbia,nova-scotia}`.
+- **Dropped:** PR - Indicators, Dogman's, Little Malibu, Antonio's, Middles, Margara, Aviones,
+  Inches, Table Rock, Bridges (no OSM or geocoder hit), The Room and Kokomo (OSM surf nodes on car
+  parks), five flat-water names, Sardinera (OSM name in the wrong town). Big Island - Kehena,
+  Miloli'i, Ho'okena, Napo'opo'o, Old Airport, Kings Landing, South Point / Green Sand. BC -
+  Lennard Island, Botanical Beach, Sombrio Point (one Sombrio kept). NS - Minutes, Lawrencetown
+  Reef, Backyards, Caldwells Cove (unlocatable), Silver Sands (folded into Moose), Sandy Cove,
+  the Fundy-side names.
+- GEBCO reads 2-3 shoreline land samples on every bearing at nine PR spots and Keokea / Hakalau
+  (steep volcanic coves); all end in deep water - the documented non-disqualifying case.
+
+**Italy + Sardinia 49, Australia 136, East London 11, Dakhla 3, Tobago 4, Tortola 5, Malaysia 7,
+Thailand 10 - 3706 -> 3931 (2026-11-04).** Same three-subagent flow; the coordinator re-rendered
+every pin on contact sheets and re-aimed 17 normals off `aim_normal.py` (only where the sweep's
+bearing agreed with the tile, or where a pin on a headland's sheltered side - Crescent Head,
+Crowdy Head, Bawley Point - had its normal pointed into the bay instead of open sea).
+- **Extracts:** `europe/italy/{nord-ovest,centro,sud}` (Sardinia is in `isole`, already local),
+  `asia/{malaysia-singapore-brunei,thailand}`; Geofabrik's `morocco` covers Dakhla and
+  `central-america` covers Tobago and the BVI. Local stems are symlinks per region.
+- **Dropped:** Italy - Capo Marina, Il Trabucco, Artiglieria, Silver Rock, Pipeline (Sardinia),
+  Maresciallo (only located by competitor text); none of Campania / Puglia / Calabria judged
+  famous enough. Australia - Point Bell, Fowlers Bay, Tractor Beach, Sceale Bay, Anxious Bay,
+  Sleaford Bay, Waterloo Bay, Stokes Bay, Couta Rocks, Temma, V-Wall, Racecourse Head, Stockton,
+  Wallagoot Gap, Haycock Point, Bannisters Point; Blackfellows and Little Kirra not locatable.
+  Dakhla - Arish, Pukas (no hit), Westpoint (= Foum Labouir). Tobago - Pigeon Point. Malaysia -
+  Cherating Beach (= the point), Kemasik.
+- **Towns set for findability:** East London (OSM now names the city KuGompo), Penong (Cactus,
+  Castles, Caves - nearest OSM place is "Kevin"), Elliston / Port Lincoln / Kangaroo Island where
+  nothing lies within 12 km.
+
+**NSW Central Coast 25, southern Italy 41, three operator pins, 3931 -> 4000 (2026-11-04, third pass).**
+Two subagents, web flow, every pin re-checked by the coordinator on a contact sheet.
+- **nsw-central-coast** (new region on `australia-east`): Pearl Beach to Dixon Park. `terrigal-haven`
+  re-aimed 20 -> 70 deg (the N ray crossed Wamberal's beach, offshore depth -3 m); `dudley-beach`
+  118 deg. Ten beaches keep 1-3 GEBCO land cells at the shoreline with deep water beyond (the
+  documented non-disqualifying case).
+- **campania** (joins `tyrrhenian`), **basilicata, calabria, puglia** (new `southern-italy` basin):
+  the Phlegraean coast, Ischia, Cilento, Calabria's two coasts, the Gulf of Taranto, Salento and the
+  Gargano. Dropped: Tombino (Bari - guides give only a 4 km stretch), Pizzo and Capo Miseno (cliff, no
+  break locatable), Salerno Santa Teresa (harbour wall), Le Castella / Capo Rizzuto / Ciro (kite and
+  windsurf sources only). No surf source names a break at Polignano, Torre Canne, Leuca, Gallipoli or
+  Tropea / Capo Vaticano.
+- **Operator pins:** Blackfellows (Elliston), Little Kirra (Gold Coast, 0.4 km W of `kirra`), Pigeon
+  Point (Tobago). Dakhla's country set to "Morocco" by operator decision.
+
+**Zero-spot areas: Asia 37, France Atlantic 52, Caribbean 48, Mediterranean 63 - 4000 -> 4200 (2026-11-12).**
+The 2026-11-04 "closed" queue was closed against a 470-name list; a box count over the DB still found
+whole coasts with no spot. Seven subagents (web flow: discovery + render + judge, no repo edits), every
+pin re-read by the coordinator on contact sheets. 41 new region files: greece 17, charente-maritime 16, gironde 16, vendee 16, provence 14, guadeloupe 12, vietnam 12, corsica 8, martinique 8, trinidad 8, emilia-romagna 6, languedoc 5, pakistan 5, bahamas 4, jamaica 4, loire-atlantique 4, sabah 4, saint-martin 4, lebanon 3, maharashtra 3, papua 3, saint-barthelemy 3, bermuda 2, malta 2, marche 2, oman 2, turkey-black-sea 2, turkey-med 2, andaman 1, antigua 1, brunei 1, bulgaria 1, curacao 1, egypt 1, iran 1, maluku 1, myanmar 1, savu 1, timor-leste 1, united-arab-emirates 1, us-virgin-islands 1.
+- **Coordinator cut, 129 of 329 agent pins dropped.** Kept only confidence >= 0.65 (Mediterranean) or a
+  located take-off, and never a break whose ONLY evidence is a competitor listing's name
+  (surf-forecast, wannasurf, surf-report). That removed Bangladesh, Tunisia, Abruzzo, Molise, Veneto
+  and Romania whole, and Cap Saint-Louis and Dili Rock. The agents had already dropped Kumari
+  Point, Tim's Reef and Kelibia as unlocatable without competitor coordinates.
+- **Nothing locatable:** West Timor, Sulawesi, Sarawak, Labuan, Kalimantan, Cambodia, Muscat, Grenada,
+  Aruba / Bonaire. **Barely searched:** St Lucia, Dominica, St Vincent, Cuba, Haiti, Cayman, Croatia,
+  Albania, Montenegro, Libya, Syria, Georgia.
+- **`shore_normal` set by hand on 7 sheltered spots** (the bathy ray crossed land over a bay; the beach's
+  own `offshore_direction` is kept for wind): nam-o 40, le-phare-la-tranche 255, saint-nicolas-verdon 280,
+  soubregeon 320, le-lizay 315, pointe-rouge 280, agios-nikolaos-arkasa 280. Each was picked from the
+  middle of the open arc in a 10-deg GEBCO sweep, not the argmax. **Re-cut `tide --spot` after any
+  re-aim** - the sample point moves and `test_committed_tide_constants_match_their_spots` fails.
+- **Extracts:** `asia/{gcc-states,pakistan,iran,myanmar,bangladesh,vietnam,east-timor}`,
+  `europe/france/{pays-de-la-loire,poitou-charentes,languedoc-roussillon,provence-alpes-cote-d-azur,corse}`,
+  `europe/italy/nord-est`, `europe/{malta,greece,turkey,bulgaria,romania}`, `asia/lebanon`,
+  `africa/{egypt,tunisia}`. `central-america` covers the Lesser Antilles, Jamaica, Trinidad, the Bahamas
+  and Curacao. The Andamans are in `india-southern-zone`. **Bermuda has no Geofabrik extract.**
+- **Towns are the agents' labels** (the name people search), not `towns.py` output. Google stayed
+  `REQUEST_DENIED`; Nominatim returned nothing for whole batches, so many pins rest on Photon or the
+  local extract plus the tile.
+- New basins: `gulf-of-oman`, `adriatic`, `greece`, `black-sea`, `bermuda`. Lebanon, Alanya and
+  Alexandria joined `cyprus`; Provence and Corsica `tyrrhenian`; Languedoc `western-med`; Malta `sicily`.
+
+**Thin-coast pass: Queensland 11, Norway 4, West Africa 12 - 4200 -> 4227 (2026-11-12, cont.).**
+Three subagents (same web flow). Queensland north of the Sunshine Coast and west Norway: 22 returned,
+15 kept as queensland-central (Double Island Point, Bargara, Agnes Water, the Capricorn Coast),
+moreton-bay (Point Lookout, Moreton North Point, Woorim), norway-north (Bleik) and 3 appended to
+norway-south (Sele, Stavasanden, Farstadsanden). West Africa: 40 returned, 12 kept (sierra-leone,
+ivory-coast, nigeria, sao-tome, congo, 3 appended to ghana). The keep rule was confidence >= 0.65,
+so a name from one blog or a competitor listing does not enter; that left Gambia, Togo, Benin,
+Cameroon, Gabon, Mauritania and Guinea empty. Hand shore_normal on Kemp Beach (ray hit Great
+Keppel), Double Island Point (10 deg: 45 deg put the beach's offshore wind 90 deg off the ray and
+failed test_offshore_wind_comes_from_the_land) and Cape Three Points (headland). **New Zealand's
+subagent died on a usage limit** after 345 renders with no final list
+(tools/spot-seed/work/new-zealand/, chunk*.json) - NZ is still at 17 and is the next pass.
+
+**New Zealand 295, north Brazil + Pacific 18, Caribbean islands 9, Nicaragua + Philippines 9 - 4227 -> 4558 (2026-11-12, cont. 2).**
+Five subagents. New Zealand was finished from the dead agent's work: names and points come from the
+regional councils' coastal-plan surf break layers (Northland, Auckland, Waikato, Taranaki Schedule 8A,
+GWRC Schedule K, Bay of Plenty surf break study) and the NZCPS 2010 Schedule 1 - public government
+data, not competitor data; licence not yet checked (NZ government GIS is usually CC-BY, which would
+need a credit line). 299 at >= 0.65; the coordinator re-read a random 24 on contact sheets, not all.
+About a fifth sit a few hundred metres offshore at the council's mapped reef or point. Ten new regions
+(northland, auckland, coromandel, waikato, bay-of-plenty, gisborne, hawkes-bay, taranaki, wellington,
+south-island) all in the new-zealand basin. 23 rays crossed land: 4 pins dropped (Whananaki Bar,
+Rangaunu Harbour Bar, both Kapiti Island points - no open arc or inside a harbour), 19 re-aimed to the
+middle of the widest wet arc (scratchpad arc.py logic: rays wet past the shoreline cell). Pacifico
+(Siargao) moved 8 km north onto the OSM surf node at Pacifico village. Farol Velho (Para) dropped:
+every ray crosses ~1 km of tidal flat. New basins micronesia (Guam, Pohnpei) and easter-island.
+
+**North America 20, coastline pass 58, gap passes 11, Puraran moved - 4558 -> 4647 (2026-11-12, cont. 3).**
+- **Great Lakes: not seedable.** GFS-Wave's global 0p25 grid has 0 wet nodes over the lakes (checked
+  on a live 06Z file: 0 of 1566 in a box over Superior to Ontario; a Delmarva box had 12 of 20), so
+  a lake spot gets no wave rows. 19 sourced lake pins were dropped. Covering them needs NOAA's
+  Great Lakes wave model (GLW), which the pipeline does not read.
+- North America kept delmarva 9, gulf-coast 6 (Alabama, Louisiana), alaska 4, haida-gwaii 1.
+  New basin gulf-of-alaska (Alaska, Haida Gwaii); Delmarva joins us-east, Gulf Coast gulf-of-mexico.
+- **First primary (coastline) pass on web-seeded regions:** seed.py's OSM surf-tag hits gave 1
+  candidate, so the agent took one candidate per named OSM beach, screened sheltered coasts by
+  bearing, rendered and judged the rest. 58 kept (South Island 24, Charente-Maritime 11, Vietnam
+  11, Vendee 9, Gironde 3). About 4,900 UNNAMED coastline candidates were not looked at. OSM
+  "Plage centrale d'Hourtin" sits 9 km south of the DB `hourtin` pin - one of them is wrong, unchecked.
+- Gap passes: Meatworks (Kaikoura), Blacks Beach (Mahia), Patiti Point and Jack's Point (Timaru),
+  Whites Bay, Nine Mile (Greymouth), Pipikaretu, Saltstein; Locso-on, Lalawigan, Llorente (Samar).
+  Puraran moved 4 km north onto Majestics (the old pin was a cove south of it).
+- Rays re-aimed: Notre-Dame-de-Monts, Canot de Sauvetage. Dropped: Plage des Jacinthes (Re blocks
+  every bearing), Purakaunui (pin in the dunes of a sheltered inlet), Sabang and Bato (Borongan:
+  river mouths in a sheltered bay).
+
+**Coastline pass Europe + West Africa 43, leftover pass 3 - 4647 -> 4694 (2026-11-12, cont. 4).**
+- Same named-OSM-beach method as cont. 3 on loire-atlantique, provence, corsica, languedoc, greece
+  (Ionian and western Crete only: 35 of 1155 named candidates rendered), sierra-leone, ivory-coast,
+  ghana, senegal. 54 at >= 0.65; the coordinator dropped 9 inside harbours, canals or enclosed bays
+  (Vridi, Kpone Paradise, Lakka, Plage de l'Entree, Rayolet, Frejus, La Bocca, Lampes, Stomio) and
+  Sandele (GEBCO reads 0 m on every bearing). **The Mediterranean pins were kept for exposure, not
+  for surf seen on the tile** - the imagery is mostly flat summer days.
+- The senegal seed.py box reaches into The Gambia: its 4 pins became a new `gambia` region (3 after
+  Sandele), in the west-africa basin.
+- Leftover web pass: Mitchells Bay (Riverton), Moore Park Beach (Bundaberg), Pansukyan (Siargao).
+  One source places Curio Bay's surf about 1.5 km SW of the DB `porpoise-bay` pin - unchecked.
+- Great Lakes logged as OPEN-ITEMS 44 (operator: skip for now).
+
+**Coastline pass Americas + Asia 56 - 4694 -> 4750 (2026-11-12, cont. 5).**
+- Same method on guadeloupe, martinique, jamaica, trinidad, delmarva, gulf-coast, queensland-central,
+  moreton-bay, maranhao, para, sabah, pakistan, oman. 64 at >= 0.65 after dropping Maryland Beach
+  (densifies Fenwick); the coordinator dropped 6 sheltered (Anse a l'Eau, La Feuillere, Manora,
+  Seaview, Kimihang, Merakit) and 2 whose every ray crosses GEBCO land or a 0 m shelf (Ponta d'Areia,
+  Cocos Beach). Elliot Heads ray re-aimed. The Oman beach OSM names only in Arabic (shatee Nos) is
+  "Nos Beach", id `hasik`, town Hasik ~20 km away.
+- **The seed.py boxes of these web-seeded regions are tight around the first pins** and miss open
+  coast: Jamaica (east end only), Trinidad (east coast), Delmarva (Assateague), Maranhao (east of
+  Sao Luis), Para (Salinopolis only), Pakistan (Pasni to Jiwani), Oman (Masirah to Dhofar),
+  queensland-central (K'gari's east beach; the Teewah strip 26.0-26.35 S is in no box), moreton-bay
+  (Stradbroke south of 27.5 S). The agent used wider boxes in its own gen.py; seed.py is unchanged.
+- No named OSM beach exists on the Louisiana shore, Moreton Island's ocean side, K'gari's 75 Mile
+  Beach or the Lencois Maranhenses, so a named-beach pass cannot reach them.
+
+**Gap batch: Gippsland, Molokai/Lanai, Shikoku, Kamchatka, Chiloe, Chiapas, Atlantic Canada, East Africa,
+Bangladesh, Seychelles, Baltic - 4750 -> 4805 (2026-11-12, cont. 6).** A box count over known surf coasts found
+these with 0-3 spots. Four subagents (web flow, brief `tools/spot-seed/work/BRIEF-2026-11-12b.md`, batches
+gap-pacific / gap-americas / gap-indian / gap-europe); 61 returned at >= 0.65, 4 below it (Palanga, Plaja Modern,
+2 Mai, Batumi) left out. The coordinator re-read every tile on contact sheets and dropped Anse a Damasse (rocky
+cove, no surf) and Anse Leslie (harbour bay beside Cap-aux-Meules).
+- Appended: victoria 14 (Gippsland), hawaii 5 (Molokai, Lanai), japan 4 (Kochi), mexico 4 (Chiapas),
+  chile-south 2 (Carelmapu, Faro Corona), kenya 2, madagascar 1. New regions: kamchatka, newfoundland,
+  gulf-of-st-lawrence (Magdalen Islands + Perce, Perce on America/Toronto), seychelles, tanzania, bangladesh,
+  poland, lithuania, latvia. New basins `baltic` and `kamchatka`; Newfoundland and the Gulf join us-east,
+  Tanzania and Seychelles east-africa, Bangladesh bay-of-bengal.
+- GFS-Wave 0p25 has wet nodes at every new area (live file, 2026-11-12: Polish coast 38/80, Lithuania-Latvia
+  22/28, Kamchatka 8/20, Magdalen 20/20, Perce 7/9, Cox's Bazar 10/12, Mahe 9/9, Dar 3/6, Molokai 14/16).
+- Hand `shore_normal`: perce 80 (the 120 deg ray crossed Bonaventure Island at 5 km), kaiolohia-shipwreck-beach
+  45 (the 25 deg ray ended on Molokai's shore at 18 km, offshore depth 1 m). El Zapotal, Laboni Point and Puerto
+  Arista keep one GEBCO land cell at 0.5 km on flat coasts, deep water beyond.
+- Nothing sourced (non-competitor): Cucao, Pumillahue, Lance Cove, Middle Cove, Ferryland, Bukhta Zhirovaya,
+  Polihua, Papohaku, Kobuleti, Ureki; Romania and Georgia stay empty. The agent's note: DB `libanona`
+  (madagascar) may sit on Plage Ankoba, 1.2 km west of OSM's Plage Libanona - unchecked.
+- Extracts downloaded: `seychelles-latest`, `newfoundland-and-labrador-latest`, `quebec-latest`. Poland,
+  Lithuania, Latvia and Kamchatka pins came from Nominatim; no local extract, so towns.py has no entry for them.
+
+**Gap batch 2: Wild Coast, Laayoune, Konkan, Christmas Island, Jalisco, Banyak, La Union, PNG north, Primorye,
+Sakhalin, Orkney + Shetland, Marquesas - 4805 -> 4838 (2026-11-12, cont. 7).** A second box count; four subagents
+(gap2-africa / gap2-americas / gap2-sea / gap2-north, same brief). 36 returned at >= 0.65.
+- Coordinator drops: Malem (Kosrae - no located take-off, dropped by brazil-pacific before), Sobol Bay (unplaced
+  inside the bay, 0.5 km from Patrokl), Playa Azul (Michoacan - every bearing crosses 1-2 km of GEBCO land on the
+  Balsas delta, no open arc).
+- Appended: south-africa-east 6 (Coffee Bay, Bomvu, Mdumbi, Second Beach, Cintsa East, Morgan Bay), mexico 3
+  (Quimixto, Arroyo Seco, El Tecuan), papua-new-guinea 4 (Waromo, Yako, Lido Left, Moem Point), maharashtra 2,
+  simeulue 1 (Treasure Island, Banyak), philippines 1 (Bacnotan). New regions laayoune (country Morocco, as Dakhla;
+  basin canaries), christmas-island (indonesia), primorye + sakhalin (japan), orkney-shetland (scotland-west),
+  marquesas (own basin).
+- GFS-Wave wet nodes at every new area (live file): Primorye 1/6, Sakhalin 3/6 + 1/4 + 3/4, Christmas 4/4,
+  Marquesas 4/4, Vanimo 2/4, Wewak 1/4, Banyak 4/4, Orkney 6/8, Tarfaya 9/20. Primorye's Ussuri Bay is marginal:
+  typhoon and wind swell only.
+- Hand `shore_normal`: birsay-bay 300, west-voe-sumburgh 180, flying-fish-cove 0, patrokl 140 (middle of the
+  wet arc; the agents' bearings crossed GEBCO land at 1-12 km). Haatuatua keeps GEBCO land to 1 km on every bearing
+  (steep volcanic bay, deep water beyond - the documented case).
+- Nothing sourced: Enggano, south Flores, Panaitan's breaks (per-break coordinates only on competitor sites), east
+  Samar / Aurora / east Mindanao beyond the DB, Atacama, Tierra del Fuego, Comoros, Mayotte, Rodrigues, Palau, the
+  Chathams, Bougainville. Falklands (Surf Bay, Bertha's Beach) and Maruata sit at 0.6 in the agents' dropped.json.
+
+**Gap batch 3: old gap-queue names, Kaliningrad, Estonia, Gotland, Uists, Sicily, Plett, China, long beaches,
+Kodiak - 4838 -> 4862 (2026-11-12, cont. 8).** Leads taken from the older per-region gap queues below (each name
+checked absent from the DB first) plus thin coasts. Five subagents (gap3-nordic / gap3-med / gap3-south /
+gap3-china / gap3-beaches). All 24 at >= 0.65 kept after the contact-sheet read.
+- Appended: sicily 3 (Capo San Marco, I Faraglioni Aci Trezza, Giardini Naxos), south-africa-west 2 (The Wedge,
+  Goukamma River Mouth), denmark 1 (Balka, Bornholm), sweden 2 (Sudersand, Ekeviken, Faro), norway-south 1
+  (Bausje), netherlands 1 (Schiermonnikoog, hand shore_normal 320 - the 331 ray met a 0 m Wadden shelf cell at
+  2 km), scotland-west 2 (Hosta, Sollas, North Uist), north-scotland 1 (Sinclair's Bay), guangdong 1
+  (Yangmeikeng), hong-kong 1 (Tung Wan), sunshine-coast 1 (Noosa North Shore), queensland-central 1 (Freshwater,
+  Teewah), alaska 1 (Surfers Beach, Kodiak), delmarva 1 (Assateague State Park - replaces north-america's unemitted
+  0.55 row of the same id). New regions estonia and kaliningrad (country Russia), both on the `baltic` basin.
+- Nothing sourced: Turkey's Aegean (windsurf/kite only), western Algeria, northern Mozambique, Montevideo /
+  Playa Mansa (Rio de la Plata, sheltered), the Antofagasta reefs, Maragogi, Morro dos Conventos, the Lencois
+  coast (Barra da Baleia real but unlocatable), De Kelders, Jacobs Bay, Vredenburg, Port Nolloth, Nine Mile Reef,
+  Sylt Ellenbogen and Fehmarn (flat-water windsurf), Spot X/Y and Point Perfect, Lampedusa, Pantelleria, Stradbroke
+  south, K'gari's 75 Mile Beach. Kamikaze / Santa Lucia (Cefalu) have one source each; Santa Lucia locatable at
+  38.0333, 14.0013 if a second turns up. Walker Point (Buffels Bay, named by Wesgro) was not searched.
+- The China agent ran out of web-search budget mid-batch: the Liu'ao bays (Fujian) and Taiji Bay (Zhejiang)
+  deserve one more pass.
+
+**Gap batch 4: densify famous regions + old gap-queue names - 4862 -> 4988 (2026-11-12, cont. 9).** Twelve
+subagents at once (gap4-*), then 7 operator-approved 0.6 leftovers from earlier batches. **The session's 200
+web-search cap ran out early in this batch**: most agents sourced names by fetching official pages directly
+(tourism boards, municipal pages, Peru's surf-break protection registry, Wikipedia), so yields were lower than the
+breaks that exist. 121 agent pins at >= 0.65, all kept after the contact-sheet read; leftovers: Maruata, Surf Bay,
+Bertha's Beach, Palanga kept, Plaja Modern dropped (pin inside a closed breakwater pool), Santa Lucia (Cefalu)
+dropped (its only source puts the break on the other side of town), 2 Mai dropped (no Black Sea wave node -
+OPEN-ITEMS 45).
+- Added: peru 25 (names from DICAPI resolutions / the FENTA break inventory; Pico Alto and Kontiki are offshore
+  reefs pinned at the registry polygon), portugal 21, canary-islands 16 (Fuerteventura 11, Tenerife 4, La Palma's
+  first spot Nogales), mexico 15 (9 on the Rosarito-Ensenada corridor from the Baja California state tourism
+  coordinate list), bali 10, sri-lanka 9, costa-rica 9, panama 7, morocco 4, south-africa-east 3 (Durban),
+  falklands 2 (new region, own basin), mar-del-plata 1, santa-catarina 1, nicaragua 1, mentawai 1 (Burgerworld),
+  lithuania 1 (Palanga).
+- Hand `shore_normal` (middle of the wet arc): generoso 340 and rocky-point-corralejo 40 (the N rays hit
+  Lanzarote), lobos 305 (the SW ray crossed Fuerteventura), malpaso-chicama 245, playa-caletas 175, tanjung-sari
+  125, maruata 190. Maruata, Junquillal and Playa Serena keep GEBCO land to 1 km (coarse shoreline cells, deep
+  water beyond).
+- Nothing sourced or located: the Fraserburgh / Swakopmund / Kommetjie sub-peaks (forecast mirror sites only),
+  Cantabria's La Vaca / El Muro / Cuchia, O Corvo, Huelva, Bubble (= DB el-hierro), Cave Rock (located, not
+  sourced), Nungwi / Jambiani's outer reef, Bazaruto, Lajao / Sororoca, San Clemente del Tuyu, most Mentawai names
+  (placed only relative to resorts). Retry with a fresh search budget: Sidi Mghait, Punta Tur, Punta Balcones,
+  Ponta Backdoor (Tofo, OSM-tagged, 0.6), 365s (Kommetjie), Westbrook and the KZN South Coast.
+- Agents flagged existing pins; the coordinator rendered old vs proposed at z15. **Moved:** `rifles` 14 km from
+  Masokut's NW tip (a sheltered channel) onto Karangmajat's E reef (Kandui Resort + 3 operators; long right on the
+  tile), shore_normal 90; `pottuvil-point` 0.7 km S from Whiskey Point's beach onto the boulder point,
+  shore_normal 60 (90-120 ends on a 1 m GEBCO shoal). **Not moved, tile does not settle it:** coxos and crazy
+  (Mafra council's Coxos / Cave / Crazy Left coordinates disagree with the DB and with OSM), libanona (OSM's Plage
+  Libanona is 350 m from the new plage-monseigneur), bay-of-plenty / north-beach (Durban beachfront order),
+  sanur-reef / hyatt-reef, bank-vaults, panic-point (= Pico Point), santa-maria-del-mar (= Playa Santa Rosa).
+  la-pastora's tile shows a right point - kept. Two Peniche spots share "Praia da Baia".
+
+**Candidates batch: gap-batch leftovers re-run with a fresh search budget - 4988 -> 5053 (2026-11-19).** The leads
+the 2026-11-12 batches dropped for lack of search budget (their build.py files were recovered from the session
+transcripts into `tools/spot-seed/work/prior/`). Six subagents (cand-kzn / cand-capes / cand-morocco / cand-spain /
+cand-china / cand-americas), brief `tools/spot-seed/work/BRIEF-2026-11-19.md`, 25 WebSearch calls each; they used
+77 in total. 66 returned at >= 0.65; the coordinator re-read every tile on contact sheets and dropped `la-curva`
+(Negritos - pin in flat water inside the bay).
+- Added: peru 29 (Punta Tur and Punta Balcones on the FENTA break inventory, plus 27 more FENTA names where the
+  tile shows a break at the official position), south-africa-east 10 (KZN South Coast: Westbrook, Amanzimtoti,
+  Warner Beach, Happy Wanderers, Uvongo, Margate, Lucien; Garvies in Durban; Alkantstrand at Richards Bay;
+  Sodwana Bay), morocco 9 (Sidi Mghait, Achakar, Haouzia, Cap Sim, Unicorns, Desert Point `desert-point-tiguert`,
+  three Mirleft beaches), cantabria 7 (La Vaca, Isla de Santa Marina, Gerra, La Tablia, Galizano, Luana, Orinon),
+  galicia 3 (O Portino, Illa Pancha, Mar de Fora), cadiz 2 (Huelva: Mazagon, Punta del Moral - the cadiz region
+  now covers the whole Andalusian Atlantic), south-africa-west 2 (365s at Kommetjie, Walker Point at Buffelsbaai),
+  mexico 2 (Monuments, Playa Linda at Ixtapa), mozambique 1 (Ponta Backdoor at Tofo, `backdoor-tofo`).
+- Region by nearest DB pin, with three overrides: Sodwana Bay (nearest pin is in Mozambique), Illa Pancha
+  (nearest is in Asturias; Ribadeo is Galicia), Achakar (nearest is Tarifa).
+- Hand `shore_normal`: isla-de-santa-marina 335 (the 285 ray crossed the Santander bay mouth onto land at 5-8 km;
+  open arc 300-5). sidi-mghait, marabout-mirleft, tamahroucht, carquin, puerto-caballas keep GEBCO land to 0.5 km
+  and wakama to 1 km on the shoreline cells, deep water beyond (the documented case; each bearing sits inside its
+  open arc past 1 km). Every new spot has a GFS-Wave wet node within 0.6 deg (live 2026-11-19 file).
+- **Mexico timezones:** the web-seeded Baja and Nayarit rows of 2026-11-04 and 2026-11-12 carried no per-spot
+  `timezone`, so they fell back to the anchor's America/Mexico_City (2 h off in Baja California). Set:
+  America/Tijuana on santa-rosalillita, seven-sisters and the nine Rosarito-Ensenada pins; America/Mazatlan on
+  acapulquito, monuments, stoners-point, chacala, las-islitas. Sayulita / El Anclote / La Lancha / Burros carry
+  America/Mazatlan but sit in Bahia de Banderas municipality (America/Bahia_Banderas, UTC-6) - not changed.
+- Nothing sourced: all of the China leads (Liu'ao bays, Taiji Bay, Yuliao, Qingdao No. 1/3 Beach, Weihai,
+  Beihai / Weizhou - one ranking site or an OSM name only; Qingdao papers name Shilaoren, already in the DB),
+  Donkin Bay, Wreck and Guns at Swakopmund (Wreck sourced but the Strand Street sewage pipe is not locatable),
+  Cave Rock (only competitor sites tie the name to the tidal pool), Vetch's, Port Edward / Southbroom / Shelly
+  Beach (one source; Port Edward located at -31.0442, 30.2283), El Muro, Cuchia, Las Quebrantas, O Corvo,
+  Punta Umbria, Isla Cristina, Matalascanas, El Portil, Lajao and Sororoca (Lajao now has two name sources but no
+  locatable position), La Caleta (Chacala), the Punta de Mita breaks, the Casablanca and Rabat names, Plage Blanche.
+- Agents flagged existing pins, not moved: `green-point` (south-africa-east) sits on Umzumbe beach - Green Point
+  proper is in Clansthal, 47 km NE.
+
+**Candidates batch 2: second pass on the 2026-10-09 / 2026-10-29 gap queues - 5053 -> 5062 (2026-11-19).** Four
+subagents (cand2-sumatra / cand2-china-taiwan / cand2-korea-india / cand2-latam), same brief, 69 WebSearch calls.
+Most queue names came from competitor indexes in their first pass (surf-forecast, wannasurf, surfnerd) and still
+have no other source, so they stay out.
+- Added: krui 2 (Way Jambu; The Slab, hand `shore_normal` 275 - the 330 ray ended on GEBCO land at 12-18 km off
+  Pulau Pisang, 275 is wet end to end), simeulue 1 (The Peak, off Nancala), nias 1 (The Machine, Lagundri Bay's
+  east reef), new region `bengkulu` 1 (Pantai Panjang; joins the `indonesia` basin, extract symlink
+  bengkulu.osm.pbf -> sumatra), taiwan 1 (Double Lions, the Xiao'ao cove north of Wai'ao), venezuela 1 (Puerto
+  Cruz, Margarita), kerala 2 (Black Beach at Varkala and Beypore - off-list finds from Kerala Tourism's official
+  surf-site list, added by the coordinator after a z16 read).
+- Coordinator drops: Air Manis (Padang - sheltered, no surf on the tile), Siete Olas (Tayrona - no source calls it a
+  surf break).
+- Still out: Simeulue's Dylan's (several reefs off Matanurung, 0.55) and Thailand; Shark Hole; Krui's The Peak;
+  Aceh's A-Frame and Calang; all of Sumba's and Rote's queue names (Racetrack = DB `kalala`); West Timor;
+  Hainan's Kame Rock / Xintan / Sanya Bay, Pinghai Point, Jieshi Bay, Clubhouse Point, Fung Bay, Hac Sa,
+  Gwen's Mouth, Laoshan; Taiwan's Gongs, Mimi's Reef, The Barracks, Green Island, Xiaoyugang; every Korean
+  name (Gwangalli is a calm SUP bay); India's Boar Rice, Akkarai, Repos, Bhatkal, Shipwreck (Vizag's wreck is
+  92 m from DB `tenneti-park`) and the Vizag points; the Galapagos (Tongo Reef sourced but unplaced, 0.55;
+  naval-base access closed since 2023), Colombia (Colpipe sourced but unplaced; El Bolsillo = DB pradomar) and
+  Venezuela's other names. Kerala Tourism's list also names Golden Beach (Varkala, 0.6).
+
+**Candidates batch 3: OSM surf tags fleet-wide, zero-spot coasts, thin famous coasts - 5062 -> 5123 (2026-11-26).**
+Candidates came from three checks. (1) **A fleet-wide OSM sweep**: every `sport=surfing` node / way in the
+175 local extracts (528 features, business-filtered) measured against the DB; 89 sat > 3 km from any spot,
+most of them wave pools, schools or windsurf spots. (2) **A box count** over the coasts still at 0 spots.
+(3) **Famous coasts with <= 5 spots** (Baja Sur mid-coast, Guerrero, Michoacan, Miyazaki). Seven subagents (c3-osm /
+c3-wafrica / c3-micronesia / c3-caribbean / c3-misc / c3-mexico / c3-miyazaki), brief
+`tools/spot-seed/work/BRIEF-2026-11-26.md`, web flow, about 25 searches each. The coordinator kept only
+conf >= 0.65 (63 of 108), then dropped 2 more and re-read every kept pin on z16 contact sheets.
+- Added: japan 11 (Miyazaki: Nagahama, Isegahama, Kanegahama, Ikurahama, Kaguchihama, Hitotsuba, Ibii, Kazeta,
+  Umegahama, Kojima, Koigaura - names from a Coast Guard surf-accident report, japan.travel and the prefecture
+  pages), mexico 11 (Baja Sur 4: Isla Natividad, Campo Rene, Punta Pequena, Punta Lobos; Guerrero 4:
+  Las Escolleras, Pantla, Juluchuca, Punta Maldonado; Michoacan 3: Boca de Apiza, Las Penas, Huahua), from
+  the OSM sweep 13 (Sumbawa's Dirty Hippies and Northern Rights at Kertasari; Mitirapa, Tahiti; Pontile di
+  Tonfano; Greve Blanche and Trestel, Brittany; Praia de Chaves, Boa Vista; Awaiura, Niijima; Termeil Beach;
+  Cordoama; Iroquois Point, Oahu; Punta Sur and Sound Bay, San Andres), Caribbean on existing regions 5
+  (cuba 2: Santa Maria del Mar, Playa Verraco; dominica 2: Woodford Hill, Londonderry; saint-lucia 1: Pigeon
+  Point), and 12 new regions (San Andres counted once): aruba 5, benin 5, kosrae 2, grenada 2,
+  san-andres 2, togo 1, cameroon 1 (Seme Beach), cayman-islands 1, kiribati 1 (Naa, North Tarawa),
+  line-islands 1 (Paris, Kiritimati; its own region because Kiritimati is UTC+14), nauru 1, libya 1
+  (Janzour).
+- Basins: Libya joined `sicily`, Togo / Benin `west-africa`, Cameroon `angola`, Grenada / Aruba / San Andres
+  `caribbean-south`, the Caymans `caribbean-north`, Kosrae / Nauru / Kiribati `micronesia`; new basin
+  `line-islands`. Every new spot has a GFS-Wave wet node within 0.6 deg (live 2026-11-26 06Z file, 61/61).
+- Coordinator drops: Malem (Kosrae) again (the take-off is still not located), Playa Azul again (GEBCO land to
+  2 km on the Balsas delta), and everything below 0.65, including Cambodia (one blog, flat tiles), Gabon (Cap
+  Lopez and Mayumba at 0.6), Saint Vincent's Blue Lagoon, Kribi, London and Cook Islet (Kiritimati), Laje
+  da Jagua, the 0.45-0.6 Baja and Guerrero names (Bahia Asuncion, La Bocana, Punta San Carlos, Barra de Potosi,
+  Pie de la Cuesta, Barra Vieja, Playa Ventura, Faro de Bucerias), and ten Miyazaki / Tokushima / Kochi
+  pins (Hozai, Ishinami, Tondahama, Akaehama, Uchiumi, Tsukimigaoka, Komatsu, Minorinbayashi, Uchizuma,
+  Shimonokae).
+- GEBCO land to 0.5 km, deep water beyond (the documented shoreline-cell case): dos-playa, andicuri,
+  dunes-beach-aruba, dirty-hippies, seme-beach, punta-lobos, escolleras-ixtapa, pantla, juluchuca, las-penas;
+  to 1 km: punta-maldonado, huahua.
+- **Two existing pins moved** after a z15-z17 read: `le-petit-minou` 5 km E onto the cove under the Petit Minou
+  lighthouse (the old pin was on another beach; OSM `sport=surfing` sits in the cove); `ikumi` 1.8 km SW from
+  Shirahama's bay onto Ikumi's open surf beach (OSM). Both normals sit inside the open arc; bathy + tide re-cut.
+- `bathing --match nsw` re-run: +66 NSW spots seeded since the first match. The EEA match was not re-run (the
+  workbook is not on this workstation), so the new Brittany / Tuscany / Portugal spots have no EEA grade yet.
+- Nothing sourced or located: Mauritania, Palau, Yap, the Marshalls, Tuvalu, Bonaire (windsurf only), Sulawesi,
+  West Timor, Georgia (skipped: Black Sea, OPEN-ITEMS 45). Leads left: Beran / Ailinglaplap's named reefs
+  (Amnesia, The Bowl), Tabuaeran's Cables / Whalers, Eldorado Beach (Cotonou), Oea Village (Tripoli), Shipping
+  Bay (St Vincent), Pierce Point (Haiti).
+
+**Candidates batch 4: famous-coast box count + OSM surf names - 5123 -> 5226 (2026-11-26, cont.).** A second
+OSM sweep (every non-business feature with "surf" / サーフ / 冲浪 in its name, 636 features) and a box count over
+~60 famous surf coasts found West Victoria at 0 spots west of Apollo Bay, Shizuoka 3, Mie / Wakayama 1,
+Tottori / Shimane 0, Big Sur 1, Santiago (Cape Verde) 0. Six subagents (c4-australia / c4-japan / c4-namerica /
+c4-asia / c4-africa / c4-retry), same brief.
+- Added: victoria 16 (Gibson Steps, Port Campbell, Peterborough, Logans Beach, Hopkins River Mouth, Lady Bay,
+  Shelly Beach, Levys Beach, East Beach Port Fairy, Narrawong, Blacknose Point, Yellow Rock, Murrells,
+  Bridgewater Bay, Shelly Beach Cape Bridgewater, Whites Beach), japan 10 (Ishiwaki, Hawai, Kunizaki, Ago no
+  Matsubara, Ichigo, Tatadohama, Iritahama, Kisami Ohama, Fukude, Nakatajima), california 3 (Sand Dollar,
+  Andrew Molera, Willow Creek), wa-south 2 (Surfers Cove, Black Point), cape-verde 2 (Tarrafal on Santiago,
+  Sandy Beach on Sao Vicente), new region gabon 2 (Cap Lopez, Mayumba; basin `angola`), and singles in
+  nsw-south-coast (Surf Beach, Batemans Bay), nova-scotia (Crescent Beach, Lockeport), philippines (German
+  Sunset, La Union), kerala (Surf Beach, Paravur) and benin (Eldorado Beach, found in the local extract).
+- **Then 63 more Japan spots + `ikurahama` restored (operator, same day): a weather site is not a competitor.**
+  The coordinator had held back every Japan pin whose only surf source was Tenkura (the Japan Weather
+  Association's leisure-weather site) and removed `ikurahama` on the same rule; the operator overruled it.
+  Competitors are surf-forecast / spot-guide products (CLAUDE.md legal red lines), not weather services.
+  Added: Shizuoka 21 (Usami, Akazawa, Atagawa, Imaihama, Toji, Yumigahama, Ukishima, Ganyudo, Miho, Hamatoume,
+  Katahama, Sagara, Shiroha, Hamaoka, Hamano, Dokasa, Samejima, Komaba, Yonezu, Maisaka, Shirasuka),
+  Wakayama 12, Tottori 12, Shimane 16, Mie 2 - all 63, including the 0.55-0.6 pins (operator: "all").
+  `hime` carries a hand `shore_normal` 104 (the 132 ray crossed land at 5 km; 86-122 is wet past 1 km).
+  GEBCO land to 0.5 km: fukumitsu, yumigahama-izu.
+- Coordinator drops: `crescent-bay` (Strait of Juan de Fuca - no GFS-Wave wet node within 0.6 deg; the strait
+  is not resolved by the 0p25 grid), everything below 0.65 (Discovery Bay, Twin Rivers, Elwha, The Hawk,
+  Darigayos, Pistons in Jacmel, Shipping Bay).
+- GEBCO land to 0.5 km, deep water beyond: willow-creek, eldorado-beach, mayumba.
+- Nothing sourced or located: Taiji Bay (Zhejiang - OSM name only, a murky cove), Baler beyond the DB,
+  Fehmarn's Surfstrand (windsurf only), SW Madagascar's reefs, the Marshalls' Beran reefs (distances from the
+  lodge only), Tabuaeran's channels, Oea Village. Agents flagged, not moved: `libanona` sits on OSM Plage
+  Ankoba (Plage Libanona is 1.3 km E); `charlies-point` may belong at the creek mouth 280 m away. Not
+  seeded: Aichi's Atsumi peninsula (Akabane, Irago) has 0 spots.
+
+**Bulk pass: OSM named beaches judged by Claude Opus 5.5 - 5226 -> 5635 -> 6342 (2026-11-30).**
+`tools/spot-seed/bulk_judge.py` takes every named OSM beacon in the 289 cached `work/<region>/` dirs
+that is > 1.5 km from every DB spot and <= 0.5 km from a bathy-kept coastline point, dedups them at
+1.5 km (5316 candidates), renders each at z16 and sends it through the Message Batches API to Opus
+5.5 (same prompt and tile as the human sat-verify read). Calibration first, on 246 past human
+verdicts (123 keep / 123 drop): Opus 85% right, and of its 42 keeps at confidence >= 0.9 one was a
+human drop - so only keep >= 0.9 is auto-accepted. Result: 3238 keep / 2078 drop, 458 keep >= 0.9 in
+73 regions, ~$21 of API credit.
+- `prep` held back 49: 15 with no Latin-script name (Arabic, Japanese, Korean, Chinese - the beacon
+  carries only the native name) and 34 that share a name token with a DB spot within 5 km (Papamoa,
+  Waimarama, Witch's Rock = Playa Naranjo, a second Long Beach on Palawan). 409 emitted with
+  full-name ids (`playa-baru`; `-<region>` suffix on a clash), `break_type: beach` (named
+  `natural=beach`; several anchors default to reef), the anchor whose swell window faces the spot's
+  seaward (Costa Rica pac/carib, Philippines phw/phe, Sri Lanka sl_s/sl_e).
+- Towns: 375 at the usual 12 km; 33 remote beaches (WA south coast, Karamea, Peru desert) took the
+  nearest place within 40 km (`towns.py` now takes an optional radius); Christi Beach = Santa Cruz
+  Island (override).
+- 3c: no profile ends dry after the fix; 7 normals came off the wrong side of a spit or a headland
+  (Tiana Beach faced Shinnecock Bay; Playa Nague's ray ended on land) and were re-aimed to the middle
+  of the open arc, then bathy + tide re-cut. Land at 0.5 km only is left as it is (518 committed
+  profiles already look like that).
+- Bad-batch traps: one batch of 2000 tiles passed the 256 MB request cap and the next was refused
+  (413) - batches are 500 now; a `pgrep -f "bulk_judge.py render"` wait loop matched its own command
+  line and never ended.
+- Second look on the 2780 keeps below 0.9 (5635 -> 6343): Opus again with a z14 context tile beside
+  the z16 one. On the calibration set it scored no better as labelled, but 6 of its 9 wrong keeps at
+  >= 0.85 were drops the tile cannot show (geocode, duplicate, region box, no surf source), none of
+  which can happen to an OSM beacon > 1.5 km from the DB. Gate: keep >= 0.85 AND a GEBCO open arc of
+  >= 20 deg (bearings whose 1-18 km ray is all water and >= 20 m deep at 18 km), which cuts 2 of the
+  real misses and 4 of 123 human keeps. 795 passed (~$17); 83 held (46 name twins within 5 km, 37
+  native-script only). 712 emitted; 3 new extracts mapped in `towns.py` (Alagoas, Mar Del Plata,
+  Vanuatu); a same-name id clash in one region now numbers `-2`, `-3`; Three Mile Beach (Fiordland,
+  no place within 40 km) is a town override.
+- 3c on the 712: 104 profiles touch GEBCO land at 0.5 km only (left, the shoreline cell). 23 crossed
+  land further out; 21 re-aimed to the middle of the open arc (sweep with no land past 0.5 km and
+  >= 20 m at 18 km), bathy + tide re-cut, all clean after. Dropped: sopladera and blowhole-beach (open
+  arc 8 and 6 deg, under the gate's 20), and `plage` / `beach` (OSM name was only the word "beach").
+  708 in (707 after the tile check below). Total API spend this session ~$41 of the $100 monthly credit.
+- Playbook tail, run late (it was skipped first and the operator called it out - run it in the batch):
+  every one of the 28 re-aimed pins rendered at z15 with the old and new seaward drawn on. 25 agree
+  with the tile. `praia-do-mosquito`'s open-arc middle ran along the shore (rule 3c.1 again: the arc
+  holding the argmax was the along-shore one) - set to 86, inside the arc that faces the beach.
+  `playa-hermosa-vicente-guerrero` set back to 196 (the tile's normal; GEBCO land to 1 km only, the
+  documented shoreline case). `pantai-kletekan` dropped: every bearing toward the visible sea crosses
+  GEBCO land at 5 km and the only clean ray runs along the shore. DB 6342.
+- GFS-Wave: every new spot has a wet node within 0.6 deg (live 2026-11-30 12Z f000, global, 1117/1117).
+- `horizon` on all 1116: no shore normal more than 45 deg off the YAML seaward. 9 report "blocked by
+  land within 40 km" (Galveston / Bolivar, Espirito Santo, Rio): the shelf there never reaches -20 m in
+  40 km, and 12 long-committed neighbours (pleasure-pier, 61st-street-pier, grumari, prainha-rio, ubu,
+  ...) report the same on the same grid - a check artefact, profiles reach water. Windows are held as
+  emitted (`horizon` reports, never applies); 111 derived windows are under 90 deg.
+- Trap: `rosa-pipeline horizon` has no `--source local`; it reads OpenTopoData (1000 calls/day). For a
+  batch, call `horizon.scan_horizon` with `bathymetry.LocalGebcoSource` in one process (~1 s/spot).
+- Trap: `rosa-pipeline bathy/tide --spot` resolve `data/spots` from the working directory. Run from
+  `pipeline/` they print "unknown spot" and write nothing; run them from the repo root.
+
+**Bulk pass 3: re-seeded regions judged by Claude Opus 5.5 - 6342 -> 6819 (2026-12-01).**
+`seed.py` re-run on 139 regions (86 with their own extract, 53 linked to a shared one; 14 with no local
+extract left out, `papua-new-guinea` has no `seed.py` entry). `bulk_judge.py candidates` now skips every
+beacon already judged and never reuses an id: 4987 new candidates in 206 regions.
+- Pass 1 (z16, keep >= 0.9): 159 of 4987, ~$20. Pass 2 on the 2815 lower keeps: the GEBCO open-arc
+  gate runs FIRST now (free), so only the 2579 that pass it went to Opus (z16 + z14), ~$16; 393 keep
+  >= 0.85. 552 accepted; `prep` held 67 (53 name twins within 5 km, 14 native-script only); 485 emitted.
+- 3c: 177 profiles touch GEBCO land at 0.5 km only (left). 27 crossed land further out: 22 re-aimed to
+  the middle of the open arc and re-cut, all clean; every one rendered at z15 with old and new seaward
+  drawn on and all 22 agree with the tile (Saltdean 275 -> 177, Agios Ioannis off the lagoon onto the
+  open sea). Dropped: baboi-beach and plage-des-camelias (no open arc), druif, silversands and
+  plage-de-montamer (arc 10 / 4 / 16 deg, under the gate's 20).
+- GFS-Wave: 484/485 have a wet node within 0.6 deg (live 2026-11-30 18Z f000); `alepu-beach` (Bulgaria)
+  has none and is dropped, as `crescent-bay` was.
+- `horizon` on the local grid: no shore normal more than 45 deg off. 12 report "blocked by land within
+  40 km" (South Carolina's Grand Strand, Denmark, Normandy, the Hebrides); committed neighbours
+  cherry-grove-pier, apache-pier, pier-14, springmaid-pier and balnakiel-bay report the same - the
+  shallow-shelf artefact. Windows held as emitted.
+- Tide: `brehal` and `plage-de-donville` (beside Granville) carry EOT20 sum-amps of 7.4 m, past
+  `test_committed_constants_are_sane`'s 6 m "nowhere we surf" line - dropped, the test is not moved.
+- Count tests: fleet 6819, Israel 47 (Yud Alef Beach, Ashdod), OISST seam list +4 (Saltdean, Duke's
+  Mound, Indiiana's Sandpit at Selsey, Plage d'Antifer). 718 tests pass. 477 in.
+- Trap: headless Chrome left a temp profile per render in `/tmp` (303 dirs, 46 GB of a RAM-backed
+  tmpfs) and orphaned 182 Chrome processes when a render was killed; pass 2 died on the full disk.
+  `render.py` now removes its profile and kills Chrome on exit, on SIGTERM and with its parent.
+
+**Gap queue (whole areas with zero spots, by box count 2026-11-26):** New Zealand is thin (17). Still
+empty: Mauritania, Gabon, Palau, Yap, the Marshall Islands, Tuvalu, St Vincent, Cambodia, Sulawesi, West
+Timor (each searched 2026-11-26 with nothing kept), the Great Lakes (OPEN-ITEMS 44) and the Black Sea's
+Georgia (OPEN-ITEMS 45). Ireland is excluded by operator decision.
+
 
 **Azores 27, Madeira 25, Sumatra 28, Sumba 9 + Rote 5, 3499 -> 3593 (2026-10-29, second pass).** Four
 parallel subagents, web flow end to end, Google still down; a 10-pin coordinator re-render was all on the
@@ -1017,6 +1515,16 @@ budget for it; (3) vairao dropped on the two-strikes rule even though it is a Su
 case (Temae) breaks the centroid method too - the centroid ray pointed at Tahiti 14 km east;
 the GEBCO arc sweep is the fallback. OPEN-ITEMS 23 blindness confirmed here (first wet
 sample 29-476 m); do not chase it per-spot.
+
+**Andaman widened: 2 spots - 6817 -> 6819 (2026-12-08).** `andaman` bbox widened to Little Andaman,
+South Andaman's east coast and Swaraj / Shaheed Dweep. Primary flow: 0 Tier A (the one OSM `sport=surfing`
+node, Jackson Creek, sat 1.4 km offshore so no candidate matched it), 18 named beaches. Web flow:
+Photon put Kumari Point, Jarawa Point and Jackson Creek all on Little Andaman's centroid and Google stayed
+`REQUEST_DENIED`, so pins came from the local extract and the tile. Added `jackson-creek` (pin moved
+onto the fringing reef, W-facing) and `radhanagar` (Swaraj Dweep, SSW-facing). Dropped `corbyns-cove`:
+GEBCO reads land at 0.25-0.5 km on every bearing out of the cove. Kumari Point, Jarawa Point, Havelock
+"Beach 5" and the "Lighthouse Wave": named by guides, located by nothing. Swell windows from `horizon`;
+GFS-Wave wet node within 0.6 deg for both (2026-12-08 06Z f000).
 
 ## 5a. Australia (as of 2026-08-31, DB = 685 spots)
 

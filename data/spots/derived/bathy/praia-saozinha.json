@@ -1,0 +1,72 @@
+{
+  "spot": "praia-saozinha",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.0728,
+    -8.6579
+  ],
+  "bearing_seaward_deg": 261.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 52.0,
+  "mean_slope_m_per_km": 2.65,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.07245,
+      "lon": -8.66085,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.0721,
+      "lon": -8.66379,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.07139,
+      "lon": -8.66968,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.06998,
+      "lon": -8.68146,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.06857,
+      "lon": -8.69325,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.06575,
+      "lon": -8.71681,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.06151,
+      "lon": -8.75214,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.05583,
+      "lon": -8.79925,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.04728,
+      "lon": -8.8699,
+      "depth_m": 52.0
+    }
+  ]
+}

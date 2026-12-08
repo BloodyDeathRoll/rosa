@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-coto",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.5634,
+    -7.2111
+  ],
+  "bearing_seaward_deg": 10.0,
+  "nearshore_depth_m": 5.0,
+  "offshore_depth_m": 126.0,
+  "mean_slope_m_per_km": 6.82,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.56561,
+      "lon": -7.21056,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.56783,
+      "lon": -7.21002,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.57226,
+      "lon": -7.20894,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.58111,
+      "lon": -7.20679,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.58997,
+      "lon": -7.20463,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.60768,
+      "lon": -7.20032,
+      "depth_m": 75.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.63425,
+      "lon": -7.19384,
+      "depth_m": 105.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.66968,
+      "lon": -7.18519,
+      "depth_m": 113.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.72281,
+      "lon": -7.1722,
+      "depth_m": 126.0
+    }
+  ]
+}

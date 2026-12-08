@@ -1,0 +1,39 @@
+# Rosa spot database - Loire-Atlantique (seeded 2026-11-12). Batz-sur-Mer to the Loire mouth: sheltered by
+# Belle-Ile and the Loire shoals, so it needs solid W-SW winter swell (swell character TODO verify).
+# Every spot carries offshore_km along its own seaward normal; break_type per spot.
+# Defaults are TODO calibrate.
+
+country: "France"
+
+defaults: &la
+  timezone: Europe/Paris
+  height_coeff: 1.0
+  break_type: beach
+  swell_window: [157, 287]
+  ideal:
+    wind_dir: [357, 87]
+    size_m: [0.8, 2.0]
+
+spots:
+
+  # ==== SEEDED 2026-11-12 - loire-atlantique, 4 spots (web-search flow; coordinates from OSM /
+  # Nominatim / Photon, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: plage-valentin, name: "Plage Valentin", town: "Batz-sur-Mer", lat: 47.2798, lon: -2.4978, offshore_direction: 35, swell_window: [150, 280], offshore_km: 5.0, break_type: beach, <<: *la }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: la-govelle, name: "La Govelle", town: "Batz-sur-Mer", lat: 47.2663, lon: -2.4566, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: reef, <<: *la }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: la-courance, name: "La Courance", town: "Saint-Nazaire", lat: 47.2394, lon: -2.2724, offshore_direction: 5, swell_window: [120, 250], offshore_km: 5.0, break_type: beach, <<: *la }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: gohaud, name: "Gohaud", town: "Saint-Michel-Chef-Chef", lat: 47.1913, lon: -2.1617, offshore_direction: 85, swell_window: [200, 330], offshore_km: 5.0, break_type: beach, <<: *la }  # sat-verified 2026-11-12 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - loire-atlantique coastline pass, 2 more (primary flow: named OSM beaches
+  # more than 400 m from a DB pin, every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
+  - { id: pen-bron, name: "Pen Bron", town: "Le Petit Traict", lat: 47.3238, lon: -2.5034, offshore_direction: 90, swell_window: [205, 335], offshore_km: 5.0, break_type: beach, <<: *la }  # sat-verified 2026-11-12 (osm-seeded)
+  - { id: baie-des-maures, name: "Baie des Maures", town: "Le Pouliguen", lat: 47.2582, lon: -2.4270, offshore_direction: 5, swell_window: [120, 250], offshore_km: 5.0, break_type: reef, <<: *la }  # sat-verified 2026-11-12 (osm-seeded)
+
+  # ==== SEEDED 2026-12-01 - loire-atlantique, 3 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: plage-de-la-croix-de-l-anse, name: "plage de la Croix de l'Anse", town: "La Turballe", lat: 47.3381, lon: -2.5057, offshore_direction: 74, swell_window: [189, 319], offshore_km: 5.0, break_type: beach, <<: *la }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)
+  - { id: plage-de-bonne-source, name: "Plage de Bonne-Source", town: "Pornichet", lat: 47.2494, lon: -2.3298, offshore_direction: 39, swell_window: [154, 284], offshore_km: 5.0, break_type: beach, <<: *la }  # sat-verified 2026-12-01 (osm-seeded, opus 0.95)
+  - { id: plage-de-sainte-marguerite, name: "Plage de Sainte-Marguerite", town: "Béac", lat: 47.2415, lon: -2.3122, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: beach, <<: *la }  # sat-verified 2026-12-01 (osm-seeded, opus 0.93)

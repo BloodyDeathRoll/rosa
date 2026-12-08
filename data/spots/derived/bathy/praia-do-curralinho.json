@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-curralinho",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    16.0123,
+    -22.9464
+  ],
+  "bearing_seaward_deg": 219.0,
+  "nearshore_depth_m": -4.0,
+  "offshore_depth_m": 84.0,
+  "mean_slope_m_per_km": 4.96,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 16.01055,
+      "lon": -22.94787,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 16.00881,
+      "lon": -22.94934,
+      "depth_m": -4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 16.00531,
+      "lon": -22.95229,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 15.99832,
+      "lon": -22.95818,
+      "depth_m": 41.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 15.99133,
+      "lon": -22.96406,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 15.97735,
+      "lon": -22.97584,
+      "depth_m": 66.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 15.95638,
+      "lon": -22.99349,
+      "depth_m": 69.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 15.92842,
+      "lon": -23.01703,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 15.88647,
+      "lon": -23.05232,
+      "depth_m": 84.0
+    }
+  ]
+}

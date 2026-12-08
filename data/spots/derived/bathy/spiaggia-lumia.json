@@ -1,0 +1,72 @@
+{
+  "spot": "spiaggia-lumia",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.4972,
+    13.1463
+  ],
+  "bearing_seaward_deg": 211.0,
+  "nearshore_depth_m": 6.0,
+  "offshore_depth_m": 174.0,
+  "mean_slope_m_per_km": 9.46,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.49527,
+      "lon": 13.14484,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.49335,
+      "lon": 13.14338,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.48949,
+      "lon": 13.14046,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.48178,
+      "lon": 13.13463,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.47407,
+      "lon": 13.12879,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.45865,
+      "lon": 13.11712,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.43552,
+      "lon": 13.09963,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.40468,
+      "lon": 13.07633,
+      "depth_m": 64.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.3584,
+      "lon": 13.04141,
+      "depth_m": 174.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "dare-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    48.6249,
+    -124.7671
+  ],
+  "bearing_seaward_deg": 253.0,
+  "nearshore_depth_m": -7.0,
+  "offshore_depth_m": 65.0,
+  "mean_slope_m_per_km": 4.06,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 48.62424,
+      "lon": -124.77035,
+      "depth_m": -7.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 48.62359,
+      "lon": -124.77361,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 48.62227,
+      "lon": -124.78011,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 48.61964,
+      "lon": -124.79312,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 48.61701,
+      "lon": -124.80613,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 48.61173,
+      "lon": -124.83214,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 48.60382,
+      "lon": -124.87115,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 48.59324,
+      "lon": -124.92314,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 48.57733,
+      "lon": -125.00108,
+      "depth_m": 65.0
+    }
+  ]
+}

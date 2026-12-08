@@ -1,0 +1,72 @@
+{
+  "spot": "yeagarup-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.5601,
+    115.7674
+  ],
+  "bearing_seaward_deg": 233.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 49.0,
+  "mean_slope_m_per_km": 2.65,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.56145,
+      "lon": 115.76522,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.56281,
+      "lon": 115.76304,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.56551,
+      "lon": 115.75868,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.57092,
+      "lon": 115.74996,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.57633,
+      "lon": 115.74123,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.58715,
+      "lon": 115.72378,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.60338,
+      "lon": 115.69759,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.625,
+      "lon": 115.66266,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.65742,
+      "lon": 115.61023,
+      "depth_m": 49.0
+    }
+  ]
+}

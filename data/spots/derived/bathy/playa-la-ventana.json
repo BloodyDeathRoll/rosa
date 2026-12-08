@@ -1,0 +1,72 @@
+{
+  "spot": "playa-la-ventana",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -29.2149,
+    -71.4739
+  ],
+  "bearing_seaward_deg": 200.0,
+  "nearshore_depth_m": -0.0,
+  "offshore_depth_m": 140.0,
+  "mean_slope_m_per_km": 7.89,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -29.21701,
+      "lon": -71.47478,
+      "depth_m": -0.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -29.21913,
+      "lon": -71.47566,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -29.22335,
+      "lon": -71.47742,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -29.2318,
+      "lon": -71.48095,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -29.24025,
+      "lon": -71.48448,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -29.25715,
+      "lon": -71.49153,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -29.2825,
+      "lon": -71.50211,
+      "depth_m": 58.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -29.3163,
+      "lon": -71.51623,
+      "depth_m": 100.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -29.367,
+      "lon": -71.53743,
+      "depth_m": 140.0
+    }
+  ]
+}

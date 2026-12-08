@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-sao-felix-da-marinha",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.0291,
+    -8.6461
+  ],
+  "bearing_seaward_deg": 258.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 48.0,
+  "mean_slope_m_per_km": 2.54,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.02863,
+      "lon": -8.64902,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.02816,
+      "lon": -8.65193,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.02723,
+      "lon": -8.65776,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.02536,
+      "lon": -8.66942,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.02349,
+      "lon": -8.68108,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.01974,
+      "lon": -8.7044,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.0141,
+      "lon": -8.73937,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.00658,
+      "lon": -8.78598,
+      "depth_m": 36.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 40.99525,
+      "lon": -8.85589,
+      "depth_m": 48.0
+    }
+  ]
+}

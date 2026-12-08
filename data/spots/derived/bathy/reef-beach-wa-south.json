@@ -1,0 +1,72 @@
+{
+  "spot": "reef-beach-wa-south",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -34.4731,
+    119.1173
+  ],
+  "bearing_seaward_deg": 243.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 52.0,
+  "mean_slope_m_per_km": 2.87,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": false,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -34.47412,
+      "lon": 119.11487,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -34.47514,
+      "lon": 119.11244,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -34.47718,
+      "lon": 119.10758,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -34.48126,
+      "lon": 119.09786,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -34.48535,
+      "lon": 119.08814,
+      "depth_m": 38.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -34.4935,
+      "lon": 119.06869,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -34.50574,
+      "lon": 119.03951,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -34.52204,
+      "lon": 119.00059,
+      "depth_m": 53.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -34.54647,
+      "lon": 118.94219,
+      "depth_m": 52.0
+    }
+  ]
+}

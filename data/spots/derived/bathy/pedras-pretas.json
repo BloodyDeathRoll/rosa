@@ -1,0 +1,72 @@
+{
+  "spot": "pedras-pretas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    33.0516,
+    -16.3433
+  ],
+  "bearing_seaward_deg": 128.0,
+  "nearshore_depth_m": -13.0,
+  "offshore_depth_m": 2640.0,
+  "mean_slope_m_per_km": 149.46,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 33.05022,
+      "lon": -16.34119,
+      "depth_m": -13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 33.04883,
+      "lon": -16.33907,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 33.04606,
+      "lon": -16.33485,
+      "depth_m": 18.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 33.04053,
+      "lon": -16.32639,
+      "depth_m": 76.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 33.03499,
+      "lon": -16.31794,
+      "depth_m": 239.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 33.02391,
+      "lon": -16.30104,
+      "depth_m": 849.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 33.00729,
+      "lon": -16.27569,
+      "depth_m": 1177.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 32.98512,
+      "lon": -16.24192,
+      "depth_m": 1302.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 32.95185,
+      "lon": -16.19128,
+      "depth_m": 2640.0
+    }
+  ]
+}

@@ -41,18 +41,18 @@ spots:
   # ---- Luzon north tip ----
   - { id: pagudpud,           name: "Pagudpud (Blue Lagoon)", town: "Balaoi",   lat: 18.6235, lon: 120.8635, offshore_direction: 210, swell_window: [350, 120], offshore_bearing: 15.5, offshore_km: 6.52, <<: *phe }  # sat-verified 2026-07-23 (N-facing; amihan NE swell)
   # ---- Luzon west coast ----
-  - { id: san-juan-la-union,  name: "San Juan (La Union)", town: "Panicsican",      lat: 16.666, lon: 120.322, offshore_direction: 90,  break_type: point, swell_window: [215, 0], <<: *phw }  # sat-verified 2026-07-23 (Monaliza/Urbiztondo; PH's surf-school capital)
+  - { id: san-juan-la-union,  name: "San Juan (La Union)", town: "Panicsican",      lat: 16.666, lon: 120.322, offshore_direction: 90,  break_type: point, swell_window: [215, 0], level: [intermediate, pro], hazards: "Strong currents", <<: *phw }  # sat-verified 2026-07-23 (Monaliza/Urbiztondo; PH's surf-school capital)
   - { id: liwliwa,            name: "Liwliwa (San Felipe)", town: "San Felipe",     lat: 15.0614, lon: 120.0606, offshore_direction: 85,  swell_window: [185, 340], <<: *phw }  # sat-verified 2026-07-23 (Zambales)
   - { id: crystal-beach,      name: "Crystal Beach (San Narciso)", town: "La Paz", lat: 15.0215, lon: 120.063, offshore_direction: 80,  swell_window: [190, 340], <<: *phw }  # sat-verified 2026-07-23
   # ---- Luzon Pacific coast ----
-  - { id: sabang-baler,       name: "Sabang Beach (Baler)", town: "Sabang",     lat: 15.762, lon: 121.567, offshore_direction: 230, swell_window: [355, 85], offshore_bearing: 46.7, offshore_km: 7.79, break_type: beach, <<: *phe }  # sat-verified 2026-07-23 (NE-opening bay)
-  - { id: cemento,            name: "Cemento Reef (Baler)", town: "Diguisit",     lat: 15.7501, lon: 121.6368, offshore_direction: 220, swell_window: [310, 130],  offshore_bearing: 52.1, offshore_km: 7.22, <<: *phe }  # sat-verified 2026-07-23 (shallow right reef)
+  - { id: sabang-baler,       name: "Sabang Beach (Baler)", town: "Sabang",     lat: 15.762, lon: 121.567, offshore_direction: 230, swell_window: [355, 85], offshore_bearing: 46.7, offshore_km: 7.79, break_type: beach, level: [expert, pro], hazards: "Big waves, rocks, strong currents", <<: *phe }  # sat-verified 2026-07-23 (NE-opening bay)
+  - { id: cemento,            name: "Cemento Reef (Baler)", town: "Diguisit",     lat: 15.7501, lon: 121.6368, offshore_direction: 220, swell_window: [310, 130],  offshore_bearing: 52.1, offshore_km: 7.22, level: [intermediate, pro], hazards: "Rocks", <<: *phe }  # sat-verified 2026-07-23 (shallow right reef)
   - { id: bagasbas,           name: "Bagasbas (Daet)", town: "Bagasbas",          lat: 14.134, lon: 122.9855, offshore_direction: 210, swell_window: [325, 120], offshore_bearing: 30.8, offshore_km: 7.25, break_type: beach, <<: *phe }  # sat-verified 2026-07-23 (mellow N-facing beachbreak)
-  - { id: puraran,            name: "Puraran (Catanduanes)", town: "Guinsaanan",    lat: 13.656, lon: 124.4045, offshore_direction: 260, offshore_bearing: 85.8, offshore_km: 6.01, swell_window: [35, 170], <<: *phe }  # sat-verified 2026-07-23 ("Majestics" - hollow right; Baras E coast)
+  - { id: puraran,            name: "Puraran (Catanduanes)", town: "Puraran",    lat: 13.6920, lon: 124.3956, offshore_direction: 205, offshore_bearing: 25.0, offshore_km: 6.0, swell_window: [320, 90], level: [intermediate, pro], hazards: "Strong currents", <<: *phe }  # sat-verified 2026-07-23 ("Majestics" - hollow right; Baras E coast)  [moved 2026-11-12: 4 km north onto the breaking reef in front of OSM Puraran Beach; the old pin sat in a cove south of it]
   # ---- Visayas / Mindanao Pacific ----
-  - { id: calicoan-abcd,      name: "ABCD (Calicoan, Guiuan)", town: "Ngolos",  lat: 10.979, lon: 125.778, offshore_direction: 310, swell_window: [40, 160], offshore_bearing: 112.3, offshore_km: 8.5, <<: *phe }  # sat-verified 2026-07-23
-  - { id: pacifico,           name: "Pacifico (Siargao)", town: "Consolacion",       lat: 9.8715, lon: 126.1165, offshore_direction: 250, swell_window: [20, 160],  offshore_bearing: 70.7, offshore_km: 6.21, <<: *phe }  # sat-verified 2026-07-23 (quieter N-Siargao reef)
-  - { id: cloud-9,            name: "Cloud 9 (Siargao)", town: "Catangnan",        lat: 9.815, lon: 126.169, offshore_direction: 270, swell_window: [0, 180], offshore_bearing: 94.1, offshore_km: 7.8, <<: *phe }  # sat-verified 2026-07-23 (the PH wave; boardwalk tower)
+  - { id: calicoan-abcd,      name: "ABCD (Calicoan, Guiuan)", town: "Ngolos",  lat: 10.979, lon: 125.778, offshore_direction: 310, swell_window: [40, 160], offshore_bearing: 112.3, offshore_km: 8.5, level: [intermediate, pro], hazards: "Rocks, rip currents", <<: *phe }  # sat-verified 2026-07-23
+  - { id: pacifico,           name: "Pacifico (Siargao)", town: "Pacifico",       lat: 9.9448, lon: 126.1039, offshore_direction: 250, swell_window: [20, 160],  offshore_bearing: 70.7, offshore_km: 6.21, level: [intermediate, pro], hazards: "Rocks", <<: *phe }  # sat-verified 2026-07-23 (quieter N-Siargao reef)  [moved 2026-11-12: 8 km north onto the OSM surf node at Pacifico village, breaking reef on the tile]
+  - { id: cloud-9,            name: "Cloud 9 (Siargao)", town: "Catangnan",        lat: 9.815, lon: 126.169, offshore_direction: 270, swell_window: [0, 180], offshore_bearing: 94.1, offshore_km: 7.8, level: [intermediate, pro], hazards: "Rip currents", <<: *phe }  # sat-verified 2026-07-23 (the PH wave; boardwalk tower)
   - { id: lanuza,             name: "Lanuza (Doot Poktoy)", town: "Lanuza",     lat: 9.2355, lon: 126.06, offshore_direction: 190, swell_window: [350, 120], offshore_bearing: 10.3, offshore_km: 6.16, break_type: point, <<: *phe }  # sat-verified 2026-07-23 (Surigao del Sur left point)
 
   # ==== OSM-SEEDED (2026-07-24, © OpenStreetMap contributors, ODbL) ====
@@ -64,7 +64,7 @@ spots:
 
   # ==== WEB-SEARCH-SEEDED (2026-07-24) - surf-guide discovery, Google/Nominatim/Photon
   # geocode cross-checked + ESRI sat-verified. Locations verified; params TODO-tune. ====
-  - { id: charlies-point, name: "Charlie's Point (Baler)", town: "Purok 3", lat: 15.7693, lon: 121.5634, offshore_direction: 270, swell_window: [0, 90], offshore_bearing: 90.0, offshore_km: 5.0, <<: *phe }  # websearch-seeded 2026-07-24 (geocoded+sat-verified) - TODO verify
+  - { id: charlies-point, name: "Charlie's Point (Baler)", town: "Purok 3", lat: 15.7693, lon: 121.5634, offshore_direction: 270, swell_window: [0, 90], offshore_bearing: 90.0, offshore_km: 5.0, level: [intermediate, pro], hazards: "Rip currents", <<: *phe }  # websearch-seeded 2026-07-24 (geocoded+sat-verified) - TODO verify
   - { id: magic-left, name: "Magic Left (Pundaquit)", town: "Pundaquit", lat: 14.9213, lon: 120.0613, offshore_direction: 90, swell_window: [230, 320], offshore_bearing: 270.0, offshore_km: 5.0, <<: *phw }  # websearch-seeded 2026-07-24 (geocoded+sat-verified) - TODO verify
 
   # ==== SEEDED 2026-09-29 - philippines, 16 spots (primary coastline flow: 0 OSM surf beacons,
@@ -76,8 +76,8 @@ spots:
   # place nodes (tools/spot-seed/towns.py). North to south.
   - { id: saud-beach, name: "Saud Beach", town: "Pagudpud", lat: 18.5971, lon: 120.7823, offshore_direction: 100, swell_window: [215, 345], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: aparri, name: "Aparri", town: "Aparri", lat: 18.3394, lon: 121.7013, offshore_direction: 201, swell_window: [316, 86], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: monaliza-point, name: "Monaliza Point", town: "San Juan", lat: 16.6576, lon: 120.3194, offshore_direction: 97, swell_window: [212, 342], offshore_km: 5.0, <<: *phw }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: carille, name: "Carille", town: "San Fernando", lat: 16.6325, lon: 120.3120, offshore_direction: 98, swell_window: [213, 343], offshore_km: 5.0, <<: *phw }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: monaliza-point, name: "Monaliza Point", town: "San Juan", lat: 16.6576, lon: 120.3194, offshore_direction: 97, swell_window: [212, 342], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks", <<: *phw }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: carille, name: "Carille", town: "San Fernando", lat: 16.6325, lon: 120.3120, offshore_direction: 98, swell_window: [213, 343], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks", <<: *phw }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: twin-rocks, name: "Twin Rocks", town: "Virac", lat: 13.5225, lon: 124.2169, offshore_direction: 309, swell_window: [64, 194], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: gubat, name: "Gubat", town: "Gubat", lat: 12.9010, lon: 124.1192, offshore_direction: 245, swell_window: [0, 130], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: borongan, name: "Borongan", town: "Borongan", lat: 11.6144, lon: 125.4390, offshore_direction: 262, swell_window: [17, 147], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
@@ -86,7 +86,70 @@ spots:
   - { id: rock-island, name: "Rock Island", town: "General Luna", lat: 9.8389, lon: 126.1607, offshore_direction: 227, swell_window: [342, 112], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: quicksilver, name: "Quicksilver", town: "General Luna", lat: 9.8145, lon: 126.1655, offshore_direction: 240, swell_window: [355, 125], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: jacking-horse, name: "Jacking Horse", town: "General Luna", lat: 9.8133, lon: 126.1623, offshore_direction: 213, swell_window: [328, 98], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: tuason-point, name: "Tuason Point", town: "General Luna", lat: 9.8094, lon: 126.1694, offshore_direction: 269, swell_window: [24, 154], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
-  - { id: cemetery, name: "Cemetery", town: "General Luna", lat: 9.7842, lon: 126.1731, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: tuason-point, name: "Tuason Point", town: "General Luna", lat: 9.8094, lon: 126.1694, offshore_direction: 269, swell_window: [24, 154], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
+  - { id: cemetery, name: "Cemetery", town: "General Luna", lat: 9.7842, lon: 126.1731, offshore_direction: 268, swell_window: [23, 153], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef", <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: daku, name: "Daku", town: "General Luna", lat: 9.7412, lon: 126.1726, offshore_direction: 267, swell_window: [22, 152], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
   - { id: dahican, name: "Dahican", town: "Mati", lat: 6.9243, lon: 126.2811, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, <<: *phe }  # sat-verified 2026-09-29 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - 2 more (web-search flow; coordinates from OSM / Nominatim / Photon, every pin
+  # rendered and judged at z16)
+  - { id: taboc, name: "Taboc", town: "Taboc", lat: 16.6923, lon: 120.3364, offshore_direction: 75, swell_window: [190, 320], offshore_km: 5.0, break_type: beach, <<: *phw }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: burgos-siargao, name: "Burgos (Siargao)", town: "Burgos", lat: 10.0185, lon: 126.0797, offshore_direction: 260, swell_window: [15, 145], offshore_km: 5.0, break_type: reef, level: [intermediate, pro], hazards: "Rocks", <<: *phe }  # sat-verified 2026-11-12 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - 3 more on Eastern Samar (web-search flow; coordinates from OSM / Nominatim / Photon,
+  # every pin rendered and judged at z16)
+  - { id: lalawigan, name: "Lalawigan", town: "Borongan", lat: 11.5875, lon: 125.4730, offshore_direction: 290, swell_window: [45, 175], offshore_km: 5.0, break_type: beach, <<: *phe }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: locso-on, name: "Locso-on", town: "Borongan", lat: 11.5724, lon: 125.4679, offshore_direction: 260, swell_window: [15, 145], offshore_km: 5.0, break_type: reef, <<: *phe }  # sat-verified 2026-11-12 (websearch-seeded)
+  - { id: llorente, name: "Llorente", town: "Llorente", lat: 11.4161, lon: 125.5483, offshore_direction: 270, swell_window: [25, 155], offshore_km: 5.0, break_type: beach, <<: *phe }  # sat-verified 2026-11-12 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - 1 more, leftover pass (web-search flow; OSM coordinate, rendered and judged at z16)
+  - { id: pansukyan, name: "Pansukyan Reef", town: "Daku", lat: 9.7346, lon: 126.1392, offshore_direction: 280, swell_window: [35, 165], offshore_km: 5.0, break_type: reef, <<: *phe }  # sat-verified 2026-11-12 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-12 - gap batch 2, 1 spots (web flow: names from tourism boards, councils,
+  # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
+  # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
+  # coordinator on contact sheets; tools/spot-seed/work/gap2-sea/). North to south.
+  - { id: bacnotan, name: "Bacnotan (Cement Factory)", town: "Bacnotan", lat: 16.7603, lon: 120.3366, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, break_type: beach, <<: *phw }  # sat-verified 2026-11-12 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-11-26 - candidates batch 4, 1 spots (web flow: names from tourism boards,
+  # councils, news, prose guides and OSM sport=surfing tags, never competitor listings; pins on named
+  # OSM features (© OpenStreetMap contributors, ODbL) or Nominatim / Photon, every pin rendered and
+  # judged at z16, re-read by the coordinator on contact sheets; tools/spot-seed/work/c4-asia/).
+  # North to south.
+  - { id: german-sunset, name: "German Sunset", town: "San Juan", lat: 16.6812, lon: 120.3362, offshore_direction: 109, swell_window: [224, 354], offshore_km: 5.0, break_type: beach, <<: *phw }  # sat-verified 2026-11-26 (websearch-seeded, conf 0.7)
+
+  # ==== SEEDED 2026-11-30 - philippines, 6 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: sexy-beach, name: "Sexy Beach", town: "Cababaan", lat: 18.3662, lon: 120.6004, offshore_direction: 91, swell_window: [206, 336], offshore_km: 5.0, break_type: beach, <<: *phw }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: san-jose-beach, name: "San Jose Beach", town: "Del Carmen", lat: 14.1636, lon: 122.9525, offshore_direction: 200, swell_window: [315, 85], offshore_km: 5.0, break_type: beach, <<: *phe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+  - { id: duli-beach, name: "Duli Beach", town: "Bucana", lat: 11.3530, lon: 119.4636, offshore_direction: 136, swell_window: [251, 21], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Rip currents", <<: *phw }  # sat-verified 2026-11-30 (osm-seeded, opus 0.95)
+  - { id: long-beach-philippines, name: "Long Beach", town: "Alimanguan", lat: 10.6072, lon: 119.3236, offshore_direction: 96, swell_window: [211, 341], offshore_km: 5.0, break_type: beach, <<: *phw }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: nagtabon-beach, name: "Nagtabon Beach", town: "Bacungan", lat: 9.9338, lon: 118.6435, offshore_direction: 133, swell_window: [248, 18], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Strong currents", <<: *phw }  # sat-verified 2026-11-30 (osm-seeded, opus 0.93)
+  - { id: tagkawayan-beach, name: "Tagkawayan Beach", town: "Simpocan", lat: 9.8685, lon: 118.6030, offshore_direction: 134, swell_window: [249, 19], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Strong currents", <<: *phw }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - philippines, 8 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: paratong-pandan-beach, name: "Paratong-Pandan Beach", town: "Paratong", lat: 16.7244, lon: 120.3404, offshore_direction: 96, swell_window: [211, 341], offshore_km: 5.0, break_type: beach, <<: *phw }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: thunderbird, name: "Thunderbird", town: "San Fernando", lat: 16.6107, lon: 120.2849, offshore_direction: 54, swell_window: [169, 299], offshore_km: 5.0, break_type: beach, <<: *phw }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: ampere-beach, name: "Ampere Beach", town: "Ampere", lat: 15.9081, lon: 121.5635, offshore_direction: 302, swell_window: [57, 187], offshore_km: 5.0, break_type: beach, <<: *phe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: lipit-bih-agon-beach, name: "Lipit Bih-agon Beach", town: "Dipaculao", lat: 15.8355, lon: 121.5474, offshore_direction: 260, swell_window: [15, 145], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Strong currents", <<: *phe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: magpupungko-beach, name: "Magpupungko Beach", town: "Consolacion", lat: 9.8746, lon: 126.1178, offshore_direction: 315, swell_window: [70, 200], offshore_km: 5.0, break_type: beach, <<: *phe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.88)
+  - { id: cream-sand-long-beach, name: "Cream Sand Long Beach", town: "Baybay", lat: 7.7652, lon: 126.4762, offshore_direction: 231, swell_window: [346, 116], offshore_km: 5.0, break_type: beach, <<: *phe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.92)
+  - { id: agawon-beach, name: "Agawon Beach", town: "Caraga", lat: 7.3297, lon: 126.5692, offshore_direction: 282, swell_window: [37, 167], offshore_km: 5.0, break_type: beach, <<: *phe }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: kiambing-beach, name: "Kiambing Beach", town: "Linao", lat: 6.0266, lon: 124.5140, offshore_direction: 25, swell_window: [140, 270], offshore_km: 5.0, break_type: beach, <<: *phw }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+
+  # ==== SEEDED 2026-12-01 - philippines, 1 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); keep >= 0.9 on the z16 tile, or keep >= 0.85 on a z16+z14 second look AND a GEBCO open arc >= 20 deg.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: cabongaoan-beach, name: "Cabongaoan Beach", town: "Cabongaoan", lat: 15.9894, lon: 119.7630, offshore_direction: 99, swell_window: [214, 344], offshore_km: 5.0, break_type: beach, level: [intermediate, expert], hazards: "Rocks", <<: *phw }  # sat-verified 2026-12-01 (osm-seeded, opus 0.85)

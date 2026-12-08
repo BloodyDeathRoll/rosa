@@ -1,0 +1,72 @@
+{
+  "spot": "plage-du-miramar",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    43.4912,
+    -1.5529
+  ],
+  "bearing_seaward_deg": 312.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 247.0,
+  "mean_slope_m_per_km": 13.35,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 43.4927,
+      "lon": -1.5552,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 43.49421,
+      "lon": -1.55751,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 43.49722,
+      "lon": -1.56211,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 43.50323,
+      "lon": -1.57133,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 43.50925,
+      "lon": -1.58054,
+      "depth_m": 35.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 43.52128,
+      "lon": -1.59898,
+      "depth_m": 45.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 43.53932,
+      "lon": -1.62666,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 43.56336,
+      "lon": -1.66358,
+      "depth_m": 98.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 43.5994,
+      "lon": -1.71902,
+      "depth_m": 247.0
+    }
+  ]
+}

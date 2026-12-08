@@ -1,0 +1,72 @@
+{
+  "spot": "te-oneone-rangatira-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -36.564,
+    174.2321
+  ],
+  "bearing_seaward_deg": 235.0,
+  "nearshore_depth_m": -10.0,
+  "offshore_depth_m": 66.0,
+  "mean_slope_m_per_km": 4.28,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -36.56529,
+      "lon": 174.22981,
+      "depth_m": -10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -36.56658,
+      "lon": 174.22751,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -36.56916,
+      "lon": 174.22293,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -36.57432,
+      "lon": 174.21375,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -36.57947,
+      "lon": 174.20458,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -36.58978,
+      "lon": 174.18623,
+      "depth_m": 19.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -36.60524,
+      "lon": 174.15869,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -36.62585,
+      "lon": 174.12195,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -36.65674,
+      "lon": 174.06681,
+      "depth_m": 66.0
+    }
+  ]
+}

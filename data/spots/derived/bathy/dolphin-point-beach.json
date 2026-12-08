@@ -1,0 +1,72 @@
+{
+  "spot": "dolphin-point-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -35.3978,
+    150.4484
+  ],
+  "bearing_seaward_deg": 58.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 86.0,
+  "mean_slope_m_per_km": 4.79,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -35.39661,
+      "lon": 150.45074,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -35.39542,
+      "lon": 150.45308,
+      "depth_m": -3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -35.39303,
+      "lon": 150.45776,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -35.38827,
+      "lon": 150.46711,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -35.3835,
+      "lon": 150.47646,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -35.37396,
+      "lon": 150.49517,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -35.35965,
+      "lon": 150.52321,
+      "depth_m": 48.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -35.34056,
+      "lon": 150.56059,
+      "depth_m": 68.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -35.3119,
+      "lon": 150.61663,
+      "depth_m": 86.0
+    }
+  ]
+}

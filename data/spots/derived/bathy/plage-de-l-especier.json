@@ -1,0 +1,72 @@
+{
+  "spot": "plage-de-l-especier",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    44.165,
+    -1.3078
+  ],
+  "bearing_seaward_deg": 282.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 72.0,
+  "mean_slope_m_per_km": 3.89,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 44.16547,
+      "lon": -1.31087,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 44.16593,
+      "lon": -1.31393,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 44.16687,
+      "lon": -1.32006,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 44.16874,
+      "lon": -1.33233,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 44.1706,
+      "lon": -1.34459,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 44.17433,
+      "lon": -1.36912,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 44.17992,
+      "lon": -1.40593,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 44.18734,
+      "lon": -1.45501,
+      "depth_m": 51.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 44.19844,
+      "lon": -1.52866,
+      "depth_m": 72.0
+    }
+  ]
+}

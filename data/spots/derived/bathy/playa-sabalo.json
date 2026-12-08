@@ -1,0 +1,72 @@
+{
+  "spot": "playa-sabalo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    23.2522,
+    -106.4582
+  ],
+  "bearing_seaward_deg": 237.0,
+  "nearshore_depth_m": -9.0,
+  "offshore_depth_m": 90.0,
+  "mean_slope_m_per_km": 5.58,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 23.25098,
+      "lon": -106.46025,
+      "depth_m": -9.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 23.24975,
+      "lon": -106.4623,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 23.2473,
+      "lon": -106.46641,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 23.2424,
+      "lon": -106.47462,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 23.2375,
+      "lon": -106.48282,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 23.2277,
+      "lon": -106.49924,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 23.213,
+      "lon": -106.52385,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 23.19339,
+      "lon": -106.55667,
+      "depth_m": 71.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 23.16397,
+      "lon": -106.60587,
+      "depth_m": 90.0
+    }
+  ]
+}

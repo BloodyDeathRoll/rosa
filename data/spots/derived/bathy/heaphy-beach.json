@@ -1,0 +1,72 @@
+{
+  "spot": "heaphy-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -41.0005,
+    172.1082
+  ],
+  "bearing_seaward_deg": 263.0,
+  "nearshore_depth_m": -32.0,
+  "offshore_depth_m": 110.0,
+  "mean_slope_m_per_km": 8.0,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -41.00077,
+      "lon": 172.10524,
+      "depth_m": -32.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -41.00105,
+      "lon": 172.10229,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -41.0016,
+      "lon": 172.09637,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -41.00269,
+      "lon": 172.08454,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -41.00378,
+      "lon": 172.07272,
+      "depth_m": 31.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -41.00596,
+      "lon": 172.04906,
+      "depth_m": 67.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -41.00923,
+      "lon": 172.01357,
+      "depth_m": 77.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -41.01356,
+      "lon": 171.96624,
+      "depth_m": 96.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -41.02003,
+      "lon": 171.89524,
+      "depth_m": 110.0
+    }
+  ]
+}

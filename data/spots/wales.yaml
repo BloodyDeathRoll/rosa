@@ -35,3 +35,23 @@ spots:
   - { id: langland-bay, name: "Langland Bay", town: "Langland", lat: 51.5672, lon: -4.0128, offshore_direction: 354, swell_window: [109, 239], offshore_km: 5.0, <<: *wal }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: oxwich-bay, name: "Oxwich Bay", town: "Oxwich", lat: 51.5610, lon: -4.1507, offshore_direction: 310, swell_window: [65, 195], offshore_km: 5.0, <<: *wal }  # sat-verified 2026-09-03 (websearch-seeded)
   - { id: rest-bay, name: "Rest Bay", town: "Porthcawl", lat: 51.4891, lon: -3.7235, offshore_direction: 69, swell_window: [184, 314], offshore_km: 5.0, <<: *wal }  # sat-verified 2026-09-03 (websearch-seeded)
+
+  # ==== SEEDED 2026-11-30 - wales, 2 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); only keep >= 0.9 entered.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: broad-haven-beach, name: "Broad Haven Beach", town: "Broad Haven", lat: 51.7818, lon: -5.1033, offshore_direction: 98, swell_window: [213, 343], offshore_km: 5.0, break_type: beach, <<: *wal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: marros-sands, name: "Marros Sands", town: "Amroth", lat: 51.7325, lon: -4.6391, offshore_direction: 353, swell_window: [108, 238], offshore_km: 5.0, break_type: beach, <<: *wal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+
+  # ==== SEEDED 2026-11-30 - wales, 4 spots (bulk pass: OSM named beaches,
+  # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
+  # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by
+  # claude-opus-5-5 (tools/spot-seed/bulk_judge.py); second look: keep >= 0.85 on a z16 + z14 tile pair, then >= 20 deg of GEBCO open water deeper than 20 m.
+  # offshore_direction is the nearest kept coastline point's shore normal; swell_window =
+  # seaward +/-65 deg, TODO calibrate; towns from OSM place nodes. North to south.
+  - { id: westdale-bay, name: "Westdale Bay", town: "Dale", lat: 51.7082, lon: -5.1889, offshore_direction: 90, swell_window: [205, 335], offshore_km: 5.0, break_type: beach, <<: *wal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.90)
+  - { id: freshwater-east, name: "Freshwater East", town: "Freshwater East", lat: 51.6449, lon: -4.8615, offshore_direction: 330, swell_window: [85, 215], offshore_km: 5.0, break_type: beach, <<: *wal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: frainslake-sands, name: "Frainslake Sands", town: "Linney", lat: 51.6416, lon: -5.0529, offshore_direction: 73, swell_window: [188, 318], offshore_km: 5.0, break_type: beach, <<: *wal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)
+  - { id: pwlldu, name: "Pwlldu", town: "Pennard Farm", lat: 51.5641, lon: -4.0562, offshore_direction: 339, swell_window: [94, 224], offshore_km: 5.0, break_type: beach, <<: *wal }  # sat-verified 2026-11-30 (osm-seeded, opus 0.85)

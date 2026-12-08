@@ -1,0 +1,72 @@
+{
+  "spot": "monti-russu",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.1488,
+    9.1232
+  ],
+  "bearing_seaward_deg": 311.0,
+  "nearshore_depth_m": -40.0,
+  "offshore_depth_m": 110.0,
+  "mean_slope_m_per_km": 8.45,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.15027,
+      "lon": 9.12095,
+      "depth_m": -40.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.15175,
+      "lon": 9.11869,
+      "depth_m": -19.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.1547,
+      "lon": 9.11419,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.1606,
+      "lon": 9.10517,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.1665,
+      "lon": 9.09615,
+      "depth_m": 37.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.17829,
+      "lon": 9.07811,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.19598,
+      "lon": 9.05104,
+      "depth_m": 43.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.21955,
+      "lon": 9.01492,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.25489,
+      "lon": 8.96069,
+      "depth_m": 110.0
+    }
+  ]
+}

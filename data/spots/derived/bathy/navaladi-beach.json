@@ -1,0 +1,72 @@
+{
+  "spot": "navaladi-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    8.2496,
+    77.829
+  ],
+  "bearing_seaward_deg": 165.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 23.0,
+  "mean_slope_m_per_km": 1.24,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 8.24743,
+      "lon": 77.82959,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 8.24526,
+      "lon": 77.83018,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 8.24091,
+      "lon": 77.83135,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 8.23223,
+      "lon": 77.8337,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 8.22354,
+      "lon": 77.83606,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 8.20617,
+      "lon": 77.84076,
+      "depth_m": 16.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 8.18011,
+      "lon": 77.84781,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 8.14536,
+      "lon": 77.85722,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 8.09324,
+      "lon": 77.87132,
+      "depth_m": 23.0
+    }
+  ]
+}

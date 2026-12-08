@@ -1,0 +1,72 @@
+{
+  "spot": "praia-de-san-mamede",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    42.8455,
+    -9.1137
+  ],
+  "bearing_seaward_deg": 212.0,
+  "nearshore_depth_m": 4.0,
+  "offshore_depth_m": 87.0,
+  "mean_slope_m_per_km": 4.68,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 2,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 42.84359,
+      "lon": -9.11532,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 42.84169,
+      "lon": -9.11695,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 42.83787,
+      "lon": -9.1202,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 42.83025,
+      "lon": -9.1267,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 42.82262,
+      "lon": -9.13319,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 42.80736,
+      "lon": -9.14618,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 42.78447,
+      "lon": -9.16565,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 42.75395,
+      "lon": -9.19158,
+      "depth_m": 29.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 42.70816,
+      "lon": -9.23044,
+      "depth_m": 87.0
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "spot": "capratica",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    41.2767,
+    13.3881
+  ],
+  "bearing_seaward_deg": 204.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 111.0,
+  "mean_slope_m_per_km": 6.2,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 41.27465,
+      "lon": 13.38688,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 41.27259,
+      "lon": 13.38567,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 41.26848,
+      "lon": 13.38323,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 41.26027,
+      "lon": 13.37837,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 41.25205,
+      "lon": 13.3735,
+      "depth_m": 40.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 41.23562,
+      "lon": 13.36378,
+      "depth_m": 65.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 41.21097,
+      "lon": 13.3492,
+      "depth_m": 82.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 41.1781,
+      "lon": 13.32978,
+      "depth_m": 91.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 41.12878,
+      "lon": 13.30069,
+      "depth_m": 111.0
+    }
+  ]
+}

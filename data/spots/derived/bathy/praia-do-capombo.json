@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-capombo",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -11.757,
+    13.7973
+  ],
+  "bearing_seaward_deg": 254.0,
+  "nearshore_depth_m": -13.0,
+  "offshore_depth_m": 77.0,
+  "mean_slope_m_per_km": 5.07,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -11.75762,
+      "lon": 13.79509,
+      "depth_m": -13.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -11.75824,
+      "lon": 13.79288,
+      "depth_m": -13.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -11.75948,
+      "lon": 13.78847,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -11.76196,
+      "lon": 13.77964,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -11.76444,
+      "lon": 13.77081,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -11.76939,
+      "lon": 13.75315,
+      "depth_m": 26.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -11.77682,
+      "lon": 13.72665,
+      "depth_m": 34.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -11.78673,
+      "lon": 13.69133,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -11.80158,
+      "lon": 13.63833,
+      "depth_m": 77.0
+    }
+  ]
+}

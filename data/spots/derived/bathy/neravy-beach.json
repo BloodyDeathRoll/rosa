@@ -1,0 +1,72 @@
+{
+  "spot": "neravy-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.9022,
+    79.8525
+  ],
+  "bearing_seaward_deg": 89.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 38.0,
+  "mean_slope_m_per_km": 1.97,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.90224,
+      "lon": 79.85479,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.90228,
+      "lon": 79.85708,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.90236,
+      "lon": 79.86166,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.90251,
+      "lon": 79.87081,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.90267,
+      "lon": 79.87997,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.90298,
+      "lon": 79.89829,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.90345,
+      "lon": 79.92576,
+      "depth_m": 14.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.90406,
+      "lon": 79.96239,
+      "depth_m": 21.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.90498,
+      "lon": 80.01733,
+      "depth_m": 38.0
+    }
+  ]
+}

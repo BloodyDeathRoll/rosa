@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-barranco-das-belharucas",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.0905,
+    -8.182
+  ],
+  "bearing_seaward_deg": 184.0,
+  "nearshore_depth_m": -21.0,
+  "offshore_depth_m": 71.0,
+  "mean_slope_m_per_km": 5.18,
+  "land_samples": 1,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.08826,
+      "lon": -8.1822,
+      "depth_m": -21.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.08601,
+      "lon": -8.18239,
+      "depth_m": 4.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.08153,
+      "lon": -8.18279,
+      "depth_m": 5.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.07256,
+      "lon": -8.18357,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.06359,
+      "lon": -8.18436,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.04564,
+      "lon": -8.18593,
+      "depth_m": 22.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.01873,
+      "lon": -8.18829,
+      "depth_m": 32.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 36.98284,
+      "lon": -8.19142,
+      "depth_m": 42.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 36.92902,
+      "lon": -8.19613,
+      "depth_m": 71.0
+    }
+  ]
+}

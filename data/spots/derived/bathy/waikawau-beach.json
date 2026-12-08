@@ -1,0 +1,72 @@
+{
+  "spot": "waikawau-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -38.4747,
+    174.6397
+  ],
+  "bearing_seaward_deg": 271.0,
+  "nearshore_depth_m": 1.0,
+  "offshore_depth_m": 56.0,
+  "mean_slope_m_per_km": 3.1,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -38.47466,
+      "lon": 174.63683,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -38.47462,
+      "lon": 174.63396,
+      "depth_m": 1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -38.47454,
+      "lon": 174.62821,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -38.47438,
+      "lon": 174.61673,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -38.47422,
+      "lon": 174.60524,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -38.4739,
+      "lon": 174.58227,
+      "depth_m": 39.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -38.47341,
+      "lon": 174.54782,
+      "depth_m": 46.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -38.47274,
+      "lon": 174.50188,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -38.47169,
+      "lon": 174.43297,
+      "depth_m": 56.0
+    }
+  ]
+}

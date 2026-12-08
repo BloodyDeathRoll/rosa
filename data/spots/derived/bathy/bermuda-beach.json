@@ -1,0 +1,72 @@
+{
+  "spot": "bermuda-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    29.2094,
+    -94.9241
+  ],
+  "bearing_seaward_deg": 146.0,
+  "nearshore_depth_m": 3.0,
+  "offshore_depth_m": 15.0,
+  "mean_slope_m_per_km": 0.68,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 29.20754,
+      "lon": -94.92266,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 29.20567,
+      "lon": -94.92122,
+      "depth_m": 3.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 29.20194,
+      "lon": -94.91834,
+      "depth_m": 6.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 29.19449,
+      "lon": -94.91258,
+      "depth_m": 9.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 29.18703,
+      "lon": -94.90682,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 29.17212,
+      "lon": -94.8953,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 29.14975,
+      "lon": -94.87803,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 29.11991,
+      "lon": -94.85502,
+      "depth_m": 13.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 29.07516,
+      "lon": -94.82053,
+      "depth_m": 15.0
+    }
+  ]
+}

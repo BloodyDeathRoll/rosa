@@ -1,0 +1,72 @@
+{
+  "spot": "tennessee-beach",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    37.8408,
+    -122.5517
+  ],
+  "bearing_seaward_deg": 237.0,
+  "nearshore_depth_m": 11.0,
+  "offshore_depth_m": 37.0,
+  "mean_slope_m_per_km": 1.46,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 3,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 37.83958,
+      "lon": -122.55409,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 37.83835,
+      "lon": -122.55648,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 37.8359,
+      "lon": -122.56125,
+      "depth_m": 17.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 37.831,
+      "lon": -122.5708,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 37.8261,
+      "lon": -122.58035,
+      "depth_m": 11.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 37.8163,
+      "lon": -122.59944,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 37.80159,
+      "lon": -122.62806,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 37.78197,
+      "lon": -122.66622,
+      "depth_m": 28.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 37.75251,
+      "lon": -122.72341,
+      "depth_m": 37.0
+    }
+  ]
+}

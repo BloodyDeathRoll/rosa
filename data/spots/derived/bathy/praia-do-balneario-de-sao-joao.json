@@ -1,0 +1,72 @@
+{
+  "spot": "praia-do-balneario-de-sao-joao",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -21.1854,
+    -40.9235
+  ],
+  "bearing_seaward_deg": 117.0,
+  "nearshore_depth_m": -6.0,
+  "offshore_depth_m": 19.0,
+  "mean_slope_m_per_km": 1.41,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -21.18642,
+      "lon": -40.92135,
+      "depth_m": -6.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -21.18744,
+      "lon": -40.9192,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -21.18948,
+      "lon": -40.91491,
+      "depth_m": 7.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -21.19356,
+      "lon": -40.90631,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -21.19765,
+      "lon": -40.89772,
+      "depth_m": 8.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -21.20581,
+      "lon": -40.88053,
+      "depth_m": 12.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -21.21805,
+      "lon": -40.85473,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -21.23436,
+      "lon": -40.82034,
+      "depth_m": 15.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -21.25882,
+      "lon": -40.76873,
+      "depth_m": 19.0
+    }
+  ]
+}

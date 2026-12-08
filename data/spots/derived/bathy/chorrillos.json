@@ -1,0 +1,72 @@
+{
+  "spot": "chorrillos",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    -27.2035,
+    -70.9551
+  ],
+  "bearing_seaward_deg": 210.0,
+  "nearshore_depth_m": -1.0,
+  "offshore_depth_m": 643.0,
+  "mean_slope_m_per_km": 36.28,
+  "land_samples": 2,
+  "missing_samples": 0,
+  "non_monotone_samples": 1,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": -27.20545,
+      "lon": -70.95636,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": -27.20739,
+      "lon": -70.95763,
+      "depth_m": -1.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": -27.21129,
+      "lon": -70.96016,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": -27.21908,
+      "lon": -70.96521,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": -27.22686,
+      "lon": -70.97027,
+      "depth_m": 57.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": -27.24244,
+      "lon": -70.98039,
+      "depth_m": 47.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": -27.2658,
+      "lon": -70.99557,
+      "depth_m": 78.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": -27.29695,
+      "lon": -71.01582,
+      "depth_m": 224.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": -27.34366,
+      "lon": -71.04622,
+      "depth_m": 643.0
+    }
+  ]
+}
