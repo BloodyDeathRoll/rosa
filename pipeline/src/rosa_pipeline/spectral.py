@@ -151,8 +151,11 @@ def parametric_spread_deg(p: SwellPartition) -> float:
 # the owner's call that day - the buoy sided with ECMWF more the wider the gap.
 SWELL_BAND_WEIGHT = 1.0
 # True: a partition is only ever lowered. False: ECMWF holding MORE than GFS-Wave in a
-# band raises the partition too (capped at BAND_RATIO_MAX in energy).
-SWELL_BAND_DOWN_ONLY = True
+# band raises the partition too (capped at BAND_RATIO_MAX in energy). False since
+# 2026-12-08 (owner's call): a year of satellite passes put GFS-Wave's total 0.13 m low in
+# the median region, ECMWF 0.01 m, so the buoys' 38% cut was not one basin's quirk
+# (docs/CALIBRATION.md 2026-12-08).
+SWELL_BAND_DOWN_ONLY = False
 BAND_RATIO_MAX = 4.0
 # The assumed shape of one partition's spectrum: JONSWAP at the mean peak enhancement.
 JONSWAP_GAMMA = 3.3

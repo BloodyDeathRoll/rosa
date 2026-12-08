@@ -265,10 +265,10 @@ def test_band_shares_put_a_swell_in_its_own_band_and_chop_in_none() -> None:
     assert sum(band_shares(5.5)) < 1e-3
 
 
-def test_reconcile_ships_at_full_weight_down_only() -> None:
-    # the owner's call from the buoy A/B, 2026-12-07 (docs/CALIBRATION.md)
+def test_reconcile_ships_at_full_weight_both_ways() -> None:
+    # the owner's call from the buoy A/B (2026-12-07) and the satellite year (2026-12-08)
     assert reconcile_partitions(LAZY_LEFT, LAZY_LEFT_SEA) == reconcile_partitions(
-        LAZY_LEFT, LAZY_LEFT_SEA, 1.0, True
+        LAZY_LEFT, LAZY_LEFT_SEA, 1.0, False
     )
     assert reconcile_partitions(LAZY_LEFT, LAZY_LEFT_SEA, 0.0, True) is LAZY_LEFT
 
