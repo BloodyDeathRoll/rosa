@@ -331,9 +331,15 @@ write(
     .join("\n")}\n</urlset>\n`,
 );
 
-const { writeCards } = await import("./og-cards.mjs");
-const og = await writeCards(entries, DIST);
-console.log(
-  `prerender: ${og.cards} share cards (${og.rendered} rendered, ${og.cards - og.rendered} cached, ${og.plain} without imagery) in ${(og.ms / 1000).toFixed(1)} s, ${(og.bytes / 1e6).toFixed(1)} MB`,
-);
+// PRERENDER_SKIP_OG_CARDS=1: no share cards (CI - a cold fleet is ~16 min of Esri requests,
+// past the job's timeout; the shells still point at /og/spot/{id}.jpg)
+if (process.env.PRERENDER_SKIP_OG_CARDS) {
+  console.log("prerender: share cards skipped (PRERENDER_SKIP_OG_CARDS)");
+} else {
+  const { writeCards } = await import("./og-cards.mjs");
+  const og = await writeCards(entries, DIST);
+  console.log(
+    `prerender: ${og.cards} share cards (${og.rendered} rendered, ${og.cards - og.rendered} cached, ${og.plain} without imagery) in ${(og.ms / 1000).toFixed(1)} s, ${(og.bytes / 1e6).toFixed(1)} MB`,
+  );
+}
 console.log(`prerender: ${ids.length} spot pages, ${regions.size} region pages, ${Object.keys(ABOUT).length} about pages, ${Object.keys(SCREENS).length} screens, sitemap ${urls.length} urls`);
