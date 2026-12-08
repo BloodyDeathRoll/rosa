@@ -400,7 +400,7 @@ button {
 .brand-lead {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 20.6px;
+  font-size: 16px;
   letter-spacing: -0.01em;
   line-height: 1;
 }
@@ -5608,4 +5608,274 @@ a.rank-card:hover {
 }
 .seo-static a {
   color: var(--accent);
+}
+
+/* ==========================================================================
+   BEST SPOTS THIS WEEK (components/BestWeek.tsx, docs/UI.md)
+   The home page's top section: level tabs over a world map with the five
+   spots pinned, the ranked list beside it on desktop. Phone: the title, then
+   the map alone, edge to edge, with the pill tabs over its top (the component
+   starts the drawn band below them) and +/- zoom buttons.
+   ========================================================================== */
+
+.best-week {
+  position: relative;
+  width: 100vw;
+  margin: 4px 0 28px calc(50% - 50vw);
+}
+.bw-head {
+  padding: 0 6vw;
+}
+/* 44px row: TITLE_H in BestWeek.tsx, which sizes the map to fill the rest of the third */
+.best-week h2 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.bw-tabs {
+  position: absolute;
+  z-index: 2;
+  top: 54px;
+  display: flex;
+  gap: 6px;
+}
+.bw-tabs button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 9999px;
+  background: #0000008c;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.bw-tabs button .lvl-glyph {
+  display: none;
+}
+.bw-tabs button.on {
+  background: #fff;
+  color: #0d1225;
+  font-weight: 600;
+}
+.lvl-glyph {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 13px;
+}
+.lvl-glyph i {
+  width: 3.5px;
+  border-radius: 1px;
+  background: color-mix(in srgb, currentColor 25%, transparent);
+}
+.lvl-glyph i:nth-child(1) { height: 4px; }
+.lvl-glyph i:nth-child(2) { height: 7px; }
+.lvl-glyph i:nth-child(3) { height: 10px; }
+.lvl-glyph i:nth-child(4) { height: 13px; }
+.lvl-glyph i.on {
+  background: currentColor;
+}
+.bw-map {
+  position: relative;
+  overflow: hidden;
+  background: var(--body-bg);
+}
+/* two classes: maplibre's own .maplibregl-map sets position: relative, which left the box 0 x 0 */
+.bw-map .bw-world {
+  position: absolute;
+  inset: 0;
+}
+.bw-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--foreground) 45%, transparent);
+}
+.bw-pin {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 0 3px #fff, 0 4px 12px #0008;
+}
+.bw-zoom {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bw-zoom button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #0000008c;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+}
+.bw-zoom button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.bw-zoom svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.bw-attr {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  font-size: 10px;
+  color: var(--muted-foreground);
+  text-shadow: 0 0 3px var(--body-bg), 0 0 3px var(--body-bg); /* readable over a map label */
+}
+.bw-list {
+  display: none;
+}
+.bw-list a {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 2px 10px;
+  align-items: baseline;
+  padding: 11px 2px;
+  color: inherit;
+  text-decoration: none;
+}
+.bw-list .k {
+  grid-row: span 2;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.bw-list .nm,
+.bw-list .h {
+  font-size: 17px;
+  font-weight: 600;
+}
+.bw-list .h {
+  text-align: right;
+}
+.bw-list .s,
+.bw-list .d {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.bw-list .d {
+  text-align: right;
+}
+.bw-tie {
+  display: block;
+  padding: 6px 2px 0 34px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.bw-none {
+  margin: 0;
+  padding: 12px 2px;
+  color: var(--muted-foreground);
+}
+/* phone: the list is hidden, so an empty level says so over the map */
+.bw-none-map {
+  position: absolute;
+  z-index: 2;
+  left: 6vw;
+  right: 58px; /* clear of the zoom buttons */
+  bottom: 26px;
+  color: var(--foreground);
+}
+
+/* the dark basemap swallows a dark see-through pill */
+@media (max-width: 899px) {
+  :root[data-theme="dark"] .bw-tabs button:not(.on),
+  :root[data-theme="dark"] .bw-zoom button {
+    background: #ffffff2e;
+  }
+}
+
+@media (min-width: 900px) {
+  .best-week {
+    width: auto;
+    margin: 4px 0 40px;
+  }
+  .bw-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 36px;
+    padding: 0;
+    margin-bottom: 14px;
+    color: var(--foreground);
+  }
+  .best-week h2 {
+    font-size: 30px;
+    line-height: inherit;
+  }
+  .bw-tabs {
+    position: static;
+    gap: 18px;
+  }
+  .bw-tabs button,
+  .bw-tabs button.on {
+    padding: 4px 0 6px;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted-foreground);
+    font-size: 15px;
+  }
+  .bw-tabs button.on {
+    color: var(--foreground);
+    border-bottom-color: var(--accent);
+  }
+  .bw-tabs button .lvl-glyph {
+    display: inline-flex;
+  }
+  .bw-body {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 36px;
+    align-items: center;
+  }
+  .bw-map {
+    border-radius: 22px;
+  }
+  .bw-list {
+    display: block;
+  }
+  .bw-zoom,
+  .bw-none-map {
+    display: none;
+  }
 }

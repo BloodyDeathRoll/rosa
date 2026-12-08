@@ -3771,3 +3771,184 @@ unchanged. Days 0-9: 18,653 capped entries may rise by at most +0.02 (their agre
 old cap is unknown, so the new value is bounded, not exact); 8,997 agreement-bound entries are
 unchanged. Provenance: `skill.json` carries `"source": "blend"` and `ceiling_source` reads
 "..., blend card, buoys: ...".
+
+## 2026-12-07 - Lazy Left "Epic" on a flat morning; satellite altimeters as the sea's truth where no buoy floats
+
+**Frame (owner-relayed user report, photo, 08:46 local):** Lazy Left (Sri Lanka) showed 0.5-0.7 m
+and rating 84 = "Epic"; the reef had a knee-high dribble. Rating parts: size 40 of 40 (the surf
+touched the bottom of the spot's 0.6-2.0 m band, the regional beach default on a reef), wind 34,
+period 10. The swell behind the height came from GFS-Wave alone: 0.72 m at 10 s from SSE;
+MeteoFrance's model had the same swell at 0.42 m in the next cell. One frame - no knob moves on it.
+
+**What the satellites say.** CMEMS along-track altimeter Hs (WAVE_GLO_PHY_SWH_L3_NRT_014_001)
+against the GFS-Wave forecast on screen for that hour (12-18 h old), passes within 150 km of a Sri
+Lanka spot, from `rosa-pipeline altimeter` (the recorder this session built):
+
+| Day | Passes | Measured | Forecast | Forecast - measured |
+|---|---|---|---|---|
+| 12-03 to 12-05 | 13 | 1.52 m | 1.40 m | -0.11 m (per pass -0.38 to +0.03) |
+| 12-06 10:28-12:19Z | 4 | 0.90-1.20 m | 1.47-1.74 m | +0.54 to +0.58 m on every pass |
+| 12-06 22:43Z | 2 | 1.61, 1.72 m | 1.85, 1.78 m | +0.23, +0.06 m |
+| 12-07 00:16, 04:34Z | 2 | 1.49, 1.69 m | 1.75, 1.70 m | +0.26, +0.01 m |
+
+So GFS-Wave's sea was about 0.55 m (50%) too high off the south-east coast on 12-06 and the error
+faded through the morning of the report. The three days before it read slightly LOW. **This was an
+error of the day, not a standing regional bias: a fixed per-region height factor would not have
+caught it** (it would have been learned as ~0.92 and made the miss worse). A first hand read the
+same morning, on Open-Meteo's copy of four models at the 12-06/12-07 passes only, had GFS-Wave
+1.94 m against 1.36 m measured and the other three models about 1.7 m; it was read as "the model
+runs high near Sri Lanka", which the three earlier days refute.
+
+**Cause found the same day: GFS-Wave split the sea wrongly, and the surf is built from its split alone.**
+The published 0.5-0.8 m reproduces exactly from one GFS-Wave partition (0.77-0.87 m, 10.4-11.1 s,
+from 151-152 deg; `breaker_height_from_profile` on the published swells returns the published
+heights). The coast does not block it (`horizon --spot lazy-left`: open arc 125-265 deg). At the
+sea point off the spot (5.75N 80.5E, both models' 12-06 12Z run) the two blend members agree on
+the total and disagree on what it is:
+
+| Valid | GFS-Wave total | GFS-Wave peak | ECMWF total | ECMWF peak | ECMWF Hs of 10-12 s waves |
+|---|---|---|---|---|---|
+| 12-06 21Z | 1.20 m | 10.7 s from 157 | 1.00 m | 6.7 s | 0.23 m |
+| 12-07 00Z | 1.07 m | 10.3 s from 158 | 1.00 m | 6.7 s | 0.24 m |
+| 12-07 03Z | 1.00 m | 10.1 s from 159 | 1.07 m | 6.7 s | 0.26 m |
+| 12-07 06Z | 0.95 m | 9.9 s from 160 | 1.16 m | 6.7 s | 0.28 m |
+
+GFS-Wave calls it a 0.7-0.85 m swell of 10-11 s from the SSE plus a 0.6 m wind sea; ECMWF calls it
+a ~1 m sea of 6.7 s from 110-123 deg (mean direction) with a quarter of a metre at 10-12 s. Open-Meteo's
+MeteoFrance and DWD copies also put the swell at ~7 s that day, not 10-12 s. The flat reef fits
+ECMWF: a 6.7 s sea from the ESE does not reach a reef facing 195 deg. Fed ECMWF's split (0.26 m at
+11 s from 151, 0.20 m at 16.7 s from 209, 1.0 m at 6.7 s from 118 - the directions of the two short
+parts are assumed, ECMWF open data has none per band), the shipped transform gives 0.3-0.4 m and 23
+of 40 size points instead of 0.5-0.8 m and 40. `blend.py` takes the partitions from GFS-Wave only;
+ECMWF's total is blended and its bands (`h1012`..`h2530`, fetched every cycle) feed only the
+`consistency` number.
+
+**The open sea was also too high in both models.** Altimeter passes over 3.0-5.9N, 79-82E (the sea
+south of the south coast; the tracker's Sri Lanka rows above are mostly off the east coast):
+
+| Pass | Measured | GFS-Wave | ECMWF |
+|---|---|---|---|
+| 12-01 to 12-03 (10 passes) | 1.07-1.49 m | within -0.30 to +0.14 m | not read |
+| 12-06 10:49Z | 1.13 m | 1.69 (+0.55) | 1.48 (+0.35) |
+| 12-06 12:19Z | 1.23 m | 1.71 (+0.48) | 1.64 (+0.41) |
+| 12-06 22:42Z | 1.72 m | 2.06 (+0.34) | 1.97 (+0.25) |
+| 12-06 22:43Z | 1.63 m | 2.20 (+0.57) | 2.14 (+0.51) |
+| 12-07 00:16Z | 1.55 m | 2.10 (+0.55) | 1.76 (+0.21) |
+| 12-07 04:35Z | 1.95 m | 2.14 (+0.19) | 2.20 (+0.26) |
+
+The measured sea was rising (1.13 -> 1.95 m in 18 h) and both models had it up earlier. The excess
+travelled in along the swell's path: GFS-Wave minus altimeter within 300 km of points on the 152 deg
+bearing from the spot was +0.50 m at 1800 km on 12-04, +0.39 m at 1300 km on 12-05, +0.28 m at 800
+km on 12-05, +0.36 m at 300 km on 12-06 (-0.2 to +0.05 m on the days before at each point).
+
+**What was wrong earlier in this entry's first draft:** it said the 12-07 passes agreed with the
+forecast. Those two passes were off the east coast. CMEMS's satellite swell product
+(WAVE_GLO_PHY_SPC-FWK_L3_NRT_014_002, Sentinel-1C + CFOSAT SWIM) cannot referee the split: its
+shortest swell is 11.3 s (24,523 observations, 12-01 to 12-06). Within 500 km of the spot it held
+only the long SW swell (0.31 m at 17.4 s, 0.38 m at 16.9 s, from 214 deg), which GFS-Wave (0.22 m,
+16.7 s, 209 deg) and ECMWF's 14-21 s bands (0.24 m) both carried.
+
+**Limits.** Altimeters measure total Hs, not the swell partition the surf height is built from. The
+passes ran 68-109 km (median) from the nearest Sri Lanka spot; none crossed Lazy Left. Whether the headland blocks SSE swell at the
+reef is not measured.
+
+**Fleet, three days (12-03 00Z to 12-06 09Z, 3216 pass rows, 102,992 readings, 287 regions):**
+forecast 1.67 m against 1.82 m measured, within 150 km of the spots. Largest region means:
+Kamchatka -0.68, South Australia -0.60, Kiribati -0.49; Turkey Black Sea +0.28 (2 passes),
+Faroe Islands +0.19. Three days is a weather sample, not a bias - read it again on a month.
+
+**Cost per cycle:** one cycle's satellite files are 27 files / 4.3 MB (16 s to fetch, under 1 s to
+read); pairing 143,687 readings with a real GFS-Wave field took 3 ms; each model hour is one 0.4 MB
+byte-range request. Measured on the workstation, not the VM.
+
+### 2026-12-07, later - the partition check (OPEN-ITEMS 47f) built and A/B'd at the buoys; shipped OFF
+
+**Built.** `spectral.reconcile_partitions`, called per hour in `extract_hours`: each GFS-Wave
+partition's energy is spread over ECMWF's six period bands (10-12 ... 25-30 s) by a JONSWAP shape
+at the partition's period, and where ECMWF holds less in a band than the partitions put there the
+partition is scaled toward `(1 - w) * GFS-Wave + w * ECMWF` in energy, whole, weighted over the
+bands it occupies. Periods and directions are untouched; a partition with under a quarter of its
+energy at 10 s and longer is left alone (ECMWF has no band there). It shipped at `SWELL_BAND_WEIGHT` = 0.0
+for the A/B below; the owner then set 1.0 (end of this entry).
+
+**Test** (`tools/swell-band-ab`). Both models' 12 h forecast at the 36 registered buoys, four
+valid times a day, 2026-10-24 to 2026-12-06, through the shipped parsers; truth is the measured
+height in each period band from the NDBC spectrum (`spectra.band_height`). 32 buoys publish
+spectra; 5,361 buoy-hours paired. 24 of the 32 are in the Southern California Bight.
+
+**1. When GFS-Wave holds more than ECMWF in a band, the buoy sides with ECMWF, and more so the
+wider the gap** (bands where GFS-Wave is at least 0.3 m):
+
+| GFS-Wave / ECMWF | band-hours | ECMWF nearer the buoy | GFS-Wave bias | ECMWF bias |
+|---|---|---|---|---|
+| 1.0-1.1 | 821 | 52% | +0.00 m | -0.05 m |
+| 1.1-1.25 | 640 | 66% | +0.16 | -0.02 |
+| 1.25-1.5 | 284 | 79% | +0.33 | -0.01 |
+| 1.5-2.0 | 86 | 93% | +0.52 | +0.00 |
+| 2.0+ | 8 | 100% | +0.84 | +0.04 |
+
+Lazy Left that morning was a 1.9 ratio (0.46 m against 0.24 m at 10-12 s).
+
+**2. The candidates** (model minus buoy, m: bias / MAE):
+
+| | ships today | w=0.5 down only | w=1 down only | w=0.5 both ways | w=1 both ways |
+|---|---|---|---|---|---|
+| waves 10 s and longer, all 5,361 hours | -0.28 / 0.353 | -0.29 / 0.351 | -0.31 / 0.354 | -0.09 / 0.220 | +0.01 / 0.214 |
+| 8-10 s (no ECMWF band; whole-partition scaling reaches it) | -0.14 / 0.201 | -0.15 / 0.205 | -0.16 / 0.210 | -0.08 / 0.169 | -0.05 / 0.165 |
+| bands where GFS-Wave >= 1.5x ECMWF (94, 75 buoy-hours, 14 buoys) | +0.54 / 0.564 | +0.37 / 0.415 | +0.16 / 0.274 | +0.40 / 0.439 | +0.21 / 0.321 |
+| total Hs, partition RMS | -0.34 / 0.391 | -0.36 / 0.399 | -0.38 / 0.414 | -0.16 / 0.257 | -0.07 / 0.238 |
+
+Down only is neutral over all hours and halves the error in the class it was built for (w=1).
+Raising as well cuts the all-hours error by 38%, but that is a different finding: GFS-Wave's own
+total reads 0.33 m low at these buoys (ECMWF +0.14 m, the 50/50 total -0.09 m), nearly all of it
+in the Bight (ships today -0.33 / 0.369 there, -0.14 / 0.359 at the 6 open Pacific and Hawaii
+buoys, -0.02 / 0.123 at the 2 East Coast ones), and where ECMWF is the higher model the buoy sits
+between the two (ECMWF nearer in 49% of 9,761 band-hours). Raising the partitions is a fleet-wide
+height increase resting on one sheltered basin; it is not part of this fix.
+
+**3. Tried and dropped:** rescaling ECMWF's bands to the partitions' own total first, so only the
+split is compared. Worse at the buoys (10 s and longer: MAE 0.373 at w=0.5 down, 0.405 at w=1
+down, against 0.353 as shipped), because GFS-Wave's total is the low one here.
+
+**4. Fleet footprint** (`footprint`, 12 h forecast valid 2026-12-07 00Z and 12Z, 6817 spots, each
+spot's biggest partition): w=0.5 down lowers it by more than 5% at 7.9-8.7% of spots and by more
+than 20% at 0.9-1.4%; the rule cannot cut more than 29%. w=1 down: more than 5% at 13.4%, more
+than 20% at 4.5-4.7%, more than 40% at 1.3-2.0%, and it can cut to nothing - boca-barranca 0.73 ->
+0.02 m, pontaillac 0.93 -> 0.17 m, tarkwa-bay 0.87 -> 0.19 m, china-beach / jordan-river 2.60 ->
+0.63 m. Those are a gulf, an estuary, a harbour mouth and a strait: the two models read different
+water there, and no buoy in the test sits in such a place.
+
+**5. Lazy Left under each setting** (that morning's partitions and bands, the spot's real profile,
+tide 0): ships today 0.4-0.6 m rating 78; w=0.5 down 0.4-0.6 m rating 75; w=1 down 0.3-0.5 m
+rating 66, one bucket lower. Neither reaches flat: ECMWF itself held 0.4 m at 10 s and longer.
+
+**Limits.** 44 days, US coasts and Hawaii only, 12 h lead only. The band heights the partitions
+"imply" assume a JONSWAP shape (gamma 3.3) at GFS-Wave's MEAN partition period; a real swell is
+narrower, so the implied long-band energy is on the low side and part of the "ships today" low
+bias in the bands is that assumption. The total-Hs row is free of it and says the same thing.
+Not run through `verify --archive`: the archive holds no ECMWF bands.
+
+**Decided (owner, 2026-12-07): `SWELL_BAND_WEIGHT` = 1.0, down only.** Offered 0.5 or 1.0 with the
+table above and the gulf / strait caveat; chose 1.0. Published heights move from the first cycle
+after the push.
+
+
+## 2026-12-07 (night) - size points: half at the bottom of the band, full from mid-band
+
+The Lazy Left report (flat reef, app "Epic") had two faults. The height one is the swell check above. The rating one: `size_score` gave the full 40 points the moment the breaker reached the bottom of the spot's `ideal.size_m`, so 0.6 m with light offshore wind and a 12 s period read 93 "Epic" on a 0.6-2.0 m reef.
+
+Changed (owner's call, "strong"): 0 -> 20 points up to the bottom of the band, 20 -> 40 from the bottom to mid-band, 40 from mid-band to the top; the taper above is unchanged. Lazy Left at 06:30 on 8 Dec (Sri Lanka) goes from 93 to about 60, GOOD.
+
+Fleet footprint, measured before shipping on every spot's published current hour (6,817 spots, cycle 2026-12-07T14:32Z, the published size/period/wind components recombined under the new curve): median rating -12, 90th percentile -24, max -34, 364 unchanged. FIRING 1,095 -> 245 spots; GOOD -> FAIR 1,307; FAIR -> POOR 996; FIRING -> GOOD 672; FIRING -> FAIR 178. Not graded against truth: no frame set grades ratings, so this is a product call on one report, not a calibration result.
+
+Same night, measured the incoming swell before the change: CFOSAT SWIM (CMEMS WAVE_GLO_PHY_SPC_L3_NRT_014_009, ~2 h latency) partitions at 1-2N 81-82E, 7 Dec 12Z: 0.3-0.6 m at 10-13 s, total Hs 2.0-2.25 m. ECMWF at 1.5N 81.5E: Hs 2.08, 10-21 s bands combined about 0.72 m. GFS-Wave: one 1.50 m 12.3 s partition from 157. So the satellite sides with ECMWF; the checked forecast (0.61 m at the Lazy Left sea point) matches the measurement, GFS-Wave alone was about twice it. Directions carry SWIM's 180 deg ambiguity and were not used.
+
+## 2026-12-08 - swell check both ways: the satellite year says GFS-Wave is low everywhere, not only in the Bight
+
+The 2026-12-07 buoy A/B found that letting ECMWF's bands RAISE GFS-Wave's partitions as well as lower them cuts the error on waves 10 s and longer by 38% (MAE 0.353 -> 0.214 m, w=1 both ways), but held it back: the gain sat almost all in the Southern California Bight, one sheltered basin.
+
+The one-year satellite back-fill (`altimeter --since 2025-12-07`, finished 2026-12-07 21:28Z) is the missing evidence. 337,670 altimeter passes within 150 km of a spot, 287 regions, both models on every pass (`altimeter --report --days 366`): GFS-Wave's total Hs reads 0.13 m low in the median region, ECMWF 0.01 m; ECMWF is nearer the satellite in 250 of the 287 regions. Over all passes GFS-Wave is -0.144 m (MAE 0.202), ECMWF +0.007 (MAE 0.136). Region examples, GFS-Wave / ECMWF bias: Hawaii -0.26 / +0.02, Kiribati -0.35 / -0.02, California -0.13 / +0.05, Sri Lanka -0.11 / +0.06, Portugal -0.07 / -0.00, Israel -0.06 / -0.00.
+
+Also fitted the totals' weight on the same passes (Hs only): best `W_GFS` 0.2 (MAE 0.130, bias -0.023) against 0.141 / -0.069 at the shipped 0.5. Not changed: the blended total feeds only `closure` and the confidence members, not the surf, which is built from GFS-Wave's partitions.
+
+**Decided (owner, 2026-12-08): `SWELL_BAND_DOWN_ONLY` = False** (weight stays 1.0, raise capped at 4x energy = 2x height, `BAND_RATIO_MAX`). Fleet footprint (`tools/swell-band-ab footprint 2026-12-08T00`, 12 h forecast, 6817 spots, each spot's biggest partition): raised by more than 5% at 22.6% of spots and by more than 20% at 12.2%; lowered by more than 5% at 9.6%, more than 20% at 4.5% (down only was 14.5% / 5.4%). Limits: the satellite measures the total sea, not the partition split; the raise rests on the buoy A/B for the split and on the satellite year for the direction of GFS-Wave's error. Published heights move from the first cycle after the push.

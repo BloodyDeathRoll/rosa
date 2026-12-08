@@ -1,0 +1,826 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Check the forecast - every step",
+    "subtitle": "A surfer opens Rosa in a browser or the Play app, the app downloads the published forecast files from the Vercel data site, and shows Today, Spots, Map, Charts and each spot's page. Every step, failure and human decision traced to code at fef366c. Not drawn: run time and confidence, because no screen renders them (they sit unused in each spot file). The share card image is made at build time (the build-site flow). Sign-in and swell alerts are their own flows.",
+    "output": "rosa.advanced.check-forecast.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    {
+      "id": "handoff",
+      "label": "Other flows"
+    },
+    {
+      "id": "open",
+      "label": "Open Rosa"
+    },
+    {
+      "id": "open_fail",
+      "label": "When opening goes wrong",
+      "variant": "exception"
+    },
+    {
+      "id": "surfer",
+      "label": "Human - the surfer"
+    },
+    {
+      "id": "act",
+      "label": "Watch, share, write to us"
+    },
+    {
+      "id": "act_fail",
+      "label": "When an action goes wrong",
+      "variant": "exception"
+    },
+    {
+      "id": "team",
+      "label": "Human - the Rosa team"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "signin",
+      "lane": "handoff",
+      "col": 4,
+      "type": "security",
+      "label": "Google sign-in",
+      "sublabel": "starring a spot asks to sign in first",
+      "tag": "browser · favorites.ts",
+      "explanation": "Hand-off to the sign-in flow. toggleFavorite() in web/src/favorites.ts calls requestSignIn(id) when the user is signed out, and re-runs the toggle once the account exists. Favorites are then saved to the Cloudflare Worker and D1 (sign-in flow).",
+      "sources": [
+        {
+          "path": "web/src/favorites.ts",
+          "line": 43,
+          "end_line": 48,
+          "label": "toggleFavorite asks to sign in"
+        },
+        {
+          "path": "web/src/app.tsx",
+          "line": 123,
+          "label": "SignInScreen mounted"
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "lane": "handoff",
+      "col": 5,
+      "type": "messagebus",
+      "label": "Swell alert tapped",
+      "sublabel": "opens the spot on the peak day",
+      "tag": "service worker · push-sw.js",
+      "explanation": "Hand-off from the swell-push flow. The notificationclick handler in web/public/push-sw.js focuses an open window and navigates it, or opens a new one, at data.url. SpotPage reads ?ev=YYYY-MM-DD from that link and jumps the day strip to the swell's peak day, also when the app was already open.",
+      "sources": [
+        {
+          "path": "web/public/push-sw.js",
+          "line": 73,
+          "end_line": 84,
+          "label": "open the alert's link"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 1312,
+          "label": "?ev= picks the day"
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "lane": "open",
+      "col": 0,
+      "type": "frontend",
+      "label": "Android app opens the site",
+      "sublabel": "Play app wraps the website in Chrome",
+      "tag": "Android · LauncherActivity TWA",
+      "explanation": "The Play app (package surf.rosa.app) is a Bubblewrap Trusted Web Activity. LauncherActivity extends androidbrowserhelper's LauncherActivity and opens launchUrl https://rosa.surf/ full screen in Chrome; ManageDataLauncherActivity opens site settings from Android's storage screen. FocusActivity and WebViewFallbackActivity are the library's helper activities, FileProvider shares files, DelegationService hands web push to Android notifications, NotificationPermissionRequestActivity asks for the notification permission. A browser visitor skips this box and lands on the website directly.",
+      "sources": [
+        {
+          "path": "android/app/src/main/AndroidManifest.xml",
+          "line": 65,
+          "end_line": 114,
+          "label": "manage data + launcher"
+        },
+        {
+          "path": "android/app/src/main/AndroidManifest.xml",
+          "line": 162,
+          "end_line": 200,
+          "label": "helpers, provider, service"
+        },
+        {
+          "path": "android/app/build.gradle",
+          "line": 25,
+          "end_line": 26,
+          "label": "host and start path"
+        }
+      ]
+    },
+    {
+      "id": "shell",
+      "lane": "open",
+      "col": 1,
+      "type": "frontend",
+      "label": "Load the app and splash",
+      "sublabel": "precached shell, update reloads once",
+      "tag": "service worker · Workbox precache",
+      "explanation": "web/index.html paints the branded splash (#splash) before any JS, then loads /src/main.tsx. vite-plugin-pwa builds a Workbox service worker that precaches the app shell (js, css, html, svg, Inter latin font, splash.jpg), with skipWaiting + clientsClaim; main.tsx reloadOnUpdate() reloads once when a new worker takes over, so a fresh deploy shows on the first launch. The splash stays up until the first screen calls signalReady(), at least 1 s and at most 10 s.",
+      "sources": [
+        {
+          "path": "web/index.html",
+          "line": 191,
+          "end_line": 215,
+          "label": "splash, #app, main.tsx"
+        },
+        {
+          "path": "web/vite.config.ts",
+          "line": 62,
+          "end_line": 81,
+          "label": "Workbox precache"
+        },
+        {
+          "path": "web/src/main.tsx",
+          "line": 101,
+          "end_line": 114,
+          "label": "reload on update"
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "lane": "open",
+      "col": 2,
+      "type": "frontend",
+      "label": "Pick the screen from the link",
+      "sublabel": "one web address per screen",
+      "tag": "browser · Preact router.ts",
+      "explanation": "main.tsx first rewrites old #/spot/x links (adoptLegacyHash) and merges ?import= favorites, then renders App. parseRoute() maps /spot/:id, /map, /charts, /search, /spots, /about/:doc and /settings to a page; a bare / is Today. interceptLinks() turns plain <a href> clicks into pushState navigations, so every screen is a shareable URL.",
+      "sources": [
+        {
+          "path": "web/src/router.ts",
+          "line": 26,
+          "end_line": 42,
+          "label": "parseRoute"
+        },
+        {
+          "path": "web/src/main.tsx",
+          "line": 44,
+          "end_line": 53,
+          "label": "legacy hash, render App"
+        },
+        {
+          "path": "web/src/app.tsx",
+          "line": 92,
+          "end_line": 112,
+          "label": "route to page"
+        }
+      ]
+    },
+    {
+      "id": "fetch",
+      "lane": "open",
+      "col": 3,
+      "type": "cloud",
+      "label": "Download the forecast files",
+      "sublabel": "Vercel data site, network first",
+      "tag": "browser · api.ts via service worker",
+      "explanation": "api.ts reads from VITE_DATA_BASE (https://rosa-data-opal.vercel.app in web/.env.production): /data/index.json (every spot's day headline), /data/spots/{id}.json (one spot's forecast), and for Charts /data/swellmap/index.json, world.json, world/*.png frames and per-basin JSON. The service worker answers /data/ requests NetworkFirst with a 4 s timeout, cache rosa-data-v2 (64 entries, 7 days), so the last forecast still opens offline. The pipeline that writes these files is the publish flow.",
+      "sources": [
+        {
+          "path": "web/src/api.ts",
+          "line": 7,
+          "end_line": 57,
+          "label": "fetchSpot, fetchIndex"
+        },
+        {
+          "path": "web/.env.production",
+          "line": 4,
+          "label": "VITE_DATA_BASE"
+        },
+        {
+          "path": "web/vite.config.ts",
+          "line": 93,
+          "end_line": 103,
+          "label": "NetworkFirst, 4 s"
+        }
+      ]
+    },
+    {
+      "id": "tabs",
+      "lane": "open",
+      "col": 4,
+      "type": "frontend",
+      "label": "Today, Spots, Map, Charts",
+      "sublabel": "best spots this week, nearest spots, swell charts",
+      "tag": "browser · Preact pages",
+      "explanation": "Today opens with Best spots this week (BestWeek: best.json from the data site, the five best per surfer level on a still MapLibre world map, level in the URL; hidden when not published), then loads index.json and the position side by side without waiting for the fix, plans regions with planToday() and downloads the chosen region's spot files. SpotsPage loads the favorites' files. MapPage and ChartsPage draw MapLibre on OpenFreeMap tiles; Charts animates the published swell frames. Each page calls signalReady() so the splash can lift.",
+      "sources": [
+        {
+          "path": "web/src/pages/TodayPage.tsx",
+          "line": 404,
+          "end_line": 425,
+          "label": "Today: index and position"
+        },
+        {
+          "path": "web/src/components/BestWeek.tsx",
+          "line": 85,
+          "end_line": 94,
+          "label": "best spots this week"
+        },
+        {
+          "path": "web/src/pages/ChartsPage.tsx",
+          "line": 305,
+          "end_line": 364,
+          "label": "Charts: swell frames"
+        }
+      ]
+    },
+    {
+      "id": "spot",
+      "lane": "open",
+      "col": 5,
+      "type": "frontend",
+      "label": "Spot forecast",
+      "sublabel": "rating, why bars, hourly, tide, sun",
+      "tag": "browser · Preact SpotPage",
+      "explanation": "SpotPage fetches /data/spots/{id}.json, drops days already past in the spot's timezone, and renders SpotPanel: the day's rating word (Pill bucket), the Size / Period / Wind / Clarity / Pollution bars (DayBars, display scaling of published numbers only), the hourly table with best-session rows, TideSection, first light to last light, and nearby spots. The rating itself is computed by the pipeline. generated_at, fetched_at and day confidence are in the payload but not rendered.",
+      "sources": [
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 1276,
+          "end_line": 1305,
+          "label": "fetch the spot file"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 117,
+          "end_line": 165,
+          "label": "why bars"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 531,
+          "end_line": 588,
+          "label": "cam, rating card"
+        }
+      ]
+    },
+    {
+      "id": "nochrome",
+      "lane": "open_fail",
+      "col": 0,
+      "type": "frontend",
+      "label": "No browser can host the app",
+      "sublabel": "opens in a Custom Tab instead",
+      "tag": "Android · fallback strategy",
+      "explanation": "build.gradle sets fallbackType 'customtabs': when a Trusted Web Activity is not available, the launcher opens the site in a Chrome Custom Tab (with a URL bar) instead of full screen. The manifest passes it as FALLBACK_STRATEGY.",
+      "sources": [
+        {
+          "path": "android/app/build.gradle",
+          "line": 46,
+          "end_line": 48,
+          "label": "fallbackType customtabs"
+        },
+        {
+          "path": "android/app/src/main/AndroidManifest.xml",
+          "line": 126,
+          "end_line": 127,
+          "label": "FALLBACK_STRATEGY"
+        }
+      ]
+    },
+    {
+      "id": "stall",
+      "lane": "open_fail",
+      "col": 1,
+      "type": "frontend",
+      "label": "Data stalls",
+      "sublabel": "splash lifts after 10 seconds anyway",
+      "tag": "browser · main.tsx splash cap",
+      "explanation": "dismissSplash() waits for appReady (a page's signalReady), the web font and a 1 s minimum, but races appReady against a 10 000 ms cap so a stalled network never traps the user on the splash.",
+      "sources": [
+        {
+          "path": "web/src/main.tsx",
+          "line": 139,
+          "end_line": 153,
+          "label": "10 s cap"
+        }
+      ]
+    },
+    {
+      "id": "moved",
+      "lane": "open_fail",
+      "col": 2,
+      "type": "frontend",
+      "label": "Old web address",
+      "sublabel": "moved screen hands favorites over",
+      "tag": "browser · MovedScreen",
+      "explanation": "On the legacy origin (onLegacyOrigin), main.tsx renders MovedScreen instead of App; it sends the user to the new origin with their favorites in ?import=, which main.tsx merges before the first render.",
+      "sources": [
+        {
+          "path": "web/src/components/MovedScreen.tsx",
+          "line": 9,
+          "label": "onLegacyOrigin"
+        },
+        {
+          "path": "web/src/main.tsx",
+          "line": 27,
+          "end_line": 52,
+          "label": "import, MovedScreen"
+        }
+      ]
+    },
+    {
+      "id": "nodata",
+      "lane": "open_fail",
+      "col": 3,
+      "type": "frontend",
+      "label": "Forecast not reachable",
+      "sublabel": "cached copy, else a not published note",
+      "tag": "service worker · NetworkFirst",
+      "explanation": "After 4 s or offline, the service worker answers from rosa-data-v2 (up to 7 days old). With no cached copy, fetchSpot throws 'Forecast for <id> isn't published yet.' and fetchIndex 'The spot list isn't published yet.'; the page shows that text in place of the forecast.",
+      "sources": [
+        {
+          "path": "web/src/api.ts",
+          "line": 9,
+          "end_line": 11,
+          "label": "spot not published"
+        },
+        {
+          "path": "web/src/api.ts",
+          "line": 19,
+          "end_line": 23,
+          "label": "list not published"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 1469,
+          "end_line": 1477,
+          "label": "error state"
+        }
+      ]
+    },
+    {
+      "id": "nocharts",
+      "lane": "open_fail",
+      "col": 4,
+      "type": "frontend",
+      "label": "Charts missing",
+      "sublabel": "try again after the next forecast run",
+      "tag": "browser · ChartsPage catch",
+      "explanation": "If world.json is not published, ChartsPage throws and shows 'Charts aren't published yet - try again after the next forecast cycle.', then still lifts the splash.",
+      "sources": [
+        {
+          "path": "web/src/pages/ChartsPage.tsx",
+          "line": 324,
+          "end_line": 364,
+          "label": "charts error"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "lane": "surfer",
+      "col": 4,
+      "type": "external",
+      "icon": "person",
+      "label": "◆ Gate · Share my location?",
+      "sublabel": "no: last home spot, favorites, last opened",
+      "tag": "human",
+      "explanation": "geo.ts asks navigator.geolocation once per session (8 s timeout, 5 min cache); denial or timeout resolves null. planToday() then measures from the spot an earlier fix ranked nearest, else the favorites' region, else the last spot opened.",
+      "sources": [
+        {
+          "path": "web/src/geo.ts",
+          "line": 22,
+          "end_line": 59,
+          "label": "one request per session"
+        },
+        {
+          "path": "web/src/pages/TodayPage.tsx",
+          "line": 93,
+          "end_line": 97,
+          "label": "fallback order"
+        }
+      ]
+    },
+    {
+      "id": "cams",
+      "lane": "act",
+      "col": 5,
+      "type": "external",
+      "label": "Live cam",
+      "sublabel": "YouTube player, current stream found via Cloudflare",
+      "tag": "browser · YouTube embed + Worker",
+      "explanation": "CamSection embeds youtube-nocookie with a credit link, lazily. cams.ts asks the user API Worker GET /yt-feed?ch=<channel> (edge-cached 300 s, 4 s client timeout) and plays the newest same-title stream, because a 24/7 stream's video id changes on every restart. Nearby cams within 50 km are listed under the player.",
+      "sources": [
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 219,
+          "end_line": 251,
+          "label": "CamSection"
+        },
+        {
+          "path": "web/src/cams.ts",
+          "line": 39,
+          "end_line": 72,
+          "label": "feed and pick"
+        },
+        {
+          "path": "deploy/user-api/src/index.ts",
+          "line": 242,
+          "end_line": 258,
+          "label": "GET /yt-feed"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "lane": "act",
+      "col": 4,
+      "type": "frontend",
+      "label": "Share the spot",
+      "sublabel": "phone share sheet, else copy the link",
+      "tag": "browser · Web Share API",
+      "explanation": "ShareButton shares https://rosa.surf/spot/<id> with navigator.share, or copies it with navigator.clipboard. The link preview image is a per-spot card made at build time (scripts/og-cards.mjs, build-site flow).",
+      "sources": [
+        {
+          "path": "web/src/components/parts.tsx",
+          "line": 16,
+          "end_line": 53,
+          "label": "ShareButton"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 1453,
+          "end_line": 1457,
+          "label": "spot share"
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "lane": "act",
+      "col": 3,
+      "type": "frontend",
+      "label": "Contact us or report a spot",
+      "sublabel": "stored by Rosa and mailed by FormSubmit",
+      "tag": "browser · contact.ts",
+      "explanation": "Contact Us (About, contact) and the spot Report sheet both call send() in contact.ts, which fires two hops at once: POST {VITE_USER_API}/push/contact (stored copy) and a browser POST to FormSubmit (email to info@rosa.surf). It resolves true if either succeeded. Messages are capped at 2000 characters; a signed-in sender's email rides along so a reply is possible.",
+      "sources": [
+        {
+          "path": "web/src/contact.ts",
+          "line": 70,
+          "end_line": 111,
+          "label": "send: two hops"
+        },
+        {
+          "path": "web/src/pages/AboutPage.tsx",
+          "line": 484,
+          "end_line": 496,
+          "label": "Contact Us"
+        },
+        {
+          "path": "web/src/components/ReportSheet.tsx",
+          "line": 100,
+          "label": "spot report"
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "lane": "act",
+      "col": 2,
+      "type": "security",
+      "label": "Cloudflare rate limit",
+      "sublabel": "5 messages a minute per address",
+      "tag": "Cloudflare Worker · relay.ts",
+      "explanation": "The user API Worker maps /push/contact to rosa-push /api/contact. It spends one CONTACT_LIMIT token per client IP (limit 5, period 60 s in wrangler.toml), refuses bodies over 8192 bytes, and forwards with the x-relay-secret header.",
+      "sources": [
+        {
+          "path": "deploy/user-api/src/relay.ts",
+          "line": 28,
+          "end_line": 77,
+          "label": "relay route"
+        },
+        {
+          "path": "deploy/user-api/wrangler.toml",
+          "line": 34,
+          "end_line": 37,
+          "label": "CONTACT_LIMIT 5/60 s"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "lane": "act",
+      "col": 1,
+      "type": "backend",
+      "label": "Store and mail the message",
+      "sublabel": "private Vercel Blob, then email",
+      "tag": "Vercel function · contact.js",
+      "explanation": "deploy/push-api/api/contact.js: CORS for the app origins, 403 without the relay secret (relayOk), 400 for an empty or over-2000-character message. It writes the row to a private Vercel Blob (contact/<time>-<uuid>.json) first, then mails it via Resend if RESEND_API_KEY is set, else FormSubmit.",
+      "sources": [
+        {
+          "path": "deploy/push-api/api/contact.js",
+          "line": 109,
+          "end_line": 154,
+          "label": "handler"
+        },
+        {
+          "path": "deploy/push-api/api/_relay.js",
+          "line": 23,
+          "end_line": 29,
+          "label": "relay secret check"
+        }
+      ]
+    },
+    {
+      "id": "camdown",
+      "lane": "act_fail",
+      "col": 5,
+      "type": "external",
+      "label": "Cam feed down",
+      "sublabel": "plays the saved video instead",
+      "tag": "browser · cams.ts fallback",
+      "explanation": "No feed, a timeout, no title match or two angles sharing a title: pickIds() returns the committed yt id. A failed feed is dropped from the 5 min cache so the next open asks again.",
+      "sources": [
+        {
+          "path": "web/src/cams.ts",
+          "line": 47,
+          "end_line": 64,
+          "label": "fallback to committed id"
+        }
+      ]
+    },
+    {
+      "id": "notsent",
+      "lane": "act_fail",
+      "col": 3,
+      "type": "frontend",
+      "label": "Could not send",
+      "sublabel": "offers an email link with the text",
+      "tag": "browser · mailto fallback",
+      "explanation": "When neither the stored copy nor FormSubmit succeeded, the form shows 'Could not send right now' with a mailto: link (mailtoFor) that carries the message, so nothing is silently lost.",
+      "sources": [
+        {
+          "path": "web/src/pages/AboutPage.tsx",
+          "line": 529,
+          "end_line": 533,
+          "label": "Contact Us failed"
+        },
+        {
+          "path": "web/src/components/ReportSheet.tsx",
+          "line": 172,
+          "end_line": 175,
+          "label": "Report failed"
+        }
+      ]
+    },
+    {
+      "id": "toomany",
+      "lane": "act_fail",
+      "col": 2,
+      "type": "security",
+      "label": "Too many messages",
+      "sublabel": "refused, the browser mail still goes",
+      "tag": "Cloudflare Worker · 429",
+      "explanation": "Over the per-IP budget the relay answers 429 {error: rate}; with no relay secret configured it answers 503, and an upstream failure 502. The browser's FormSubmit hop is independent, so the message can still arrive by email.",
+      "sources": [
+        {
+          "path": "deploy/user-api/src/relay.ts",
+          "line": 56,
+          "end_line": 62,
+          "label": "429, 503"
+        }
+      ]
+    },
+    {
+      "id": "nomail",
+      "lane": "act_fail",
+      "col": 1,
+      "type": "backend",
+      "label": "Mail failed",
+      "sublabel": "message kept in the stored copy",
+      "tag": "Vercel function · console warning",
+      "explanation": "If Resend and FormSubmit both fail, contact.js logs 'contact: stored but not mailed' and still answers 200 with mailed: false; the blob was written first.",
+      "sources": [
+        {
+          "path": "deploy/push-api/api/contact.js",
+          "line": 140,
+          "end_line": 153,
+          "label": "stored but not mailed"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "lane": "team",
+      "col": 0,
+      "type": "external",
+      "icon": "person",
+      "label": "◆ Gate · Read each message",
+      "sublabel": "a person decides what changes",
+      "tag": "human",
+      "explanation": "The blob is the record and the email is the notification (contact.js). Spot reports are read by a human before anything changes (SpotPage comment at the Report button); nothing in code acts on a report automatically.",
+      "sources": [
+        {
+          "path": "deploy/push-api/api/contact.js",
+          "line": 140,
+          "end_line": 141,
+          "label": "blob is the record"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 611,
+          "label": "read by a human"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "play",
+      "to": "shell",
+      "role": "main",
+      "label": "Rosa website"
+    },
+    {
+      "from": "shell",
+      "to": "route",
+      "role": "main",
+      "label": "app code"
+    },
+    {
+      "from": "route",
+      "to": "fetch",
+      "role": "main",
+      "label": "screen to show"
+    },
+    {
+      "from": "fetch",
+      "to": "tabs",
+      "role": "main",
+      "label": "spot list, forecasts"
+    },
+    {
+      "from": "tabs",
+      "to": "spot",
+      "role": "main",
+      "label": "spot tapped"
+    },
+    {
+      "from": "alert",
+      "to": "spot",
+      "role": "branch",
+      "label": "peak day link"
+    },
+    {
+      "from": "tabs",
+      "to": "signin",
+      "role": "branch",
+      "label": "star tapped"
+    },
+    {
+      "from": "where",
+      "to": "tabs",
+      "role": "branch",
+      "label": "position or none"
+    },
+    {
+      "from": "spot",
+      "to": "cams",
+      "role": "branch",
+      "label": "spot has a cam"
+    },
+    {
+      "from": "spot",
+      "to": "share",
+      "role": "branch",
+      "label": "share tapped"
+    },
+    {
+      "from": "spot",
+      "to": "form",
+      "role": "branch",
+      "label": "report tapped"
+    },
+    {
+      "from": "form",
+      "to": "relay",
+      "role": "main",
+      "label": "message"
+    },
+    {
+      "from": "relay",
+      "to": "contact",
+      "role": "main",
+      "label": "with relay secret"
+    },
+    {
+      "from": "contact",
+      "to": "read",
+      "role": "branch",
+      "label": "stored copy, email"
+    },
+    {
+      "from": "play",
+      "to": "nochrome",
+      "role": "error",
+      "label": "no trusted browser"
+    },
+    {
+      "from": "shell",
+      "to": "stall",
+      "role": "error",
+      "label": "no data in 10 seconds"
+    },
+    {
+      "from": "route",
+      "to": "moved",
+      "role": "error",
+      "label": "legacy origin"
+    },
+    {
+      "from": "fetch",
+      "to": "nodata",
+      "role": "error",
+      "label": "offline or missing"
+    },
+    {
+      "from": "tabs",
+      "to": "nocharts",
+      "role": "error",
+      "label": "no swell frames"
+    },
+    {
+      "from": "cams",
+      "to": "camdown",
+      "role": "error",
+      "label": "no matching stream"
+    },
+    {
+      "from": "form",
+      "to": "notsent",
+      "role": "error",
+      "label": "both hops failed"
+    },
+    {
+      "from": "relay",
+      "to": "toomany",
+      "role": "error",
+      "label": "over budget"
+    },
+    {
+      "from": "contact",
+      "to": "nomail",
+      "role": "error",
+      "label": "mail refused"
+    }
+  ],
+  "mainPath": [
+    "play",
+    "shell",
+    "route",
+    "fetch",
+    "tabs",
+    "spot"
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Fresh forecast first, cache second",
+      "items": [
+        "The service worker asks the Vercel data site first and waits up to 4 seconds",
+        "Offline, it serves the last copy it kept: up to 64 files, at most 7 days old"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "The phone only draws",
+      "items": [
+        "Ratings and rating words come from the published spot files",
+        "The why bars only rescale published size, period and wind for display"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "A message is never lost",
+      "items": [
+        "The stored copy is written to a private Vercel Blob before any mail is tried",
+        "If nothing got through, the app offers an email link holding the text"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Messages are rate limited",
+      "items": [
+        "5 messages a minute per address at the Cloudflare Worker",
+        "The Vercel route refuses posts that skip the Worker, once its secret is set"
+      ]
+    }
+  ]
+}

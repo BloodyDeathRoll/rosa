@@ -10,6 +10,7 @@ import {
   saveGroup,
   savedGroup,
 } from "../components/GroupChips";
+import { BestWeek } from "../components/BestWeek";
 import { SatMap } from "../components/MiniMap";
 import { CamIcon, SearchIcon, ShirtIcon, ThermometerIcon, WavesIcon } from "../components/icons";
 import { AppHeader, Pill, ShareButton, SpotTitle, SwimPill } from "../components/parts";
@@ -387,7 +388,6 @@ export function TodayPage() {
   const mode = useMode();
   const [index, setIndex] = useState<Record<string, IndexEntry> | null>(null);
   const [pos, setPos] = useState<LatLon | null>(null);
-  const [posDone, setPosDone] = useState(false);
   const [payloads, setPayloads] = useState<Record<string, SpotPayload>>({});
   const [group, setGroup] = useState<string>(savedGroup());
   const [prompt, setPrompt] = useState<FbPrompt | null>(pendingPrompt);
@@ -401,9 +401,9 @@ export function TodayPage() {
   const [recents] = useState(getRecents);
   const [homeSpot] = useState(() => getHome()?.spot ?? null);
 
-  // The index and the position load side by side. Today never waits on the fix
-  // when it has somewhere to measure from (see `plan`): a location prompt left
-  // open has no time limit, and held the whole screen on "Loading…".
+  // The index and the position load side by side. Today never waits on the fix:
+  // a location prompt left open has no time limit, and held the splash to its
+  // 10 s cap on a first visit (2026-12-07).
   useEffect(() => {
     let disposed = false;
     fetchIndex().then(
@@ -418,7 +418,6 @@ export function TodayPage() {
     void getPosition().then((at) => {
       if (disposed) return;
       setPos(at);
-      setPosDone(true);
     });
     return () => {
       disposed = true;
@@ -428,13 +427,12 @@ export function TodayPage() {
   // What Today is about: which regions you can flip between, and which spots
   // each one shows. Pure index arithmetic - no payloads needed, so the chips
   // and the ordering are settled before a single forecast has downloaded.
-  // Until the fix answers, plan only from what is already known about you (an
-  // earlier fix's spot, favorites, the last spot opened). With none of those the
-  // plan would lead with an arbitrary spot and then swap, so that case waits.
-  const canPlan = posDone || homeSpot !== null || favs.length > 0 || recents.length > 0;
+  // Until the fix answers, plan from what is already known about you (an earlier
+  // fix's spot, favorites, the last spot opened), or from nothing; the fix
+  // re-plans when it lands.
   const plan = useMemo(
-    () => (index && canPlan ? planToday({ index, pos, favs, recents, group, homeSpot }) : null),
-    [index, canPlan, pos, favs, recents, group, homeSpot],
+    () => (index ? planToday({ index, pos, favs, recents, group, homeSpot }) : null),
+    [index, pos, favs, recents, group, homeSpot],
   );
 
   // Where the user actually is: remembered for the feedback loop (which asks
@@ -523,6 +521,8 @@ export function TodayPage() {
   return (
     <main class="page">
       <AppHeader lead={hello} right={search} />
+      {/* surf ratings: no place in swim mode */}
+      {mode === "surf" && <BestWeek />}
       <div class="home">
         {/* "Surfed it yesterday?" grades a surf call - not asked in swim mode */}
         {prompt && mode === "surf" && <FeedbackRow p={prompt} onDone={() => setPrompt(null)} />}

@@ -82,7 +82,8 @@ export function spotHead(spot: { id: string; name: string; region?: string; town
   const where = [spot.town, spot.region].filter((s): s is string => !!s && s !== spot.name).join(", ");
   return {
     title: `${spot.name} surf forecast${where ? ` - ${where}` : ""} | Rosa`,
-    description: `Free 16-day surf forecast for ${spot.name}: waves, wind and tide, updated four times a day.`,
+    // ~150-160 characters: Bing flags shorter spot descriptions as too short (2026-12-05)
+    description: `Free 16-day surf forecast for ${spot.name}${where ? `, ${where}` : ""}: surf height, swell, wind, tide and water temperature, hour by hour, updated four times a day.`,
     path: `/spot/${spot.id}`,
     // the build's per-spot share card (scripts/og-cards.mjs) - same URL as the shell's
     image: { url: `${SITE}/og/spot/${spot.id}.jpg`, alt: `${spot.name} surf forecast on Rosa` },

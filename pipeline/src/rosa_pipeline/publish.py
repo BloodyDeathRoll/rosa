@@ -491,26 +491,17 @@ def build_payload(
             "shore_normal": spot.shore_normal,
             "swell_window": list(spot.swell_window),
             "offshore_direction": spot.offshore_direction,
-            # the surfer level (web/src/spotFacts.ts): the break type sets the floor of the
-            # daily level; `level` is the break's own, with its reasons, where the spot DB
-            # holds one. Display only.
+            # the surfer level (web/src/spotFacts.ts), on every spot: the break's own where
+            # the spot DB holds one (researched hazards), else the break type's - a beach
+            # break Beginner to Expert, any other Intermediate to Pro. Display only.
             "break_type": spot.break_type,
-            **(
-                {
-                    "level": {
-                        "range": list(spot.level),
-                        "why": [
-                            [
-                                "Break",
-                                _BREAK_LABEL.get(spot.break_type, spot.break_type.capitalize()),
-                            ],
-                            *([["Hazards", spot.hazards]] if spot.hazards else []),
-                        ],
-                    }
-                }
-                if spot.level
-                else {}
-            ),
+            "level": {
+                "range": list(spot.level or ((0, 2) if spot.break_type == "beach" else (1, 3))),
+                "why": [
+                    ["Break", _BREAK_LABEL.get(spot.break_type, spot.break_type.capitalize())],
+                    *([["Hazards", spot.hazards]] if spot.hazards else []),
+                ],
+            },
             # swim mode's shore type; key omitted when unset, so today's output is unchanged
             **({"shore": spot.shore} if spot.shore else {}),
             "lat": spot.lat,

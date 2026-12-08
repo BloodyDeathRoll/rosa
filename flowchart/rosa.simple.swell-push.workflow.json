@@ -1,0 +1,380 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Swell alerts by push notification",
+    "subtitle": "A surfer turns on alerts once. After every forecast cycle the Oracle VM finds new swells, sends at most one push a day about the best one on their own coast, and the tap opens that swell's peak day. The same sender pushes ops alerts to the admin's devices. The evening forecast-feedback ask is not drawn here.",
+    "output": "rosa.simple.swell-push.html",
+    "parentHref": "rosa.simple.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    {
+      "id": "phone",
+      "label": "Surfer's phone"
+    },
+    {
+      "id": "cloud",
+      "label": "Push service on Cloudflare and Vercel"
+    },
+    {
+      "id": "vm",
+      "label": "Oracle VM, every forecast cycle"
+    },
+    {
+      "id": "ops",
+      "label": "Admin alerts"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "subscribe",
+      "lane": "phone",
+      "col": 0,
+      "type": "frontend",
+      "label": "Turn on swell alerts",
+      "sublabel": "sends the phone, its favorites, its nearest spot",
+      "explanation": "The Profile toggle asks the browser for permission, subscribes the phone for Web Push, and registers it with Rosa. Favorites changes are re-sent automatically.",
+      "sources": [
+        {
+          "path": "web/src/pages/SettingsPage.tsx",
+          "line": 171,
+          "end_line": 183,
+          "label": "toggle"
+        },
+        {
+          "path": "web/src/push.ts",
+          "line": 52,
+          "end_line": 86,
+          "label": "subscribe and register"
+        }
+      ]
+    },
+    {
+      "id": "showNote",
+      "lane": "phone",
+      "col": 4,
+      "type": "frontend",
+      "label": "The alert shows up",
+      "sublabel": "New swell, region, peak time, height",
+      "explanation": "The service worker shows the notification. One tag per swell, so a repeat replaces it instead of stacking.",
+      "sources": [
+        {
+          "path": "web/public/push-sw.js",
+          "line": 4,
+          "end_line": 30,
+          "label": "push handler"
+        }
+      ]
+    },
+    {
+      "id": "openDay",
+      "lane": "phone",
+      "col": 5,
+      "type": "frontend",
+      "label": "Tap opens the peak day",
+      "sublabel": "the spot page jumps to the swell's day",
+      "explanation": "A tap opens rosa.surf on the spot, on the day the swell peaks.",
+      "sources": [
+        {
+          "path": "web/public/push-sw.js",
+          "line": 73,
+          "end_line": 84,
+          "label": "open or focus"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 1307,
+          "end_line": 1319,
+          "label": "jump to the day"
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "lane": "cloud",
+      "col": 1,
+      "type": "security",
+      "label": "Cloudflare checks the rate",
+      "sublabel": "30 sign-ups a minute per address",
+      "explanation": "A Cloudflare Worker limits sign-ups per address and forwards them to the push API with a shared key; the push API refuses writes without that key.",
+      "sources": [
+        {
+          "path": "deploy/user-api/src/relay.ts",
+          "line": 46,
+          "end_line": 85,
+          "label": "relay"
+        },
+        {
+          "path": "deploy/user-api/wrangler.toml",
+          "line": 44,
+          "end_line": 47,
+          "label": "limit"
+        },
+        {
+          "path": "deploy/push-api/api/_relay.js",
+          "line": 19,
+          "end_line": 29,
+          "label": "relay key check"
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "lane": "cloud",
+      "col": 2,
+      "type": "database",
+      "label": "Vercel stores the phone",
+      "sublabel": "private Vercel Blob record",
+      "explanation": "The push API keeps one private record per phone, and only for the browsers' own push services.",
+      "sources": [
+        {
+          "path": "deploy/push-api/api/sub.js",
+          "line": 58,
+          "end_line": 111,
+          "label": "store a phone"
+        }
+      ]
+    },
+    {
+      "id": "subs",
+      "lane": "cloud",
+      "col": 3,
+      "type": "backend",
+      "label": "Subscriber list for the VM",
+      "sublabel": "admin key only",
+      "explanation": "The VM reads every stored phone with an admin key, and deletes phones whose push address has gone.",
+      "sources": [
+        {
+          "path": "deploy/push-api/api/subs.js",
+          "line": 11,
+          "end_line": 46,
+          "label": "list and prune"
+        },
+        {
+          "path": "deploy/push-api/api/_admin.js",
+          "line": 11,
+          "end_line": 16,
+          "label": "admin key check"
+        }
+      ]
+    },
+    {
+      "id": "cycle",
+      "lane": "vm",
+      "col": 0,
+      "type": "backend",
+      "label": "Find swell events",
+      "sublabel": "12 h+ at twice usual energy, peak rated Good",
+      "explanation": "Each forecast cycle marks a swell event at a spot when energy stays at twice its last two days' usual level for 12 hours or more and the peak rates Good or better.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/events.py",
+          "line": 65,
+          "end_line": 99,
+          "label": "detect events"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/publish.py",
+          "line": 466,
+          "end_line": 478,
+          "label": "events in the spot file"
+        }
+      ]
+    },
+    {
+      "id": "publish",
+      "lane": "vm",
+      "col": 1,
+      "type": "cloud",
+      "label": "Publish to Vercel",
+      "sublabel": "alerts wait until the forecast is live",
+      "explanation": "The forecast goes live on Vercel first, so a tapped alert opens fresh data.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 223,
+          "end_line": 239,
+          "label": "deploy"
+        }
+      ]
+    },
+    {
+      "id": "group",
+      "lane": "vm",
+      "col": 2,
+      "type": "backend",
+      "label": "Group the same swell",
+      "sublabel": "nearby spots, one swell, one alert",
+      "explanation": "Events at spots in the same region, peaking within 12 hours and from within 45 degrees, are one swell.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 694,
+          "end_line": 716,
+          "label": "notify command"
+        },
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 260,
+          "end_line": 265,
+          "label": "runs after publish"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 158,
+          "end_line": 179,
+          "label": "grouping"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "lane": "vm",
+      "col": 3,
+      "type": "backend",
+      "label": "One swell per phone per day",
+      "sublabel": "own coast, best rating, not sent before",
+      "explanation": "For each phone: only swells in its nearest spot's region, at its favorites (or that nearest spot), still ahead and never sent before. The best one wins, at most once a day.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 192,
+          "end_line": 232,
+          "label": "pick one"
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "lane": "vm",
+      "col": 4,
+      "type": "external",
+      "label": "Send the Web Push",
+      "sublabel": "via Google, Mozilla, Apple or Windows push",
+      "explanation": "The push goes out signed with Rosa's own key, and what was sent is remembered for 30 days so it is never repeated.",
+      "sources": [
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 543,
+          "end_line": 576,
+          "label": "send"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 330,
+          "end_line": 350,
+          "label": "remember"
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "lane": "ops",
+      "col": 0,
+      "type": "backend",
+      "label": "Alert the admin",
+      "sublabel": "a failed cycle pushes to the admin's own phones",
+      "explanation": "When a forecast step fails, the same sender pushes a plain alert to a hand-kept list of the admin's devices, never to surfers.",
+      "sources": [
+        {
+          "path": "deploy/oracle/publish.sh",
+          "line": 35,
+          "end_line": 44,
+          "label": "on failure"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/cli.py",
+          "line": 718,
+          "end_line": 737,
+          "label": "alert command"
+        },
+        {
+          "path": "pipeline/src/rosa_pipeline/notify.py",
+          "line": 431,
+          "end_line": 456,
+          "label": "send alert"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "subscribe",
+      "to": "relay",
+      "label": "phone and favorites",
+      "role": "branch"
+    },
+    {
+      "from": "relay",
+      "to": "store",
+      "label": "allowed",
+      "role": "branch"
+    },
+    {
+      "from": "store",
+      "to": "subs",
+      "label": "stored phones",
+      "role": "branch"
+    },
+    {
+      "from": "cycle",
+      "to": "publish",
+      "label": "spot files with events",
+      "role": "main"
+    },
+    {
+      "from": "publish",
+      "to": "group",
+      "label": "live on Vercel",
+      "role": "main"
+    },
+    {
+      "from": "subs",
+      "to": "group",
+      "label": "subscriber list",
+      "role": "branch"
+    },
+    {
+      "from": "group",
+      "to": "plan",
+      "label": "swells",
+      "role": "main"
+    },
+    {
+      "from": "plan",
+      "to": "send",
+      "label": "one alert",
+      "role": "main"
+    },
+    {
+      "from": "send",
+      "to": "showNote",
+      "label": "Web Push",
+      "role": "branch"
+    },
+    {
+      "from": "showNote",
+      "to": "openDay",
+      "label": "tap",
+      "role": "branch"
+    },
+    {
+      "from": "cycle",
+      "to": "alert",
+      "label": "step failed",
+      "role": "branch"
+    }
+  ],
+  "mainPath": [
+    "cycle",
+    "publish",
+    "group",
+    "plan",
+    "send"
+  ]
+}

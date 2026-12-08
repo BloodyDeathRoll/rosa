@@ -1,0 +1,29 @@
+# Rosa
+
+> Rosa is a free surf forecast for surf spots worldwide. Every spot gets a 16-day forecast of surf height, swell, wind, tide and water temperature, with a 0-100 rating, updated four times a day. No sign-in and no paywall for the forecast.
+
+- Waves come from the NOAA GFS-Wave and ECMWF wave models, blended, then carried to each break over its own measured seabed depth.
+- Wind comes from the NOAA GFS model, water temperature from NOAA OISST, tides from the EOT20 tide model.
+- The rating formula is public: see "How it works" below.
+- Every forecast shows when it was made and how confident it is.
+
+## Main pages
+
+- [Home](https://rosa.surf/): the best surf near you today and this week
+- [All regions](https://rosa.surf/regions): every surf spot Rosa forecasts, by country and region
+- [Surf map](https://rosa.surf/map): every spot on a map, rated right now
+- [Swell charts](https://rosa.surf/charts): animated wave height and period for every ocean, 16 days out
+
+## Spot and region pages
+
+- Spot forecast: `https://rosa.surf/spot/{id}`, for example [Pipeline](https://rosa.surf/spot/pipeline). Each page has the spot's location, today's surf, the next 7 days and nearby spots, as plain text.
+- Region list: `https://rosa.surf/region/{slug}`, linked from [All regions](https://rosa.surf/regions).
+- Every spot and region page is listed in the [sitemap](https://rosa.surf/sitemap.xml).
+
+## About
+
+- [How it works](https://rosa.surf/about/how): how Rosa turns wave models, seabed depth and wind into a surf rating
+- [Reading the forecast](https://rosa.surf/about/reading): what every number on a forecast means
+- [Contact](https://rosa.surf/about/contact)
+- [Terms of use](https://rosa.surf/about/terms)
+- [Privacy](https://rosa.surf/about/privacy)

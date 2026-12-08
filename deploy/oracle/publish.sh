@@ -72,6 +72,16 @@ run_evidence() {
   uv run --project pipeline rosa-pipeline verify --stations --archive \
     || echo "warn: station wind measurement failed"
 
+  # 4h) satellite wave heights (2026-12-07, `altimeter.py`): every altimeter pass within
+  #     150 km of a spot, paired with the GFS-Wave and ECMWF forecasts on screen for that
+  #     hour, one row per region and pass in data/verify/altimeter/<region>.jsonl. The
+  #     sea measured where no buoy floats (most of the fleet). RECORDS ONLY, nothing
+  #     published reads it (OPEN-ITEMS 47). Public files, no credentials; it reads the
+  #     windows that settled a day ago, two per cycle, about a minute. Before 4e so SWAN's
+  #     80 min never costs it; the timeout keeps a hung download from costing SWAN.
+  timeout 900 uv run --project pipeline rosa-pipeline altimeter \
+    || echo "warn: satellite wave record failed"
+
   # 4e) Stage-4 pilot (docs/rosa-stage4-plan.md): for every region with committed SWAN
   #     grids, rebuild the boundary from this cycle's GFS-Wave partitions, run the SWAN
   #     chain (outer + nests, ~56 min for days 0-7 on this box, 2026-10-05) and append
@@ -202,6 +212,13 @@ trap 'trap - ERR; set +e; run_evidence >> "$LOG" 2>&1' EXIT
   # 2b) SwellMap basin frames (animated wave fields, ~5 min). Non-fatal: on a
   #     NOMADS outage the previous cycle's frames keep serving.
   uv run --project pipeline rosa-pipeline swellmap || echo "warn: swellmap failed"
+
+  # 2c) Best spots this week (home page top section), ONCE A DAY: rebuilt by the first cycle
+  #     that finds best.json missing or older than 20 h (normally 02:20Z, 04:20 Israel); the
+  #     other cycles ship the previous file as it is. Non-fatal: a failure keeps yesterday's.
+  if [ -z "$(find data/out/best.json -mmin -1200 2>/dev/null)" ]; then
+    uv run --project pipeline rosa-pipeline best || echo "warn: best failed"
+  fi
 
   # 3) publish: Vercel Build Output API v3 payload, served at /data/*
   rm -rf "$STAGE/.vercel/output"

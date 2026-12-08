@@ -1,41 +1,44 @@
-# Session Handoff — 2026-12-03
+# Session Handoff - 2026-12-08
 
 ## Goal
-Desktop spot page: show a map of the spot's location in the cam's place when the spot has no webcam; clicking it opens the Map tab on that spot. Also: the desktop Today page must show only as many spot cards as fit in one row.
+(1) Act on the one-year satellite back-fill: make published surf heights lean on the model the satellites back. (2) Seed more Andaman Islands spots (owner ask: "seed andaman islands, india").
 
 ## Current State
-- LIVE on rosa.surf since 2026-12-03 (commit `e3d9e30e` on main, Vercel project `rosa`, "Aliased https://rosa.surf"). Live bundle checked with curl: JS and CSS hold the new `spot-map` code; `https://rosa.surf/spot/acadia` answers 200.
-- `LocationMap` (desktop only): OpenFreeMap basemap (same style URLs as the Map tab, positron light / dark), still (`interactive: false`), z13, the app's pin SVG at the centre, attribution as plain text. A click runs `setPendingPin(id)` + `navigate("/map")`, the same as the rating card's "Map" link. A spot with a cam is unchanged. Hidden below `DESK_MQ` (900 px), and maplibre is loaded only when `isDesk()` is true.
-- Today page on desktop: `.home-cards` shows only one row of cards, using container queries (320 px columns, 20 px gap). Verified: 4 cards at 1440 px, 3 at 1100 px, in Firefox and Chromium.
-- Verified locally: the map card renders light and dark in Firefox (Playwright headed, `webgl.force-enabled`) and Chromium. Clicking it lands on `/map` in both. In Chromium the Map tab opened focused on the spot (screenshot). Phone (390 px): no map card.
-- NOT verified: the Map tab in Firefox. In headless/forced-WebGL Playwright Firefox, `/map` stays blank even when opened directly and via the old Map link, so this is an environment limit and not caused by this change. The user has not checked it in their own Firefox either.
-- 63 web tests pass; `tsc` is clean. The surf-mode snapshot is untouched because `SpotPanel` draws the map only when the `locMap` prop is set (`SpotPage` passes it; the test does not).
-- Deploy note: the forecast text in the spot shells was kept by deploying with `PRERENDER_FORECAST` pointed at payloads rsynced from the VM (`ubuntu@82.70.253.255:rosa/data/out/spots/`, 6817 files, cycle 11:28Z). The prerender reported "forecast text on 6817 of 6817".
-- `handoff.md` itself is not committed.
+- **Swell check both ways pushed, NOT yet verified live**: commit 898c7fe8, `spectral.SWELL_BAND_DOWN_ONLY = False` (weight 1.0, raise capped at 2x height). Pushed ~10:44 Israel, after the 08:20Z cycle pulled; first cycle carrying it is 14:20Z (16:20 Israel), published about 21:00 Israel.
+- **Andaman seed pushed, NOT yet verified live**: commit 5690bd56, `jackson-creek` and `radhanagar` added, DB 6817 -> 6819. Playbook's last step (`https://rosa.surf/spot/jackson-creek` and `/spot/radhanagar` answer 200 after the VM cycle) NOT done.
+- Rating change 3c8f62d5 (`score.size_score`, from 2026-12-07) was due live with the 02:20Z 2026-12-08 cycle: NOT checked on the CDN.
+- Satellite year (`altimeter --report --days 366` on rosa-arm): 337,670 passes, 287 regions; GFS-Wave total Hs 0.13 m low in the median region, ECMWF 0.01 m; ECMWF nearer in 250 regions.
+- `W_GFS` still 0.5. Satellite fit says 0.2 is best for the total (MAE 0.141 -> 0.130), but the total feeds only `closure` and confidence, not the surf.
+- Tests: 751 passed after both changes.
+- Surfer-level research queue still PAUSED by the owner (next: New Zealand). The two Andaman spots were researched as part of the seed (playbook step 5).
 
 ## Active Files
-- `web/src/pages/SpotPage.tsx` - new `LocationMap` component; `SpotPanel` takes a `locMap?: boolean` prop and renders the map after `CamSection` when the spot has no `cam`/`cams`.
-- `web/src/pages/MapPage.tsx` - `STYLE_URLS` and `ATTRIBUTION` are now exported (reused by `LocationMap`).
-- `web/src/styles.css` - `.spot-map` hidden by default; the DESKTOP block places it in grid column 2 row 1 (16:9, radius 18) and adds `.spot-map .spot-map-gl` absolute inset 0. `.home-cards` gets `container-type: inline-size` + `@container` rules hiding `.hc-slide:nth-child(n+k)`.
-- `docs/UI.md` - the Desktop paragraph documents both changes.
-- `docs/SESSIONS.md` - session entry "2026-12-03, location map".
+- `pipeline/src/rosa_pipeline/spectral.py` - `SWELL_BAND_DOWN_ONLY` False.
+- `pipeline/tests/test_spectral.py` - `test_reconcile_ships_at_full_weight_both_ways` (pin renamed to the owner's new setting).
+- `data/spots/andaman.yaml` - header widened; new 2026-12-08 block (radhanagar, jackson-creek) with drop notes.
+- `data/spots/derived/{bathy,tide}/{jackson-creek,radhanagar}.json` - committed profiles / EOT20 constants.
+- `tools/spot-seed/seed.py` - `andaman` bbox widened to (10.45, 92.30, 12.10, 93.10).
+- `data/levels/research.json`, `queue.json` - both new spots noted researched (3667 / 3152).
+- `CLAUDE.md`, `docs/SPOT-DB.md`, `pipeline/tests/test_geo_seam.py` - count 6819, andaman 3.
+- `docs/CALIBRATION.md` 2026-12-08, `docs/ALGORITHM.md` line 43, `docs/OPEN-ITEMS.md` 47, `docs/SESSIONS.md`, `docs/spot-db-scraping-playbook.md` §5 (before 5a).
+- Worktree-only symlinks (gitignored): `data/osm`, `data/bathy`, `data/tide-src` -> `/home/shahar/Projects/rosa/data/...`.
 
 ## Changes Made This Session
-1. Cost question answered: per spot it costs nothing in the pipeline. The map renders in the browser from the payload's lat/lon; it is a one-time web change.
-2. First build: a satellite "Location" card (the `SatMap` from `components/MiniMap.tsx`, Esri tiles) as an extra card in the facts row (`SpotFacts`). The user rejected it: they wanted a main item in the cam's slot, clickable, using the drawn map instead of satellite. It was reverted with `git checkout`.
-3. Second build: `LocationMap` in the cam's slot, using the vector basemap via `loadMaplibre()`. A `<button>` wraps it, so maplibre's attribution control is off (a link inside a button would be a second click target), and the credit is plain text.
-4. Today cards: CSS-only one-row limit (container queries). JS column counting was not needed.
-5. Committed and pushed straight to main (Rosa rule), then deployed from the workstation with the VM's payloads.
+1. Read the back-fill (done 2026-12-07 21:28Z) and fitted the totals weight on satellite passes.
+2. Owner approved (2026-12-08) letting ECMWF raise swells, after learning the weight alone changes nothing on screen. Evidence: buoy A/B (10 s+ MAE 0.353 -> 0.214 m) plus the satellite year. Footprint at 2026-12-08 00Z: 22.6% of spots raised >5%, 12.2% >20%. Pushed 898c7fe8.
+3. Andaman seed (web flow): Jackson Creek = OSM `sport=surfing` node 1.4 km offshore, moved onto the fringing reef at (10.7333, 92.3796), W-facing, reef. Radhanagar = OSM bus stop moved to the beach (11.9840, 92.9536), SSW-facing. offshore_direction from nearest coastline candidate (79, 17). Swell windows adopted from `rosa-pipeline horizon` ([195, 345], [155, 250]). GFS-Wave wet node found at both offshore points (06Z f000). Level research: 3 findings, all `source_type: other`, so `verify` kept 0; both keep the break-type level.
 
 ## Failed Attempts
-- Satellite card in the facts row: built and shown, but the wrong placement and imagery for the user. Reverted.
-- Inside that card, a 320 px `SatMap` in a `height:0; flex:1` card still forced the row to 320 px, because a column-flex item's content sets the grid row's intrinsic height. Taking the map out of flow (absolute) fixed it. Moot now that the card is reverted.
-- `LocationMap` first rendered as one grey quadrant: maplibre's own `.maplibregl-map { position: relative }` overrode `.spot-map-gl { position: absolute }`, so the container was 0x0 and the canvas fell back to 400x300. Fixed with the two-class selector `.spot-map .spot-map-gl`.
-- Headless Playwright Firefox has no WebGL ("AllowWebgl2:false"). Use `firefox.launch({ headless: false, firefoxUserPrefs: { "webgl.force-enabled": true } })` with `DISPLAY` set. Even then, `/map` renders blank in Firefox (pre-existing, any entry path).
-- `git push` from the worktree first failed: the pre-push hook needs `uv`, which is not on PATH in this shell. Fixed with `PATH=$HOME/.local/bin:$PATH git push ...`.
-- Playwright is not installed in `web/`. It was borrowed by symlinking `/home/shahar/Projects/oneshot-old-2026-10-02/node_modules` into a scratchpad folder.
+- Proposed `W_GFS` 0.2 before checking what the total feeds; it changes nothing the user sees.
+- Owner is angry about long replies (again this session). One or two plain lines, no jargon.
+- Google geocoding: `REQUEST_DENIED` (billing). Photon returned Little Andaman's centroid for Kumari Point, Jarawa Point and Jackson Creek. Use the local OSM extract (`osmium` via `tools/spot-seed/.venv`) instead.
+- Corbyn's Cove dropped: `aim_normal` found GEBCO land at 0.25-0.5 km on every bearing out of the cove.
+- `level.py research --budget N`: N is the TOTAL across all done records (~$94 spent), not this run's. Run with `--with anthropic` (`uv run --project pipeline --with anthropic python tools/spot-level/level.py ...`).
+- `level.py verify` walks every non-restored record and re-fetches pages; it ran past 30 min and was killed. For a small batch, verify only the new records by pointing `level.DONE` at a temp dir holding just them, copy back, then `apply`.
+- `rosa-pipeline bathy/tide --spot` must run from the repo root (relative `data/spots`).
 
 ## Next Step
-1. Have the user open https://rosa.surf/spot/acadia on desktop in their own Firefox: confirm the map draws and the click lands on the Map tab focused on The Marina.
-2. Check that the VM's next cycle (14:20Z, web redeploy at step 3b near the end) pulls `e3d9e30e` cleanly. The VM checkout had cam-patch edits to `data/spots/{costa-rica,israel,japan,portugal}.yaml` at 13:15Z, which `publish.sh` resets before its pull. Check with `ssh ubuntu@82.70.253.255 'cd ~/rosa && git log --oneline -1 && tail -5 publish.log'`.
-3. Not done, not asked: on desktop Today, cam cards (160 px image) and satellite cards (~141 px) differ in height, so cards in one row are uneven. Report it to the user; don't fix it.
+1. After ~21:00 Israel 2026-12-08: `curl -s -o /dev/null -w '%{http_code}' https://rosa.surf/spot/jackson-creek` and `/spot/radhanagar` -> expect 200 (playbook's final step).
+2. Same time: fetch `https://rosa-data-opal.vercel.app/data/spots/lazy-left.json` and a Hawaii spot; confirm the cycle carrying 898c7fe8 published and heights moved as expected.
+3. Confirm the 3c8f62d5 rating curve is live (Lazy Left morning about 60 GOOD).
+4. Open, owner's call needed: `W_GFS` 0.2 for totals; per-region use of the satellite record (OPEN-ITEMS 47a). Do not start surfer-level research without the owner's go.

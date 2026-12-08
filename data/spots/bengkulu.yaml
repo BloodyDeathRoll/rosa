@@ -20,4 +20,4 @@ spots:
   # news and prose guides, never competitor listings; pins on named OSM features (© OpenStreetMap
   # contributors, ODbL) or Nominatim / Photon, every pin rendered and judged at z16, re-read by the
   # coordinator on contact sheets; tools/spot-seed/work/cand2-sumatra/). North to south.
-  - { id: pantai-panjang-bengkulu, name: "Pantai Panjang", town: "Bengkulu", lat: -3.8040, lon: 102.2568, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: beach, <<: *bkl }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)
+  - { id: pantai-panjang-bengkulu, name: "Pantai Panjang", town: "Bengkulu", lat: -3.8040, lon: 102.2568, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, break_type: beach, level: [expert, pro], hazards: "Big waves, rip currents", <<: *bkl }  # sat-verified 2026-11-19 (websearch-seeded, conf 0.7)

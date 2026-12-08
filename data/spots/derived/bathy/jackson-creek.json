@@ -1,0 +1,72 @@
+{
+  "spot": "jackson-creek",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    10.7333,
+    92.3796
+  ],
+  "bearing_seaward_deg": 259.0,
+  "nearshore_depth_m": 10.0,
+  "offshore_depth_m": 130.0,
+  "mean_slope_m_per_km": 6.76,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 10.73287,
+      "lon": 92.37735,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 10.73244,
+      "lon": 92.37511,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 10.73158,
+      "lon": 92.37061,
+      "depth_m": 20.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 10.72987,
+      "lon": 92.36163,
+      "depth_m": 27.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 10.72815,
+      "lon": 92.35264,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 10.72472,
+      "lon": 92.33468,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 10.71956,
+      "lon": 92.30772,
+      "depth_m": 50.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 10.71269,
+      "lon": 92.27179,
+      "depth_m": 55.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 10.70237,
+      "lon": 92.21788,
+      "depth_m": 130.0
+    }
+  ]
+}

@@ -11,9 +11,13 @@ from rosa_pipeline.models import SpectralSea, Spot, SwellPartition
 from rosa_pipeline.publish import build_payload
 from rosa_pipeline.score import score_hour
 from rosa_pipeline.spectral import (
+    BAND_RATIO_MAX,
+    band_shares,
     consistency_score,
+    implied_band_energy,
     missed_swells,
     parametric_spread_deg,
+    reconcile_partitions,
 )
 
 T0 = datetime(2026, 7, 22, 0, 0, tzinfo=UTC)
@@ -228,3 +232,80 @@ def test_publish_omits_spectral_when_member_absent() -> None:
     assert "spectral" not in payload["hours"][0]
     assert payload["spectral_meta"]["member"] is None
     assert "ECMWF" not in payload["attribution"]
+
+
+# --- the partition split checked against ECMWF's bands (2026-12-07, Lazy Left) ---
+
+# GFS-Wave and ECMWF at Lazy Left's sea point, 2026-12-07 morning: the same 1.0 m total,
+# split as a 10.3 s swell by one and as short chop by the other
+LAZY_LEFT = (
+    _swell(0.75, 10.34, 154.0),
+    _swell(0.63, 5.51, 74.0, kind="wind"),
+    _swell(0.25, 8.36, 261.0),
+)
+LAZY_LEFT_SEA = _sea(
+    swh=1.0,
+    bands=(
+        ("h1012", 0.24),
+        ("h1214", 0.20),
+        ("h1417", 0.19),
+        ("h1721", 0.15),
+        ("h2125", 0.05),
+        ("h2530", 0.0),
+    ),
+)
+
+
+def test_band_shares_put_a_swell_in_its_own_band_and_chop_in_none() -> None:
+    ten = band_shares(10.3)
+    assert ten[0] == max(ten) and 0.3 < ten[0] < 0.45
+    assert sum(ten) < 1.0  # the rest is shorter than 10 s, where ECMWF has no band
+    sixteen = band_shares(16.0)
+    assert sixteen[2] == max(sixteen) and sum(sixteen) > 0.85
+    assert sum(band_shares(5.5)) < 1e-3
+
+
+def test_reconcile_ships_at_full_weight_both_ways() -> None:
+    # the owner's call from the buoy A/B (2026-12-07) and the satellite year (2026-12-08)
+    assert reconcile_partitions(LAZY_LEFT, LAZY_LEFT_SEA) == reconcile_partitions(
+        LAZY_LEFT, LAZY_LEFT_SEA, 1.0, False
+    )
+    assert reconcile_partitions(LAZY_LEFT, LAZY_LEFT_SEA, 0.0, True) is LAZY_LEFT
+
+
+def test_reconcile_lowers_the_swell_ecmwf_does_not_hold() -> None:
+    swell, chop, short = reconcile_partitions(LAZY_LEFT, LAZY_LEFT_SEA, 1.0, True)
+    assert 0.4 < swell.height_m < 0.55  # was 0.75
+    assert (swell.period_s, swell.direction_deg) == (10.34, 154.0)
+    # ECMWF's bands start at 10 s: it has no word on a 5.5 s sea or an 8.4 s swell
+    assert chop is LAZY_LEFT[1] and short is LAZY_LEFT[2]
+    half = reconcile_partitions(LAZY_LEFT, LAZY_LEFT_SEA, 0.5, True)[0]
+    assert swell.height_m < half.height_m < 0.75
+
+
+def test_reconcile_down_only_never_raises_and_both_ways_is_capped() -> None:
+    parts = (_swell(0.3, 15.0),)
+    big = _sea(bands=tuple((name, 2.0) for name in ("h1012", "h1214", "h1417", "h1721")))
+    assert reconcile_partitions(parts, big, 1.0, True) == parts
+    (raised,) = reconcile_partitions(parts, big, 1.0, False)
+    assert 0.3 < raised.height_m <= 0.3 * BAND_RATIO_MAX**0.5 + 1e-9
+
+
+def test_reconcile_agreeing_models_change_nothing() -> None:
+    parts = (_swell(1.2, 14.0),)
+    same = _sea(
+        bands=tuple(
+            zip(
+                ("h1012", "h1214", "h1417", "h1721", "h2125", "h2530"),
+                (e**0.5 for e in implied_band_energy(parts)),
+                strict=True,
+            )
+        )
+    )
+    (out,) = reconcile_partitions(parts, same, 1.0, False)
+    assert abs(out.height_m - 1.2) < 1e-3
+
+
+def test_reconcile_needs_ecmwf() -> None:
+    assert reconcile_partitions(LAZY_LEFT, None, 1.0, True) is LAZY_LEFT
+    assert reconcile_partitions(LAZY_LEFT, _sea(swh=1.0), 1.0, True) is LAZY_LEFT

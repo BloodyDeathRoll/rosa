@@ -20,5 +20,5 @@ spots:
   # ==== SEEDED 2026-11-04 - dakhla, 3 spots (web-search flow; coordinates from OSM / Photon,
   # every pin rendered and judged at z16; © OpenStreetMap contributors, ODbL)
   - { id: foum-labouir, name: "Foum Labouir", town: "Dakhla", lat: 23.7672, lon: -15.9250, offshore_direction: 85, swell_window: [200, 330], offshore_km: 5.0, break_type: point, <<: *dak }  # sat-verified 2026-11-04 (websearch-seeded)
-  - { id: lassarga, name: "Lassarga", town: "Lasarka", lat: 23.6328, lon: -15.9980, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, break_type: point, <<: *dak }  # sat-verified 2026-11-04 (websearch-seeded)
+  - { id: lassarga, name: "Lassarga", town: "Lasarka", lat: 23.6328, lon: -15.9980, offshore_direction: 30, swell_window: [145, 275], offshore_km: 5.0, break_type: point, level: [intermediate, pro], hazards: "Strong currents", <<: *dak }  # sat-verified 2026-11-04 (websearch-seeded)
   - { id: pointe-de-l-or, name: "Pointe de l'Or", town: "PK 25", lat: 23.9219, lon: -15.8046, offshore_direction: 120, swell_window: [235, 5], offshore_km: 5.0, break_type: point, <<: *dak }  # sat-verified 2026-11-04 (websearch-seeded)

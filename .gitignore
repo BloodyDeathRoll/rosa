@@ -1,5 +1,6 @@
 # Local Claude Code settings
-.claude/
+.claude/*
+!.claude/settings.json
 
 # Secrets - API keys, tokens (never commit)
 .env

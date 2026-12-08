@@ -1,0 +1,72 @@
+{
+  "spot": "radhanagar",
+  "source": "gebco2024 via local grid",
+  "origin": [
+    11.984,
+    92.9536
+  ],
+  "bearing_seaward_deg": 197.0,
+  "nearshore_depth_m": 2.0,
+  "offshore_depth_m": 100.0,
+  "mean_slope_m_per_km": 5.52,
+  "land_samples": 0,
+  "missing_samples": 0,
+  "non_monotone_samples": 0,
+  "deepest_is_reference": true,
+  "samples": [
+    {
+      "dist_km": 0.25,
+      "lat": 11.98185,
+      "lon": 92.95293,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 0.5,
+      "lat": 11.9797,
+      "lon": 92.95226,
+      "depth_m": 2.0
+    },
+    {
+      "dist_km": 1.0,
+      "lat": 11.9754,
+      "lon": 92.95091,
+      "depth_m": 10.0
+    },
+    {
+      "dist_km": 2.0,
+      "lat": 11.9668,
+      "lon": 92.94822,
+      "depth_m": 30.0
+    },
+    {
+      "dist_km": 3.0,
+      "lat": 11.9582,
+      "lon": 92.94554,
+      "depth_m": 33.0
+    },
+    {
+      "dist_km": 5.0,
+      "lat": 11.941,
+      "lon": 92.94016,
+      "depth_m": 49.0
+    },
+    {
+      "dist_km": 8.0,
+      "lat": 11.9152,
+      "lon": 92.9321,
+      "depth_m": 81.0
+    },
+    {
+      "dist_km": 12.0,
+      "lat": 11.8808,
+      "lon": 92.92136,
+      "depth_m": 94.0
+    },
+    {
+      "dist_km": 18.0,
+      "lat": 11.82919,
+      "lon": 92.90524,
+      "depth_m": 100.0
+    }
+  ]
+}

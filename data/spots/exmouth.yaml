@@ -24,4 +24,4 @@ spots:
   # candidate's shore normal; swell_window = seaward +/-65 deg, TODO calibrate; towns from OSM
   # place nodes (tools/spot-seed/towns.py). North to south.
   - { id: mildura-wreck, name: "Mildura Wreck", town: "Exmouth", lat: -21.7841, lon: 114.1676, offshore_direction: 210, swell_window: [325, 95], offshore_km: 5.0, <<: *exm }  # sat-verified 2026-09-03 (websearch-seeded)
-  - { id: dunes, name: "Dunes", town: "Exmouth", lat: -21.8014, lon: 114.1394, offshore_direction: 130, swell_window: [245, 15], offshore_km: 5.0, <<: *exm }  # sat-verified 2026-09-03 (websearch-seeded)
+  - { id: dunes, name: "Dunes", town: "Exmouth", lat: -21.8014, lon: 114.1394, offshore_direction: 130, swell_window: [245, 15], offshore_km: 5.0, level: [expert, pro], hazards: "Shallow reef, rip currents", <<: *exm }  # sat-verified 2026-09-03 (websearch-seeded)

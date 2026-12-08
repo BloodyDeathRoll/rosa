@@ -54,6 +54,26 @@ def test_payload_carries_the_break_level_with_its_reasons(spot, raw):
     }
 
 
+def test_a_spot_without_researched_hazards_gets_its_break_types_level(spot, raw):
+    """No `level` in the spot file: the card still shows, from the break type alone."""
+    scored = [score_hour(spot, h) for h in extract_hours(raw)]
+    now = datetime.fromisoformat(raw.fetched_at)
+    beach = build_payload(
+        replace(spot, level=None, hazards=None, break_type="beach"),
+        scored,
+        fetched_at=raw.fetched_at,
+        now=now,
+    )
+    reef = build_payload(
+        replace(spot, level=None, hazards=None, break_type="reef"),
+        scored,
+        fetched_at=raw.fetched_at,
+        now=now,
+    )
+    assert beach["spot"]["level"] == {"range": [0, 2], "why": [["Break", "Beach break"]]}
+    assert reef["spot"]["level"] == {"range": [1, 3], "why": [["Break", "Reef break"]]}
+
+
 def test_extract_merges_models_to_full_horizon(raw):
     # best_match (~9 d) + GFS-Wave (16 d) merged per hour → a full, gap-free 16-day series,
     # never a fabricated flat tail.
@@ -77,8 +97,7 @@ def test_payload_shape(payload, spot):
     assert payload["spot"]["break_type"] == spot.break_type
     if spot.level:
         assert payload["spot"]["level"]["range"] == list(spot.level)
-    else:
-        assert "level" not in payload["spot"]
+
     # no `model` key: retired 2026-08-14, see the comment in publish.build_payload
     assert "model" not in payload
     assert payload["fetched_at"]

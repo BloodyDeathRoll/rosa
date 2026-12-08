@@ -26,9 +26,9 @@ spots:
   - { id: okaloosa-pier, name: "Okaloosa Pier", town: "Fort Walton Beach", lat: 30.3926, lon: -86.5924, offshore_direction: 10, swell_window: [125, 255], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: navarre-beach-pier, name: "Navarre Beach Pier", town: "Navarre", lat: 30.3778, lon: -86.8628, offshore_direction: 351, swell_window: [106, 236], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
   - { id: pensacola-beach-pier, name: "Pensacola Beach Pier", town: "Pensacola Beach", lat: 30.3297, lon: -87.1417, offshore_direction: 348, swell_window: [103, 233], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: fort-pickens, name: "Fort Pickens", town: "Pensacola Beach", lat: 30.3258, lon: -87.2982, offshore_direction: 41, swell_window: [156, 286], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: panama-city-beach-pier, name: "Panama City Beach Pier", town: "Panama City Beach", lat: 30.1891, lon: -85.8311, offshore_direction: 27, swell_window: [142, 272], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
-  - { id: st-andrews-jetty, name: "St Andrews Jetty", town: "Panama City Beach", lat: 30.1227, lon: -85.7355, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: fort-pickens, name: "Fort Pickens", town: "Pensacola Beach", lat: 30.3258, lon: -87.2982, offshore_direction: 41, swell_window: [156, 286], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: panama-city-beach-pier, name: "Panama City Beach Pier", town: "Panama City Beach", lat: 30.1891, lon: -85.8311, offshore_direction: 27, swell_window: [142, 272], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rip currents", <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: st-andrews-jetty, name: "St Andrews Jetty", town: "Panama City Beach", lat: 30.1227, lon: -85.7355, offshore_direction: 45, swell_window: [160, 290], offshore_km: 5.0, level: [intermediate, expert], hazards: "Rocks", <<: *fpa }  # sat-verified 2026-10-09 (websearch-seeded)
 
   # ==== SEEDED 2026-12-01 - florida-panhandle, 4 spots (bulk pass: OSM named beaches,
   # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from

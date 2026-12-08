@@ -21,7 +21,7 @@ import { dirname, join } from "node:path";
 const SITE = "https://rosa.surf";
 const DIST = "dist";
 const DEFAULT_DESCRIPTION =
-  "Free 15-day surf forecast, worldwide. Waves, wind and tide, updated four times a day.";
+  "Free 16-day surf forecast, worldwide. Waves, wind and tide, updated four times a day.";
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -149,7 +149,7 @@ function forecastText(sp, fc) {
 function spotPage(id, sp, nearby, fc = null) {
   const where = [sp.town, sp.region].filter((s) => s && s !== sp.name).join(", ");
   const title = `${sp.name} surf forecast${where ? ` - ${where}` : ""} | Rosa`;
-  const description = `Free 15-day surf forecast for ${sp.name}: waves, wind and tide, updated four times a day.`;
+  const description = `Free 16-day surf forecast for ${sp.name}${where ? `, ${where}` : ""}: surf height, swell, wind, tide and water temperature, hour by hour, updated four times a day.`;
   const jsonLd = {
     "@type": "Place",
     name: sp.name,
@@ -162,7 +162,7 @@ function spotPage(id, sp, nearby, fc = null) {
   const body = `<main class="page seo-static">
         <h1>${esc(sp.name)} surf forecast</h1>
         <p>${esc(where ? `${sp.name}, ${where}.` : `${sp.name}.`)} ${sp.lat.toFixed(4)}, ${sp.lon.toFixed(4)}.${sp.region ? ` More spots in <a href="/region/${regionSlug(sp.region)}">${esc(sp.region)}</a>.` : ""}</p>
-        <p>Free 15-day surf forecast for ${esc(sp.name)}: wave height, swell size, period and direction, wind speed and direction, tide and water temperature for every hour, updated four times a day from the NOAA GFS-Wave and ECMWF wave models. The rating formula is public - see <a href="/about/how">how it works</a> and <a href="/about/reading">reading the forecast</a>.</p>
+        <p>Free 16-day surf forecast for ${esc(sp.name)}: wave height, swell size, period and direction, wind speed and direction, tide and water temperature for every hour, updated four times a day from the NOAA GFS-Wave and ECMWF wave models. The rating formula is public - see <a href="/about/how">how it works</a> and <a href="/about/reading">reading the forecast</a>.</p>
         ${fc ? forecastText(sp, fc) : ""}
         ${
           nearby.length
@@ -187,8 +187,8 @@ const ABOUT = {
 };
 
 const SCREENS = {
-  map: ["Surf map - every spot, rated right now | Rosa", "Live surf map, worldwide. Tap a spot for its 15-day forecast.", false],
-  charts: ["Swell charts - animated wave height and period | Rosa", "Animated swell charts for every ocean, 15 days out.", false],
+  map: ["Surf map - every spot, rated right now | Rosa", "Live surf map, worldwide. Tap a spot for its 16-day forecast.", false],
+  charts: ["Swell charts - animated wave height and period | Rosa", "Animated swell charts for every ocean, 16 days out.", false],
   spots: ["Your spots | Rosa", DEFAULT_DESCRIPTION, true],
   search: ["Search spots | Rosa", DEFAULT_DESCRIPTION, true],
   settings: ["Profile | Rosa", DEFAULT_DESCRIPTION, true],
@@ -208,6 +208,8 @@ const FORECAST = process.env.PRERENDER_FORECAST;
 // would otherwise show search engines an old "today".
 const FORECAST_MAX_AGE_H = 12;
 let withForecast = 0;
+// sitemap <lastmod> per spot: the baked-in forecast's time, the only part of a shell that changes
+const lastmod = {};
 const payload = (id) => {
   const p = FORECAST && join(FORECAST, `${id}.json`);
   if (!p || !existsSync(p)) return null;
@@ -234,7 +236,10 @@ for (const [id, sp] of entries) {
   const fc = payload(id);
   try {
     html = spotPage(id, sp, nearby, fc);
-    if (fc) withForecast++;
+    if (fc) {
+      withForecast++;
+      lastmod[`/spot/${id}`] = fc.generated_at;
+    }
   } catch (e) {
     // an unexpected payload shape: ship the spot's plain shell and say so
     console.warn(`prerender: forecast text failed for ${id} (${e.message})`);
@@ -322,13 +327,19 @@ const urls = [
 write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${esc(SITE + u)}</loc></url>`)
+    .map((u) => `  <url><loc>${esc(SITE + u)}</loc>${lastmod[u] ? `<lastmod>${esc(lastmod[u])}</lastmod>` : ""}</url>`)
     .join("\n")}\n</urlset>\n`,
 );
 
-const { writeCards } = await import("./og-cards.mjs");
-const og = await writeCards(entries, DIST);
-console.log(
-  `prerender: ${og.cards} share cards (${og.rendered} rendered, ${og.cards - og.rendered} cached, ${og.plain} without imagery) in ${(og.ms / 1000).toFixed(1)} s, ${(og.bytes / 1e6).toFixed(1)} MB`,
-);
+// PRERENDER_SKIP_OG_CARDS=1: no share cards (CI - a cold fleet is ~16 min of Esri requests,
+// past the job's timeout; the shells still point at /og/spot/{id}.jpg)
+if (process.env.PRERENDER_SKIP_OG_CARDS) {
+  console.log("prerender: share cards skipped (PRERENDER_SKIP_OG_CARDS)");
+} else {
+  const { writeCards } = await import("./og-cards.mjs");
+  const og = await writeCards(entries, DIST);
+  console.log(
+    `prerender: ${og.cards} share cards (${og.rendered} rendered, ${og.cards - og.rendered} cached, ${og.plain} without imagery) in ${(og.ms / 1000).toFixed(1)} s, ${(og.bytes / 1e6).toFixed(1)} MB`,
+  );
+}
 console.log(`prerender: ${ids.length} spot pages, ${regions.size} region pages, ${Object.keys(ABOUT).length} about pages, ${Object.keys(SCREENS).length} screens, sitemap ${urls.length} urls`);

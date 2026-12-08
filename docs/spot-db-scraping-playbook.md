@@ -144,7 +144,8 @@ Add via a `websearch-seeded` block (provenance + `TODO verify`).
   `user-verified` > `sat-verified` > OSM > google-geocoded > approximation.
 - **Derived data is part of the add, not a follow-up.** Every new spot needs a committed
   bathy profile AND committed EOT20 tide constants (§3b step 4); both are test-enforced,
-  one file per spot, no gaps and no orphans.
+  one file per spot, no gaps and no orphans. It also gets its surfer-level research in the
+  same batch (§3b step 5).
 - **Every new spot needs a `town`** - the nearest OSM `place=city|town|village|hamlet` within
   12 km, which is what makes it findable by the name people actually search ("Puerto
   Escondido" holds three breaks, none of them named that). Test-enforced
@@ -176,6 +177,15 @@ Four things, in this order:
    enforced by tests (`test_committed_bathy_profiles_match_their_spots`,
    `test_committed_constants_match_the_spot_db`) - a region seeded without the tide step
    fails the suite. Then re-check the three angles with `rosa-pipeline horizon --spot <id>`.
+5. **Surfer level per new spot** (owner's call, 2026-12-06: part of every add, not a backlog
+   sweep) - research each new spot's hazards with the fixed spot-level procedure and set its
+   `level`/`hazards`: `tools/spot-level/level.py research --region "<Region>"` (Claude API,
+   about $0.50 a spot) or research agents that write `tools/spot-level/work/done/<id>.json`
+   in the same shape, then `level.py verify` (re-fetches every quote) and `level.py apply`,
+   which also notes each spot as researched in `data/levels/research.json` - commit that
+   file with the batch (`level.py ledger` alone after a spot is only removed or renamed).
+   A spot with no usable source is still done (`"findings": []`) and keeps the break-type
+   level. Rules and sources: `docs/SPOT-DB.md` (`level`), never Surfline or Magicseaweed.
 
 ## 3c. Check the shore normal after every emit (added 2026-09-03)
 
@@ -1505,6 +1515,16 @@ budget for it; (3) vairao dropped on the two-strikes rule even though it is a Su
 case (Temae) breaks the centroid method too - the centroid ray pointed at Tahiti 14 km east;
 the GEBCO arc sweep is the fallback. OPEN-ITEMS 23 blindness confirmed here (first wet
 sample 29-476 m); do not chase it per-spot.
+
+**Andaman widened: 2 spots - 6817 -> 6819 (2026-12-08).** `andaman` bbox widened to Little Andaman,
+South Andaman's east coast and Swaraj / Shaheed Dweep. Primary flow: 0 Tier A (the one OSM `sport=surfing`
+node, Jackson Creek, sat 1.4 km offshore so no candidate matched it), 18 named beaches. Web flow:
+Photon put Kumari Point, Jarawa Point and Jackson Creek all on Little Andaman's centroid and Google stayed
+`REQUEST_DENIED`, so pins came from the local extract and the tile. Added `jackson-creek` (pin moved
+onto the fringing reef, W-facing) and `radhanagar` (Swaraj Dweep, SSW-facing). Dropped `corbyns-cove`:
+GEBCO reads land at 0.25-0.5 km on every bearing out of the cove. Kumari Point, Jarawa Point, Havelock
+"Beach 5" and the "Lighthouse Wave": named by guides, located by nothing. Swell windows from `horizon`;
+GFS-Wave wet node within 0.6 deg for both (2026-12-08 06Z f000).
 
 ## 5a. Australia (as of 2026-08-31, DB = 685 spots)
 

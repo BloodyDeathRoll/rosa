@@ -154,6 +154,13 @@ right: anyone holding it can suppress your outage alerts). Open-Meteo and NDBC a
   of a spot, five of them on the beach) read `IMS_API_TOKEN` from `~/rosa/.env` (there
   since 2026-09-14; free, by mail from ims@ims.gov.il). Without it those stations fail
   per station and the pass is METAR-only.
+- **Satellite wave record (2026-12-07):** step 4h (`rosa-pipeline altimeter`) appends every
+  altimeter pass within 150 km of a spot, paired with the GFS-Wave forecast on screen for that
+  hour, to `data/verify/altimeter/<region>.jsonl` (one row per region and pass; `_state.json`
+  holds the stretch of 3 h windows already read). Public files (Copernicus Marine S3, NOAA's AWS
+  GFS mirror), no credentials. It reads windows a day after they close, because CMEMS re-issues a
+  window's files for ~12 h. `altimeter --report` prints the record by region;
+  `altimeter --since YYYY-MM-DD` back-fills. Evidence only (OPEN-ITEMS 47).
 - **Measured confidence ceilings (2026-08-07):** every cycle ends with
   `verify --all-buoys --archive --source blend --write-skill`, which scores the whole
   fleet on the blend `run --all` actually ships (since 2026-10-08, OPEN-ITEMS 37a; it
