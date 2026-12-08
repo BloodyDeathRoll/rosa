@@ -1,0 +1,7 @@
+{
+  "notDrawn": [
+    { "id": "script:deploy/oracle/beep-reminder.sh", "reason": "Desk helper that beeps while the owner re-clicks Create in the Oracle console to hunt ARM capacity; provisioning only, rosa-arm already exists." },
+    { "id": "script:deploy/oracle/check-arm-capacity.sh", "reason": "One-off Oracle capacity poller used to obtain the A1.Flex VM in Jerusalem; not run by any cycle." },
+    { "id": "script:deploy/oracle/grab-arm-frankfurt.sh", "reason": "One-off auto-grabber for an ARM VM in the Frankfurt account, which was abandoned; not run by any cycle." }
+  ]
+}

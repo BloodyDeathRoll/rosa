@@ -1,0 +1,112 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Sign in and saved spots",
+    "subtitle": "Signing in with Google lets a surfer save spots that follow them to every device; the forecast itself never needs an account. A Cloudflare Worker checks who you are and keeps one Cloudflare D1 row per Google account. The owner sets it up and deploys it by hand and can ask how many people have signed in. There is no migrations folder in the code: the table comes from one schema file.",
+    "output": "rosa.simple.sign-in.html",
+    "parentHref": "rosa.simple.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    { "id": "app", "label": "In the app" },
+    { "id": "owner", "label": "Owner" }
+  ],
+  "nodes": [
+    {
+      "id": "tap", "lane": "app", "col": 0, "type": "frontend",
+      "label": "Tap a heart on a spot",
+      "sublabel": "signed out, it asks you to sign in first",
+      "explanation": "Saving a spot needs an account; reading the forecast never does. A signed-out heart tap opens the sign-in screen and the spot is saved as soon as sign-in finishes (favorites.ts toggleFavorite, SignInScreen.tsx). Not now keeps the app fully usable.",
+      "sources": [
+        { "path": "web/src/favorites.ts", "line": 43, "end_line": 49, "label": "toggle while signed out" },
+        { "path": "web/src/components/SignInScreen.tsx", "line": 107, "end_line": 131, "label": "sign-in screen" }
+      ]
+    },
+    {
+      "id": "pick", "lane": "app", "col": 1, "type": "external",
+      "label": "Pick your Google account",
+      "sublabel": "Google sign-in popup, chooser every time",
+      "explanation": "Google Identity Services opens its account chooser in a popup (initCodeClient, select_account) and hands back a one-time code.",
+      "sources": [
+        { "path": "web/src/account.ts", "line": 91, "end_line": 113, "label": "Google popup" }
+      ]
+    },
+    {
+      "id": "check", "lane": "app", "col": 2, "type": "security",
+      "label": "Rosa checks it is you",
+      "sublabel": "Cloudflare Worker asks Google",
+      "explanation": "The Cloudflare Worker rosa-user-api swaps the code with Google for an ID token and checks it against Google's keys, issuer, audience, expiry and verified email (index.ts, google.ts). Sign-ins are limited to 10 a minute per address.",
+      "sources": [
+        { "path": "deploy/user-api/src/index.ts", "line": 266, "end_line": 269, "label": "sign-in route" },
+        { "path": "deploy/user-api/src/google.ts", "line": 67, "end_line": 118, "label": "token check" },
+        { "path": "deploy/user-api/wrangler.toml", "line": 21, "end_line": 24, "label": "sign-in limit" }
+      ]
+    },
+    {
+      "id": "keep", "lane": "app", "col": 3, "type": "database",
+      "label": "Your account is kept",
+      "sublabel": "one Cloudflare D1 row, 180-day session",
+      "explanation": "One users row per Google account, keyed by Google's user id, with saved spots in that row. The Worker returns a Rosa session that lasts 180 days.",
+      "sources": [
+        { "path": "deploy/user-api/src/index.ts", "line": 193, "end_line": 208, "label": "row and session" },
+        { "path": "deploy/user-api/schema.sql", "line": 8, "end_line": 18, "label": "users table" },
+        { "path": "deploy/user-api/src/session.ts", "line": 14, "label": "180 days" }
+      ]
+    },
+    {
+      "id": "merge", "lane": "app", "col": 4, "type": "frontend",
+      "label": "Your saved spots join it",
+      "sublabel": "spots already on this phone are added",
+      "explanation": "On sign-in the app adds any spot this phone had saved before to the account list and saves it once (account.ts signInWithCode).",
+      "sources": [
+        { "path": "web/src/account.ts", "line": 154, "end_line": 176, "label": "merge on sign-in" }
+      ]
+    },
+    {
+      "id": "everywhere", "lane": "app", "col": 5, "type": "frontend",
+      "label": "Saved on every device",
+      "sublabel": "each tap saved, synced on every launch",
+      "explanation": "Each heart tap saves on the phone at once and to the account a moment later; every launch and reconnect syncs with the account. Sign out ends the session on every device; delete removes the account.",
+      "sources": [
+        { "path": "web/src/favorites.ts", "line": 50, "end_line": 58, "label": "save a tap" },
+        { "path": "web/src/account.ts", "line": 228, "end_line": 245, "label": "sync" },
+        { "path": "web/src/main.tsx", "line": 94, "end_line": 95, "label": "launch and reconnect" }
+      ]
+    },
+    {
+      "id": "deploy", "lane": "owner", "col": 2, "type": "cloud",
+      "label": "Set up and deploy",
+      "sublabel": "Cloudflare D1 table, then the Worker, by hand",
+      "explanation": "npm run db:local or db:remote applies schema.sql to the local or live D1 database; npm run deploy runs wrangler deploy for rosa-user-api. Nothing deploys it automatically.",
+      "sources": [
+        { "path": "deploy/user-api/package.json", "line": 8, "end_line": 12, "label": "deploy, db:local, db:remote" },
+        { "path": "deploy/user-api/wrangler.toml", "line": 3, "label": "rosa-user-api" }
+      ]
+    },
+    {
+      "id": "count", "lane": "owner", "col": 3, "type": "backend",
+      "label": "Count the users",
+      "sublabel": "total, new and active this week and month",
+      "explanation": "stats.sh calls the Worker's GET /admin/stats with the admin secret and prints the counts.",
+      "sources": [
+        { "path": "deploy/user-api/stats.sh", "line": 1, "end_line": 10, "label": "stats.sh" },
+        { "path": "deploy/user-api/src/index.ts", "line": 211, "end_line": 237, "label": "admin stats" }
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "tap", "to": "pick", "label": "Continue with Google", "role": "main" },
+    { "from": "pick", "to": "check", "label": "one-time code", "role": "main" },
+    { "from": "check", "to": "keep", "label": "verified account", "role": "main" },
+    { "from": "keep", "to": "merge", "label": "session and saved list", "role": "main" },
+    { "from": "merge", "to": "everywhere", "label": "one list", "role": "main" },
+    { "from": "deploy", "to": "check", "label": "Worker live", "role": "branch" },
+    { "from": "keep", "to": "count", "label": "user rows", "role": "branch" }
+  ],
+  "mainPath": ["tap", "pick", "check", "keep", "merge", "everywhere"]
+}

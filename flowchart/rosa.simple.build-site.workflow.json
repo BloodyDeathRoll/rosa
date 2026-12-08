@@ -1,0 +1,198 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Build and deploy the website",
+    "subtitle": "How the rosa.surf web app is built and put live on Vercel: by a person, or by the forecast server whenever spots are added, renamed or moved. Not drawn: who picks the Instagram link's target (a publisher outside this repo).",
+    "output": "rosa.simple.build-site.html",
+    "parentHref": "rosa.simple.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    { "id": "people", "label": "A person" },
+    { "id": "build", "label": "Build the app" },
+    { "id": "ship", "label": "Pack, ship and serve" }
+  ],
+  "nodes": [
+    {
+      "id": "preview",
+      "lane": "people",
+      "col": 0,
+      "type": "frontend",
+      "label": "Try it on own computer",
+      "sublabel": "with every forecast copied in",
+      "icon": "person",
+      "explanation": "Before deploying, a person can run the app locally. The sync-data script copies every forecast from data/out into web/public/data for the dev server. The deploy itself never does this.",
+      "sources": [
+        { "path": "web/package.json", "line": 7, "label": "sync-data" }
+      ]
+    },
+    {
+      "id": "manual",
+      "lane": "people",
+      "col": 1,
+      "type": "external",
+      "label": "Deploy by hand",
+      "sublabel": "one command builds and ships",
+      "icon": "person",
+      "explanation": "A person runs npm run deploy in web/: build, pack, then upload to Vercel.",
+      "sources": [
+        { "path": "web/package.json", "line": 14, "label": "deploy" }
+      ]
+    },
+    {
+      "id": "vmcheck",
+      "lane": "build",
+      "col": 0,
+      "type": "backend",
+      "label": "Server sees spot changes",
+      "sublabel": "a spot added, renamed or moved",
+      "icon": "clock",
+      "explanation": "In each forecast cycle the Oracle server compares a fingerprint of every spot's name, region, town and position with the last one it deployed. If it changed, it runs the same deploy command.",
+      "sources": [
+        { "path": "deploy/oracle/publish.sh", "line": 224, "end_line": 240, "label": "step 3b" }
+      ]
+    },
+    {
+      "id": "syncindex",
+      "lane": "build",
+      "col": 1,
+      "type": "backend",
+      "label": "Copy the spot list",
+      "sublabel": "the list only, no forecasts",
+      "explanation": "sync-index copies only data/out/index.json into web/public/data.",
+      "sources": [
+        { "path": "web/package.json", "line": 9, "label": "sync-index" }
+      ]
+    },
+    {
+      "id": "buildapp",
+      "lane": "build",
+      "col": 2,
+      "type": "frontend",
+      "label": "Build the app",
+      "sublabel": "checks the code, works offline",
+      "explanation": "build runs a TypeScript check and a Vite build with the PWA service worker, then the prerender.",
+      "sources": [
+        { "path": "web/package.json", "line": 10, "label": "build" }
+      ]
+    },
+    {
+      "id": "prerender",
+      "lane": "build",
+      "col": 3,
+      "type": "frontend",
+      "label": "Write a page per spot",
+      "sublabel": "so search engines can read them",
+      "explanation": "prerender.mjs reads the spot list from the Rosa data site and writes a page for every spot, the about pages, the main screens and the sitemap.",
+      "sources": [
+        { "path": "web/package.json", "line": 15, "label": "prerender" },
+        { "path": "web/scripts/prerender.mjs", "line": 158, "end_line": 167, "label": "spot pages" }
+      ]
+    },
+    {
+      "id": "ogcards",
+      "lane": "build",
+      "col": 4,
+      "type": "frontend",
+      "label": "Draw share cards",
+      "sublabel": "spot name and place, no rating",
+      "explanation": "og-cards.mjs draws one 1200x630 picture per spot for link previews, reusing cards whose text did not change.",
+      "sources": [
+        { "path": "web/scripts/og-cards.mjs", "line": 57, "end_line": 75, "label": "writeCards" }
+      ]
+    },
+    {
+      "id": "csp",
+      "lane": "build",
+      "col": 5,
+      "type": "security",
+      "label": "Write security rules",
+      "sublabel": "what the browser may load",
+      "explanation": "csp.mjs writes the Content-Security-Policy headers from the built pages.",
+      "sources": [
+        { "path": "web/scripts/csp.mjs", "line": 89, "end_line": 98, "label": "write config" }
+      ]
+    },
+    {
+      "id": "pack",
+      "lane": "ship",
+      "col": 5,
+      "type": "cloud",
+      "label": "Add Instagram link, pack",
+      "sublabel": "forecast data left out",
+      "explanation": "prepare-output runs csp.mjs and edge.mjs (the Instagram link function), copies the built files and removes the data folder.",
+      "sources": [
+        { "path": "web/package.json", "line": 13, "label": "prepare-output" },
+        { "path": "web/scripts/edge.mjs", "line": 6, "end_line": 19, "label": "edge function" }
+      ]
+    },
+    {
+      "id": "upload",
+      "lane": "ship",
+      "col": 4,
+      "type": "cloud",
+      "label": "Upload to Vercel",
+      "sublabel": "straight to production",
+      "explanation": "vercel deploy --prebuilt --prod uploads one archive to the Vercel project rosa.",
+      "sources": [
+        { "path": "web/package.json", "line": 14, "label": "deploy" }
+      ]
+    },
+    {
+      "id": "live",
+      "lane": "ship",
+      "col": 3,
+      "type": "frontend",
+      "label": "rosa.surf is live",
+      "sublabel": "new spot pages answer",
+      "explanation": "The routes in vercel-output.json serve each spot page and redirect other hosts to rosa.surf.",
+      "sources": [
+        { "path": "web/vercel-output.json", "line": 59, "end_line": 85, "label": "page routes" }
+      ]
+    },
+    {
+      "id": "ig",
+      "lane": "ship",
+      "col": 2,
+      "type": "cloud",
+      "label": "Instagram bio link",
+      "sublabel": "sends visitors to the newest reel's page",
+      "explanation": "edge/ig.js reads the target from Vercel Edge Config and redirects, only ever to rosa.surf.",
+      "sources": [
+        { "path": "web/edge/ig.js", "line": 15, "end_line": 36, "label": "handler" }
+      ]
+    },
+    {
+      "id": "cspreport",
+      "lane": "ship",
+      "col": 1,
+      "type": "backend",
+      "label": "Security reports",
+      "sublabel": "logged by the Rosa push service",
+      "explanation": "Browsers report blocked loads to the push service on Vercel, which logs one line per report and stores nothing.",
+      "sources": [
+        { "path": "deploy/push-api/api/csp.js", "line": 20, "end_line": 49, "label": "handler" }
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "preview", "to": "manual", "label": "optional check", "role": "branch" },
+    { "from": "manual", "to": "syncindex", "label": "deploy", "role": "branch" },
+    { "from": "vmcheck", "to": "syncindex", "label": "spots changed", "role": "main" },
+    { "from": "syncindex", "to": "buildapp", "label": "spot list", "role": "main" },
+    { "from": "buildapp", "to": "prerender", "label": "built app", "role": "main" },
+    { "from": "prerender", "to": "ogcards", "label": "every spot", "role": "main" },
+    { "from": "ogcards", "to": "csp", "label": "pages and cards", "role": "main" },
+    { "from": "csp", "to": "pack", "label": "header rules", "role": "main" },
+    { "from": "pack", "to": "upload", "label": "packed site", "role": "main" },
+    { "from": "upload", "to": "live", "label": "new version", "role": "main" },
+    { "from": "live", "to": "ig", "label": "bio link visit", "role": "branch" },
+    { "from": "live", "to": "cspreport", "label": "blocked load", "role": "branch" }
+  ],
+  "mainPath": ["vmcheck", "syncindex", "buildapp", "prerender", "ogcards", "csp"]
+}

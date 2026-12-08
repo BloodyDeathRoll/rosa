@@ -1,0 +1,456 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Check the forecast",
+    "subtitle": "How a surfer reads Rosa: open the website or the Android app, download the forecast Rosa already computed, and read the spot. Run time and confidence are in the data but no screen shows them, so they are not drawn.",
+    "output": "rosa.simple.check-forecast.html",
+    "parentHref": "rosa.simple.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    {
+      "id": "handoff",
+      "label": "Other flows"
+    },
+    {
+      "id": "open",
+      "label": "Open Rosa"
+    },
+    {
+      "id": "act",
+      "label": "Watch, share, write to us"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "signin",
+      "lane": "handoff",
+      "col": 4,
+      "type": "security",
+      "label": "Google sign-in",
+      "sublabel": "needed to save a favorite",
+      "explanation": "Starring a spot while signed out asks you to sign in with Google first. That is the sign-in flow.",
+      "sources": [
+        {
+          "path": "web/src/favorites.ts",
+          "line": 43,
+          "end_line": 48,
+          "label": "toggleFavorite asks to sign in"
+        },
+        {
+          "path": "web/src/app.tsx",
+          "line": 116,
+          "label": "SignInScreen mounted"
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "lane": "handoff",
+      "col": 5,
+      "type": "messagebus",
+      "label": "Swell alert tapped",
+      "sublabel": "opens the spot on the swell's best day",
+      "explanation": "A swell alert notification opens the spot page on the peak day. That is the swell-push flow.",
+      "sources": [
+        {
+          "path": "web/public/push-sw.js",
+          "line": 73,
+          "end_line": 84,
+          "label": "open the alert's link"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 925,
+          "label": "?ev= picks the day"
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "lane": "open",
+      "col": 0,
+      "type": "frontend",
+      "label": "Open the Android app",
+      "sublabel": "or just visit the Rosa website",
+      "explanation": "The Play app is the Rosa website running full screen in Chrome. A browser visitor starts at the next box.",
+      "sources": [
+        {
+          "path": "android/app/src/main/AndroidManifest.xml",
+          "line": 65,
+          "end_line": 114,
+          "label": "manage data + launcher"
+        },
+        {
+          "path": "android/app/src/main/AndroidManifest.xml",
+          "line": 162,
+          "end_line": 200,
+          "label": "helpers, provider, service"
+        },
+        {
+          "path": "android/app/build.gradle",
+          "line": 25,
+          "end_line": 26,
+          "label": "host and start path"
+        }
+      ]
+    },
+    {
+      "id": "shell",
+      "lane": "open",
+      "col": 1,
+      "type": "frontend",
+      "label": "Load the app",
+      "sublabel": "works offline once installed",
+      "explanation": "The app shell is kept on the phone by a service worker, so it opens even without signal. A branded splash shows until the first screen has its data, never more than 10 seconds.",
+      "sources": [
+        {
+          "path": "web/index.html",
+          "line": 192,
+          "end_line": 219,
+          "label": "splash, #app, main.tsx"
+        },
+        {
+          "path": "web/vite.config.ts",
+          "line": 61,
+          "end_line": 80,
+          "label": "Workbox precache"
+        },
+        {
+          "path": "web/src/main.tsx",
+          "line": 101,
+          "end_line": 114,
+          "label": "reload on update"
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "lane": "open",
+      "col": 2,
+      "type": "frontend",
+      "label": "Pick the screen",
+      "sublabel": "every screen has its own link",
+      "explanation": "The web address decides what opens: Today, a spot, the map, the charts, search or settings. Old links still work.",
+      "sources": [
+        {
+          "path": "web/src/router.ts",
+          "line": 24,
+          "end_line": 37,
+          "label": "parseRoute"
+        },
+        {
+          "path": "web/src/main.tsx",
+          "line": 44,
+          "end_line": 53,
+          "label": "legacy hash, render App"
+        },
+        {
+          "path": "web/src/app.tsx",
+          "line": 91,
+          "end_line": 107,
+          "label": "route to page"
+        }
+      ]
+    },
+    {
+      "id": "fetch",
+      "lane": "open",
+      "col": 3,
+      "type": "cloud",
+      "label": "Download the forecast",
+      "sublabel": "from the Vercel data site",
+      "explanation": "The app downloads the spot list and each spot's forecast, already computed by the Rosa pipeline. If the network is slow or gone, it shows the last copy it kept (up to 7 days old).",
+      "sources": [
+        {
+          "path": "web/src/api.ts",
+          "line": 7,
+          "end_line": 19,
+          "label": "fetchSpot, fetchIndex"
+        },
+        {
+          "path": "web/.env.production",
+          "line": 4,
+          "label": "VITE_DATA_BASE"
+        },
+        {
+          "path": "web/vite.config.ts",
+          "line": 92,
+          "end_line": 102,
+          "label": "NetworkFirst, 4 s"
+        }
+      ]
+    },
+    {
+      "id": "tabs",
+      "lane": "open",
+      "col": 4,
+      "type": "frontend",
+      "label": "Today, Spots, Map, Charts",
+      "sublabel": "nearest spots, favorites, swell maps",
+      "explanation": "Today shows spots near you, Spots your favorites, Map every spot, Charts the swell moving across the ocean. Maps use OpenFreeMap tiles.",
+      "sources": [
+        {
+          "path": "web/src/pages/TodayPage.tsx",
+          "line": 403,
+          "end_line": 455,
+          "label": "Today: index, position, spots"
+        },
+        {
+          "path": "web/src/pages/ChartsPage.tsx",
+          "line": 293,
+          "end_line": 343,
+          "label": "Charts: swell frames"
+        },
+        {
+          "path": "web/src/pages/MapPage.tsx",
+          "line": 36,
+          "end_line": 38,
+          "label": "OpenFreeMap styles"
+        }
+      ]
+    },
+    {
+      "id": "spot",
+      "lane": "open",
+      "col": 5,
+      "type": "frontend",
+      "label": "Spot forecast",
+      "sublabel": "rating, why bars, hours, tide, sun",
+      "explanation": "One spot: the day's rating word, the size, period and wind bars that explain it, the hourly table, the tide and first to last light.",
+      "sources": [
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 889,
+          "end_line": 918,
+          "label": "fetch the spot file"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 112,
+          "end_line": 160,
+          "label": "why bars"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 509,
+          "end_line": 556,
+          "label": "cam, rating card"
+        }
+      ]
+    },
+    {
+      "id": "cams",
+      "lane": "act",
+      "col": 5,
+      "type": "external",
+      "label": "Live cam",
+      "sublabel": "YouTube stream, kept current",
+      "explanation": "Spots with a cam show a YouTube live stream. Rosa looks up the stream's current video so a restarted stream still plays.",
+      "sources": [
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 238,
+          "end_line": 270,
+          "label": "CamSection"
+        },
+        {
+          "path": "web/src/cams.ts",
+          "line": 39,
+          "end_line": 72,
+          "label": "feed and pick"
+        },
+        {
+          "path": "deploy/user-api/src/index.ts",
+          "line": 242,
+          "end_line": 258,
+          "label": "GET /yt-feed"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "lane": "act",
+      "col": 4,
+      "type": "frontend",
+      "label": "Share the spot",
+      "sublabel": "share sheet or copied link",
+      "explanation": "Share sends the spot's link through the phone's share sheet, or copies it.",
+      "sources": [
+        {
+          "path": "web/src/components/parts.tsx",
+          "line": 16,
+          "end_line": 53,
+          "label": "ShareButton"
+        },
+        {
+          "path": "web/src/pages/SpotPage.tsx",
+          "line": 1040,
+          "end_line": 1044,
+          "label": "spot share"
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "lane": "act",
+      "col": 3,
+      "type": "frontend",
+      "label": "Contact us or report a spot",
+      "sublabel": "the message goes two ways at once",
+      "explanation": "Contact Us and a spot report send the message to Rosa and by email at the same time. If both fail, an email link with the text is offered.",
+      "sources": [
+        {
+          "path": "web/src/contact.ts",
+          "line": 70,
+          "end_line": 111,
+          "label": "send: two hops"
+        },
+        {
+          "path": "web/src/pages/AboutPage.tsx",
+          "line": 483,
+          "end_line": 495,
+          "label": "Contact Us"
+        },
+        {
+          "path": "web/src/components/ReportSheet.tsx",
+          "line": 100,
+          "label": "spot report"
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "lane": "act",
+      "col": 2,
+      "type": "security",
+      "label": "Cloudflare checks the rate",
+      "sublabel": "5 messages a minute per address",
+      "explanation": "A Cloudflare Worker limits how many messages one address can send, then passes the message on.",
+      "sources": [
+        {
+          "path": "deploy/user-api/src/relay.ts",
+          "line": 28,
+          "end_line": 77,
+          "label": "relay route"
+        },
+        {
+          "path": "deploy/user-api/wrangler.toml",
+          "line": 34,
+          "end_line": 37,
+          "label": "CONTACT_LIMIT 5/60 s"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "lane": "act",
+      "col": 1,
+      "type": "backend",
+      "label": "Store and email the message",
+      "sublabel": "kept on Vercel even if mail fails",
+      "explanation": "The message is saved privately on Vercel first, then emailed to the Rosa team, who read every one.",
+      "sources": [
+        {
+          "path": "deploy/push-api/api/contact.js",
+          "line": 109,
+          "end_line": 154,
+          "label": "handler"
+        },
+        {
+          "path": "deploy/push-api/api/_relay.js",
+          "line": 23,
+          "end_line": 29,
+          "label": "relay secret check"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "play",
+      "to": "shell",
+      "role": "main",
+      "label": "Rosa website"
+    },
+    {
+      "from": "shell",
+      "to": "route",
+      "role": "main",
+      "label": "app"
+    },
+    {
+      "from": "route",
+      "to": "fetch",
+      "role": "main",
+      "label": "screen to show"
+    },
+    {
+      "from": "fetch",
+      "to": "tabs",
+      "role": "main",
+      "label": "spot list, forecasts"
+    },
+    {
+      "from": "tabs",
+      "to": "spot",
+      "role": "main",
+      "label": "spot tapped"
+    },
+    {
+      "from": "alert",
+      "to": "spot",
+      "role": "branch",
+      "label": "peak day link"
+    },
+    {
+      "from": "tabs",
+      "to": "signin",
+      "role": "branch",
+      "label": "star tapped"
+    },
+    {
+      "from": "spot",
+      "to": "cams",
+      "role": "branch",
+      "label": "spot has a cam"
+    },
+    {
+      "from": "spot",
+      "to": "share",
+      "role": "branch",
+      "label": "share tapped"
+    },
+    {
+      "from": "spot",
+      "to": "form",
+      "role": "branch",
+      "label": "report tapped"
+    },
+    {
+      "from": "form",
+      "to": "relay",
+      "role": "main",
+      "label": "message"
+    },
+    {
+      "from": "relay",
+      "to": "contact",
+      "role": "main",
+      "label": "message"
+    }
+  ],
+  "mainPath": [
+    "play",
+    "shell",
+    "route",
+    "fetch",
+    "tabs",
+    "spot"
+  ]
+}

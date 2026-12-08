@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Written by scripts/render.sh: the product's Simple and Advanced views as two tabs (references/model.md, "Pages"). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosa - how the product runs</title>
+<style>
+  :root { --bg: #f3f4f6; --fg: #111827; --muted: #6b7280; --line: #d1d5db; --on: #111827; --on-fg: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111318; --fg: #e5e7eb; --muted: #9ca3af; --line: #374151; --on: #e5e7eb; --on-fg: #111318; } }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px/1.4 system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  nav { display: flex; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  nav button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--fg); cursor: pointer; }
+  nav button[aria-selected="true"] { background: var(--on); color: var(--on-fg); border-color: var(--on); }
+  nav span { margin-left: auto; align-self: center; color: var(--muted); font-size: 13px; }
+  #flows { flex-wrap: wrap; gap: 6px; padding: 8px 16px; }
+  #flows[hidden] { display: none; }
+  #flows button { padding: 4px 12px; font-size: 14px; }
+  #flows button[aria-pressed="true"] { background: var(--on); color: var(--on-fg); border-color: var(--on); }
+  main { position: relative; flex: 1; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* kept laid out (not display:none) so its width can be measured */
+  iframe[hidden] { display: block; visibility: hidden; }
+</style>
+</head>
+<body>
+<nav role="tablist" aria-label="View">
+  <button role="tab" id="t-simple" aria-controls="simple" aria-selected="true">Simple</button>
+  <button role="tab" id="t-advanced" aria-controls="advanced" aria-selected="false">Advanced</button>
+  <span id="hint"></span>
+</nav>
+<nav id="flows" aria-label="Flow" hidden>
+  <button data-src="rosa.advanced.forecast-cycle.html" aria-pressed="true">Make the forecast</button>
+  <button data-src="rosa.advanced.check-forecast.html" aria-pressed="false">Check the forecast</button>
+  <button data-src="rosa.advanced.swell-push.html" aria-pressed="false">Get a swell alert</button>
+  <button data-src="rosa.advanced.sign-in.html" aria-pressed="false">Sign in and save favorites</button>
+  <button data-src="rosa.advanced.seed-spots.html" aria-pressed="false">Add surf spots</button>
+  <button data-src="rosa.advanced.ship-code.html" aria-pressed="false">Ship a code change</button>
+  <button data-src="rosa.advanced.build-site.html" aria-pressed="false">Build and deploy the site</button>
+  <button data-src="rosa.advanced.measure-accuracy.html" aria-pressed="false">Check accuracy and tune</button>
+</nav>
+<main>
+<iframe id="simple" role="tabpanel" aria-labelledby="t-simple" src="rosa.simple.html" title="Simple view"></iframe>
+<iframe id="advanced" role="tabpanel" aria-labelledby="t-advanced" src="rosa.advanced.forecast-cycle.html" title="Advanced view" hidden></iframe>
+</main>
+<script>
+  const hints = { simple: "Every flow in plain words. Click one to look inside.", advanced: "Every step of one flow, and what happens when one fails. Pick a flow." };
+  function show(id) {
+    for (const b of document.querySelectorAll("[role=tab]")) {
+      const on = b.getAttribute("aria-controls") === id;
+      b.setAttribute("aria-selected", on);
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+    }
+    document.getElementById("flows").hidden = id !== "advanced";
+    document.getElementById("hint").textContent = hints[id];
+    history.replaceState(null, "", id === "simple" ? location.pathname : "#advanced");
+  }
+  // Archify sizes each page from its own diagram. Every page reports its width by postMessage
+  // (allowed between local files); the Advanced page's width is sent to the Simple frame so both tabs share one frame.
+  const simple = document.getElementById("simple"), advanced = document.getElementById("advanced");
+  let shared = null;
+  addEventListener("message", e => {
+    const d = e.data;
+    if (!d || d.flowchart !== "width") return;
+    // Archify fits a page to the window only while it is visible: keep the width the Advanced page had when last seen
+    if (e.source === advanced.contentWindow && (!advanced.hidden || !shared)) shared = { flowchart: "apply", w: d.w, shell: d.shell };
+    else if (e.source !== simple.contentWindow) return;
+    if (shared) simple.contentWindow.postMessage(shared, "*");
+  });
+  // one button per flow: the Advanced tab shows that flow's page
+  for (const b of document.querySelectorAll("#flows button")) {
+    b.onclick = () => {
+      for (const o of document.querySelectorAll("#flows button")) o.setAttribute("aria-pressed", o === b);
+      advanced.src = b.dataset.src;
+    };
+  }
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  for (const b of tabs) {
+    b.onclick = () => show(b.getAttribute("aria-controls"));
+    // arrow keys move between the tabs, as ARIA tabs expect
+    b.onkeydown = (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const next = tabs[(tabs.indexOf(b) + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      show(next.getAttribute("aria-controls"));
+    };
+  }
+  show(location.hash === "#advanced" ? "advanced" : "simple");
+</script>
+</body>
+</html>

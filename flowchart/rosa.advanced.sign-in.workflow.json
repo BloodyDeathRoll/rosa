@@ -1,0 +1,264 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Sign in and saved spots - every step",
+    "subtitle": "A surfer signs in with Google so saved spots follow them to every device; a Cloudflare Worker checks the Google token and keeps one Cloudflare D1 row per Google account. The owner deploys the Worker and sets up the table by hand (not part of the forecast publish cycle) and reads the user count. There is no migrations folder in the code: the table comes from one schema file applied locally or remotely. The Worker's push relay and YouTube feed routes belong to other flows and are not drawn here.",
+    "output": "rosa.advanced.sign-in.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    { "id": "human", "label": "Human" },
+    { "id": "owner", "label": "Owner" },
+    { "id": "signin", "label": "Sign in" },
+    { "id": "signinfail", "label": "Sign-in failures", "variant": "exception" },
+    { "id": "daily", "label": "Every day after" },
+    { "id": "dailyfail", "label": "Everyday failures", "variant": "exception" }
+  ],
+  "nodes": [
+    {
+      "id": "gate-signin", "lane": "human", "col": 0, "type": "frontend", "icon": "person", "tag": "human",
+      "label": "◆ Gate · Sign in or not now",
+      "sublabel": "Not now keeps the forecast fully usable",
+      "explanation": "The sign-in screen (SignInScreen.tsx) opens on a signed-out launch and again whenever a signed-out user taps a heart. The surfer chooses Continue with Google or Not now. Not now is remembered for this launch in sessionStorage (rosa.signin.seen) and drops the waiting spot; the forecast never needs an account.",
+      "sources": [
+        { "path": "web/src/components/SignInScreen.tsx", "line": 107, "end_line": 131, "label": "Not now and the Google button" }
+      ]
+    },
+    {
+      "id": "gate-ship", "lane": "human", "col": 2, "type": "cloud", "icon": "person", "tag": "human",
+      "label": "◆ Gate · Owner deploys",
+      "sublabel": "run by hand, after the tests pass",
+      "explanation": "Nothing deploys the Worker automatically: no GitHub workflow and nothing in the publish cycle calls wrangler. The README's deploy step is npm test then npx wrangler deploy from deploy/user-api; the npm script deploy runs wrangler deploy.",
+      "sources": [
+        { "path": "deploy/user-api/README.md", "line": 67, "end_line": 71, "label": "Deploy" },
+        { "path": "deploy/user-api/package.json", "line": 8, "label": "deploy script" }
+      ]
+    },
+    {
+      "id": "own-ship", "lane": "owner", "col": 2, "type": "cloud", "tag": "npm · wrangler deploy · d1 execute",
+      "label": "Set up D1 and deploy",
+      "sublabel": "Cloudflare D1 table, then Cloudflare Workers",
+      "explanation": "npm run db:local and npm run db:remote run wrangler d1 execute rosa-users with schema.sql (local dev database or the live one). The schema is idempotent: IF NOT EXISTS everywhere. npm run deploy runs wrangler deploy, which ships rosa-user-api (main src/index.ts) with the D1 binding DB and the four rate-limit bindings from wrangler.toml. Secrets (SESSION_SECRET, ADMIN_SECRET, GOOGLE_CLIENT_SECRET, PUSH_RELAY_SECRET) are set with wrangler secret put, never in the file.",
+      "sources": [
+        { "path": "deploy/user-api/package.json", "line": 8, "end_line": 12, "label": "deploy, db:local, db:remote" },
+        { "path": "deploy/user-api/schema.sql", "line": 1, "end_line": 20, "label": "users table" },
+        { "path": "deploy/user-api/wrangler.toml", "line": 1, "end_line": 5, "label": "rosa-user-api Worker" }
+      ]
+    },
+    {
+      "id": "own-stats", "lane": "owner", "col": 5, "type": "backend", "tag": "bash · stats.sh",
+      "label": "Count the users",
+      "sublabel": "total, new and active in 7 and 30 days",
+      "explanation": "stats.sh reads the admin secret from ~/rosa-push/user-api-admin-secret.txt (or ROSA_USER_API_SECRET_FILE) and calls GET /admin/stats with the x-admin-secret header. The Worker compares the secret in constant time and counts users, new_7d, new_30d, active_7d, active_30d, users_with_favorites and favorites_total from the users table. A wrong secret gets 401.",
+      "sources": [
+        { "path": "deploy/user-api/stats.sh", "line": 1, "end_line": 10, "label": "stats.sh" },
+        { "path": "deploy/user-api/src/index.ts", "line": 211, "end_line": 237, "label": "admin stats route" }
+      ]
+    },
+    {
+      "id": "s-ask", "lane": "signin", "col": 0, "type": "frontend", "tag": "browser · Preact · favorites.ts",
+      "label": "Heart tap asks to sign in",
+      "sublabel": "the tapped spot waits and saves after sign-in",
+      "explanation": "toggleFavorite in favorites.ts: signed out, a heart tap does not save; it calls requestSignIn(spotId), which fires rosa:signin-request. The sign-in screen stores the spot in sessionStorage (rosa.signin.pending) and replays the toggle the moment sign-in lands, even after a service-worker reload. Sign-in is offered only when the build has VITE_USER_API and VITE_GOOGLE_CLIENT_ID.",
+      "sources": [
+        { "path": "web/src/favorites.ts", "line": 43, "end_line": 49, "label": "toggle while signed out" },
+        { "path": "web/src/components/SignInScreen.tsx", "line": 44, "end_line": 79, "label": "pending spot replay" },
+        { "path": "web/src/account.ts", "line": 10, "end_line": 19, "label": "API and client id" }
+      ]
+    },
+    {
+      "id": "s-google", "lane": "signin", "col": 1, "type": "external", "tag": "browser · Google Identity Services",
+      "label": "Pick a Google account",
+      "sublabel": "Google sign-in popup, account chooser every time",
+      "explanation": "GoogleButton warms the Google Identity Services script on mount (loadGsi, 8 s timeout). A tap calls startGoogleSignIn: initCodeClient with scope openid email profile, ux_mode popup and select_account true, so a surfer with two Google accounts always gets the chooser. Google returns a one-time code. Closing the popup is a cancel, not a failure.",
+      "sources": [
+        { "path": "web/src/account.ts", "line": 91, "end_line": 113, "label": "code client popup" },
+        { "path": "web/src/account.ts", "line": 39, "end_line": 82, "label": "script loader" },
+        { "path": "web/src/components/GoogleButton.tsx", "line": 31, "end_line": 62, "label": "button tap" }
+      ]
+    },
+    {
+      "id": "s-swap", "lane": "signin", "col": 2, "type": "backend", "tag": "Cloudflare Worker · index.ts",
+      "label": "Check the limit, swap the code",
+      "sublabel": "10 sign-ins a minute per address, code swap",
+      "explanation": "The app POSTs {code} to /auth/google on rosa-user-api. The Worker first asks the SIGNIN_LIMIT rate limiter (limit 10, period 60, keyed on cf-connecting-ip). Then exchangeCode posts the code with GOOGLE_CLIENT_SECRET and redirect_uri postmessage to oauth2.googleapis.com/token and takes the id_token back. A GIS credential sent directly is accepted too. Bodies over 4096 bytes are refused.",
+      "sources": [
+        { "path": "deploy/user-api/src/index.ts", "line": 266, "end_line": 269, "label": "sign-in route" },
+        { "path": "deploy/user-api/src/index.ts", "line": 42, "end_line": 64, "label": "code exchange" },
+        { "path": "deploy/user-api/wrangler.toml", "line": 21, "end_line": 24, "label": "sign-in limit" }
+      ]
+    },
+    {
+      "id": "s-verify", "lane": "signin", "col": 3, "type": "security", "tag": "Cloudflare Worker · google.ts",
+      "label": "Check the Google ID token",
+      "sublabel": "Google keys, issuer, audience, expiry, email",
+      "explanation": "verifyIdToken: RS256 only, signature checked against Google's JWKS (www.googleapis.com/oauth2/v3/certs, cached 6 h per isolate, an unknown key id refetches at most every 5 min). iss must be accounts.google.com, aud must be our client id, exp in the future, sub 1 to 64 chars, and an email must be email_verified. Name is cut to 200 chars; a picture is kept only if https.",
+      "sources": [
+        { "path": "deploy/user-api/src/google.ts", "line": 67, "end_line": 118, "label": "verifyIdToken" },
+        { "path": "deploy/user-api/src/google.ts", "line": 13, "end_line": 53, "label": "Google key cache" },
+        { "path": "deploy/user-api/src/index.ts", "line": 186, "end_line": 192, "label": "called from sign-in" }
+      ]
+    },
+    {
+      "id": "s-row", "lane": "signin", "col": 4, "type": "database", "tag": "Cloudflare Worker · index.ts · D1",
+      "label": "One row per Google account",
+      "sublabel": "Cloudflare D1, 180-day Rosa session",
+      "explanation": "An upsert into users keyed on Google's sub: a new row starts its session_epoch at now (so tokens from a deleted account stay dead); an existing row refreshes email, name, picture and last_seen_at and keeps its favorites. The Worker then mints a stateless HMAC session (v1.payload.sig, SESSION_SECRET) carrying sub, exp (180 days) and the epoch, and returns token, profile and favorites.",
+      "sources": [
+        { "path": "deploy/user-api/src/index.ts", "line": 193, "end_line": 208, "label": "upsert and mint" },
+        { "path": "deploy/user-api/schema.sql", "line": 8, "end_line": 18, "label": "users table" },
+        { "path": "deploy/user-api/src/session.ts", "line": 14, "label": "180-day session" }
+      ]
+    },
+    {
+      "id": "s-merge", "lane": "signin", "col": 5, "type": "frontend", "tag": "browser · account.ts + Worker",
+      "label": "Merge this phone's spots",
+      "sublabel": "account list first, then local extras, one save",
+      "explanation": "signInWithCode stores the session (localStorage rosa.session and rosa.profile), then merges: the server list first, then any spot only this device had (how pre-account users kept their lists). If the merge added anything it is saved with one PUT /me/favorites; otherwise the server list replaces the local cache. Push alert spots resync after.",
+      "sources": [
+        { "path": "web/src/account.ts", "line": 154, "end_line": 176, "label": "signInWithCode" },
+        { "path": "deploy/user-api/src/index.ts", "line": 279, "end_line": 286, "label": "save favorites route" }
+      ]
+    },
+    {
+      "id": "d-toggle", "lane": "daily", "col": 5, "type": "frontend", "tag": "browser · favorites.ts + Worker",
+      "label": "Save each heart tap",
+      "sublabel": "on the phone at once, to the account 0.8 s later",
+      "explanation": "Signed in, toggleFavorite writes the local list and the dirty flag (rosa.favorites.dirty) at once, then scheduleFavoritesPush sends the whole list with PUT /me/favorites after an 800 ms debounce, so two quick taps cost one request. The Worker checks the session, then validates the list: at most 200 ids matching letters, digits, underscore or hyphen (1 to 64 chars), deduped in order, and writes it as one row update.",
+      "sources": [
+        { "path": "web/src/favorites.ts", "line": 50, "end_line": 58, "label": "toggle when signed in" },
+        { "path": "web/src/account.ts", "line": 200, "end_line": 224, "label": "debounced save" },
+        { "path": "deploy/user-api/src/index.ts", "line": 76, "end_line": 77, "label": "200 spot cap" }
+      ]
+    },
+    {
+      "id": "d-sync", "lane": "daily", "col": 4, "type": "frontend", "tag": "browser · main.tsx + Worker",
+      "label": "Sync on launch and reconnect",
+      "sublabel": "send an unsaved list, else pull the account's",
+      "explanation": "syncFavorites runs after first paint and on every online event. A dirty local list is pushed; otherwise GET /me pulls the account's list (another device may have changed it) and refreshes the profile. Every signed-in call is checked by the Worker: HMAC signature, expiry, and the token's epoch must equal the row's session_epoch. last_seen_at is touched at most once a day.",
+      "sources": [
+        { "path": "web/src/main.tsx", "line": 94, "end_line": 95, "label": "launch and online" },
+        { "path": "web/src/account.ts", "line": 228, "end_line": 245, "label": "syncFavorites" },
+        { "path": "deploy/user-api/src/index.ts", "line": 161, "end_line": 174, "label": "session check" }
+      ]
+    },
+    {
+      "id": "d-out", "lane": "daily", "col": 3, "type": "frontend", "tag": "browser · SettingsPage + Worker",
+      "label": "Sign out or delete the account",
+      "sublabel": "sign out ends every device's session",
+      "explanation": "Profile > Account card. Sign out calls POST /auth/logout, which bumps session_epoch so every token for that user dies on every device, then clears the session and the local favorites cache (always, even offline). Delete account asks for confirmation, calls DELETE /me, which deletes the users row, then signs out locally.",
+      "sources": [
+        { "path": "web/src/pages/SettingsPage.tsx", "line": 96, "end_line": 112, "label": "sign out and delete" },
+        { "path": "web/src/account.ts", "line": 178, "end_line": 198, "label": "signOut and deleteAccount" },
+        { "path": "deploy/user-api/src/index.ts", "line": 287, "end_line": 296, "label": "logout and delete routes" }
+      ]
+    },
+    {
+      "id": "f-google", "lane": "signinfail", "col": 1, "type": "external", "tag": "AccountError · blocked, popup-blocked, google",
+      "label": "Google sign-in blocked",
+      "sublabel": "button names the fix and offers retry",
+      "explanation": "The Google script failing to load on an online device is reported as a blocking extension; the browser refusing the popup as a pop-up blocker; an 8 s timeout or a Google error as Google not answering. Offline says reconnect. Each shows its own message under the button.",
+      "sources": [
+        { "path": "web/src/account.ts", "line": 51, "end_line": 59, "label": "script load failures" },
+        { "path": "web/src/components/GoogleButton.tsx", "line": 41, "end_line": 58, "label": "messages" }
+      ]
+    },
+    {
+      "id": "f-swap", "lane": "signinfail", "col": 2, "type": "backend", "tag": "HTTP 429, 400, 401, 503",
+      "label": "Sign-in turned away",
+      "sublabel": "over the limit, bad code, or Rosa unreachable",
+      "explanation": "429 rate when the per-address limit is spent; 400 credential for a missing code; 401 token:code when Google refuses the code; 503 google when the client secret is missing or Google's token endpoint is unreachable. If the Worker cannot be reached at all the app says Rosa couldn't be reached. Nothing is written.",
+      "sources": [
+        { "path": "deploy/user-api/src/index.ts", "line": 42, "end_line": 64, "label": "exchange errors" },
+        { "path": "deploy/user-api/src/index.ts", "line": 267, "label": "429 rate" },
+        { "path": "web/src/account.ts", "line": 131, "end_line": 138, "label": "unreachable" }
+      ]
+    },
+    {
+      "id": "f-token", "lane": "signinfail", "col": 3, "type": "security", "tag": "TokenError · HTTP 401, 503",
+      "label": "Token refused",
+      "sublabel": "no account is created, retry from the button",
+      "explanation": "Any TokenError (malformed, alg, kid, signature, iss, aud, exp, sub, email_verified) becomes 401 token:reason. If Google's key set cannot be fetched and none is cached, the Worker answers 503 google rather than sign a stranger in.",
+      "sources": [
+        { "path": "deploy/user-api/src/index.ts", "line": 186, "end_line": 192, "label": "401 or 503" },
+        { "path": "deploy/user-api/src/google.ts", "line": 85, "end_line": 111, "label": "each refusal" }
+      ]
+    },
+    {
+      "id": "f-db", "lane": "signinfail", "col": 4, "type": "database", "tag": "HTTP 500",
+      "label": "Database error",
+      "sublabel": "row missing after the write, sign-in fails",
+      "explanation": "If the row cannot be read back after the upsert the Worker answers 500 db; any other thrown error is logged and answered 500 internal. The app shows Sign-in didn't complete.",
+      "sources": [
+        { "path": "deploy/user-api/src/index.ts", "line": 205, "end_line": 206, "label": "500 db" },
+        { "path": "deploy/user-api/src/index.ts", "line": 309, "end_line": 315, "label": "500 internal" }
+      ]
+    },
+    {
+      "id": "f-dirty", "lane": "dailyfail", "col": 5, "type": "frontend", "tag": "dirty flag · localStorage",
+      "label": "Waits to sync",
+      "sublabel": "kept on the phone, sent on next launch or reconnect",
+      "explanation": "A failed save (offline, Worker down, list refused) leaves rosa.favorites.dirty set. The phone keeps showing its list, and syncFavorites pushes it on the next launch or reconnect.",
+      "sources": [
+        { "path": "web/src/account.ts", "line": 164, "end_line": 170, "label": "merge save failed" },
+        { "path": "web/src/account.ts", "line": 217, "end_line": 224, "label": "retried later" },
+        { "path": "web/src/favorites.ts", "line": 14, "label": "dirty flag" }
+      ]
+    },
+    {
+      "id": "f-session", "lane": "dailyfail", "col": 4, "type": "security", "tag": "HTTP 401 · clearSession",
+      "label": "Session ended",
+      "sublabel": "signed out on this phone, list kept for next sign-in",
+      "explanation": "A 401 on a signed-in call (signed out elsewhere, account deleted, token expired or epoch bumped) clears the session on this device. The local favorites cache stays, and the next sign-in merges it back.",
+      "sources": [
+        { "path": "web/src/account.ts", "line": 139, "end_line": 144, "label": "401 clears session" },
+        { "path": "deploy/user-api/src/index.ts", "line": 162, "end_line": 169, "label": "Worker refuses" }
+      ]
+    },
+    {
+      "id": "f-delete", "lane": "dailyfail", "col": 3, "type": "frontend", "tag": "browser · SettingsPage",
+      "label": "Delete didn't reach Rosa",
+      "sublabel": "account kept, message asks to retry",
+      "explanation": "If DELETE /me fails, the Account card shows Couldn't reach the account service and nothing is removed. Sign out never fails: the local sign-out happens even when the logout call does not.",
+      "sources": [
+        { "path": "web/src/pages/SettingsPage.tsx", "line": 102, "end_line": 112, "label": "delete failure" },
+        { "path": "web/src/account.ts", "line": 181, "end_line": 190, "label": "sign out never throws" }
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "s-ask", "to": "gate-signin", "label": "sign-in screen", "role": "branch" },
+    { "from": "gate-signin", "to": "s-google", "label": "Continue with Google", "role": "branch" },
+    { "from": "s-ask", "to": "s-google", "label": "heart tap", "role": "main" },
+    { "from": "s-google", "to": "s-swap", "label": "one-time code", "role": "main" },
+    { "from": "s-swap", "to": "s-verify", "label": "Google ID token", "role": "main" },
+    { "from": "s-verify", "to": "s-row", "label": "verified account", "role": "main" },
+    { "from": "s-row", "to": "s-merge", "label": "session and saved list", "role": "main" },
+    { "from": "gate-ship", "to": "own-ship", "label": "go", "role": "branch" },
+    { "from": "own-ship", "to": "s-swap", "label": "Worker live", "role": "branch" },
+    { "from": "s-row", "to": "own-stats", "label": "user rows", "role": "branch" },
+    { "from": "s-merge", "to": "d-toggle", "label": "signed in", "role": "main" },
+    { "from": "d-toggle", "to": "d-sync", "label": "unsaved list", "role": "main" },
+    { "from": "d-sync", "to": "d-out", "label": "account list", "role": "main" },
+    { "from": "d-out", "to": "s-ask", "label": "signed out", "role": "return" },
+    { "from": "s-google", "to": "f-google", "label": "blocked", "role": "error" },
+    { "from": "s-swap", "to": "f-swap", "label": "429 or 401", "role": "error" },
+    { "from": "s-verify", "to": "f-token", "label": "401", "role": "error" },
+    { "from": "s-row", "to": "f-db", "label": "500", "role": "error" },
+    { "from": "d-toggle", "to": "f-dirty", "label": "save failed", "role": "error" },
+    { "from": "d-sync", "to": "f-session", "label": "401", "role": "error" },
+    { "from": "d-out", "to": "f-delete", "label": "unreachable", "role": "error" }
+  ],
+  "mainPath": ["s-ask", "s-google", "s-swap", "s-verify", "s-row", "s-merge"],
+  "cards": [
+    { "dot": "cyan", "title": "One row per Google account", "items": ["Keyed by Google's own user id, saved spots kept in that row", "Deleting the account removes the row and everything in it"] },
+    { "dot": "emerald", "title": "Google proves who you are", "items": ["Token checked against Google's keys, issuer, audience and expiry", "An unverified email never becomes an account"] },
+    { "dot": "violet", "title": "Sessions", "items": ["A Rosa session lasts 180 days", "Sign out ends every session on every device"] },
+    { "dot": "amber", "title": "Limits", "items": ["10 sign-ins a minute per address", "Up to 200 saved spots, duplicates dropped"] }
+  ]
+}

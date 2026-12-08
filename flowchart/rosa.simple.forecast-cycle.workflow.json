@@ -1,0 +1,244 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Forecast cycle",
+    "subtitle": "The main flow. Four times a day a server at Oracle (rosa-arm) downloads the newest wave and weather forecasts, rates the surf at every spot, and publishes the files the app reads. A second server checks every hour that the published forecast is fresh. Not drawn: the weekly cam check's schedule and the nightly archive copy, which are set outside the code.",
+    "output": "rosa.simple.forecast-cycle.html",
+    "parentHref": "rosa.simple.html",
+    "repository": {
+      "url": "https://github.com/BloodyDeathRoll/rosa",
+      "revision": "20308f1887ee978a96fdef224928b44460a547a4",
+      "provider": "github"
+    }
+  },
+  "lanes": [
+    { "id": "always", "label": "Always on beside the run" },
+    { "id": "human", "label": "A person" },
+    { "id": "cycle", "label": "Each forecast run" },
+    { "id": "publish", "label": "Then publish and follow up" },
+    { "id": "watch", "label": "Watching from outside" }
+  ],
+  "nodes": [
+    {
+      "id": "cam_watch",
+      "lane": "always",
+      "col": 0,
+      "type": "backend",
+      "label": "Weekly cam check",
+      "sublabel": "tells the admin which cams went dark",
+      "explanation": "Once a week, deploy/oracle/cam-watch.sh asks YouTube whether every spot's live cam still plays, without changing anything, and sends one admin alert naming the dead ones.",
+      "sources": [
+        { "path": "deploy/oracle/cam-watch.sh", "line": 2, "label": "weekly rot check" },
+        { "path": "deploy/oracle/cam-watch.sh", "line": 39, "end_line": 64, "label": "check and alert" }
+      ]
+    },
+    {
+      "id": "om_self",
+      "lane": "always",
+      "col": 2,
+      "type": "backend",
+      "label": "Weather server on the box",
+      "sublabel": "our own Open-Meteo, public API as backup",
+      "explanation": "Three Docker containers run Open-Meteo on rosa-arm and keep the GFS weather and marine files synced every 5 minutes, so the run does not spend the public API's daily allowance. If it fails, the run asks api.open-meteo.com instead.",
+      "sources": [
+        { "path": "deploy/oracle/open-meteo/docker-compose.yml", "line": 18, "end_line": 56, "label": "3 services" },
+        { "path": "pipeline/src/rosa_pipeline/fetch.py", "line": 32, "label": "ROSA_WEATHER_URL" }
+      ]
+    },
+    {
+      "id": "person",
+      "lane": "human",
+      "col": 0,
+      "type": "external",
+      "icon": "person",
+      "label": "A person fixes the cam",
+      "sublabel": "commits the new cam id",
+      "explanation": "The server can only patch a cam for one run, because it cannot push to GitHub. The lasting fix is a person running the cam tool and committing the new id.",
+      "sources": [
+        { "path": "deploy/oracle/cam-watch.sh", "line": 9, "end_line": 18, "label": "durable repair is human" }
+      ]
+    },
+    {
+      "id": "start",
+      "lane": "cycle",
+      "col": 0,
+      "type": "backend",
+      "icon": "clock",
+      "label": "Start a run",
+      "sublabel": "latest code, dead cams swapped",
+      "explanation": "Cron starts deploy/oracle/publish.sh at 04:20, 10:20, 16:20 and 22:20 Israel winter time (20 2,8,14,20 * * * UTC), about 2 hours after each NOAA run. It skips if a run is still going, pulls the latest code, and swaps any dead YouTube cam for a stream with the same title (tools/cam-scan).",
+      "sources": [
+        { "path": "deploy/oracle/setup.sh", "line": 26, "label": "cron line" },
+        { "path": "deploy/oracle/publish.sh", "line": 110, "end_line": 140, "label": "pull and cam repair" },
+        { "path": "tools/cam-scan/scan.py", "line": 13, "label": "verify --resolve --apply" }
+      ]
+    },
+    {
+      "id": "archive",
+      "lane": "cycle",
+      "col": 1,
+      "type": "backend",
+      "label": "Save the forecast at buoys",
+      "sublabel": "so accuracy can be checked later",
+      "explanation": "rosa-pipeline archive writes what each model forecast at every registered buoy. These rows cannot be recreated later, so a failure alerts but the run carries on.",
+      "sources": [
+        { "path": "deploy/oracle/publish.sh", "line": 152, "end_line": 153, "label": "step 1" },
+        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 439, "end_line": 452, "label": "archive parser" }
+      ]
+    },
+    {
+      "id": "download",
+      "lane": "cycle",
+      "col": 2,
+      "type": "cloud",
+      "width": 230,
+      "label": "Download and blend forecasts",
+      "sublabel": "NOAA GFS-Wave, ECMWF, DWD GWAM, Open-Meteo, OISST",
+      "explanation": "Waves: NOAA GFS-Wave and ECMWF, averaged half and half (blend.py). Peak wave periods: DWD GWAM. Wind, gusts, pressure and temperature: Open-Meteo's GFS. Water temperature: NOAA OISST. Tide is computed from stored EOT20 constants.",
+      "sources": [
+        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 1013, "end_line": 1057, "label": "ECMWF then blend" },
+        { "path": "pipeline/src/rosa_pipeline/blend.py", "line": 120, "label": "W_GFS = 0.5" }
+      ]
+    },
+    {
+      "id": "rate",
+      "lane": "cycle",
+      "col": 3,
+      "type": "backend",
+      "label": "Rate the surf at every spot",
+      "sublabel": "breaking waves, wind, tide, 0-100",
+      "explanation": "rosa-pipeline run --all works out how big the waves break over each spot's seabed and rates every hour 0-100, from FLAT to FIRING.",
+      "sources": [
+        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 246, "label": "run parser" },
+        { "path": "pipeline/pyproject.toml", "line": 23, "label": "rosa-pipeline entry" },
+        { "path": "pipeline/src/rosa_pipeline/score.py", "line": 82, "end_line": 94, "label": "bucket and score_hour" }
+      ]
+    },
+    {
+      "id": "write",
+      "lane": "cycle",
+      "col": 4,
+      "type": "database",
+      "label": "Save a file per spot",
+      "sublabel": "plus one list of every spot",
+      "explanation": "One JSON file per spot and an index of all spots, written to data/out. Spots removed from the database are dropped from the index.",
+      "sources": [
+        { "path": "pipeline/src/rosa_pipeline/publish.py", "line": 542, "label": "write_spot_json" },
+        { "path": "pipeline/src/rosa_pipeline/publish.py", "line": 636, "label": "prune_index" }
+      ]
+    },
+    {
+      "id": "swellmap",
+      "lane": "cycle",
+      "col": 5,
+      "type": "backend",
+      "label": "Draw the swell maps",
+      "sublabel": "animated NOAA GFS-Wave maps",
+      "explanation": "rosa-pipeline swellmap builds the animated wave maps per ocean basin and the world layer. If it fails, the previous maps keep serving.",
+      "sources": [
+        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 750, "label": "swellmap parser" },
+        { "path": "deploy/oracle/publish.sh", "line": 204, "label": "step 2b" }
+      ]
+    },
+    {
+      "id": "deploy",
+      "lane": "publish",
+      "col": 5,
+      "type": "cloud",
+      "label": "Publish to Vercel",
+      "sublabel": "the app reads these files",
+      "explanation": "All files go up as one bundle to the rosa-data project on Vercel (vercel deploy --prebuilt). The app fetches them from there.",
+      "sources": [
+        { "path": "deploy/oracle/publish.sh", "line": 206, "end_line": 222, "label": "step 3" }
+      ]
+    },
+    {
+      "id": "web",
+      "lane": "publish",
+      "col": 4,
+      "type": "frontend",
+      "label": "Refresh website spot pages",
+      "sublabel": "only when spots changed",
+      "explanation": "When a spot was added, renamed or moved, the website is rebuilt so every spot has its own page (npm run deploy in web/).",
+      "sources": [
+        { "path": "deploy/oracle/publish.sh", "line": 224, "end_line": 246, "label": "step 3b" },
+        { "path": "web/package.json", "line": 14, "label": "deploy script" }
+      ]
+    },
+    {
+      "id": "push",
+      "lane": "publish",
+      "col": 3,
+      "type": "messagebus",
+      "label": "Send swell alerts",
+      "sublabel": "drawn in the swell push flow",
+      "explanation": "rosa-pipeline notify sends one notification per new swell to subscribers. The swell-push flow shows how.",
+      "sources": [
+        { "path": "deploy/oracle/publish.sh", "line": 248, "end_line": 253, "label": "step 4" },
+        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 693, "label": "notify parser" }
+      ]
+    },
+    {
+      "id": "measure",
+      "lane": "publish",
+      "col": 2,
+      "type": "backend",
+      "label": "Measure accuracy",
+      "sublabel": "against buoys and weather stations",
+      "explanation": "Compares past forecasts with what buoys measured and saves how much each forecast day can be trusted; the next run shows that as confidence. Station wind and the SWAN pilot are recorded too (the measure-accuracy flow). setup-arm.sh builds SWAN on the box.",
+      "sources": [
+        { "path": "deploy/oracle/publish.sh", "line": 255, "end_line": 265, "label": "step 4b" },
+        { "path": "deploy/oracle/publish.sh", "line": 53, "end_line": 98, "label": "evidence legs" },
+        { "path": "deploy/oracle/setup-arm.sh", "line": 3, "label": "SWAN toolchain" }
+      ]
+    },
+    {
+      "id": "report",
+      "lane": "publish",
+      "col": 1,
+      "type": "backend",
+      "icon": "success",
+      "label": "Report health",
+      "sublabel": "alert on failure, ping when done",
+      "explanation": "Any failed step pushes an alert to the admin's devices (rosa-pipeline alert) and to healthchecks.io. A finished run pings healthchecks.io; if pings stop, it raises the alarm.",
+      "sources": [
+        { "path": "deploy/oracle/publish.sh", "line": 35, "end_line": 44, "label": "failure alert" },
+        { "path": "pipeline/src/rosa_pipeline/cli.py", "line": 717, "label": "alert parser" },
+        { "path": "deploy/oracle/publish.sh", "line": 300, "end_line": 305, "label": "healthcheck ping" }
+      ]
+    },
+    {
+      "id": "watchdog",
+      "lane": "watch",
+      "col": 5,
+      "type": "backend",
+      "icon": "clock",
+      "label": "Hourly freshness check",
+      "sublabel": "second server, alerts past 8 h",
+      "explanation": "A second server, rosa-backup, reads the published forecast every hour (deploy/backup/freshness-watch.py). If the data is over 8 hours old, any spot is over 24 hours old, or the files cannot be read, it alerts the admin, at most every 12 hours.",
+      "sources": [
+        { "path": "deploy/backup/freshness-watch.py", "line": 15, "label": "cron line" },
+        { "path": "deploy/backup/freshness-watch.py", "line": 26, "end_line": 46, "label": "URLs and limits" }
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "start", "to": "archive", "role": "main", "label": "latest code" },
+    { "from": "archive", "to": "download", "role": "main", "label": "buoy rows saved" },
+    { "from": "download", "to": "rate", "role": "main", "label": "waves, wind, tide" },
+    { "from": "rate", "to": "write", "role": "main", "label": "ratings" },
+    { "from": "write", "to": "swellmap", "role": "main", "label": "spot files" },
+    { "from": "swellmap", "to": "deploy", "role": "main", "label": "swell maps" },
+    { "from": "deploy", "to": "web", "role": "main", "label": "spot list" },
+    { "from": "web", "to": "push", "role": "main", "label": "spot pages" },
+    { "from": "push", "to": "measure", "role": "main", "label": "alerts sent" },
+    { "from": "measure", "to": "report", "role": "main", "label": "scores" },
+    { "from": "measure", "to": "rate", "role": "return", "label": "confidence for the next run" },
+    { "from": "om_self", "to": "download", "role": "branch", "label": "wind and weather" },
+    { "from": "cam_watch", "to": "person", "role": "branch", "label": "dead cams" },
+    { "from": "person", "to": "start", "role": "branch", "label": "new cam id" },
+    { "from": "deploy", "to": "watchdog", "role": "async", "label": "published files" }
+  ],
+  "mainPath": ["start", "archive", "download", "rate", "write", "swellmap"]
+}
