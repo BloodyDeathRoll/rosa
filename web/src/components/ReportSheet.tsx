@@ -101,7 +101,7 @@ export function ReportSheet({
   };
 
   return (
-    <main class="page report-page" role="dialog" aria-modal="true" aria-label="Report an issue">
+    <div class="page report-page" role="dialog" aria-modal="true" aria-label="Report an issue">
       <header class="report-head">
         <button class="report-back" onClick={onClose} aria-label="Close">
           <ChevronLeftIcon />
@@ -183,6 +183,6 @@ export function ReportSheet({
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 }
