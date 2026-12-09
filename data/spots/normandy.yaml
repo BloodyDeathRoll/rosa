@@ -61,6 +61,15 @@ spots:
   - { id: le-grand-large, name: "Le Grand Large", town: "Le Rozel", lat: 49.4889, lon: -1.8501, offshore_direction: 87, swell_window: [202, 332], offshore_km: 5.0, <<: *nor }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
   - { id: le-poux, name: "Le Poux", town: "Surtainville", lat: 49.4688, lon: -1.8424, offshore_direction: 80, swell_window: [195, 325], offshore_km: 5.0, break_type: reef, <<: *nor }  # user-verified 2026-10-09 (operator-supplied pin, sat-checked)
 
+  # ==== ADDED 2026-12-09 - the 4 Gulf of St Malo spots of the 2026-10-09 web-search seed, held
+  # then because their EOT20 tide amplitude sums (6.0-7.6 m) broke the 6 m sanity cap. Pins,
+  # normals and windows are the 2026-10-09 ones (rendered on ESRI imagery at z16 and judged
+  # then). North to south.
+  - { id: hatainville, name: "Hatainville", town: "Les Moitiers-d'Allonne", lat: 49.3996, lon: -1.8288, offshore_direction: 83, swell_window: [198, 328], offshore_km: 5.0, <<: *nor }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: carteret, name: "Carteret", town: "Barneville-Carteret", lat: 49.3584, lon: -1.7633, offshore_direction: 50, swell_window: [165, 295], offshore_km: 5.0, level: [intermediate, expert], hazards: "Strong currents", <<: *nor }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: bretteville-sur-ay, name: "Bretteville-sur-Ay", town: "Bretteville-sur-Ay", lat: 49.2532, lon: -1.6634, offshore_direction: 72, swell_window: [187, 317], offshore_km: 5.0, <<: *nor }  # sat-verified 2026-10-09 (websearch-seeded)
+  - { id: carolles, name: "Carolles", town: "Carolles", lat: 48.7625, lon: -1.5724, offshore_direction: 96, swell_window: [211, 341], offshore_km: 5.0, <<: *nor }  # sat-verified 2026-10-09 (websearch-seeded)
+
   # ==== SEEDED 2026-12-01 - normandy, 2 spots (bulk pass: OSM named beaches,
   # © OpenStreetMap contributors, ODbL, > 1.5 km from every DB spot and <= 0.5 km from
   # bathy-kept open coast). EVERY pin was rendered on ESRI imagery at z16 and judged by

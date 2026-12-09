@@ -33,9 +33,10 @@ def test_committed_constants_are_sane() -> None:
         assert c is not None
         assert set(c.coeffs) == set(tide.CONSTITUENTS)
         amp = tide.amplitude_m(c)
-        # sum of constituent amplitudes: Med microtidal ~0.3, macro coasts ~3;
-        # 0 means a land cell slipped through, >6 m is nowhere we surf
-        assert 0.05 < amp < 6.0, f"{path.stem}: sum-amp {amp:.2f} m out of range"
+        # sum of constituent amplitudes: 0 means a land cell slipped through. No upper
+        # bound (owner, 2026-12-09): the measured tide is the tide - the old 6 m cap had
+        # no failure behind it and kept 4 real Gulf of St Malo spots (6.0-7.6 m) out
+        assert amp > 0.05, f"{path.stem}: sum-amp {amp:.2f} m - a land cell?"
 
 
 def test_predict_is_periodic_and_bounded() -> None:
