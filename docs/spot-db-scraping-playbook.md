@@ -1533,10 +1533,16 @@ the 6 m tide cap kept out. The cap is gone: `test_committed_constants_are_sane` 
 bound (a land cell reads ~0), because nothing ever produced a too-big tide and the measured tide is the
 tide (owner). Pins as judged on 2026-10-09, re-rendered at z16 and read again: all four on the water's
 edge. Bathy re-cut on the local grid (0 land samples, 19-30 m at 18 km), EOT20 sums 6.01 / 6.11 / 6.76 /
-7.56 m. 3c: no land on any ray. `horizon` on the local grid: Hatainville 240-350, Carolles 265-300;
-Carteret (220-240) and Bretteville (240-250) come back narrow because Jersey and the Ecrehous cut the
-arc in two - windows held as emitted, like their Cotentin neighbours. GFS-Wave wet node for all four
-(2026-12-09 06Z f000). Level research: Carteret set (strong currents, ICI / SNSM); the other three keep
+7.56 m. 3c: no land on any ray. **The YAML swell windows are the 2026-10-09 seed's (seaward +/-65 deg)
+and are wider than what `horizon` derives on the local grid** (Hatainville 240-350, Carolles 265-300,
+Carteret 220-240, Bretteville 240-250). They were not narrowed: `horizon` reports only, every window
+contains its own shore normal (SPOT-DB's adoption rule holds those), and the two narrow arcs are Jersey
+and the Ecrehous cutting the open sea in two - Carteret is also open 255-305 and Bretteville 265-325,
+the sector the Atlantic swell arrives through, which the narrow arc would drop. Same state as their
+Cotentin neighbours (Baubigny 203-333 in the YAML against a derived 235-345). GFS-Wave wet node for all
+four (2026-12-09 06Z f000). With 6-7.6 m sums the tide swings about +/-5 to 6 m in a month; the breaker
+march over each tide-shifted profile stays finite at both ends (the 18 km reference never dries) and
+the web tide chart scales to the data. Level research: Carteret set (strong currents, ICI / SNSM); the other three keep
 the break-type level. **Not done: the EEA bathing match** - sdi.eea.europa.eu answered 503 all session and
 the workbook is not on this workstation, so these 4 read "no data" for pollution until it is re-run.
 
