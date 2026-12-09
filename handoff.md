@@ -1,49 +1,57 @@
 # Session Handoff - 2026-12-09
 
 ## Goal
-Land every open Dependabot PR (owner: "we have dependabot PRs. Land all"), via the `pr-land` skill: review, audit, fix, merge, delete branch.
+Clean up every merged branch (local, worktrees, GitHub), then land the one unmerged branch worth keeping: 4 Normandy (Gulf of St Malo) spots held out of the DB since 2026-10-09.
 
 ## Current State
-- **All 7 Dependabot PRs merged, branches deleted, no open PRs** (checked `gh pr list` and `git branch -r` after the last merge):
-  - #54 setup-uv 10.4.0 -> `7b63e822`
-  - #55 claude-code-action 1.0.291 -> `3079ae36`
-  - #45 pyarrow 26.0.1 -> `f062bae6`
-  - #56 pipeline minor/patch (httpx, numcodecs, pytest, PyYAML, ruff, pyTMD 3.1.0) -> `8001c7e4`
-  - #51 web/push-api/user-api minor/patch (maplibre-gl 6.19, vite 8.4, vitest 5.1, render-to-string 6.8.3, @vercel/blob 2.9, wrangler 4.168, workers-types) -> `6e33bc1e`
-  - #42 vite-plugin-pwa 2.0.0 -> `a314ffe2`
-  - #44 preact 11.2.0 -> `87729a53`
-- CI fix on main: `7297c765` (web build skips share cards in CI).
-- **Not verified live**: none of these have been checked on rosa.surf after a VM cycle (the VM rebuilds and redeploys the web app every cycle, so Preact 11 / PWA 2 / maplibre 6.19 go live with the next cycle after 2026-12-08 ~21:50 Israel).
-- **Map in Firefox untested**: Playwright's Firefox renders no map canvas, on main too (headless and windowed). The map was checked in Chromium only.
-- Worktree is detached at `origin/main` (87729a53), clean apart from this file and `docs/SESSIONS.md`.
-- Previous handoff's open checks (swell check live, `/spot/jackson-creek` + `/spot/radhanagar` 200, rating change 3c8f62d5 on the CDN) were NOT touched this session. See `git show b1474fd5:handoff.md`.
+- **Branches: clean.** GitHub has only `main` (checked with `gh api repos/BloodyDeathRoll/rosa/branches`). Locally: `main` (checkout `/home/shahar/Projects/rosa`, still at `f1f819e8`, behind origin - not pulled this session) and this session's worktree branch `cleanup-all-branches-were-bc50f7cb` at `c54e4bd0` = `origin/main`.
+- **PR #57 merged** (squash `4803d638`): `hatainville`, `carteret`, `bretteville-sur-ay`, `carolles` added. DB 6819 -> 6823, normandy 34 -> 38. Second `@claude review` clean on the final head, CI green, `uv run pytest` 751 passed.
+- **Tide cap removed**: `pipeline/tests/test_tide.py::test_committed_constants_are_sane` now asserts only `amp > 0.05` (land cell). The old `< 6.0` bound had no recorded reason (checked commit 6c3061e8, the fetch-plane plan, CALIBRATION); owner ordered it removed on 2026-12-09.
+- **Flowchart** pinned to `4803d638`, committed as `c54e4bd0` on main.
+- **NOT live yet**: `https://rosa.surf/spot/hatainville` answered 404 at 14:32 Israel. The VM cycle at 16:20 Israel (14:20 UTC) should publish them. A background poll was running in the old session; it dies with the session.
+- **NOT done: EEA bathing match** for the 4 spots. `sdi.eea.europa.eu` and `discodata.eea.europa.eu` answered 503, `www.eea.europa.eu` timed out, and the workbook is not on the workstation. They read "no data" for pollution. Tracked: `docs/OPEN-ITEMS.md` 42f.
+- Worktree has gitignored leftovers: symlinks `data/bathy`, `data/osm`, `data/tide-src` -> `/home/shahar/Projects/rosa/data/...`; `tools/spot-level/work/done/{4 ids}.json` (level research records, untracked by design; the ledger `data/levels/research.json` is committed).
+- Only uncommitted change: this `handoff.md`.
+- Previous handoff's open checks were NOT touched: Dependabot bumps live in a real Firefox (Preact 11, PWA 2, maplibre 6.19), and the older ones in `git show b1474fd5:handoff.md`.
 
 ## Active Files
-- `.github/workflows/checks.yml` - web job's `npm run build` sets `PRERENDER_SKIP_OG_CARDS: "1"`.
-- `web/scripts/prerender.mjs` - skips `og-cards.mjs` when `PRERENDER_SKIP_OG_CARDS` is set.
-- `docs/UI.md` - routing/SEO paragraph notes the CI skip.
-- `web/src/components/ReportSheet.tsx` - Report sheet root is `<div role="dialog">` (was `<main>`).
-- `web/src/test/__snapshots__/surf-report.html` - same tag change (owner approved this snapshot edit).
-- `web/package.json`, `web/package-lock.json` - preact ^11.2.0, vite-plugin-pwa ^2.0.0, plus #51's bumps.
+- `data/spots/normandy.yaml` - new "ADDED 2026-12-09" block, 4 spots; Carteret carries `level: [intermediate, expert], hazards: "Strong currents"`.
+- `data/spots/derived/bathy/{hatainville,carteret,bretteville-sur-ay,carolles}.json` - profiles cut on the local GEBCO 2024 grid.
+- `data/spots/derived/tide/{same 4}.json` - EOT20 constants (sums 6.01 / 6.11 / 6.76 / 7.56 m).
+- `pipeline/tests/test_tide.py` - upper tide bound removed.
+- `pipeline/tests/test_geo_seam.py` - fleet count 6823.
+- `CLAUDE.md`, `docs/SPOT-DB.md` - counts.
+- `data/levels/{research,queue,sources}.json` - 4 spots noted researched; France (254) now sorts ahead of the UK (253) in the queue.
+- `docs/spot-db-scraping-playbook.md` - §5 entry "Gulf of St Malo: 4 held spots added"; the 2026-10-09 note updated.
+- `docs/SESSIONS.md` (two 2026-12-09 entries), `docs/OPEN-ITEMS.md` (42f).
+- `flowchart/*` - updated twice (to `09813fbf`, then `4803d638`); `flowchart/rosa.coverage.json` lists `ci:flowchart-pages.yml` as not drawn.
 
 ## Changes Made This Session
-1. "commit" first: nothing to commit (tree clean, branch already on main).
-2. Web CI timed out (15 min) on every PR: the prerender fetches the live index (6819 spots) and renders every share card from Esri cold. Main had passed at 14.5 min by luck. Owner chose "skip cards in CI" -> `7297c765`. Local CI-style build now ~12 s.
-3. Dependabot rebased 5 PRs on request; it ignored `@dependabot rebase` on #51 and #42, so I merged main into those branches myself.
-4. #56's review asked for a pyTMD 3.0.9 vs 3.1.0 check: `tide.predict` over all committed EOT20 constants (3593 files x 384 hourly steps) gave a 0.0 m max difference. Posted on the PR; re-review clean.
-5. #44 Preact 11: (a) render-to-string 6.8.1 renders empty strings under Preact 11 -> needs >= 6.8.2 (6.8.3 arrived via #51); (b) Preact 11 JSX types allow only `role="main"` on `<main>`, so `tsc` failed on ReportSheet -> changed it to `<div>`. The owner approved updating the one snapshot (2026-12-08, this session only).
-6. Lockfiles: my local npm 11.9.0 stripped 6 `libc` fields from `web/package-lock.json` (review caught it). Fix: take main's lockfile and swap in only Dependabot's changed `node_modules/<pkg>` entry + the spec line (helper script was in the scratchpad, not committed). Each Dependabot web PR changed exactly the root entry + one package entry.
-7. Browser checks (Playwright 1.64, Firefox then Chromium, `vite preview` on 127.0.0.1:4791): home, spot, map, settings, regions, Report dialog open/close, day switch, search, service worker active + offline home load. All passed except the Firefox map (see above).
-8. VM Node is v20.20.2 (`ssh ubuntu@82.70.253.255 node -v`), which meets vite-plugin-pwa 2's `>=20.19`.
+1. Deleted branches already in main: 24 ancestors of `origin/main`, 3 agent seed branches whose commit is in main by patch id (`git cherry`), `tachyon/ig-redirect` (squash-merged PR #38, head matched), with their 10 worktrees; on GitHub `feat/seo-path-routes`, `gwam-tp`, `sec/csp-report-only`, `windsea-dedup`.
+2. Flowchart update (stop hook): share-card and GitHub-checks boxes now mention `PRERENDER_SKIP_OG_CARDS`; committed with a SESSIONS entry as `4689119a` after the owner said "COMMIT".
+3. Owner asked why branches remained, then: "Delete the leftovers. Create a PR for the relevant one and land it." Deleted the New England and US south-east seed branches (every file in main, main newer), and GitHub `data` (10 buoy archive files, 22-23 July, written by a workflow that no longer exists) and `setup-claude-git-workflow` (closed PR #27). I had told the owner I had not checked whether the July rows also exist on the VM archive; they chose to delete.
+4. Rebuilt the 4 spots on a fresh branch from main (the old `worktree-agent-ac886...` branch was two months stale: 132 files identical to main, 6 older than main). Ran the playbook: bathy + tide re-cut, 3c `aim_normal.py` (no land), `horizon` on the local grid, GFS-Wave wet node (live 2026-12-09 06Z f000), z16 re-render read by eye (all 4 on the water's edge), level research via `level.py` restricted to the 4 ids ($2.09 Claude API; Gemini quota was spent), verify, apply.
+5. Swell windows kept as the 2026-10-09 seed's (seaward +/-65 deg), wider than `horizon`'s. Reason recorded in the playbook: `horizon` reports only, each window contains its own normal, and the narrow arcs at Carteret (220-240) and Bretteville (240-250) would drop the open 255-305 / 265-325 sector (Jersey and the Ecrehous split the sea).
+6. Checked the big tides downstream: `physics.tide_shifted_samples` + `surf_height_over_profile` finite across a month of tide (about +/-5 to 6 m) at all 4; `web/src/components/TideSection.tsx` scales to data min/max; no clamp anywhere.
+7. PR #57: review 1 raised 5 points (no bugs); fixed the window wording, answered the rest on the PR; review 2 clean; merged; PR branch and the old ac886 branch + worktree deleted.
+8. Flowchart update was held until after the merge (a pin on a squashed-away branch commit would go `missing`), then run on main -> `c54e4bd0`.
+9. Memory saved: `no-invented-limits.md` (a sanity bound needs a real failure behind it; no recorded reason = remove it).
 
 ## Failed Attempts
-- `@dependabot rebase` on #51 and #42: no response. Merge main into the branch yourself.
-- `npm i <pkg>` locally to bump/resolve lockfiles: drops the `libc` fields. Use the surgical JSON swap (step 6), never a local `npm i`, on Dependabot lockfiles.
-- `npx playwright install` (1.57) failed ("does not support firefox on ubuntu26.04") AND deleted the unused `firefox-1572` build from `~/.cache/ms-playwright`. Remaining: firefox-1538 (Playwright 1.62), firefox-1555 (1.64), chromium-1234/1248. Use Playwright 1.64.0; do not run `playwright install`.
-- Playwright Firefox map: no canvas even with `webgl.force-enabled` and `headless: false`; same on main. Not a code bug.
-- `pkill -f '<pattern>'` killed my own Bash shell (the pattern was in the command line). Kill by port: `ss -ltnp | grep <port>`.
-- Pre-push hook failed with "uv: command not found": `export PATH=$HOME/.local/bin:$PATH` first.
+- Asked the owner to choose a new tide limit (8 m vs per-spot exemptions). Wrong question: the limit itself had no basis. Owner: "DO NOT INVENT LIMITS". Check why a bound exists before proposing to tune it.
+- `rosa-pipeline bathy/tide --spot` from `pipeline/`: "unknown spot; known: " (empty). Run from the repo root: `uv run --project pipeline rosa-pipeline ...`.
+- `rosa-pipeline horizon --spot` reads OpenTopoData and reported Carolles "blocked by land within 40 km"; the local grid (`horizon.scan_horizon` + `bathymetry.LocalGebcoSource`) reads it open 265-300. Use the local grid.
+- `level.py research --region` would have researched all 38 Normandy spots (all "not researched"). Restrict by monkeypatching `level.spot_list` in a driver script.
+- `level.py verify` took over 5 minutes for 4 spots (re-fetches every searched page); run it in the background.
+- EEA: `curl` to the catalogue search returned 403, record pages 503, the datahub page timed out (also via the web-fetch agent).
+- `gh pr edit --body-file` failed with a Projects (classic) GraphQL error. Use `gh api -X PATCH repos/<o>/<r>/pulls/<n> -F body=@file`.
+- `gh run list --commit <short sha>` returns nothing; it needs the full SHA.
+- A waiter that matched any `claude[bot]` comment fired on the automatic review. The requested review's comment starts with `**Claude finished`.
+- `rm "$d/$l"` in a loop was blocked by the harness safety check; `"${d:?}/${l:?}"` passes.
+- Pre-push hook needs `export PATH=$HOME/.local/bin:$PATH` (uv).
 
 ## Next Step
-1. After the next VM cycle, check rosa.surf in a real Firefox (owner's browser or a desktop Firefox): spot page, map pan/zoom/rotate (maplibre 6.19), Report sheet, install/offline (PWA 2). Then Chrome.
-2. Do the previous handoff's open checks (`git show b1474fd5:handoff.md`, "Next Step").
+1. After the 16:20 Israel cycle: `for s in hatainville carteret bretteville-sur-ay carolles; do curl -s -o /dev/null -w "%{http_code} $s\n" https://rosa.surf/spot/$s; done` - all four must answer 200 (playbook: a seed is done only then). If still 404 after the cycle and its web redeploy, read the VM log (`ssh ubuntu@82.70.253.255`, `deploy/oracle/publish.sh`).
+2. EEA match when the site is back: download the "Bathing Water Directive - Status of bathing water" workbook (newest edition; the datahub page links the zip on sdi.eea.europa.eu), then from the repo root `uv run --project pipeline rosa-pipeline bathing --match eea --xlsx <workbook>`, review the diff of `data/water/bathing.yaml`, commit, and delete OPEN-ITEMS 42f.
+3. Previous handoff's open checks (real-Firefox check of the Dependabot bumps; `git show b1474fd5:handoff.md`).
+4. `/home/shahar/Projects/rosa` (local `main`) is behind `origin/main`; `git pull` there when convenient.
