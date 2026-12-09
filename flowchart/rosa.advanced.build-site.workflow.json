@@ -7,7 +7,7 @@
     "output": "rosa.advanced.build-site.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
+      "revision": "09813fbf49a9aa0c3c8b9deb3b2a92ace682d75f",
       "provider": "github"
     }
   },
@@ -222,13 +222,13 @@
       "label": "Draw a share card per spot",
       "sublabel": "satellite picture, name and place, no rating",
       "tag": "node · og-cards.mjs · resvg + sharp",
-      "explanation": "Called at the end of prerender.mjs. For every spot, og-cards.mjs fetches the spot's own satellite frame from Esri World Imagery (export, 30 s timeout, retried a quarter tighter), rasterises the SVG overlay from src/ogCard.ts (Rosa mark, spot name, town and region, Esri credit) with resvg and the committed Inter TTFs, composites it with sharp at JPEG quality 50 to dist/og/spot/<id>.jpg, 16 at a time. A spot whose imagery fails gets the darkened og.jpg photo for this build and is not cached. Cards are cached in ~/.cache/rosa-og-cards keyed by template version, quality, text and coordinates, so a rebuild fetches only new, renamed or moved spots.",
+      "explanation": "Called at the end of prerender.mjs, unless PRERENDER_SKIP_OG_CARDS is set: the GitHub checks build sets it and draws no cards, because a cold fleet is about 16 minutes of Esri requests. For every spot, og-cards.mjs fetches the spot's own satellite frame from Esri World Imagery (export, 30 s timeout, retried a quarter tighter), rasterises the SVG overlay from src/ogCard.ts (Rosa mark, spot name, town and region, Esri credit) with resvg and the committed Inter TTFs, composites it with sharp at JPEG quality 50 to dist/og/spot/<id>.jpg, 16 at a time. A spot whose imagery fails gets the darkened og.jpg photo for this build and is not cached. Cards are cached in ~/.cache/rosa-og-cards keyed by template version, quality, text and coordinates, so a rebuild fetches only new, renamed or moved spots.",
       "sources": [
         {
           "path": "web/scripts/prerender.mjs",
           "line": 334,
-          "end_line": 335,
-          "label": "writeCards call"
+          "end_line": 344,
+          "label": "writeCards call, CI skip"
         },
         {
           "path": "web/scripts/og-cards.mjs",

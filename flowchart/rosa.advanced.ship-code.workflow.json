@@ -7,7 +7,7 @@
     "output": "rosa.advanced.ship-code.html",
     "repository": {
       "url": "https://github.com/BloodyDeathRoll/rosa",
-      "revision": "fef366c13b01335ce48a781f64d53e880a989742",
+      "revision": "09813fbf49a9aa0c3c8b9deb3b2a92ace682d75f",
       "provider": "github"
     }
   },
@@ -248,7 +248,7 @@
       "label": "Run the checks on GitHub",
       "sublabel": "pipeline, web, two APIs - 15 min cap",
       "tag": "GitHub Actions · checks.yml",
-      "explanation": "On every pull request and push to main. Four jobs, 15 minute timeout each: pipeline (uv sync, ruff check, ruff format --check, pytest), web (npm ci, npm test with vitest, npm run build), user-api (npm test, tsc --noEmit) and push-api (every route module loads, npm test). A newer run on the same ref cancels the older one. Read-only permissions; nothing here schedules or deploys.",
+      "explanation": "On every pull request and push to main. Four jobs, 15 minute timeout each: pipeline (uv sync, ruff check, ruff format --check, pytest), web (npm ci, npm test with vitest, npm run build with PRERENDER_SKIP_OG_CARDS=1, so no share cards are drawn), user-api (npm test, tsc --noEmit) and push-api (every route module loads, npm test). A newer run on the same ref cancels the older one. Read-only permissions; nothing here schedules or deploys.",
       "sources": [
         {
           "path": ".github/workflows/checks.yml",
@@ -259,13 +259,13 @@
         {
           "path": ".github/workflows/checks.yml",
           "line": 18,
-          "end_line": 58,
+          "end_line": 60,
           "label": "pipeline and web jobs"
         },
         {
           "path": ".github/workflows/checks.yml",
-          "line": 60,
-          "end_line": 97,
+          "line": 62,
+          "end_line": 99,
           "label": "user and push API jobs"
         }
       ]
