@@ -856,7 +856,8 @@ symlinks `england-latest`. Web flow end to end (Normandy 0 OSM surf nodes; Engla
    Camber's and South Lancing's drying flats as land to 0.5 km - aim at the narrow open arc.
 3. **The Gulf of St Malo breaks the tide sanity cap**: EOT20 amplitude sums 6.0-7.6 m at Carolles,
    Bretteville-sur-Ay, Carteret, Hatainville vs `test_committed_constants_are_sane`'s 6.0 m. Those 4
-   are held pending the operator's call on the cap.
+   were held until 2026-12-09, when the owner removed the cap (no failure stood behind it) and they
+   were added - see "Gulf of St Malo: 4 held spots added" in the log below.
 4. Spots within ~1 deg of the meridian join `test_geo_seam`'s pinned seam list (23 Channel spots).
 
 **Iceland 0 -> 10 (2026-10-09)** - one box over the whole island on the `europe/iceland` extract, new
@@ -1525,6 +1526,19 @@ onto the fringing reef, W-facing) and `radhanagar` (Swaraj Dweep, SSW-facing). D
 GEBCO reads land at 0.25-0.5 km on every bearing out of the cove. Kumari Point, Jarawa Point, Havelock
 "Beach 5" and the "Lighthouse Wave": named by guides, located by nothing. Swell windows from `horizon`;
 GFS-Wave wet node within 0.6 deg for both (2026-12-08 06Z f000).
+
+**Gulf of St Malo: 4 held spots added - 6819 -> 6823 (2026-12-09).** `hatainville`, `carteret`,
+`bretteville-sur-ay` and `carolles` (normandy 34 -> 38), the web-search pins of the 2026-10-09 seed that
+the 6 m tide cap kept out. The cap is gone: `test_committed_constants_are_sane` keeps only its lower
+bound (a land cell reads ~0), because nothing ever produced a too-big tide and the measured tide is the
+tide (owner). Pins as judged on 2026-10-09, re-rendered at z16 and read again: all four on the water's
+edge. Bathy re-cut on the local grid (0 land samples, 19-30 m at 18 km), EOT20 sums 6.01 / 6.11 / 6.76 /
+7.56 m. 3c: no land on any ray. `horizon` on the local grid: Hatainville 240-350, Carolles 265-300;
+Carteret (220-240) and Bretteville (240-250) come back narrow because Jersey and the Ecrehous cut the
+arc in two - windows held as emitted, like their Cotentin neighbours. GFS-Wave wet node for all four
+(2026-12-09 06Z f000). Level research: Carteret set (strong currents, ICI / SNSM); the other three keep
+the break-type level. **Not done: the EEA bathing match** - sdi.eea.europa.eu answered 503 all session and
+the workbook is not on this workstation, so these 4 read "no data" for pollution until it is re-run.
 
 ## 5a. Australia (as of 2026-08-31, DB = 685 spots)
 
